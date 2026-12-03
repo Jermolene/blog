@@ -36,3 +36,11 @@ Third-person camera behind the bear, haunted-house corridors each ending in a T 
 
 ## Constraints
 Must stay publishable as a claude.ai artifact single page: CDN scripts only from jsdelivr / unpkg / cdnjs, Google Fonts; assets as relative files beside `index.html` or `data:` URIs (other hosts are blocked by the artifact CSP). Free fonts only.
+
+## Ink outline (2026-12-03)
+- On by default at 2 device pixels, chosen after an iPad test. `?ink=2.5` sets another width; `?ink=0` (or `off`) renders without it, exactly as before.
+- `?stats` shows fps and median / 95th-percentile frame times in the bottom-left corner.
+- `INK` (just after `resize()`): the scene renders to a 4× multisampled half-float target with a depth texture, then one full-screen pass inks silhouettes (depth jumps) and creases (second difference of 1/depth, zero on flat walls, so wallpaper stays clean). Uneven width from value noise, boiling 6 times a second, fading out between 6.5 and 13 m.
+- Webs, glows and anything else with `depthWrite:false` aren't inked.
+- Checked headless (SwiftShader) and on the iPad: looks and runs well.
+- Spike and reasoning: `analysis/spikes/ink-outline.html`, `analysis/REPORT.md`.

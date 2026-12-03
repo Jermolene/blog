@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Ink outline spike</title>
+<style>
+  html,body{margin:0;height:100%;background:#120c18;color:#eee;font:14px/1.3 system-ui,sans-serif;overflow:hidden;touch-action:none}
+  canvas{display:block;width:100%;height:100%}
+  #ui{position:fixed;left:10px;top:10px;background:#0009;padding:10px 12px;border-radius:10px;display:grid;gap:8px;max-width:270px}
+  .seg{display:flex;gap:4px}.seg button{flex:1;padding:8px 6px;border:0;border-radius:6px;background:#333;color:#eee;font:inherit}
+  .seg button.on{background:#d9a441;color:#111}
+  label{display:grid;grid-template-columns:70px 1fr 34px;align-items:center;gap:6px}
+  input[type=range]{width:100%}
+  #stats{font:12px ui-monospace,monospace;color:#bbb}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="ui">
+  <div class="seg" id="mode"><button data-m="off">Off</button><button data-m="hull">Hull</button><button data-m="screen" class="on">Screen</button></div>
+  <label>Width <input id="width" type="range" min="0.5" max="4" step="0.1" value="1.6"><span></span></label>
+  <label>Wobble <input id="wobble" type="range" min="0" max="1" step="0.05" value="0.45"><span></span></label>
+  <label>Fade at <input id="fade" type="range" min="4" max="40" step="1" value="16"><span></span></label>
+  <label>Boil <input id="boil" type="range" min="0" max="12" step="1" value="6"><span></span></label>
+  <div id="stats"></div>
+</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+// Spike: two ways to ink a scene for the bear games, after the BFCM skate game's outline pass.
+//  Hull:   a back-face shell pushed out along the normals (any three.js version, no extra pass, doubles draw calls,
+//          ignores the edges of flat walls).
+//  Screen: one full-screen pass over the colour and depth of the frame. Silhouettes come from depth jumps,
+//          creases from the second difference of 1/depth (zero across any flat surface). Fixed pixel width,
+//          an uneven wobble from value noise, optional boil (the noise re-seeds a few times a second) and a
+//          fade with distance so far detail does not turn to noise.
+import * as THREE from 'three';
+const $=id=>document.getElementById(id);
+const canvas=$('c');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance'});
+const DPR=Math.min(devicePixelRatio,1.75);renderer.setPixelRatio(DPR);
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x120c18);scene.fog=new THREE.FogExp2(0x120c18,0.055);
+const camera=new THREE.PerspectiveCamera(60,1,0.1,80);
+scene.add(new THREE.HemisphereLight(0x8877aa,0x221a12,0.6));
+
+// ---- a stand-in corridor: floor, walls, wainscot, sconces, cobweb threads, a primitive bear ----
+const W=3.2,H=3.4,L=60;
+const lam=c=>new THREE.MeshLambertMaterial({color:c});
+const inkable=[],lights=[];                                   // meshes that get a hull in Hull mode
+function add(geo,mat,x,y,z,o={}){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);if(o.rx)m.rotation.x=o.rx;if(o.ry)m.rotation.y=o.ry;if(o.s)m.scale.set(...o.s);(o.p||scene).add(m);if(o.ink!==false)inkable.push(m);return m}
+const floor=add(new THREE.PlaneGeometry(W,L),lam(0x6b3b2a),0,0,-L/2,{rx:-Math.PI/2,ink:false});
+add(new THREE.PlaneGeometry(W,L),lam(0x2a2030),0,H,-L/2,{rx:Math.PI/2,ink:false});
+for(const s of[-1,1]){
+  add(new THREE.PlaneGeometry(L,H),lam(0x4a2e5a),s*W/2,H/2,-L/2,{ry:-s*Math.PI/2,ink:false});
+  add(new THREE.BoxGeometry(0.08,0.9,L),lam(0x3b2414),s*(W/2-0.04),0.45,-L/2);            // wainscot
+  for(let z=-3;z>-L;z-=5){
+    add(new THREE.CylinderGeometry(0.05,0.08,0.35,12),lam(0xb08a3a),s*(W/2-0.12),2.0,z);     // sconce
+    add(new THREE.CylinderGeometry(0.05,0.05,0.25,10),lam(0xf2ead8),s*(W/2-0.12),2.3,z);     // candle
+    const L1=new THREE.PointLight(0xffa850,0,6,2);L1.position.set(s*(W/2-0.3),2.5,z);scene.add(L1);lights.push(L1);
+    add(new THREE.BoxGeometry(0.03,0.9,0.7),lam(0x2a1a10),s*(W/2-0.02),1.9,z-2.5);          // picture frame
+  }
+}
+for(let z=-6;z>-L;z-=7)add(new THREE.SphereGeometry(0.35,20,14),lam(0x7a8a3a),(Math.sin(z)*0.9),0.35,z);   // pumpkins-ish
+for(let z=-9;z>-L;z-=9){const t=add(new THREE.TorusKnotGeometry(0.25,0.08,80,10),lam(0x8fa6c8),-0.8*Math.cos(z),1.2,z);t.userData.spin=1}
+// primitive bear (Bear Scare's ProcBear in miniature)
+const bear=new THREE.Group();scene.add(bear);
+const fur=lam(0x8a5a32),muz=lam(0xd9b08a),dark=lam(0x1a1010);
+add(new THREE.SphereGeometry(0.42,24,18),fur,0,0.62,0,{p:bear,s:[1,1.1,0.95]});
+add(new THREE.SphereGeometry(0.3,24,18),fur,0,1.25,-0.05,{p:bear});
+for(const s of[-1,1]){add(new THREE.SphereGeometry(0.1,14,10),fur,s*0.2,1.5,-0.05,{p:bear});
+  add(new THREE.CapsuleGeometry(0.11,0.25,6,12),fur,s*0.2,0.2,0,{p:bear});add(new THREE.CapsuleGeometry(0.09,0.3,6,12),fur,s*0.42,0.75,0,{p:bear,rz:0})}
+add(new THREE.SphereGeometry(0.12,14,10),muz,0,1.18,-0.3,{p:bear});
+const bearLight=new THREE.PointLight(0xffd9a0,6,7,2);bearLight.position.set(0,2.2,1.2);bear.add(bearLight);
+
+// ---- Hull mode: back-face shells, width constant on screen, faded and wobbled in the vertex shader ----
+const U={uWidth:{value:1.6},uWobble:{value:0.45},uFade:{value:16},uSeed:{value:0},uPx:{value:1}};
+const hullMat=new THREE.MeshBasicMaterial({color:0x140c08,side:THREE.BackSide,fog:true});
+hullMat.onBeforeCompile=s=>{Object.assign(s.uniforms,U);
+  s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform float uWidth,uWobble,uFade,uSeed,uPx;')
+   .replace('#include <begin_vertex>',`#include <begin_vertex>
+    vec4 hv=modelViewMatrix*vec4(position,1.0);float hd=-hv.z;
+    float hf=1.0-smoothstep(uFade*0.5,uFade,hd);
+    float hn=sin(dot(position,vec3(12.9,7.3,9.1))+uSeed*5.7)*0.5+0.5;
+    // pixels -> world at this depth: 2*d*tan(fov/2)/viewportHeight, folded into uPx on the CPU
+    transformed+=normalize(normal)*uWidth*uPx*hd*hf*(1.0+uWobble*(hn*2.0-1.0));`)};
+const hulls=inkable.map(m=>{const h=new THREE.Mesh(m.geometry,hullMat);h.visible=false;h.renderOrder=-1;m.add(h);return h});
+
+// ---- Screen mode: one pass over colour + depth ----
+const rt=new THREE.WebGLRenderTarget(1,1,{depthTexture:new THREE.DepthTexture(1,1),type:THREE.HalfFloatType});
+const post=new THREE.ShaderMaterial({
+  uniforms:{tColor:{value:rt.texture},tDepth:{value:rt.depthTexture},near:{value:camera.near},far:{value:camera.far},
+    res:{value:new THREE.Vector2()},ink:{value:new THREE.Color(0x140c08)},...U},
+  vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}`,
+  fragmentShader:`
+    uniform sampler2D tColor,tDepth;uniform float near,far,uWidth,uWobble,uFade,uSeed;uniform vec2 res;uniform vec3 ink;varying vec2 vUv;
+    float lin(vec2 uv){float d=texture2D(tDepth,uv).x;return near*far/(far-d*(far-near));}
+    float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+    float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+    void main(){
+      vec2 q=gl_FragCoord.xy/24.+uSeed*17.3;
+      float w=uWidth*(1.+uWobble*(vn(q)*2.-1.));                         // uneven thickness
+      vec2 px=w/res, j=uWobble*(vec2(vn(q*1.7),vn(q*1.7+9.))-.5)*2./res; // and a wandering line
+      vec2 uv=vUv+j;
+      float zc=lin(uv),zl=lin(uv-vec2(px.x,0)),zr=lin(uv+vec2(px.x,0)),zd=lin(uv-vec2(0,px.y)),zu=lin(uv+vec2(0,px.y));
+      float sil=max(max(zl,zr),max(zu,zd))-zc;sil=smoothstep(.04,.12,sil/zc);           // silhouettes
+      float ic=1./zc,cr=abs(1./zl+1./zr-2.*ic)+abs(1./zu+1./zd-2.*ic);
+      cr=smoothstep(.006,.02,cr/ic);                                                     // creases (flat = 0)
+      float e=max(sil,cr)*(1.-smoothstep(uFade*.5,uFade,zc))*step(zc,far*.98);
+      vec4 c=texture2D(tColor,vUv);
+      gl_FragColor=vec4(mix(c.rgb,ink,e),1.);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }`,depthTest:false,depthWrite:false});
+const quad=new THREE.Mesh(new THREE.PlaneGeometry(2,2),post),postScene=new THREE.Scene(),postCam=new THREE.Camera();postScene.add(quad);
+
+// ---- UI ----
+let mode='screen';
+$('mode').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;for(const x of $('mode').children)x.classList.toggle('on',x===b);
+  for(const h of hulls)h.visible=mode==='hull';};
+for(const id of['width','wobble','fade','boil']){const i=$(id),out=i.nextElementSibling;const f=()=>{out.textContent=i.value;if(id==='width')U.uWidth.value=+i.value;if(id==='wobble')U.uWobble.value=+i.value;if(id==='fade')U.uFade.value=+i.value};i.oninput=f;f()}
+function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+  rt.setSize(w*DPR,h*DPR);post.uniforms.res.value.set(w*DPR,h*DPR);
+  U.uPx.value=2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))/(h*DPR)}
+addEventListener('resize',resize);resize();
+
+// ---- loop: walk the bear down the corridor, camera 3.2 m behind as in Bear Scare ----
+let t0=performance.now(),last=t0,acc=[],shown=0;
+renderer.setAnimationLoop(now=>{
+  const dt=Math.min(.05,(now-last)/1000);last=now;const t=(now-t0)/1000;
+  const z=-((t*1.4)%(L-12))-2;bear.position.set(0,Math.abs(Math.sin(t*6))*0.05,z);bear.rotation.z=Math.sin(t*3)*0.05;
+  camera.position.set(0.25,2.0,z+3.2);camera.lookAt(0,1.2,z-2);
+  for(const l of lights)l.intensity=Math.abs(l.position.z-z)<9?2.2+Math.sin(t*17+l.position.z)*0.3:0;  // nearest sconces only
+  scene.traverse(o=>{if(o.userData.spin)o.rotation.y+=dt});
+  const boil=+$('boil').value;U.uSeed.value=boil?Math.floor(t*boil):0;
+  if(mode==='screen'){renderer.setRenderTarget(rt);renderer.render(scene,camera);const calls=renderer.info.render.calls;
+    renderer.setRenderTarget(null);renderer.render(postScene,postCam);renderer.info.render.calls+=calls}
+  else renderer.render(scene,camera);
+  acc.push(dt*1000);if(now-shown>500){const s=acc.slice().sort((a,b)=>a-b);
+    $('stats').textContent=`${mode}  p50 ${s[s.length>>1].toFixed(1)} ms  p95 ${s[Math.floor(s.length*.95)].toFixed(1)} ms  draws ${renderer.info.render.calls}`;acc=[];shown=now}
+});
+window.__ink={U,setMode:m=>$('mode').querySelector(`[data-m=${m}]`).click()};
+</script>
+</body>
+</html>
