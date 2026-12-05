@@ -23,6 +23,7 @@ Third-person camera behind the bear, haunted-house corridors each ending in a T 
 - **Debug**: arrows / A,D turn, R reset, M mute, keys 1–9,0 trigger each event; `window.__ts` time multiplier; `window.__bs` exposes hooks for scripted testing.
 
 ## First task: wire in the real bear
+**Done 2026-12-03**: see "The real bear" below.
 1. Use the same animated bear GLB as Bowling Bear / Bear Beat. Set `CONFIG.BEAR_GLB` to a relative path (e.g. `bear.glb` beside `index.html`). Check clip names against the `GlbBear` regexes and fix the mapping; fix facing (`BEAR_YAW`) so it walks away from the camera; check scale and feet on the floor.
 2. `GlbBear` lacks head-look and a strong "scared" pose: use its jump clip if present, otherwise layer a procedural hop + shiver (and a head-bone turn back towards the camera if the rig has a head bone).
 3. Keep footstep sync working with the walk clip's cadence.
@@ -44,3 +45,10 @@ Must stay publishable as a claude.ai artifact single page: CDN scripts only from
 - Webs, glows and anything else with `depthWrite:false` aren't inked.
 - Checked headless (SwiftShader) and on the iPad: looks and runs well.
 - Spike and reasoning: `analysis/spikes/ink-outline.html`, `analysis/REPORT.md`.
+
+## The real bear (2026-12-03)
+- The WildMesh bear ("Realistic Animated Bear 3D Model", CC BY 4.0, credited at the foot of the start screen) is `bear-model.js` beside `index.html`: a copy of `toys-src/bowling-bear/src/bear-model.js` (base64 GLB, 12 clips, meshopt, WebP), loaded as a classic script so the page still works opened from disk. The service worker precaches it with the rest of the folder. If Bowling Bear's model changes, copy it again.
+- `GlbBear` faces the model along +z from its head and pelvis bones, scales it to `BEAR_LEN` = 1.7 m nose to tail, and strips the root motion after measuring each clip's natural speed. While walking it plays whichever of Walk, Trot and Run is nearest the bear's speed, at the rate that keeps the paws from sliding, with two footsteps per stride.
+- Idle is Stand_Breathing_01. `scared()` plays CanonBall once, then shivers with the head turning back and forth. `happy()` is a procedural double hop. `look()` turns the neck and head bones (30/30/40%) on top of the clip, restoring them before each mixer update, because the mixer skips writing unchanged values.
+- `ProcBear` stays as the fallback until the model has parsed. `CONFIG.BEAR_GLB` and dropping a `.glb` on the page still work, with the meshopt decoder.
+- Checked headless: walk, wait at a T, jump scare, turn; no errors. Not yet seen on the iPad. The ink pass draws some crease lines across the bear's back, which may want a higher crease threshold.
