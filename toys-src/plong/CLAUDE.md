@@ -10,10 +10,10 @@ Read HANDOVER.md first (design, rules, network protocol, what's verified).
 
 ## Tests (Node Playwright, headless Chromium; `cd toys-src && npm install` first)
 Run from anywhere after building; each serves the built page itself and writes screenshots to `shots/` (gitignored):
-- `node toys-src/plong/tests/play.mjs` — 4-robot local game to the end at iPad size, the phone-size local layout, the page opened from disk (file://), and projector games with 2, 5 and 8 robots to the end.
+- `node toys-src/plong/tests/play.mjs` — 4-robot local game to the end at iPad size, the phone-size local layout, the page opened from disk (file://), a game in the jelly skin, and projector games with 2, 5 and 8 robots to the end.
 - `node toys-src/plong/tests/lan.mjs` — real WebRTC across separate Chromium processes: 2 phones + toddler join, paddle moves arrive, toddler attack lands, one phone drops (robot takes over) and rejoins from a fresh browser with the same pid, game to the end, results on phones. Prints the join URL and reply code lengths. Launch flags `--disable-features=WebRtcHideLocalIpsWithMdns` plus fake media are required.
 (The handover's Python tests, including `joinonly.py` used to chase a once-seen missing-player flake fixed by hello retry + `who`, were ported to these two; Python Playwright isn't installed here.)
-Test hooks: `?speed=N`, `?auto`, `?bots=N`; globals `__host`, `__acceptReply(code)`, `__start()`, `__phone`, `__reply`, `GAME`.
+Test hooks: `?speed=N`, `?auto`, `?bots=N`, `?skin=retro|jelly`; globals `__host`, `__acceptReply(code)`, `__start()`, `__phone`, `__reply`, `GAME`.
 Headless Chromium reports reduced motion, so the CRT flicker is off in screenshots. `shots-sample/` holds the handover's reference screenshots.
 
 ## First real-device test

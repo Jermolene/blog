@@ -1,7 +1,7 @@
 /*
 Plays Plong headlessly with robots on the built page (static-assets/games/plong; run node build.mjs plong first):
 a 4-robot local game to the end on an iPad-sized screen, the phone-sized local layout, the page opened from disk,
-and projector games with 2, 5 and 8 robots to the end. Screenshots go in toys-src/plong/shots/.
+a game in the jelly skin, and projector games with 2, 5 and 8 robots to the end. Screenshots go in toys-src/plong/shots/.
 Usage: node toys-src/plong/tests/play.mjs     (needs Playwright: cd toys-src && npm install)
 */
 import {chromium} from 'playwright';
@@ -32,6 +32,13 @@ try {
     await pg.goto(pathToFileURL(join(DIR, 'index.html')).href + '?auto&speed=4');await sleep(800);
     await pg.click('button.big');await sleep(3000);await shot(pg, 'file-play');
     check(await pg.evaluate('GAME.hits>0||GAME.time>1'), 'opened from disk: plays');check(!errs.length, 'from disk: no errors ' + errs.slice(0, 3));await pg.close();}
+  {const errs = [], pg = await b.newPage({viewport: {width: 1180, height: 820}, reducedMotion: 'no-preference'});errors(pg, errs);
+    await pg.goto(srv.url + '?auto&speed=4');await sleep(800);await pg.click('text=SKIN: RETRO');await shot(pg, 'jelly-menu');
+    await pg.reload();await sleep(800);
+    check(await pg.evaluate("SK.id==='jelly'&&document.documentElement.dataset.skin==='jelly'"), 'jelly: the skin button switches, and is remembered');
+    await pg.click('button.big');await sleep(3000);await shot(pg, 'jelly-play');
+    const st = await toEnd(pg, 120);await sleep(2000);await shot(pg, 'jelly-over');
+    check(st && st.ph === 'over', `jelly 4 robots to the end ${JSON.stringify(st)}`);check(!errs.length, 'jelly: no errors ' + errs.slice(0, 3));await pg.close();}
   for (const n of [2, 5, 8]) {
     const errs = [], pg = await b.newPage({viewport: {width: 1280, height: 720}});errors(pg, errs);
     await pg.goto(srv.url + `?speed=6&bots=${n}#host`);await sleep(1500);

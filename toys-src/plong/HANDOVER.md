@@ -22,6 +22,12 @@ Test hooks: `?speed=N`, `?auto` (local seats all robots), `?bots=N` (host).
 - Toddler: 20 s recharge, taps a player: shrink 7 s, wobble 5 s, or a splat ball aimed at them.
 - Robots predict the intercept with a speed-dependent miss.
 
+## Skins (2026-12-05)
+- **Retro** (default) is the original black CRT look. **Jelly** is see-through coloured jelly on a spotted tablecloth, with rounded lettering and softer sounds. The SKIN button is in the local menu and the projector lobby; the choice is remembered. `?skin=retro|jelly` sets it for a test. Phones follow the projector (`skin` in each view message).
+- `draw()` is shared. A skin in `SKINS` supplies the parts: `bg wall goal paddle pick ball life dot pad`, the font, and `fill()`/`ink()`, which turn a player colour into the skin's shape and lettering colours. Menu styles are CSS under `html[data-skin=…]`. Another skin needs an entry in `SKINS` and some CSS; the button cycles through them all. Inline colours in menus must go through `SK.fill`/`SK.ink`.
+- The wobble is only in the drawing: the engine records where things were hit (`G.rip`, `b.jig`) and the ball still bounces off straight lines. Paddle faces lag on a spring, hits ripple, the ball squashes. The idle wobble stops under reduced motion.
+- Retro was checked pixel for pixel against the build before skins. Jelly's frame rate hasn't been measured on a real iPad or iPhone.
+
 ## Network
 - Host: one invite pc at a time, offer SDP compacted (UDP host candidates only), deflate-raw, base64url in the URL. Reply: `PL1A` + base45 of [invite id (2 bytes) + deflated answer], QR alphanumeric mode (~560 chars). Stale-invite replies get a "scan again" toast.
 - Phone primes the camera before answering (Safari LAN candidates). Persistent pid in localStorage; hello reclaims the seat. Phone re-sends hello until it gets a view; host answers unknown senders with `who`.
