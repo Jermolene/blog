@@ -38,6 +38,7 @@ The icon (`icon.svg` and its PNGs, see the repo's `build-icons.sh`), the listing
 | `layers-panel.js` | The layers list: select, multi-select, hide, lock, rename, reorder, groups, clipping |
 | `extra.css` | All styling added since the original, including the theme (last block wins) |
 | `tests/` | Playwright comparisons against the original toys |
+| `PALETTE.md` | Every theme colour, where it is set and where it came from |
 
 ### Gotchas
 
@@ -105,12 +106,12 @@ There are no tests for Lines, the layers list, tile mode, symmetry or the marbli
 - Stills only: animation was deliberately removed. Motion parameters are hidden and pinned at rest.
 - Every generative layer keeps Presets, Randomise, Reset and the 8-way explorer.
 - Presets and thumbnails must be original settings. Do not embed or reproduce reference artworks.
-- Theme: warm pastel, rounded, soft shadows. Green = go (Done, Save, Use), red = remove or cancel (Delete, Clear, Reset), yellow = notices, peach = selection.
+- Theme: warm pastel, rounded, soft shadows, colours measured from the owner's tulip photo (since 2026-12-07; before that cocoa and cream). Green = go (Done, Save, Use), red = remove or cancel (Delete, Clear, Reset), yellow = notices, orchid = selection. See `PALETTE.md` for every colour and where it is set.
 - Target is iPad upwards. Touch has no double click: use `onDouble()` for double-tap.
 
 ## Known gaps
 
-- **Not tested on a real iPad** at any point; only headless Chrome at 1366 and 1024 wide.
+- Tried by the owner on a real iPad on 2026-12-07 and worked as expected; Pencil, pinch and the export sheets were not checked one by one.
 - **Tile mode** fits parallel Lines, Comb and Wave only. Rings, rays, spirals, 3D surfaces, pictures and relief, Quadrille, Lozengineer, Radialator, Twill bands, Flowing Field, Shift and Compress do not repeat. Quadrille and Lozengineer are naturally periodic and the cheapest to fit next. One Lines case (swell and wave together) measured a top-to-bottom seam that looked fine by eye and was not traced.
 - **3D Lines** use painter's ordering by each piece's farthest corner; self-overlapping surfaces can still mis-order. The SVG exporter fits curves per piece (0.25 unit tolerance), so overlapping pieces can differ by up to about half a unit; an exact-polyline export for 3D layers was offered and not built. Dense surfaces export several thousand paths.
 - **Relief "hide the lines behind"** works for parallel lines only.

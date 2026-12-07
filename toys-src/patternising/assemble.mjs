@@ -66,7 +66,7 @@ rep("if(d.board){setBoard(d.board);}", "if(d.board){if(d.board==='custom'&&Array
 s = s.split('<title>Perturbia</title>').join('<title>Patternising</title>').split("'perturbia-'+stamp()").join("'patternising-'+stamp()").split('That file is not a Perturbia pattern').join('That file is not a Patternising pattern');
 s = s.replace(/(<div class="brand">[\s\S]*?<\/svg>)\s*Perturbia/, '$1Patternising');
 
-rep("c.fillStyle='rgba(0,0,0,.9)';c.fillRect(AB.x+5,AB.y+5,AB.w,AB.h);c.fillStyle='#fff';c.fillRect(AB.x,AB.y,AB.w,AB.h);", "c.save();c.shadowColor='rgba(110,74,46,.3)';c.shadowBlur=20;c.shadowOffsetY=5;c.fillStyle='#fff';c.fillRect(AB.x,AB.y,AB.w,AB.h);c.restore();");
+rep("c.fillStyle='rgba(0,0,0,.9)';c.fillRect(AB.x+5,AB.y+5,AB.w,AB.h);c.fillStyle='#fff';c.fillRect(AB.x,AB.y,AB.w,AB.h);", "c.save();c.shadowColor='rgba(55,62,18,.28)';c.shadowBlur=20;c.shadowOffsetY=5;c.fillStyle='#fff';c.fillRect(AB.x,AB.y,AB.w,AB.h);c.restore();");
 
 // --- styles
 rep('</style>', read('extra.css') + '\n</style>');
@@ -95,7 +95,7 @@ if (!plain) {
   // --- a toy on jermolene.com: installable, listed, and marked as built
   rep('<html lang="en">', '<html lang="en-GB">');
   rep('<title>Patternising</title>', `<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#f1e6d6">
+<meta name="theme-color" content="#e9eedb">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script src="../pwa.js" defer></script>
 <title>Patternising</title>
