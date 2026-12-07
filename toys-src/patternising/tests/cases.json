@@ -1,0 +1,528 @@
+{
+ "swelled-mixed": {
+  "toy": "swelled-rules",
+  "type": "swelled",
+  "toyjs": "()=>{const s={...fromPreset(0)};const cv=document.createElement('canvas');cv.width=cv.height=1000;const g=cv.getContext('2d');paint(g,s,1000,1000);return cv.toDataURL();}",
+  "params": {}
+ },
+ "swelled-feather": {
+  "toy": "swelled-rules",
+  "type": "swelled",
+  "toyjs": "()=>{const s={...fromPreset(1)};const cv=document.createElement('canvas');cv.width=cv.height=1000;const g=cv.getContext('2d');paint(g,s,1000,1000);return cv.toDataURL();}",
+  "params": {
+   "cols": "xx",
+   "count": 2,
+   "w": 125.5,
+   "n": 56,
+   "t": 0.15,
+   "hair": 0.2,
+   "spine": true,
+   "rule": "#633428",
+   "alpha": 0.6
+  }
+ },
+ "swelled-flame": {
+  "toy": "swelled-rules",
+  "type": "swelled",
+  "toyjs": "()=>{const s={...fromPreset(3)};const cv=document.createElement('canvas');cv.width=cv.height=1000;const g=cv.getContext('2d');paint(g,s,1000,1000);return cv.toDataURL();}",
+  "params": {
+   "cols": "udududud",
+   "count": 8,
+   "w": 100,
+   "n": 60,
+   "p": 10,
+   "rise": 12.5,
+   "k": 0.22,
+   "t": 0,
+   "hair": 0,
+   "paper": "#ece4d6",
+   "bands": [
+    "#b47c6b",
+    "#efe6d6",
+    "#c5cdc7",
+    "#93a19b",
+    "#5e6b64",
+    "#7f8d86",
+    "#a9b5af",
+    "#ece3d3",
+    "#e8cfc2"
+   ],
+   "alpha": 1
+  }
+ },
+ "quadrille-cable": {
+  "toy": "quadrille",
+  "type": "quadrille",
+  "toyjs": "()=>{const p=clone(PRESETS[0][1]);Object.assign(p,{});const cv=document.createElement('canvas');cv.width=cv.height=1000;paint(cv.getContext('2d'),p,1000,1000,layout(p,1000,1000,0.05),0);return cv.toDataURL();}",
+  "params": {}
+ },
+ "quadrille-chain": {
+  "toy": "quadrille",
+  "type": "quadrille",
+  "toyjs": "()=>{const p=clone(PRESETS[1][1]);Object.assign(p,{});const cv=document.createElement('canvas');cv.width=cv.height=1000;paint(cv.getContext('2d'),p,1000,1000,layout(p,1000,1000,0.05),0);return cv.toDataURL();}",
+  "params": {
+   "cols": 8,
+   "rows": 4,
+   "mw": 2,
+   "mh": 4,
+   "motif": "d c bc da bc da a b"
+  }
+ },
+ "quadrille-cloud-finished": {
+  "toy": "quadrille",
+  "type": "quadrille",
+  "toyjs": "()=>{const p=clone(PRESETS[5][1]);Object.assign(p,{finish:true,mode:\"strands\"});const cv=document.createElement('canvas');cv.width=cv.height=1000;paint(cv.getContext('2d'),p,1000,1000,layout(p,1000,1000,0.05),0);return cv.toDataURL();}",
+  "params": {
+   "cols": 6,
+   "rows": 4,
+   "mw": 6,
+   "mh": 4,
+   "motif": ". c d c d . c a bc da b d b d bc da c a . b a b a .",
+   "finish": true,
+   "cmode": "strands"
+  }
+ },
+ "quadrille-waves-swell": {
+  "toy": "quadrille",
+  "type": "quadrille",
+  "toyjs": "()=>{const p=clone(PRESETS[3][1]);Object.assign(p,{swell:0.6,phase:0.2,n:12,mode:\"bands\"});const cv=document.createElement('canvas');cv.width=cv.height=1000;paint(cv.getContext('2d'),p,1000,1000,layout(p,1000,1000,0.05),0);return cv.toDataURL();}",
+  "params": {
+   "cols": 8,
+   "rows": 4,
+   "mw": 1,
+   "mh": 2,
+   "motif": "ac ca",
+   "swell": 0.6,
+   "phase": 0.2,
+   "n": 12,
+   "cmode": "bands"
+  }
+ },
+ "radialator-default": {
+  "toy": "radialator",
+  "type": "radialator",
+  "wait": 1200,
+  "toyjs": "async ()=>{const p={...DEFAULTS,...{}};const svg=buildSVG(p,0);const im=new Image();await new Promise(r=>{im.onload=r;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);});\n        const cv=document.createElement('canvas');cv.width=cv.height=1000;const g=cv.getContext('2d');g.drawImage(im,0,0,1000,1000);return cv.toDataURL();}",
+  "params": {}
+ },
+ "radialator-nested": {
+  "toy": "radialator",
+  "type": "radialator",
+  "wait": 1200,
+  "toyjs": "async ()=>{const p={...DEFAULTS,...PRESETS['Nested rosette'],nest:0};const svg=buildSVG(p,0);const im=new Image();await new Promise(r=>{im.onload=r;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);});\n        const cv=document.createElement('canvas');cv.width=cv.height=1000;const g=cv.getContext('2d');g.drawImage(im,0,0,1000,1000);return cv.toDataURL();}",
+  "params": {
+   "count": 40,
+   "offset": 0.884,
+   "radius": 1.1176,
+   "dome": 0,
+   "layers": 2,
+   "layerScale": 0.2093,
+   "layerSize": 0.919,
+   "xrings": true,
+   "spokes": 0,
+   "outline": 0,
+   "rim": 1,
+   "notch": 0.076,
+   "hub": 0.03,
+   "invert": false
+  }
+ },
+ "radialator-clipshapes": {
+  "toy": "radialator",
+  "type": "radialator",
+  "wait": 1200,
+  "toyjs": "async ()=>{const p={...DEFAULTS,...{clip:1,rings:6,twist:1.5,palette:2}};const svg=buildSVG(p,0);const im=new Image();await new Promise(r=>{im.onload=r;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);});\n        const cv=document.createElement('canvas');cv.width=cv.height=1000;const g=cv.getContext('2d');g.drawImage(im,0,0,1000,1000);return cv.toDataURL();}",
+  "params": {
+   "clip": "shapes",
+   "rings": 6,
+   "twist": 1.5,
+   "ink": "#1d3fbb",
+   "paper": "#f2f4fb"
+  }
+ },
+ "radialator-circle": {
+  "toy": "radialator",
+  "type": "radialator",
+  "wait": 1200,
+  "toyjs": "async ()=>{const p={...DEFAULTS,...{clip:2,shape:4,aspect:1.6,spin:2,dome:0.5,invert:0}};const svg=buildSVG(p,0);const im=new Image();await new Promise(r=>{im.onload=r;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);});\n        const cv=document.createElement('canvas');cv.width=cv.height=1000;const g=cv.getContext('2d');g.drawImage(im,0,0,1000,1000);return cv.toDataURL();}",
+  "params": {
+   "clip": "circle",
+   "shape": 4,
+   "aspect": 1.6,
+   "spin": 2,
+   "dome": 0.5,
+   "invert": false
+  }
+ },
+ "loz-default": {
+  "toy": "lozengineer",
+  "type": "lozengineer",
+  "wait": 800,
+  "toyjs": "async ()=>{CSSW=1000;CSSH=1000;S=regen({...DEFAULT,...{}});const svg=exportSVG();const im=new Image();await new Promise(r=>{im.onload=r;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);});\n        const cv=document.createElement('canvas');cv.width=cv.height=1000;const g=cv.getContext('2d');g.drawImage(im,0,0,1000,1000);return cv.toDataURL();}",
+  "params": {}
+ },
+ "loz-star-curved": {
+  "toy": "lozengineer",
+  "type": "lozengineer",
+  "wait": 800,
+  "toyjs": "async ()=>{CSSW=1000;CSSH=1000;S=regen({...DEFAULT,...{tile:'star',folds:7,size:.07,curve:.6,pal:2,tileTint:.7}});const svg=exportSVG();const im=new Image();await new Promise(r=>{im.onload=r;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);});\n        const cv=document.createElement('canvas');cv.width=cv.height=1000;const g=cv.getContext('2d');g.drawImage(im,0,0,1000,1000);return cv.toDataURL();}",
+  "params": {
+   "tile": "star",
+   "folds": 7,
+   "size": 0.07,
+   "curve": 0.6,
+   "paper": "#cfc9bd",
+   "ink": "#c8322b",
+   "ring": "#1a8a8f",
+   "tints": [
+    "#c8322b",
+    "#1a8a8f",
+    "#e0a42e"
+   ],
+   "tileTint": 0.7
+  }
+ },
+ "loz-cube-bulge": {
+  "toy": "lozengineer",
+  "type": "lozengineer",
+  "wait": 800,
+  "toyjs": "async ()=>{CSSW=1000;CSSH=1000;S=regen({...DEFAULT,...{tile:'cube',warp:'bulge',warpAmt:.6,size:.08,swell:.2}});const svg=exportSVG();const im=new Image();await new Promise(r=>{im.onload=r;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);});\n        const cv=document.createElement('canvas');cv.width=cv.height=1000;const g=cv.getContext('2d');g.drawImage(im,0,0,1000,1000);return cv.toDataURL();}",
+  "params": {
+   "tile": "cube",
+   "warp": "bulge",
+   "warpAmt": 0.6,
+   "size": 0.08,
+   "swell": 0.2
+  }
+ },
+ "loz-scramble": {
+  "toy": "lozengineer",
+  "type": "lozengineer",
+  "wait": 800,
+  "toyjs": "async ()=>{CSSW=1000;CSSH=1000;S=regen({...DEFAULT,...{tile:'brick',cellN:4,scramble:.4,seed:7,ringTint:.8,pal:4}});const svg=exportSVG();const im=new Image();await new Promise(r=>{im.onload=r;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);});\n        const cv=document.createElement('canvas');cv.width=cv.height=1000;const g=cv.getContext('2d');g.drawImage(im,0,0,1000,1000);return cv.toDataURL();}",
+  "params": {
+   "tile": "brick",
+   "cellN": 4,
+   "scramble": 0.4,
+   "seed": 7,
+   "ringTint": 0.8,
+   "paper": "#0d0b1f",
+   "ink": "#d6ff3d",
+   "ring": "#ff3dbb",
+   "tints": [
+    "#d6ff3d",
+    "#ff3dbb",
+    "#3de0ff"
+   ]
+  }
+ },
+ "eng-lines": {
+  "toy": "engravery",
+  "type": "engravery",
+  "wait": 1500,
+  "patch": [
+   [
+    "function render() {",
+    "window.__eng={setSize(w,h){GW=w;GH=h;buildLuminance();},paint,readParams};\nfunction render() {"
+   ]
+  ],
+  "toyjs": "()=>{const set={};for(const k in set){const e=document.getElementById(k);if(e.type==='checkbox')e.checked=set[k];else e.value=set[k];}\n        __eng.setSize(1000,1000);const cv=document.createElement('canvas');cv.width=cv.height=1000;__eng.paint(cv.getContext('2d'),{...__eng.readParams(),scale:1});return cv.toDataURL();}",
+  "params": {}
+ },
+ "eng-ripples": {
+  "toy": "engravery",
+  "type": "engravery",
+  "wait": 1500,
+  "patch": [
+   [
+    "function render() {",
+    "window.__eng={setSize(w,h){GW=w;GH=h;buildLuminance();},paint,readParams};\nfunction render() {"
+   ]
+  ],
+  "toyjs": "()=>{const set={geometry:'ripples',amp:10,wavelength:80,gradWobble:true};for(const k in set){const e=document.getElementById(k);if(e.type==='checkbox')e.checked=set[k];else e.value=set[k];}\n        __eng.setSize(1000,1000);const cv=document.createElement('canvas');cv.width=cv.height=1000;__eng.paint(cv.getContext('2d'),{...__eng.readParams(),scale:1});return cv.toDataURL();}",
+  "params": {
+   "geometry": "ripples",
+   "amp": 10,
+   "wavelength": 80,
+   "gradWobble": true
+  }
+ },
+ "eng-spiral-colour": {
+  "toy": "engravery",
+  "type": "engravery",
+  "wait": 1500,
+  "patch": [
+   [
+    "function render() {",
+    "window.__eng={setSize(w,h){GW=w;GH=h;buildLuminance();},paint,readParams};\nfunction render() {"
+   ]
+  ],
+  "toyjs": "()=>{const set={geometry:'spiral',spacing:9,colour:true};for(const k in set){const e=document.getElementById(k);if(e.type==='checkbox')e.checked=set[k];else e.value=set[k];}\n        __eng.setSize(1000,1000);const cv=document.createElement('canvas');cv.width=cv.height=1000;__eng.paint(cv.getContext('2d'),{...__eng.readParams(),scale:1});return cv.toDataURL();}",
+  "params": {
+   "geometry": "spiral",
+   "spacing": 9,
+   "colour": true
+  }
+ },
+ "eng-squares-invert": {
+  "toy": "engravery",
+  "type": "engravery",
+  "wait": 1500,
+  "patch": [
+   [
+    "function render() {",
+    "window.__eng={setSize(w,h){GW=w;GH=h;buildLuminance();},paint,readParams};\nfunction render() {"
+   ]
+  ],
+  "toyjs": "()=>{const set={geometry:'squares',spacing:14,invert:true,contrast:2};for(const k in set){const e=document.getElementById(k);if(e.type==='checkbox')e.checked=set[k];else e.value=set[k];}\n        __eng.setSize(1000,1000);const cv=document.createElement('canvas');cv.width=cv.height=1000;__eng.paint(cv.getContext('2d'),{...__eng.readParams(),scale:1});return cv.toDataURL();}",
+  "params": {
+   "geometry": "squares",
+   "spacing": 14,
+   "invert": true,
+   "contrast": 2
+  }
+ },
+ "spotty-default": {
+  "toy": "spotty-sphericle",
+  "type": "spotty",
+  "wait": 1000,
+  "patch": [
+   [
+    "function render(ctx, W, H, svgMode, st, an){",
+    "window.__sp={render,DEF,PRESETS,set t(v){animT=v;}};\nfunction render(ctx, W, H, svgMode, st, an){"
+   ]
+  ],
+  "toyjs": "()=>{const st={...__sp.DEF,...__sp.PRESETS[\"Default\"],...{}};__sp.t=0;const cv=document.createElement('canvas');cv.width=cv.height=1000;__sp.render(cv.getContext('2d'),1000,1000,false,st,{spin:0,light:0,colour:0});return cv.toDataURL();}",
+  "params": {
+   "live": false
+  }
+ },
+ "spotty-rainbow": {
+  "toy": "spotty-sphericle",
+  "type": "spotty",
+  "wait": 1000,
+  "patch": [
+   [
+    "function render(ctx, W, H, svgMode, st, an){",
+    "window.__sp={render,DEF,PRESETS,set t(v){animT=v;}};\nfunction render(ctx, W, H, svgMode, st, an){"
+   ]
+  ],
+  "toyjs": "()=>{const st={...__sp.DEF,...__sp.PRESETS[\"Rainbow\"],...{}};__sp.t=0;const cv=document.createElement('canvas');cv.width=cv.height=1000;__sp.render(cv.getContext('2d'),1000,1000,false,st,{spin:0,light:0,colour:0});return cv.toDataURL();}",
+  "params": {
+   "live": false,
+   "colorMode": "palette",
+   "palette": "rainbow",
+   "colorBy": "longitude",
+   "shadeMix": 0.55,
+   "shade": "#000000",
+   "radius": 0.4,
+   "tiltX": 105,
+   "tiltZ": 20,
+   "spin": 8
+  }
+ },
+ "spotty-disco": {
+  "toy": "spotty-sphericle",
+  "type": "spotty",
+  "wait": 1000,
+  "patch": [
+   [
+    "function render(ctx, W, H, svgMode, st, an){",
+    "window.__sp={render,DEF,PRESETS,set t(v){animT=v;}};\nfunction render(ctx, W, H, svgMode, st, an){"
+   ]
+  ],
+  "toyjs": "()=>{const st={...__sp.DEF,...__sp.PRESETS[\"Disco\"],...{}};__sp.t=0;const cv=document.createElement('canvas');cv.width=cv.height=1000;__sp.render(cv.getContext('2d'),1000,1000,false,st,{spin:0,light:0,colour:0});return cv.toDataURL();}",
+  "params": {
+   "live": false,
+   "dist": "latlong",
+   "count": 5000,
+   "shape": "square",
+   "spec": 1.3,
+   "shin": 60,
+   "ambient": 0.06,
+   "size": 0.92,
+   "sizeCurve": 0.45,
+   "lightAz": 120,
+   "lightEl": 40,
+   "tiltX": 18,
+   "tiltZ": -12,
+   "yaw": 20,
+   "bg": "#0a0b10",
+   "lit": "#eef1f8",
+   "colorMode": "shade",
+   "shade": "#33405c",
+   "cutoff": 0.02,
+   "fore": 1,
+   "radius": 0.4
+  }
+ },
+ "spotty-opart": {
+  "toy": "spotty-sphericle",
+  "type": "spotty",
+  "wait": 1000,
+  "patch": [
+   [
+    "function render(ctx, W, H, svgMode, st, an){",
+    "window.__sp={render,DEF,PRESETS,set t(v){animT=v;}};\nfunction render(ctx, W, H, svgMode, st, an){"
+   ]
+  ],
+  "toyjs": "()=>{const st={...__sp.DEF,...__sp.PRESETS[\"Op art sphere\"],...{}};__sp.t=0;const cv=document.createElement('canvas');cv.width=cv.height=1000;__sp.render(cv.getContext('2d'),1000,1000,false,st,{spin:0,light:0,colour:0});return cv.toDataURL();}",
+  "params": {
+   "live": false,
+   "pat": "radialator",
+   "patN": 12,
+   "patOff": 0.6,
+   "patR": 0.62,
+   "patCover": 0.85,
+   "count": 16000,
+   "size": 0.95,
+   "sizeCurve": 0.5,
+   "ambient": 0.15,
+   "tiltX": 70,
+   "tiltZ": 15,
+   "spin": 4,
+   "bg": "#f4f1ea",
+   "lit": "#141414"
+  }
+ },
+ "spotty-doughnut-ring": {
+  "toy": "spotty-sphericle",
+  "type": "spotty",
+  "wait": 1000,
+  "patch": [
+   [
+    "function render(ctx, W, H, svgMode, st, an){",
+    "window.__sp={render,DEF,PRESETS,set t(v){animT=v;}};\nfunction render(ctx, W, H, svgMode, st, an){"
+   ]
+  ],
+  "toyjs": "()=>{const st={...__sp.DEF,...__sp.PRESETS[\"Doughnut\"],...{shape:\"ring\"}};__sp.t=0;const cv=document.createElement('canvas');cv.width=cv.height=1000;__sp.render(cv.getContext('2d'),1000,1000,false,st,{spin:0,light:0,colour:0});return cv.toDataURL();}",
+  "params": {
+   "live": false,
+   "form": "torus",
+   "tube": 0.42,
+   "count": 14000,
+   "colorMode": "palette",
+   "palette": "pastel",
+   "colorBy": "random",
+   "shadeMix": 0.65,
+   "shade": "#1a0f0a",
+   "bg": "#1a0f0a",
+   "ambient": 0.12,
+   "wrap": 0.2,
+   "size": 0.95,
+   "tiltX": 58,
+   "tiltZ": -12,
+   "spin": 14,
+   "radius": 0.4,
+   "shape": "ring"
+  }
+ },
+ "flowing-default": {
+  "toy": "flowing-field",
+  "type": "flowing",
+  "wait": 2500,
+  "patch": [
+   [
+    "function frame(now){",
+    "window.__ff={get main(){return main},P,setMany,draw,set paused(v){paused=v}};\nfunction frame(now){"
+   ]
+  ],
+  "toyjs": "async ()=>{const st=document.getElementById('stage');Object.assign(st.style,{position:'fixed',left:'0',top:'0',width:'1000px',height:'1000px',zIndex:99});dispatchEvent(new Event('resize'));\n        __ff.setMany({});__ff.paused=true;await new Promise(r=>setTimeout(r,600));__ff.main.T=0;__ff.main.F=0;__ff.main.ph=0;__ff.setMany({});\n        }",
+  "shot": "#c",
+  "viewport": {
+   "width": 1400,
+   "height": 1100
+  },
+  "params": {
+   "live": false
+  }
+ },
+ "flowing-spectrum": {
+  "toy": "flowing-field",
+  "type": "flowing",
+  "wait": 2500,
+  "patch": [
+   [
+    "function frame(now){",
+    "window.__ff={get main(){return main},P,setMany,draw,set paused(v){paused=v}};\nfunction frame(now){"
+   ]
+  ],
+  "toyjs": "async ()=>{const st=document.getElementById('stage');Object.assign(st.style,{position:'fixed',left:'0',top:'0',width:'1000px',height:'1000px',zIndex:99});dispatchEvent(new Event('resize'));\n        __ff.setMany({mode:1,sat:.8,paper:.06});__ff.paused=true;await new Promise(r=>setTimeout(r,600));__ff.main.T=0;__ff.main.F=0;__ff.main.ph=0;__ff.setMany({});\n        }",
+  "shot": "#c",
+  "viewport": {
+   "width": 1400,
+   "height": 1100
+  },
+  "params": {
+   "live": false,
+   "cmode": 1,
+   "sat": 0.8,
+   "paper": 0.06
+  }
+ },
+ "spotty-triskelion": {
+  "toy": "spotty-sphericle",
+  "type": "spotty",
+  "wait": 1000,
+  "patch": [
+   [
+    "function render(ctx, W, H, svgMode, st, an){",
+    "window.__sp={render,DEF,PRESETS,set t(v){animT=v;}};\nfunction render(ctx, W, H, svgMode, st, an){"
+   ]
+  ],
+  "toyjs": "()=>{const st={...__sp.DEF,...__sp.PRESETS[\"Triskelion\"],...{}};__sp.t=0;const cv=document.createElement('canvas');cv.width=cv.height=1000;__sp.render(cv.getContext('2d'),1000,1000,false,st,{spin:0,light:0,colour:0});return cv.toDataURL();}",
+  "params": {
+   "live": false,
+   "form": "disc",
+   "count": 48,
+   "sizeField": "arms",
+   "fieldArms": 3,
+   "fieldTwist": 0.5,
+   "fieldPhase": 0.82,
+   "fieldMin": 0.14,
+   "fieldCurve": 1.3,
+   "fieldPole": 0.2,
+   "pack": true,
+   "packFrom": "rim",
+   "packGap": 0.1,
+   "settle": 0.3,
+   "tiltX": 90,
+   "tiltZ": 0,
+   "yaw": 0,
+   "spin": 3,
+   "breathe": 0,
+   "ambient": 1,
+   "size": 0.88,
+   "radius": 0.44,
+   "bg": "#e2c45a",
+   "lit": "#151b78",
+   "colorMode": "solid"
+  }
+ },
+ "spotty-pinwheel": {
+  "toy": "spotty-sphericle",
+  "type": "spotty",
+  "wait": 1000,
+  "patch": [
+   [
+    "function render(ctx, W, H, svgMode, st, an){",
+    "window.__sp={render,DEF,PRESETS,set t(v){animT=v;}};\nfunction render(ctx, W, H, svgMode, st, an){"
+   ]
+  ],
+  "toyjs": "()=>{const st={...__sp.DEF,...__sp.PRESETS[\"Pinwheel\"],...{}};__sp.t=0;const cv=document.createElement('canvas');cv.width=cv.height=1000;__sp.render(cv.getContext('2d'),1000,1000,false,st,{spin:0,light:0,colour:0});return cv.toDataURL();}",
+  "params": {
+   "live": false,
+   "sizeField": "arms",
+   "fieldArms": 5,
+   "fieldTwist": 2,
+   "fieldMin": 0.25,
+   "pack": true,
+   "packFrom": "pole",
+   "count": 3000,
+   "settle": 0.4,
+   "tiltX": 60,
+   "tiltZ": 20,
+   "spin": 6
+  }
+ }
+}

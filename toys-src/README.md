@@ -18,6 +18,7 @@ Each toy's notes are in its `CLAUDE.md` or `HANDOVER.md`. Read them before makin
 | `flowing-field` | Edited in place | Notes and `tools/render.mjs`, a headless render check. Its history, from its own repository, is merged into this one |
 | `animal-island`, `trundle-world` | Edited in place | Notes and checks |
 | `fractaliser`, `lala-yala`, `rug-addict` | Edited in place | Handover notes |
+| `patternising` | **Built**: `node assemble.mjs` patches the original engine (`base.html`) and splices in the layer files | Sources, notes (`CLAUDE.md`, with its house rules) and `tests/compare.mjs`, which checks each pattern layer against the toy it was ported from |
 | `quadrille` | Edited in place | Handover notes, the sketch sheet its presets were fitted to and the fitting script (`tools/fit_sketch.py`), and a smoke test (`tests/smoke.js`) |
 | `swelled-rules` | Edited in place | Handover notes, the sketch sheet it reproduces and a smoke test (`tests/smoke.mjs`) |
 | `radialator` | Edited in place | Notes, the reference image it reproduces and its render checks (`tools/`, Python and Playwright) |

@@ -309,6 +309,20 @@
 		"screenshot": "/screenshots/tools/over-underiser.webp"
 	},
 	{
+		"title": "Toys/patternising",
+		"caption": "Patternising",
+		"description": "A vector studio for still op art pictures. Stack pattern layers (ruled lines that swell, ripple and wrap round spheres and doughnuts, twill bands, quadrille, lozenge tilings, radial rosettes, spotty spheres and flowing fields), then bend them with perturbs such as twist, wave, smear and marbling combs. Mirror and kaleidoscope, group and clip layers, tile a seamless repeat, and save SVG, PNG or a pattern file to carry on later",
+		"route": "toys/patternising",
+		"section": "toys",
+		"url": "/toys/patternising/",
+		"tags": "toy",
+		"text": "",
+		"category": "trifles",
+		"tagline": "Stack op art patterns and bend them into new ones",
+		"theme-color": "#f1e6d6",
+		"screenshot": "/screenshots/toys/patternising.webp"
+	},
+	{
 		"title": "Toys/plong",
 		"caption": "Plong",
 		"description": "Pong for everyone at once: each player guards one side of a polygon arena, on one tablet or with phones joining a projector over the same Wi-Fi by QR code. Lose your lives and you haunt the others as a ghost, and a toddler's phone can shrink, wobble or splat anyone",

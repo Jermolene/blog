@@ -90,6 +90,11 @@ const recipes = {
 		}
 		await page.drag(points);
 	},
+	"toys/patternising": async page => {
+		// The board starts empty: make a "Surprise me" composition, with a fixed seed so it is the same every time
+		await page.evaluate(`(() => { let s = 3; Math.random = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; surprise(); })()`);
+		await page.wait(1500);
+	},
 	"tools/jpegulator": async page => {
 		await page.click("#samples2");
 		await page.wait(2000);
@@ -209,6 +214,7 @@ const closeups = {
 	"games/catflap": {clip: {x: 560, y: 120, width: 580, height: 580}},
 	"toys/engravery": {clip: {x: 170, y: 160, width: 580, height: 580}},
 	"toys/flowing-field": {clip: {x: 300, y: 150, width: 500, height: 500}},
+	"toys/patternising": {clip: {x: 140, y: 200, width: 460, height: 460}},
 	"toys/fractaliser": {clip: {x: 330, y: 110, width: 500, height: 500}},
 	"tools/canon-eos-r10-field-guide": {clip: {x: 125, y: 190, width: 480, height: 480}},
 	"tools/jpegulator": {clip: {x: 330, y: 230, width: 560, height: 560}},
