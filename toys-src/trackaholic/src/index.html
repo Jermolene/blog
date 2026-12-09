@@ -185,7 +185,7 @@ body.racing #pills{display:none}
   <section id="sTitle" class="screen" hidden>
     <div class="slab">
       <h1>Trackaholic</h1>
-      <p class="tag">A race through a glowing valley, a desert, a reef, the moon or a city at night. Brake before the bends, keep it on the road, and don’t let the bots past.</p>
+      <p class="tag">A race through a glowing valley, a desert, a reef, the moon, a city at night or a seafront at sundown. Brake before the bends, keep it on the road, and don’t let the bots past.</p>
       <div class="box">
         <dl class="keys deskonly">
           <dt>↑ ↓</dt><dd>Accelerate, brake. Hold ↓ when stopped to reverse.</dd>
@@ -292,11 +292,11 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import {mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';
+import {mergeVertices,mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
-import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {Pass,FullScreenQuad} from 'three/addons/postprocessing/Pass.js';
 import {InstancedMesh2} from '@three.ez/instanced-mesh';
 
 /* ================= utilities ================= */
@@ -645,12 +645,22 @@ function botInput(c,dt){
 
 /* ================= renderer & world ================= */
 const canvas=$('#gl');
-const renderer=new THREE.WebGLRenderer({canvas,antialias:!IS_TOUCH||devicePixelRatio<2,powerPreference:'high-performance'});
+const NOPOST=QS.has('nopost'); // ?nopost draws straight to the screen, with no look pass
+const renderer=new THREE.WebGLRenderer({canvas,antialias:NOPOST&&(!IS_TOUCH||devicePixelRatio<2),powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(devicePixelRatio,IS_TOUCH?1.6:2));
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=0.72;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();
 const FOG=new THREE.Color(0x8a6aa8);scene.fog=new THREE.FogExp2(FOG,0.0021);
+// The haze glows towards the sun: every fogged material's fog takes on the sun's colour as it looks towards the sun
+// (LANDS[].glow, glowCol). The sun's direction and strength (FOGSUN) and its colour (FOGSUNCOL) are plain objects that
+// every material shares, because three.js copies vectors and colours into each program's uniforms but not plain objects.
+const FOGSUN={x:0,y:1,z:0,w:0},FOGSUNCOL={x:1,y:0.7,z:0.4};
+{const C=THREE.ShaderChunk,mix='gl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, fogFactor );';if(!C.fog_fragment.includes(mix))throw new Error('fog chunk changed');
+  C.fog_pars_vertex+='\n#ifdef USE_FOG\nvarying vec3 vFogV;\n#endif\n';C.fog_vertex+='\n#ifdef USE_FOG\nvFogV=mvPosition.xyz;\n#endif\n';
+  C.fog_pars_fragment+='\n#ifdef USE_FOG\nvarying vec3 vFogV;uniform vec4 fogSun;uniform vec3 fogSunCol;\n#endif\n';
+  C.fog_fragment=C.fog_fragment.replace(mix,'vec3 fogC=fogColor;if(fogSun.w>0.){float fs=max(dot(normalize((vec4(vFogV,0.)*viewMatrix).xyz),fogSun.xyz),0.);fogC+=fogSunCol*fogSun.w*(pow(fs,5.)*.4+pow(fs,36.)*.9);}\n\tgl_FragColor.rgb = mix( gl_FragColor.rgb, fogC, fogFactor );');
+  for(const k in THREE.ShaderLib){const u=THREE.ShaderLib[k].uniforms;if(u&&u.fogColor){u.fogSun={value:FOGSUN};u.fogSunCol={value:FOGSUNCOL}}}}
 const camera=new THREE.PerspectiveCamera(62,1,0.1,3000);scene.add(camera);
 const SUNDIR=new THREE.Vector3(-0.62,0.24,-0.75).normalize(); // set by the landscape
 const hemi=new THREE.HemisphereLight(0xb7a6ff,0x2f5f5a,0.75);scene.add(hemi);
@@ -713,31 +723,39 @@ function buildEnv(){
    Sky colours are linear, as the shader adds them; ground colours are the terrain's: two base tones, patches,
    shore, steep slopes and the verge beside the road. */
 const LANDS={
-  dusk:{name:'Dusk valley',sky:{zen:[.035,.03,.12],mid:[.25,.14,.42],hor:[1,.55,.5],low:[.25,.16,.32],sunCol:[1,.7,.45],stars:1,meteors:1,aurora:1},sunDir:[-0.62,0.24,-0.75],
-    fog:[0x8a6aa8,0.0021],hemi:[0xb7a6ff,0x2f5f5a,0.75],sun:[0xffc9a0,2.7],exposure:0.72,
+  dusk:{name:'Dusk valley',sky:{zen:[.035,.03,.12],mid:[.25,.14,.42],hor:[1,.55,.5],low:[.25,.16,.32],sunCol:[1,.7,.45],stars:1,meteors:1,aurora:1},sunDir:[-0.62,0.17,-0.75],
+    fog:[0x8a6aa8,0.0021],glow:0.7,look:{bal:[1.03,1,0.97],lift:[0.04,0.02,0.06],sat:1.04,con:0.12,vig:0.28,grain:0.025,ca:0.006,veil:0.7,flare:0.5,rays:0.6},hemi:[0xb7a6ff,0x2f5f5a,0.75],sun:[0xffc9a0,2.7],exposure:0.72,
     ground:[0x2c8c86,0x5d74c9,0xd77fbd,0xe9d4b2,0x77709c,0x4e4a6e],water:{color:0x2a2060,roughness:0.06,metalness:0.85,opacity:0.92},
     skirt:0x3b3550,arches:[0x5ff3ff,0xff7ac8,0xffd27a,0x9dff8a],
     floor:{bumps:0.45,grain:0.16,soft:[.76,.72,.9],hard:[1.12,1.08,1.16]},rock:{soft:[.74,.7,.88],hard:[1.18,1.12,1.2]},marks:{color:0x1c3a3a,opacity:0.32}},
-  desert:{name:'Desert',sky:{zen:[.06,.2,.55],mid:[.3,.55,.85],hor:[1,.78,.52],low:[.55,.4,.28],sunCol:[1,.85,.6]},sunDir:[-0.5,0.42,-0.75],
-    fog:[0xe3c39a,0.0017],hemi:[0xcfe3ff,0x9a6a40,0.85],sun:[0xffe2b8,3.1],exposure:0.7,
+  desert:{name:'Desert',sky:{zen:[.06,.2,.55],mid:[.3,.55,.85],hor:[1,.78,.52],low:[.55,.4,.28],sunCol:[1,.85,.6]},sunDir:[-0.5,0.3,-0.75],
+    fog:[0xe3c39a,0.0017],glow:0.8,look:{bal:[1.06,1,0.9],lift:[0.04,0.03,0.01],sat:0.96,con:0.1,vig:0.22,grain:0.022,ca:0.005,veil:0.9,flare:0.6,rays:0.7},hemi:[0xcfe3ff,0x9a6a40,0.85],sun:[0xffe2b8,3.1],exposure:0.7,
     ground:[0xd09858,0xe0b276,0xb8693e,0xf0dcae,0x9c5a36,0xa07a58],water:{color:0x1f9c9a,roughness:0.08,metalness:0.4,opacity:0.88},
     skirt:0x8a5a3a,road:0xd8cbb8,roadGlow:0.35,arches:[0xff9a3c,0xffd27a,0xff6a4a,0x5ff3ff],
     floor:{ripples:1},marks:{color:0x7a5232,opacity:0.5,dust:0xe2c49a}},
   reef:{name:'Under the sea',sky:{zen:[.7,.92,.78],mid:[.13,.42,.4],hor:[.05,.26,.26],low:[.02,.1,.12],sunCol:[1,.94,.72],rays:1,haze:1},sunDir:[-0.3,0.78,-0.55],
-    fog:[0x3c8c88,0.0062],hemi:[0xa8f2e0,0x3a5a48,0.8],sun:[0xfff0c8,2.2],exposure:0.76,
+    fog:[0x3c8c88,0.0062],glow:0.35,look:{lift:[0,0.04,0.04],sat:1.02,vig:0.32,grain:0.02,ca:0.004,veil:0.4},hemi:[0xa8f2e0,0x3a5a48,0.8],sun:[0xfff0c8,2.2],exposure:0.76,
     ground:[0xb09c6c,0x948c66,0x76866a,0xc0ac7c,0x746c58,0x666e60],water:null,
     skirt:0x4a6a70,road:0xb8c8d0,arches:[0x5ff3ff,0xff8ad0,0xfff07a,0x9dff8a],motes:{pal:[0xd8fbff,0xb0f0ff,0xffffff],size:0.35,rise:1.6},
     floor:{ripples:1,grain:0.3,soft:[.8,.82,.84],hard:[1.08,1.08,1.04],caustics:1.3},rock:{soft:[.82,.84,.88],hard:[1.12,1.1,1.04],caustics:1.1},marks:{color:0x5a5a44,opacity:0.42,dust:0xc6dccc}},
   moon:{name:'On the moon',sky:{zen:[0,0,.004],mid:[.003,.003,.01],hor:[.012,.012,.022],low:[.01,.01,.012],sunCol:[1,1,.95],stars:1.4,meteors:1.2,planet:1},sunDir:[-0.7,0.3,-0.6],
-    fog:[0x050508,0.0008],hemi:[0x9aa0b0,0x202024,0.22],sun:[0xffffff,2.5],exposure:0.7,
+    fog:[0x050508,0.0008],look:{con:0.08,vig:0.25,grain:0.02,ca:0.006,veil:0.5,flare:1},hemi:[0x9aa0b0,0x202024,0.22],sun:[0xffffff,2.5],exposure:0.7,
     ground:[0x6a6a6e,0x5a5a60,0x8a8a8e,0x404046,0x4c4c52,0x55555a],water:null,
     skirt:0x55555a,road:0xc8c8d0,roadGlow:0.6,arches:[0x5ff3ff,0xffffff,0xffd27a,0x9db8ff],
     floor:{beds:false,bumps:1,grain:0.5},marks:{color:0x26262a,opacity:0.6,dust:0xa4a4aa}},
   city:{name:'City at night',sky:{zen:[.006,.008,.03],mid:[.05,.05,.14],hor:[.55,.3,.2],low:[.06,.04,.08],sunCol:[.55,.6,.8],stars:.35,meteors:.8},sunDir:[0.5,0.38,-0.7],
-    fog:[0x2a2440,0.0024],hemi:[0x8a90c8,0x2a2030,0.55],sun:[0xb8c8ff,1.3],exposure:0.8,
+    fog:[0x2a2440,0.0024],look:{lift:[0.02,0.01,0.04],sat:1.05,con:0.1,vig:0.3,grain:0.03,ca:0.006},hemi:[0x8a90c8,0x2a2030,0.55],sun:[0xb8c8ff,1.3],exposure:0.8,
     ground:[0x2f5a40,0x3d5a4a,0x4f6a3a,0x8a8070,0x55555e,0x3a3a44],water:{color:0x0c1428,roughness:0.04,metalness:0.9,opacity:0.95},
     skirt:0x3a3a44,road:0xb4b4c0,arches:[0xff5fc8,0x5ff3ff,0xffd27a,0xff8a3c],
-    floor:{bumps:0.6,grain:0.3,soft:[.82,.82,.86],hard:[1.12,1.12,1.14]},marks:{color:0x14261a,opacity:0.34}}};
+    floor:{bumps:0.6,grain:0.3,soft:[.82,.82,.86],hard:[1.12,1.12,1.14]},marks:{color:0x14261a,opacity:0.34}},
+  // golden hour on a seafront, after Low Sun: a sun just above the sea, turned to shine down the longest straight
+  // (sunAlign), thick warm haze that glows towards it, a shiny road, the sea to the horizon (water.size), a soft, warm grade
+  seafront:{name:'Sundown Seafront',sky:{zen:[.2,.26,.42],mid:[.8,.5,.28],hor:[1.6,.95,.45],low:[.45,.32,.2],sunCol:[1.6,1,.5],haze:1.4},sunDir:[-0.6,0.15,-0.8],sunAlign:1,
+    fog:[0xf0b080,0.0026],glow:1.8,glowCol:[1.5,.9,.45],hemi:[0xffd0a0,0x604838,0.7],sun:[0xffb070,4.6],exposure:0.78,
+    look:{bal:[1.12,1,0.8],lift:[0.05,0.035,0.015],sat:1.02,con:0.05,vig:0.25,grain:0.03,ca:0.007,veil:0.8,flare:0.7,rays:1},
+    ground:[0xcdb08a,0xbfa27c,0x9aa266,0xf0dcb4,0xa88a6c,0xd8c8b0],water:{color:0xb0a898,roughness:0.05,metalness:0.9,opacity:0.96,size:6000},
+    skirt:0x9a8470,road:0xc8beb4,roadGlow:0.25,roadRough:0.52,arches:[0xff8a5c,0xffd27a,0xff6ab0,0x6ff4ff],
+    floor:{bumps:0.3,grain:0.25,soft:[.84,.82,.8],hard:[1.1,1.08,1.04]}}};
 const LAND_IDS=Object.keys(LANDS);
 let landShown=null;
 function applyLand(id){const L=LANDS[id];if(landShown===id)return;landShown=id;
@@ -746,10 +764,72 @@ function applyLand(id){const L=LANDS[id];if(landShown===id)return;landShown=id;
   SUNDIR.fromArray(L.sunDir).normalize();scene.fog.color.set(L.fog[0]);scene.fog.density=L.fog[1];
   hemi.color.set(L.hemi[0]);hemi.groundColor.set(L.hemi[1]);hemi.intensity=L.hemi[2];sun.color.set(L.sun[0]);sun.intensity=L.sun[1];
   smoke.material.color.set(L.marks&&L.marks.dust||0xd9cfe8);smoke.material.opacity=L.marks&&L.marks.dust?0.42:0.35;
-  renderer.toneMappingExposure=L.exposure}
-let composer=null;
-if(!IS_TOUCH&&!QS.has('nobloom')){composer=new EffectComposer(renderer);composer.addPass(new RenderPass(scene,camera));
-  composer.addPass(new UnrealBloomPass(new THREE.Vector2(256,256),0.32,0.45,1.05));composer.addPass(new OutputPass())}
+  renderer.toneMappingExposure=L.exposure;
+  if(look){const u=look.u,o=Object.assign({},LOOK0,L.look);for(const n of['bal','lift'])u[n].value.fromArray(o[n]);
+    for(const n of['sat','con','vig','grain','ca','veil','flare','rays'])u[n].value=o[n];u.sunCol.value.fromArray(k.sunCol)}
+  sunGlow()}
+// the haze's glow follows the sun, which a landscape can also turn after this (sunAlign)
+function sunGlow(){const L=LANDS[landShown],c=L.glowCol||L.sky.sunCol;Object.assign(FOGSUN,{x:SUNDIR.x,y:SUNDIR.y,z:SUNDIR.z,w:L.glow||0});Object.assign(FOGSUNCOL,{x:c[0],y:c[1],z:c[2]})}
+/* The look: the last pass, after the bloom. It tone maps and converts to sRGB as OutputPass did, and, as the
+   landscape asks (LANDS[].look, over LOOK0, which changes nothing): white balance (bal) before the tone mapping, then
+   lifted blacks (lift), saturation (sat), an S-curve (con; below 0 softens), a vignette (vig), colour fringes towards
+   the edges (ca) and grain; round the sun, when it can be seen, a veil of light (veil) and lens ghosts (flare), and
+   rays of light past whatever stands in front of it (rays), blurred towards the sun at a quarter of the size; and
+   speed blur towards the middle (blur, set each frame). Whether the sun can be seen is measured once, in the vertex
+   shader, from the brightness of 16 points over its disc in the rendered picture. */
+const LOOK0={bal:[1,1,1],lift:[0,0,0],sat:1,con:0,vig:0,grain:0,ca:0,veil:0,flare:0,rays:0};
+class LookPass extends Pass{
+  constructor(){super();
+    const u=this.u={tDiffuse:{value:null},tRays:{value:null},toneMappingExposure:{value:1},sunUV:{value:new THREE.Vector2()},sunOn:{value:0},aspect:{value:1},
+      sunCol:{value:new THREE.Vector3(1,.8,.6)},bal:{value:new THREE.Vector3(1,1,1)},lift:{value:new THREE.Vector3()},sat:{value:1},con:{value:0},
+      vig:{value:0},grain:{value:0},ca:{value:0},veil:{value:0},flare:{value:0},rays:{value:0},blur:{value:0},time:{value:0},res:{value:new THREE.Vector2(1,1)}};
+    const LUM='float lum(vec3 c){return dot(c,vec3(.2126,.7152,.0722));}\n';
+    this.raysRT=new THREE.WebGLRenderTarget(1,1,{type:THREE.HalfFloatType,depthBuffer:false});
+    this.raysQ=new FullScreenQuad(new THREE.ShaderMaterial({uniforms:u,depthTest:false,depthWrite:false,toneMapped:false,
+      vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',
+      fragmentShader:`uniform sampler2D tDiffuse;uniform vec2 sunUV;uniform float aspect;varying vec2 vUv;${LUM}
+      void main(){vec2 a=vec2(aspect,1.),st=(sunUV-vUv)/28.,q=vUv;float acc=0.,w=1.;
+        for(int i=0;i<28;i++){float m=smoothstep(.8,3.,lum(texture2D(tDiffuse,q).rgb))*exp(-length((q-sunUV)*a)*3.);acc+=m*w;w*=.95;q+=st;}
+        gl_FragColor=vec4(vec3(acc/14.),1.);}`}));
+    this.q=new FullScreenQuad(new THREE.ShaderMaterial({uniforms:u,depthTest:false,depthWrite:false,toneMapped:false,
+      vertexShader:`uniform sampler2D tDiffuse;uniform vec2 sunUV;uniform float sunOn,aspect;varying vec2 vUv;varying float vVis;${LUM}
+      void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);float v=0.;
+        if(sunOn>0.){for(int i=0;i<16;i++){float fi=float(i),an=fi*2.39996,r=.02*sqrt((fi+.5)/16.);
+            v+=smoothstep(1.2,3.5,lum(textureLod(tDiffuse,sunUV+vec2(cos(an)/aspect,sin(an))*r,0.).rgb));}
+          v*=smoothstep(-.08,.02,sunUV.x)*smoothstep(1.08,.98,sunUV.x)*smoothstep(-.08,.02,sunUV.y)*smoothstep(1.08,.98,sunUV.y)/16.;}
+        vVis=v;}`,
+      fragmentShader:`uniform sampler2D tDiffuse,tRays;uniform vec2 sunUV,res;uniform vec3 sunCol,bal,lift;
+      uniform float sunOn,aspect,sat,con,vig,grain,ca,veil,flare,rays,blur,time;varying vec2 vUv;varying float vVis;${LUM}
+      #include <tonemapping_pars_fragment>
+      vec3 samp(vec2 uv){vec2 o=(uv-.5)*ca*length(uv-.5);return vec3(texture2D(tDiffuse,uv+o).r,texture2D(tDiffuse,uv).g,texture2D(tDiffuse,uv-o).b);}
+      float ghost(vec2 uv,vec2 a,float k,float rad){return 1.-smoothstep(rad*.5,rad,length((uv-(sunUV+(vec2(.5)-sunUV)*k))*a));}
+      void main(){vec2 uv=vUv,a=vec2(aspect,1.);vec3 c;
+        if(blur>0.){vec2 d=(vec2(.5,.55)-uv)*blur*smoothstep(.15,.65,length((uv-vec2(.5,.55))*a));c=vec3(0.);for(int i=0;i<6;i++)c+=samp(uv+d*float(i)/5.);c/=6.;}
+        else c=samp(uv);
+        if(vVis>0.){float r=length((uv-sunUV)*a);c+=sunCol*vVis*veil*(exp(-r*10.)*.5+exp(-r*3.)*.08+exp(-abs(uv.y-sunUV.y)*60.)*exp(-r*2.)*.05);
+          c+=vVis*flare*.06*(ghost(uv,a,.6,.03)*vec3(1.,.7,.4)+ghost(uv,a,1.3,.07)*vec3(.5,.8,1.)+ghost(uv,a,1.55,.02)*vec3(1.,.5,.8)+ghost(uv,a,2.1,.12)*vec3(.6,1.,.7)*.6);}
+        if(rays>0.&&sunOn>0.)c+=sunCol*texture2D(tRays,uv).r*rays;
+        c=ACESFilmicToneMapping(c*bal);
+        c=sRGBTransferOETF(vec4(c,1.)).rgb;
+        c=lift+c*(1.-lift);
+        c=mix(vec3(lum(c)),c,sat);
+        c=clamp(c,0.,1.);c=mix(c,c*c*(3.-2.*c),con);
+        vec2 e=uv-.5;c*=1.-vig*dot(e,e)*2.;
+        c+=(fract(sin(dot(floor(uv*res)+fract(time)*vec2(37.,91.),vec2(12.9898,78.233)))*43758.5453)-.5)*grain;
+        gl_FragColor=vec4(c,1.);}`}))}
+  setSize(w,h){this.raysRT.setSize(Math.max(1,w>>2),Math.max(1,h>>2));this.u.res.value.set(w,h);this.u.aspect.value=w/Math.max(1,h)}
+  render(renderer,writeBuffer,readBuffer){const u=this.u;u.tDiffuse.value=readBuffer.texture;u.toneMappingExposure.value=renderer.toneMappingExposure;
+    if(u.rays.value>0&&u.sunOn.value>0){renderer.setRenderTarget(this.raysRT);this.raysQ.render(renderer);u.tRays.value=this.raysRT.texture}
+    renderer.setRenderTarget(this.renderToScreen?null:writeBuffer);this.q.render(renderer)}}
+let composer=null,look=null;
+if(!NOPOST){composer=new EffectComposer(renderer,new THREE.WebGLRenderTarget(1,1,{type:THREE.HalfFloatType,samples:IS_TOUCH&&devicePixelRatio>=2?0:4}));composer.addPass(new RenderPass(scene,camera));
+  if(!IS_TOUCH&&!QS.has('nobloom'))composer.addPass(new UnrealBloomPass(new THREE.Vector2(256,256),0.32,0.45,1.05));composer.addPass(look=new LookPass())}
+// each frame: where the sun is on the screen, and speed blur when the nitro is on
+const _sv=new THREE.Vector3(),_sd=new THREE.Vector3();let blurNow=0;
+function lookFrame(tn,dt){if(!look)return;const u=look.u;_sv.copy(camera.position).addScaledVector(SUNDIR,1000).project(camera);
+  u.sunUV.value.set(_sv.x*0.5+0.5,_sv.y*0.5+0.5);u.sunOn.value=camera.getWorldDirection(_sd).dot(SUNDIR)>0.05?1:0;u.time.value=tn/1000;
+  const me=G.phase==='race'&&G.me,sp=me?Math.hypot(stOf(me).v.x,stOf(me).v.z):0;
+  blurNow=lerp(blurNow,me&&me.boost?0.05:clamp((sp-35)/40,0,1)*0.015,1-Math.exp(-dt*4));u.blur.value=blurNow>0.002?blurNow:0}
 function resize(){renderer.setSize(innerWidth,innerHeight,false);if(composer)composer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();drawMiniBase()}
 addEventListener('resize',resize);
 
@@ -933,6 +1013,12 @@ function buildWorld(){
   if(world){scene.remove(world);disposeTree(world)}
   world=new THREE.Group();scene.add(world);anim.islands=[];anim.arches=[];anim.motes=[];anim.schools=[];anim.kelp=new Map();
   const t=T,g=t.terr,R=mulberry32(t.seed+5),noise=makeNoise(t.seed+71),L=LANDS[t.land];applyLand(t.land);
+  // a low sun shines straight down the course's longest straight, so it is driven into the sun
+  if(L.sunAlign){let best=0,bi=0;for(let i=0;i<t.S;i+=2){const h0=Math.atan2(t.TX[i],t.TZ[i]);let j=i;
+      while(j-i<t.S&&Math.abs(wrapA(Math.atan2(t.TX[j%t.S],t.TZ[j%t.S])-h0))<0.12)j++;if(j-i>best){best=j-i;bi=i}}
+    let dx=0,dz=0;for(let j=bi;j<bi+best;j++){dx+=t.TX[j%t.S];dz+=t.TZ[j%t.S]}const n=Math.hypot(dx,dz)||1,el=Math.asin(new THREE.Vector3(...L.sunDir).normalize().y);
+    SUNDIR.set(dx/n*Math.cos(el),Math.sin(el),dz/n*Math.cos(el));sunGlow()}
+  else SUNDIR.fromArray(L.sunDir).normalize(),sunGlow();
   // props, placed on the terrain itself
   const place=(n,dmin,dmax,fn)=>{let made=0,tries=0;while(made<n&&tries<n*30){tries++;
     const i=R()*t.S|0,side=R()<.5?-1:1,d=side*(HALF_W+dmin+Math.pow(R(),1.3)*(dmax-dmin)),x=t.X[i]+(-t.TZ[i])*d+(R()-.5)*14,z=t.Z[i]+t.TX[i]*d+(R()-.5)*14;
@@ -965,7 +1051,7 @@ function buildWorld(){
     geo.setAttribute('color',new THREE.BufferAttribute(col,3));geo.setAttribute('uv',new THREE.BufferAttribute(uv,2));geo.setIndex(ix);geo.computeBoundingSphere();
     const mesh=new THREE.Mesh(geo,tmat);mesh.receiveShadow=true;world.add(mesh)}
   // water
-  if(L.water){const w=L.water,water=new THREE.Mesh(new THREE.PlaneGeometry(g.NX*g.cell+400,g.NZ*g.cell+400),new THREE.MeshStandardMaterial({color:w.color,roughness:w.roughness,metalness:w.metalness,transparent:true,opacity:w.opacity}));
+  if(L.water){const w=L.water,water=new THREE.Mesh(new THREE.PlaneGeometry(w.size||g.NX*g.cell+400,w.size||g.NZ*g.cell+400),new THREE.MeshStandardMaterial({color:w.color,roughness:w.roughness,metalness:w.metalness,transparent:true,opacity:w.opacity}));
     water.rotation.x=-Math.PI/2;water.position.set(g.X0+g.NX*g.cell/2,WATER_Y,g.Z0+g.NZ*g.cell/2);world.add(water)}
   // the road: one ribbon with skirts, plus a glowing start line
   {const S=t.S,LAT=[-HALF_W-0.35,-HALF_W+0.2,-HALF_W*0.5,0,HALF_W*0.5,HALF_W-0.2,HALF_W+0.35],nl=LAT.length,pos=[],uv=[],ix=[];
@@ -973,7 +1059,7 @@ function buildWorld(){
       for(let j=0;j<nl;j++){const d=LAT[j];pos.push(t.X[s]+rx*d,t.Y[s]-d*t.BK[s]+0.035,t.Z[s]+rz*d);uv.push((d+HALF_W+0.35)/(2*HALF_W+0.7),i*SAMPLE/24)}}
     for(let i=0;i<S;i++)for(let j=0;j<nl-1;j++){const a=i*nl+j,b=a+1,c=a+nl,d=c+1;ix.push(a,b,c,b,d,c)}
     const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));geo.setIndex(ix);geo.computeVertexNormals();
-    const road=new THREE.Mesh(geo,(L.floor&&L.floor.caustics?m=>causticRoad(m,0.9):m=>m)(new THREE.MeshStandardMaterial({map:ROAD_TEX,color:L.road||0xffffff,emissiveMap:ROAD_EM,emissive:0xffffff,emissiveIntensity:L.roadGlow??0.85,roughness:0.62,metalness:0.05,polygonOffset:true,polygonOffsetFactor:-1})));
+    const road=new THREE.Mesh(geo,(L.floor&&L.floor.caustics?m=>causticRoad(m,0.9):m=>m)(new THREE.MeshStandardMaterial({map:ROAD_TEX,color:L.road||0xffffff,emissiveMap:ROAD_EM,emissive:0xffffff,emissiveIntensity:L.roadGlow??0.85,roughness:L.roadRough??0.62,metalness:0.05,polygonOffset:true,polygonOffsetFactor:-1})));
     road.receiveShadow=true;world.add(road);
     // skirts hide the drop where the road runs on an embankment
     const sp=[],si=[];for(let i=0;i<=S;i++){const s=i%S,rx=-t.TZ[s],rz=t.TX[s];for(const d of[-HALF_W-0.35,HALF_W+0.35]){const y=t.Y[s]-d*t.BK[s]+0.03;sp.push(t.X[s]+rx*d,y,t.Z[s]+rz*d,t.X[s]+rx*d*1.04,y-2.2,t.Z[s]+rz*d*1.04)}}
@@ -1018,7 +1104,7 @@ function buildWorld(){
     inst(crown(2,[0,1,2,3]),new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.75}),items,{lod:[[lo,55],[lo2,170]],shadow:lo2});T.trees=items.length}
   // one geometry scattered with a random turn, size and colour from the palette
   function scatter(geo,mat,n,dmin,dmax,palette,size,opt={}){const pal=palette&&pals(palette),items=[];
-    place(n,dmin,dmax*(opt.near?1:SPREAD),(x,y,z)=>{const s=size[0]+R()*(size[1]-size[0]);p3.set(x,y-(opt.sink||0)*s,z);eu.set(opt.tip?(R()-.5)*opt.tip:0,R()*6.28,opt.tip?(R()-.5)*opt.tip:0);qq.setFromEuler(eu);
+    place(n,dmin,dmax*(opt.near?1:SPREAD),(x,y,z)=>{if(opt.keep&&!opt.keep(x,y,z))return false;const s=size[0]+R()*(size[1]-size[0]);p3.set(x,y-(opt.sink||0)*s,z);eu.set(opt.tip?(R()-.5)*opt.tip:0,R()*6.28,opt.tip?(R()-.5)*opt.tip:0);qq.setFromEuler(eu);
       sc.set(s,s*(opt.tall?opt.tall[0]+R()*(opt.tall[1]-opt.tall[0]):1),s);m4.compose(p3,qq,sc);items.push(item(pal&&pal[R()*pal.length|0]))});
     return inst(geo,mat,items,{cast:opt.shadow!==false,lod:opt.lod,shadow:opt.shadowGeo||(opt.lod&&opt.lod[opt.lod.length-1][0])})}
   // glowing mushrooms near the road
@@ -1255,11 +1341,63 @@ vKH=clamp(hy/${o.H.toFixed(2)},0.,1.);}`);
     for(let i=0;i<t.S;i+=step)for(const side of[-1,1]){const d=side*(HALF_W+1.6),rx=-t.TZ[i],rz=t.TX[i],x=t.X[i]+rx*d,z=t.Z[i]+rz*d;
       p3.set(x,t.Y[i]-d*t.BK[i],z);eu.set(0,Math.atan2(rz*side,-rx*side),0);qq.setFromEuler(eu);sc.set(1,1,1);m4.compose(p3,qq,sc);poles.setMatrixAt(k,m4);heads.setMatrixAt(k,m4);k++}
     poles.count=heads.count=k;poles.castShadow=true;world.add(poles,heads)}
+  // Sundown Seafront: palms in rows along the road and scattered beyond, pastel art deco blocks fronting the road with
+  // taller ones behind, beach parasols on the shore, and the street lamps. Against the low sun they are silhouettes.
+  // A palm: a ringed trunk that curves as it rises, and a crown of drooping fronds, each a rib with pairs of leaflets
+  // made as real triangles (so their shadows are leafy without alpha testing). Fewer of everything for the far LODs.
+  function palmGeo(nF,pairs,sides,rings){const H=9,bend=1.4,pos=[],col=[],idx=[],cA=new THREE.Color(0x7a6450),cB=new THREE.Color(0x56443a);
+    for(let j=0;j<=rings;j++){const v=j/rings,cx=bend*v*v,cy=v*H,r=0.27*(1-0.4*v)+(rings>4?0.04*(j%2):0),c=j%2?cA:cB;
+      for(let i=0;i<sides;i++){const a=i/sides*Math.PI*2;pos.push(cx+Math.cos(a)*r,cy,Math.sin(a)*r);col.push(c.r,c.g,c.b)}}
+    for(let j=0;j<rings;j++)for(let i=0;i<sides;i++){const a=j*sides+i,b=j*sides+(i+1)%sides;idx.push(a,a+sides,b,b,a+sides,b+sides)}
+    const trunk=new THREE.BufferGeometry();trunk.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));trunk.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
+    trunk.setIndex(idx);trunk.computeVertexNormals();
+    const fp=[],fc=[],base=new THREE.Color(0x3f5a26),tipC=new THREE.Color(0x8a8a40),lc=new THREE.Color();
+    for(let f=0;f<nF;f++){const a=f/nF*Math.PI*2+(f%2)*0.3,ca=Math.cos(a),sa=Math.sin(a),e0=0.75-(f%3)*0.3,ds=3.8/pairs;let x=bend,y=H,z=0;
+      for(let s=0;s<pairs;s++){const u=s/pairs,e=e0-1.9*u*u-0.4*u,dx=ca*Math.cos(e)*ds,dy=Math.sin(e)*ds,dz=sa*Math.cos(e)*ds,
+          ll=(1.3*Math.sin(Math.PI*(0.15+0.8*u))+0.15)*(3.8/pairs>0.5?1.1:1);lc.copy(base).lerp(tipC,u*0.8);
+        for(const sd of[-1,1]){const px=-sa*sd,pz=ca*sd;
+          fp.push(x,y,z,x+dx,y+dy,z+dz,x+dx*1.1+px*ll,y+dy*0.6-0.45*ll,z+dz*1.1+pz*ll);for(let k=0;k<3;k++)fc.push(lc.r,lc.g,lc.b)}
+        x+=dx;y+=dy;z+=dz}}
+    const crown=new THREE.BufferGeometry();crown.setAttribute('position',new THREE.Float32BufferAttribute(fp,3));crown.setAttribute('color',new THREE.Float32BufferAttribute(fc,3));crown.computeVertexNormals();
+    return mergeGeos([trunk,crown])}
+  function palms(){const items=[],at=(x,y,z,s)=>{p3.set(x,y-0.15,z);eu.set(0,R()*6.28,0);qq.setFromEuler(eu);sc.set(s,s*(0.85+R()*0.35),s);m4.compose(p3,qq,sc);items.push(item())};
+    // rows along both sides of the road, on the pavement beyond the lamps, wherever the ground is level with it
+    const step=RICH?5:7;
+    for(let i=0;i<t.S;i+=step)for(const side of[-1,1]){if(R()<0.15)continue;const d=side*(HALF_W+3.4+R()*0.6),x=t.X[i]-t.TZ[i]*d,z=t.Z[i]+t.TX[i]*d,y=terrainH(x,z);
+      trackQuery(x,z,-1,GQ);if(GQ.dist<HALF_W+2.5||y<WATER_Y+0.6||Math.abs(y-t.Y[i])>2.5)continue;at(x,y,z,0.8+R()*0.5)}
+    place(many(90,160),6,90,(x,y,z)=>at(x,y,z,0.75+R()*0.6));
+    inst(palmGeo(9,12,7,8),new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.8,side:THREE.DoubleSide}),items,{lod:[[palmGeo(7,6,5,4),70],[palmGeo(5,3,4,2),170]],shadow:palmGeo(6,4,4,2)});T.palms=items.length}
+  // art deco blocks: a box, a set-back storey on top and a fin, faced with ribbon windows; tinted pastel per block.
+  // Top faces take a plain patch of the facade. The windows are shiny (roughnessMap), so they catch the sky.
+  function decoGeo(parts){return mergeGeometries(parts.map(([W,H,D,y0,x0=0])=>{const g=new THREE.BoxGeometry(W,H,D);g.translate(x0,y0+H/2,0);const uv=g.attributes.uv;
+    for(let k=0;k<6;k++)for(let v=4*k;v<4*k+4;v++){if(k===2||k===3)uv.setXY(v,0.5,0.99);else uv.setXY(v,uv.getX(v)*(k<2?D:W)/10,uv.getY(v)*H/20)}return g}))}
+  function deco(){const face=(rough)=>canvasTex(128,256,(c,w,h)=>{c.fillStyle=rough?'#e6e6e6':'#f6f2ea';c.fillRect(0,0,w,h);
+      for(let f=0;f<6;f++){const y=8+f*41;c.fillStyle=rough?'#303030':'#93a0b0';c.fillRect(0,y+12,w,17);
+        c.fillStyle=rough?'#e6e6e6':(f%3?'#f6f2ea':'#fffaf0');for(let x=0;x<w;x+=43)c.fillRect(x,y+12,6,17);if(!rough&&f%3===0){c.fillStyle='rgba(0,0,0,.08)';c.fillRect(0,y+33,w,3)}}
+      c.fillStyle=rough?'#e6e6e6':'#fffaf0';c.fillRect(0,0,w,8)},!rough);
+    const mat=new THREE.MeshStandardMaterial({map:face(false),roughnessMap:face(true),roughness:1,metalness:0.05});
+    const pal=[0xf4a6b8,0x9fd8c0,0xf2e2b8,0xa8c8e8,0xf6c48c,0xffffff,0xe8b8e0],items=[],near=[];
+    // a street front: one block every 24 m or so each side, set back behind the palms, facing the road
+    const front=decoGeo([[16,14,12,0],[11,4,9,14],[1.2,7,1.2,14,4.5]]);
+    for(let i=0;i<t.S;i+=12)for(const side of[-1,1]){if(R()<0.3)continue;const d=side*(HALF_W+15+R()*3),x=t.X[i]-t.TZ[i]*d,z=t.Z[i]+t.TX[i]*d;
+      trackQuery(x,z,-1,GQ);if(GQ.dist<HALF_W+13)continue;let lo=1e9,hi=-1e9;
+      for(const[ox,oz]of[[-8,-6],[8,-6],[-8,6],[8,6],[0,0]]){const h=terrainH(x+ox,z+oz);lo=Math.min(lo,h);hi=Math.max(hi,h)}
+      if(lo<WATER_Y+1.2||hi-lo>5||Math.abs(lo-t.Y[i])>5||near.some(q=>Math.hypot(q[0]-x,q[1]-z)<17))continue;near.push([x,z]);
+      p3.set(x,lo-0.3,z);eu.set(0,Math.atan2(-t.TZ[i],t.TX[i]),0);qq.setFromEuler(eu);const s=0.8+R()*0.35;sc.set(s,0.7+R()*1.1,s);m4.compose(p3,qq,sc);items.push(item(new THREE.Color(pal[R()*pal.length|0])))}
+    inst(front,mat,items,{shadow:front});
+    // taller blocks behind, for a skyline
+    scatter(decoGeo([[12,34,12,0],[8,6,8,34],[5,4,5,40]]),mat,many(40,80,0.6),34,200,pal,[0.8,1.3],{sink:2,tall:[0.7,1.5]});
+    scatter(decoGeo([[18,12,14,0],[12,4,10,12]]),mat,many(50,90,0.6),26,160,pal,[0.8,1.2],{sink:2,tall:[0.8,1.4]})}
+  // parasols on the shore: a pole and a coloured canopy, only where the ground is just above the sea
+  function parasols(){const pole=new THREE.CylinderGeometry(0.04,0.04,2.4,5);pole.translate(0,1.2,0);colorize(pole,0xf0ece0);
+    const cv=new THREE.ConeGeometry(1.7,0.55,12,1,true);cv.translate(0,2.45,0);colorize(cv,0xffffff);
+    scatter(mergeGeos([pole,cv]),new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.7,side:THREE.DoubleSide}),many(30,60,0.5),3,120,[0xff7a5c,0x3ab0b0,0xffc840,0xf06aa8],[0.9,1.1],{near:1,keep:(x,y)=>y<WATER_Y+2.2})}
   // each landscape's own scenery
   if(t.land==='dusk'){trees(many(420,700),6,140,[0xffb3d6,0xf58fbf,0xc7a6ff,0xffd3e8,0x9fd8ff,0xfff0a8],0x4a3348);mushrooms();crystals();sandBoulders(many(100,180),[0x7a7298,0x857aa6,0x6e6890,0x8f86b0],L.rock);islands();motes([0x7ffcff,0xffa6e0,0xfff2a6],0.5)}
   else if(t.land==='desert'){cacti();scrub();sandBoulders(many(140,240));sandMesas();motes([0xffe2b0,0xf0c890,0xffffff],0.25)}
   else if(t.land==='reef'){kelpForest();coral();pebbles();sandBoulders(many(120,200),[0x7a8088,0x8a8e8c,0x6a7480,0x948e80],L.rock);jellies();fishSchools();shafts();const m=L.motes;motes(m.pal,m.size,m.rise);motes([0xfff0c0,0xe8f4d8,0xd8e8c8],0.09,0.08)}
   else if(t.land==='moon'){rims();sandBoulders(many(220,380),[0x8a8a90,0x7c7c82,0x96969a,0x6e6e74],{beds:false,grain:0.55},{angular:1});moonBase()}
+  else if(t.land==='seafront'){palms();deco();lamps();parasols()}
   else if(t.land==='city'){towers();lamps();trees(many(160,260),4,40,[0x3f8a4a,0x2f7040,0x5aa060,0x4a7a3a],0x4a3a2a)}
   world.add(smoke);
   buildEnv();
@@ -1652,6 +1790,9 @@ function landThumb(id,w,h){const cv=document.createElement('canvas');cv.width=w;
   if(id==='reef'){gr=g.createRadialGradient(w*0.62,0,0,w*0.62,0,w*0.5);gr.addColorStop(0,'rgba(255,245,200,.55)');gr.addColorStop(1,'rgba(255,245,200,0)');g.fillStyle=gr;g.fillRect(0,0,w,hz);g.fillStyle='rgba(220,255,230,.14)';for(const x of[0.15,0.45,0.7]){g.beginPath();g.moveTo(x*w,0);g.lineTo((x+0.12)*w,0);g.lineTo((x+0.02)*w,h);g.lineTo((x-0.1)*w,h);g.fill()}}
   if(id==='moon'){dot(w*0.74,h*0.2,h*0.1,'#2a5fd0');dot(w*0.71,h*0.18,h*0.045,'#4a8a46');dot(w*0.77,h*0.22,h*0.03,'#f0f4ff');
     g.fillStyle='rgba(60,60,66,.6)';for(const [x,y,rr] of[[0.2,0.8,0.12],[0.82,0.72,0.07],[0.6,0.92,0.1]]){g.beginPath();g.ellipse(x*w,y*h,rr*w,rr*w*0.3,0,0,7);g.fill()}}
+  if(id==='seafront'){gr=g.createRadialGradient(w*0.58,hz,0,w*0.58,hz,w*0.45);gr.addColorStop(0,'rgba(255,250,225,1)');gr.addColorStop(0.15,'rgba(255,220,160,.8)');gr.addColorStop(1,'rgba(255,190,130,0)');g.fillStyle=gr;g.fillRect(0,0,w,h);
+    g.fillStyle='rgba(255,236,200,.75)';g.fillRect(w*0.4,hz,w*0.6,h*0.05);
+    for(let i=0;i<6;i++){const bw=w*0.07,bh=h*(0.14+R()*0.22),bx=i*w*0.065;g.fillStyle=['#f4a6b8','#9fd8c0','#f2e2b8','#a8c8e8','#f6c48c','#e8b8e0'][i];g.globalAlpha=0.55+0.07*i;g.fillRect(bx,hz-bh,bw,bh);g.globalAlpha=1}}
   if(id==='city')for(let i=0;i<16;i++){const bw=w*(0.05+R()*0.05),bh=h*(0.12+R()*0.34),bx=i*w/15-bw/2;g.fillStyle='#1a1a2a';g.fillRect(bx,hz-bh,bw,bh);
     g.fillStyle='rgba(255,207,138,.85)';for(let y=hz-bh+3;y<hz-3;y+=5)for(let x=bx+2;x<bx+bw-3;x+=4)if(R()<0.4)g.fillRect(x,y,2,2)}
   // the road, curving away
@@ -1663,6 +1804,8 @@ function landThumb(id,w,h){const cv=document.createElement('canvas');cv.width=w;
     else if(id==='desert'){g.fillStyle='#4f8a52';g.fillRect(x-s*0.18,y-s*2,s*0.36,s*2);g.fillRect(x+s*0.18,y-s*1.4,s*0.4,s*0.25);g.fillRect(x+s*0.45,y-s*1.9,s*0.22,s*0.7)}
     else if(id==='reef'){g.strokeStyle='#d8b444';g.lineWidth=s*0.3;g.beginPath();g.moveTo(x,y);g.bezierCurveTo(x+s,y-s*2,x-s,y-s*4,x+s*0.4,y-s*6);g.stroke();g.lineWidth=s*0.18;for(let j=1;j<6;j++){const yy=y-s*j;g.beginPath();g.moveTo(x,yy);g.lineTo(x+(j%2?1:-1)*s*0.6,yy-s*0.5);g.stroke()}dot(x+s*0.6,y-s*0.1,s*0.3,['#6e2a84','#5a2470','#8a3a8a'][i%3])}
     else if(id==='moon')dot(x,y-s*0.3,s*0.4,'#8a8a90');
+    else if(id==='seafront'){g.strokeStyle='#4a3a30';g.lineWidth=Math.max(1.5,s*0.2);g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+s*0.4,y-s*2,x+s*0.6,y-s*3.6);g.stroke();
+      g.fillStyle='#3a4228';for(let j=0;j<7;j++){const a=j/7*6.28;g.beginPath();g.moveTo(x+s*0.6,y-s*3.6);g.quadraticCurveTo(x+s*0.6+Math.cos(a)*s*1.2,y-s*3.6+Math.sin(a)*s*0.4-s*0.5,x+s*0.6+Math.cos(a)*s*1.8,y-s*3.6+s*0.6);g.lineTo(x+s*0.6+Math.cos(a)*s*1.5,y-s*3.6+s*0.7);g.closePath();g.fill()}}
     else if(id==='city'){g.fillStyle='#6a6a78';g.fillRect(x-1,y-s*2.4,1.5,s*2.4);dot(x+(left?2:-2),y-s*2.4,2.4,'#ffc070')}}
   if(id==='reef')for(let i=0;i<12;i++){g.strokeStyle='rgba(230,255,255,.7)';g.lineWidth=1;g.beginPath();g.arc(R()*w,R()*h*0.8,1+R()*2,0,7);g.stroke()}
   return cv}
@@ -1786,7 +1929,7 @@ function frame(){
   const fp=G.phase==='title'?cam.look.set((T.bounds.minX+T.bounds.maxX)/2,0,(T.bounds.minZ+T.bounds.maxZ)/2):(!G.me?(TV.focus?stOf(TV.focus).p:camera.position):stOf(G.me).p);
   sun.target.position.copy(fp);sun.position.copy(fp).addScaledVector(SUNDIR,150);
   if(NORENDER)return;
-  if(composer)composer.render();else renderer.render(scene,camera);
+  lookFrame(tn,rdt);if(composer)composer.render();else renderer.render(scene,camera);
 }
 function updateHud(){
   const order=standings();
@@ -1929,7 +2072,7 @@ const GU={lan:null,id:null,lobby:null,
 function setStatus(sel,t,err){const e=$(sel);e.textContent=t;e.classList.toggle('err',!!err)}
 
 /* ================= boot ================= */
-window.GW={scene,anim,trackMarks,pawMarks,recordSeen,bumpCars,G,HOST,GU,skyU,renderer,camera,get SCENERY(){return SCENERY},get T(){return T},rebuildCourse,resetCar,tiltCurve,autoGas,HALF_W,HZ,stepCar,botInput,groundH,terrainH,trackQuery,startSolo,setupRace,newCar,placeCar,CAR,accept:c=>HOST.lan.accept(c)};
+window.GW={LANDS,SUNDIR,get look(){return look},scene,anim,trackMarks,pawMarks,recordSeen,bumpCars,G,HOST,GU,skyU,renderer,camera,get SCENERY(){return SCENERY},get T(){return T},rebuildCourse,resetCar,tiltCurve,autoGas,HALF_W,HZ,stepCar,botInput,groundH,terrainH,trackQuery,startSolo,setupRace,newCar,placeCar,CAR,accept:c=>HOST.lan.accept(c)};
 window.FL=window.GW;
 resize();
 loadBear().catch(()=>{});

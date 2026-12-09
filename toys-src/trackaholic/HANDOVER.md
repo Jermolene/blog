@@ -285,3 +285,37 @@ After Adam's Codevember 2026/17 (Kelp). Everything is still made in code; nothin
   - build time about the same;
   - `test/gameplay.mjs` unaffected (scenery only).
 - **Not verified:** frame rate on a phone, and how the sway, flutter and caustics look in motion on a real GPU.
+
+## Golden light, and Sundown Seafront (2026-12-09)
+
+After Low Sun (low-sun-five.vercel.app), an open-road game whose look comes from a low sun ahead, warm haze and post-processing more than from its models.
+
+**Shared by every landscape**
+- **Haze that glows towards the sun.** The fog chunks are patched once at start-up (`THREE.ShaderChunk.fog_*`): looking towards the sun, the fog colour gains `glowCol` (default: the sky's `sunCol`) times `glow`, over a broad and a tight lobe. The direction and strength (`FOGSUN`) and colour (`FOGSUNCOL`) are plain `{x,y,z(,w)}` objects added to every `ShaderLib` entry that has fog. three.js clones vectors and colours into each program's uniforms but passes plain objects through by reference, so one object reaches every material, including `onBeforeCompile` ones. `sunGlow()` refreshes them.
+- **`LookPass`**, the last pass, replacing `OutputPass`. It still does the ACES tone mapping and sRGB conversion. As `LANDS[].look` asks (over `LOOK0`, which changes nothing), it also adds:
+  - white balance before the tone mapping (`bal`);
+  - lifted blacks (`lift`), saturation (`sat`), an S-curve (`con`; negative softens), vignette (`vig`), colour fringes (`ca`) and grain;
+  - round the sun: a veil (`veil`) and four lens ghosts (`flare`);
+  - `rays`: a radial blur of the bright sky towards the sun at a quarter of the size, so light streams past palms and towers.
+  - Whether the sun can be seen is measured once per frame in the vertex shader, from 16 taps over its disc in the rendered picture. So the veil fades when buildings or hills cover the sun, with no depth buffer.
+  - Speed blur towards the middle: up to 0.05 with the nitro, a little above 35 m/s (`lookFrame`).
+- **Phones and tablets now get post-processing too.** The composer runs everywhere, rendering into an MSAA HalfFloat target (no MSAA where the canvas had none, at devicePixelRatio ≥ 2). UnrealBloom stays desktop-only. `?nopost` draws straight to the screen as before, without the look; `?nobloom` still drops only the bloom.
+- **Tuning:**
+  - dusk valley: the sun is lower (elevation 0.24 → 0.17);
+  - desert: late afternoon (0.42 → 0.30);
+  - all five get a gentle `look` and some `glow` (none on the moon);
+  - reef and city have no veil or rays: the reef keeps its own shafts, and the city's "sun" is the moon.
+
+**Sundown Seafront (`seafront`)**
+- **Sun:** about 9° up (`sunDir` y 0.15). `sunAlign` turns it to shine down the course's longest straight, in the direction of the race, found in `buildWorld`. It is the same on every machine, because it comes from the track.
+- **Light, sea and road:** dense warm fog with a strong glow (1.8), a strong orange sun (4.6) and lower hemisphere light, so long shadows show. The sea runs to the horizon (`water.size` 6000) and reflects the sky and the sun. The road is shinier (`roadRough` 0.52) and its lines glow less.
+- **Palms** (`palmGeo`, `palms()`): a ringed trunk that curves as it rises, and drooping fronds made of real leaflet triangles, so their shadows are leafy without alpha testing. They stand in rows on both pavements, every 5 m (7 m on light scenery), wherever the ground is level with the road, with more scattered beyond. LODs are at 70 m and 170 m.
+- **Art deco blocks** (`decoGeo`, `deco()`): a box, a set-back storey and a fin, faced with a drawn texture of ribbon windows, with each block tinted pastel. The windows are shiny through a `roughnessMap`, so they catch the sky. Street-front blocks face the road about every 24 m; taller ones behind make a skyline. Top faces take a plain patch of the texture.
+- **Also:** parasols on the shore (`scatter` gained `opt.keep`, a filter), the city's street lamps and a new thumbnail.
+- **Verified headless (Chromium, Metal):**
+  - every landscape races with no shader errors;
+  - into the sun on the seafront: silhouetted palms, shadows streaking towards the camera, glare on the road;
+  - away from it: warm side light;
+  - `test/gameplay.mjs` gives the same figures as the committed version (the baseline from 2026-10-30 was already out of date);
+  - the seafront draws a little more than the city at night: about +15% triangles on desktop and +5% on touch.
+- **Not verified:** the frame rate on the iPad with the new look pass (the first time phones get any post-processing), and how the grain, veil and rays look in motion. `?nopost` is the fallback.
