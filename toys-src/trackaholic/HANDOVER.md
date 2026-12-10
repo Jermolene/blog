@@ -319,3 +319,65 @@ After Low Sun (low-sun-five.vercel.app), an open-road game whose look comes from
   - `test/gameplay.mjs` gives the same figures as the committed version (the baseline from 2026-10-30 was already out of date);
   - the seafront draws a little more than the city at night: about +15% triangles on desktop and +5% on touch.
 - **Not verified:** the frame rate on the iPad with the new look pass (the first time phones get any post-processing), and how the grain, veil and rays look in motion. `?nopost` is the fallback.
+
+## Motion blur, a real seafront, detailed buildings, traffic and crashes (2026-12-10)
+
+Second pass after Low Sun, after the first looked too plain.
+
+**Menu at phone sizes.** The row of landscapes (a scroller) widened the screen's grid track to fit every thumbnail, so the whole menu was 620 px wide and scrolled sideways on phones. Now:
+- `.screen` has one `minmax(0,1fr)` column and `.slab` has `min-width:0`;
+- the landscapes are a wrapping grid (one row on desktop, two rows of three on phones);
+- the screen has room at the bottom for the pills.
+Checked at 320, 375, 390 and 844 px wide: nothing is wider than the screen.
+
+**Motion blur** (in `LookPass`, set in `lookFrame`):
+- Streaks run out from the point the camera is heading towards (`foe`: the player's velocity projected onto the screen), longer further from it.
+- Strength rises with speed (0.07 at 40 m/s, plus 0.035 with the nitro).
+- The camera's turn since the last frame smears sideways (`pan`, from the quaternion change, at half a frame's shutter).
+- The player's car stays sharp (`carUV`, `carR`).
+- 10 taps on desktop, 6 on touch.
+- Low Sun's post-processing also works from a vanishing point.
+
+**The seafront's coast** (`LANDS.seafront.coast`, `makeCoast`, `coastC`):
+- The coast is a line along the course's longest straight (`longestStraight`), on its outer side.
+- The road's heights are flattened to a third and lowered, so its lowest point is 2.4 m above the sea.
+- Inland the ground follows the road's height with gentle swells. Beyond the coast, a beach falls into the sea over about 45 m. There are no edge mountains out at sea.
+- The sun hangs over the sea, 0.45 rad to that side of the straight.
+- This breaks "landscapes only look different" for this landscape only (agreed). The road heights are the same on every device, because they come from the track.
+
+**Buildings** (`decoVariant`, `deco()`): replaces the boxes. Each block is built from parts in four groups, one per material:
+- stucco and white trim, in vertex colours;
+- shiny glass;
+- neon, glowing in its vertex colour (`glowByInstance`);
+- name signs, from an atlas of words.
+
+Each block has:
+- a shopfront with an awning and a coloured plinth;
+- per floor, punched windows under "eyebrow" ledges, or ribbon windows with mullions (round the rounded corners too, in the streamline style);
+- windows down the sides, and balconies on some;
+- a cornice with a neon line, a roof storey on some, and a fin with a neon stripe;
+- a neon sign.
+
+A dozen variants are instanced along the street front (facing the road, inland only) and six taller ones behind (facing the nearest road). Beyond 90 m (120 m behind) each is a box in its colour.
+
+**Traffic** (`TR`, `setupTraffic`, `stepTraffic`): a "Traffic: On/Off" button sits beside Racers on the title and in the host's lobby. It is stored, and sent with the lobby and the race spec like `racers`. A spec without it (older hosts, the gameplay test) means off.
+- Two lanes (±3.4 m) at 15 and 19.5 m/s, one speed per lane so they never meet, a car every 46–96 m, none near the grid. Positions come from the seed and the race clock, so every device draws the same traffic and nothing is sent.
+- The cars are made in code: extruded side profiles for the body, cabin glass and roof, plus wheels and lamps. Five instanced meshes in ten classic colours.
+- A racer that hits one (`trafficHit`: two circles each, as `bumpCars`) knocks it loose. It slides, spins and rolls a little on its own, then goes back to its lane once it has stopped and is out of sight (or after 20 s). Local racers are pushed and slowed by an equal-mass impulse. Remote racers only move the traffic, on each device, for show.
+- Bots pass traffic like slow cars, seeing further the faster they close. They slow to its speed when it blocks their line.
+
+**Crashes** (`crash`): any hit on traffic closing faster than 5 m/s, or between racers closing faster than 9 m/s.
+- The racer spins, and has no throttle or nitro for 0.6–1.6 s (`crashT`, read by `stepCar`): this, with the speed lost, is the time it costs.
+- Debris (`spawnDebris`, `stepDebris`): panels in both cars' colours, glass, dark and chrome trim, and on hard hits sometimes a wheel. They fly, bounce, slide and settle flat. They stay for 30 s and sink away, and cars running through them kick them on with a clatter. Caps: 360 pieces and 12 wheels (180 on touch).
+- Smoke puffs, a crash sound, and a "Crash!" callout for the player.
+- Dents (`dent`): the car body's meshes get their own geometry on the first hit, then vertices within 0.9 m of the blow are pushed in along it. Wheels are skipped. Bears are not dented, but their crashes still throw debris.
+
+**Verified headless:**
+- seafront races with traffic, with no errors;
+- crashes happen, roughly ten a minute among six bots, after the bots learned to wait behind traffic (before, the whole pack piled in at the first traffic);
+- debris scatters and settles;
+- into the sun on the coast straight: beach and sea one side, town the other;
+- draw calls and triangles about the same as the city at night;
+- `test/gameplay.mjs` unchanged.
+
+**Not verified:** frame rate on the iPad with traffic, debris and the heavier look pass; how the crashes feel to drive; multiplayer with traffic between real devices.
