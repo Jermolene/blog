@@ -99,6 +99,11 @@ const recipes = {
 		await page.click("#samples2");
 		await page.wait(2000);
 	},
+	"tools/qr-codulator": async page => {
+		// Fresh settings, then a styled code rather than plain squares
+		await page.evaluate(`(() => { localStorage.removeItem("qr-codulator"); modStyle.value = "rounded"; eyeStyle.value = "rounded"; eyeOwn.checked = true; eyeCol.value = "#7a3b2e"; update(); })()`);
+		await page.wait(500);
+	},
 	"tools/lenticulator": async page => {
 		await page.scrollTo("h2");
 	},
@@ -229,6 +234,7 @@ const closeups = {
 	"games/meadow-games": {clip: {x: 180, y: 150, width: 620, height: 620}},
 	"toys/mimic": {clip: {x: 30, y: 300, width: 500, height: 500}},
 	"tools/over-underiser": {clip: {x: 290, y: 90, width: 620, height: 620}},
+	"tools/qr-codulator": {clip: {x: 465, y: 61, width: 660, height: 660}},
 	"games/plong": {clip: {x: 0, y: 0, width: 1200, height: 800}},
 	"games/quizbuzz": {clip: {x: 160, y: 0, width: 600, height: 600}},
 	"toys/quadrille": {clip: {x: 150, y: 213, width: 376, height: 376}},

@@ -337,6 +337,20 @@
 		"screenshot": "/screenshots/games/plong.webp"
 	},
 	{
+		"title": "Toys/qr-codulator",
+		"caption": "QR Codulator",
+		"description": "Make QR codes for links, text, Wi-Fi, contacts, email, phone calls, texts, WhatsApp, places, calendar events and bank transfers; style them, add a logo, check they still scan and save them as PNG, JPEG, WebP, SVG, PDF or EPS",
+		"route": "tools/qr-codulator",
+		"section": "tools",
+		"url": "/tools/qr-codulator/",
+		"tags": "toy",
+		"text": "",
+		"category": "tools",
+		"tagline": "QR codes of every kind, styled, checked and saved in every useful format",
+		"theme-color": "#f2ede3",
+		"screenshot": "/screenshots/tools/qr-codulator.webp"
+	},
+	{
 		"title": "Toys/quadrille",
 		"caption": "Quadrille",
 		"description": "A pattern toy that builds interlaced op art bands from one element, a striped quarter disc in the corner of a square: stack the discs in each cell and their stripes join into arches, S-bends, chains and braids. Tap a cell to change it, try the presets taken from hand-drawn sketches, randomise, explore variations and save SVG or PNG",
