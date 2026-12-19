@@ -56,7 +56,19 @@ const VIEWPORT = {width: 1200, height: 800},
 	WEBP_QUALITY = 80,
 	CLOSEUP_QUALITY = 90,
 	SETTLE_DELAY = 1000,
-	NAVIGATION_TIMEOUT = 30000;
+	NAVIGATION_TIMEOUT = 30000,
+	// The longest one target (its page, recipe and screenshots) may take: a
+	// recipe that waits for a page that never gets there would otherwise hold
+	// up the whole build, as Meadow Games did once on the CI runner
+	TARGET_TIMEOUT = 120000;
+
+function withTimeout(promise,ms,what) {
+	let timer;
+	return Promise.race([
+		promise,
+		new Promise((resolve,reject) => { timer = setTimeout(() => reject(new Error("Timed out " + what)),ms); })
+	]).finally(() => clearTimeout(timer));
+}
 
 // Pages published from somewhere other than the toys' folders. `dir` is the
 // folder that is served, and `source` the folder whose changes trigger a
@@ -635,33 +647,39 @@ async function main() {
 		for(const target of stale) {
 			const page = await openPage(browser);
 			try {
-				await page.navigate(baseUrl + target.path + "/");
-				if(recipes[target.path]) {
-					await recipes[target.path](page);
-					await page.wait(SETTLE_DELAY);
-				}
-				const image = await page.screenshot();
-				fs.mkdirSync(path.dirname(target.outputFile),{recursive: true});
-				fs.writeFileSync(target.outputFile,image);
-				console.log("build-screenshots: captured " + target.path + " (" + Math.round(image.length / 1024) + "KB)");
-				if(target.closeupFile) {
-					const closeup = await captureCloseup(page,closeups[target.path]);
-					fs.mkdirSync(path.dirname(target.closeupFile),{recursive: true});
-					fs.writeFileSync(target.closeupFile,closeup);
-					console.log("build-screenshots: captured close-up of " + target.path + " (" + Math.round(closeup.length / 1024) + "KB)");
-				}
-				manifest[target.path] = target.hash;
+				const capture = captureTarget(page,target);
+				// If it times out it may still fail later, once its tab has gone
+				capture.catch(() => {});
+				await withTimeout(capture,TARGET_TIMEOUT,"capturing it");
 			} catch(e) {
 				failures++;
 				console.log("build-screenshots: warning: failed to capture " + target.path + ": " + e.message);
 			} finally {
-				await page.close();
+				await withTimeout(page.close(),10000,"closing its tab").catch(e => console.log("build-screenshots: warning: " + target.path + ": " + e.message));
 			}
 		}
 	} finally {
 		await browser.close();
 		server.close();
 		writeManifest(manifest);
+	}
+	async function captureTarget(page,target) {
+		await page.navigate(baseUrl + target.path + "/");
+		if(recipes[target.path]) {
+			await recipes[target.path](page);
+			await page.wait(SETTLE_DELAY);
+		}
+		const image = await page.screenshot();
+		fs.mkdirSync(path.dirname(target.outputFile),{recursive: true});
+		fs.writeFileSync(target.outputFile,image);
+		console.log("build-screenshots: captured " + target.path + " (" + Math.round(image.length / 1024) + "KB)");
+		if(target.closeupFile) {
+			const closeup = await captureCloseup(page,closeups[target.path]);
+			fs.mkdirSync(path.dirname(target.closeupFile),{recursive: true});
+			fs.writeFileSync(target.closeupFile,closeup);
+			console.log("build-screenshots: captured close-up of " + target.path + " (" + Math.round(closeup.length / 1024) + "KB)");
+		}
+		manifest[target.path] = target.hash;
 	}
 	if(failures) {
 		process.exitCode = 1;
