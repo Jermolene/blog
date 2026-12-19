@@ -2,6 +2,10 @@
 
 # build all output
 
+# The wiki builds must succeed, or an incomplete site would be published: stop
+# if either fails. The screenshots and cards may fail without stopping it, as
+# the committed ones are used instead
+
 # Use the plugins vendored in this repo (tiddlywiki/blog and tiddlywiki/cecily
 # were removed from the TiddlyWiki5 core repo)
 export TIDDLYWIKI_PLUGIN_PATH="$(dirname "$0")/plugins"
@@ -10,7 +14,7 @@ rm -Rf main-wiki/output/*
 rm -Rf talkytalky-wiki/output/*
 
 # The talkytalky slides are built first so that they can be screenshotted
-tiddlywiki talkytalky-wiki --verbose --build index
+tiddlywiki talkytalky-wiki --verbose --build index || exit 1
 
 # Capture screenshots of any toys and other pages that have changed since
 # their committed screenshots were taken
@@ -23,7 +27,7 @@ node "$(dirname "$0")/build-toys.js"
 # since their committed cards were drawn
 node "$(dirname "$0")/build-social.js"
 
-tiddlywiki main-wiki --verbose --build
+tiddlywiki main-wiki --verbose --build || exit 1
 
 # The save command writes .meta sidecar files for binary tiddlers; they are
 # not part of the published site

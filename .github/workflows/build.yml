@@ -19,13 +19,15 @@ jobs:
         with:
           path: blog
 
-      # The site is built with the prerelease TiddlyWiki from the master
-      # branch, matching the npm-linked setup used for local builds
+      # The site is built with the prerelease TiddlyWiki, pinned to a commit
+      # from its master branch known to build it: on 2026-12-19 master's save
+      # command crashed on this wiki. Move the pin forward after checking a
+      # newer master builds the site locally
       - name: Checkout TiddlyWiki5
         uses: actions/checkout@v4
         with:
           repository: TiddlyWiki/TiddlyWiki5
-          ref: master
+          ref: 4e396e0cefaff60b175358ab3d930f4e65cd032a
           path: TiddlyWiki5
 
       - name: Setup Node.js
