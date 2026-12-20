@@ -953,11 +953,11 @@ function makePokes(limits,{decay=2.9,freq=5.5,push=25,dur=2.4}={}){
 const turnTo=(a,b,k)=>{const d=((b-a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;return a+d*Math.min(1,k);};
 const BEAR_GAITS=['Walk','Trot','Run','Sprint'];
 // The mascot can be another animal (AnimalKit, chosen in the lobby and shared with the other bear games). They have
-// an idle and gaits on the spot (a walk; the tiger a trot and gallop, the elephant a run),
+// an idle and gaits on the spot (a walk; the tiger a trot and gallop, the elephant and cat a run),
 // so the bear's clips are stood in for: its idles by the idle (or the walk held still, for one without), its gaits by
 // theirs, bounding beyond the fastest, CanonBall by a forward roll (or their cheer: a roar, a raised trunk), Hit_Sitting_F01 by toppling over and getting up, and its dances, which pose the bear's
 // own bones (BearDance), by stepping to the beat with the routine's turns, hip sways and hops and a bounce.
-const LEN_K={alligator:1.5,elephant:1.4},FAKE_FX={CanonBall:1.0,Hit_Sitting_F01:1.8},
+const LEN_K={alligator:1.5,elephant:1.4,cat:0.8},FAKE_FX={CanonBall:1.0,Hit_Sitting_F01:1.8},
   KIT3={Matrix4:THREE.Matrix4,Vector3:THREE.Vector3,AnimationMixer:THREE.AnimationMixer}; // only what AnimalKit needs, so esbuild can leave out the rest of three.js
 const myAnimal=()=>window.AnimalKit?AnimalKit.chosen:'bear';
 async function makeBear(length,groundY,animal=myAnimal()){

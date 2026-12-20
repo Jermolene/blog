@@ -21,8 +21,13 @@ const here = path.dirname(new URL(import.meta.url).pathname),
 
 // Animal Animator's clips lose their numbers; WildMesh's walks all become "Walk" whatever their pace
 const CLIP_NAMES = [[/^\d+_(Idle|Walk|Trot|Run|Gallop|Roar|Eating|Attack)$/], [/_(Walk\w*|Trot)_F$/, 'Walk'],
-	[/_(Idle)$/], [/_(Breathing)$/], [/_(Howl)$/]],
-	NAMES = { tiger: 'Tiger', elephant: 'Elephant' };
+	[/_(Idle)$/], [/_(Breathing)$/], [/_(Howl)$/],
+	// the cat's: its idle, walk and run, eating and a jump; the rest (washing, sleeping, a scratching post...) are left out
+	[/^A_idle$/, 'Idle'], [/^A_walk$/, 'Walk'], [/^A_run$/, 'Run'], [/^A_eat_no_loop$/, 'Eating'], [/^A_jump_idle_noloop$/, 'Jump'],
+	[/^(AtoB|B_\w+|C_\w+|A_nail\w+|A_hang|A_punch_R)$/, null]],
+	NAMES = { tiger: 'Tiger', elephant: 'Elephant', cat: 'Cat' },
+	// quarter: 1 turns +x to +z; centre: the middle of the animal's box in x and z, measured with tools/viewer.html
+	TURN = { cat: { quarter: 1, centre: [38.48, 5.173] } };
 
 await MeshoptEncoder.ready;
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.encoder': MeshoptEncoder, 'meshopt.decoder': MeshoptDecoder });
@@ -40,7 +45,15 @@ for (const id of fs.readdirSync(originals).sort()) {
 	for (const a of doc.getRoot().listAnimations()) {
 		const rule = CLIP_NAMES.find(([re]) => re.test(a.getName()));
 		if (!rule) throw new Error(`${id}: no name for clip ${a.getName()}`);
+		if (rule[1] === null) { a.dispose(); continue; }
 		a.setName(rule[1] || a.getName().match(rule[0])[1]);
+	}
+	// turn and move an animal to face +z from the origin, as the others do (the cat faces +x, 38 units out)
+	if (TURN[id]) {
+		const { quarter, centre: [cx, cz] } = TURN[id], scene = doc.getRoot().getDefaultScene(),
+			turn = doc.createNode('Turn').setRotation([0, -Math.SQRT1_2 * quarter, 0, Math.SQRT1_2]).setTranslation([cz * quarter, 0, -cx * quarter]);
+		for (const n of scene.listChildren()) { scene.removeChild(n); turn.addChild(n); }
+		scene.addChild(turn);
 	}
 	// leave out see-through fur shells
 	for (const node of doc.getRoot().listNodes()) {
