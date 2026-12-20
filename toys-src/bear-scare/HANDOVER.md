@@ -55,4 +55,4 @@ Must stay publishable as a claude.ai artifact single page: CDN scripts only from
 
 ## Other animals (2026-12-20)
 
-The start screen offers the five WildMesh animals besides the bear (see `toys-src/animals/CLAUDE.md`). `GlbBear` finds bones with `AnimalKit.rig`. It measures an animal's on-the-spot walk from its feet. It fakes the fright jump with a hop, and the wolf, which has no idle, stands still in its walk and howls when it finds honey. The credit names the chosen animal.
+The start screen offers the other animals besides the bear (see `toys-src/animals/CLAUDE.md`). `GlbBear` finds bones with `AnimalKit.rig`. It measures an animal's on-the-spot walk from its feet. It fakes the fright jump with a hop, and the wolf, which has no idle, stands still in its walk and howls when it finds honey. The credit names the chosen animal.

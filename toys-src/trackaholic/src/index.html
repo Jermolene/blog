@@ -216,7 +216,7 @@ body.racing #pills{display:none}
         <button class="btn small animalBtn" type="button" hidden>You: Bear</button>
         <button class="btn small trafficBtn" type="button">Traffic: On</button></div>
       <div class="meta" id="soloMeta"></div>
-      <div class="credit">Car: “Car Concept” by Eric Chadwick / Darmstadt Graphics Group, from the Khronos glTF Sample Assets, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, based on a CC0 model by Unity Fan. Logos removed, recoloured and simplified. Bear: “Realistic Animated Bear 3D Model” by WildMesh 3D, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; alligator, honey badger, lioness, rabbit and wolf: WildMesh 3D’s free demo models, <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>; slimmed and tinted.</div>
+      <div class="credit">Car: “Car Concept” by Eric Chadwick / Darmstadt Graphics Group, from the Khronos glTF Sample Assets, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, based on a CC0 model by Unity Fan. Logos removed, recoloured and simplified. Bear: “Realistic Animated Bear 3D Model” by WildMesh 3D, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; alligator and honey badger: WildMesh 3D’s free demo models, <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>; tiger and elephant: “Siberian Tiger - Rigged, Animated, Fur (Amur)” and “African Elephant Bull - Rigged &amp; Animated” by Animal Animator, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; slimmed and tinted.</div>
     </div>
   </section>
 
@@ -1544,10 +1544,10 @@ function poseCar(M,st){
    The bear is parsed once and each racer gets a SkeletonUtils clone with its own mixer. Root motion is stripped,
    after measuring it, so each gait plays at the speed the bear really goes (as in Bowling Bear). ----- */
 // Racers: Animals (still 'bears' in the settings and messages, as it began) gives each racer an animal: the bear,
-// or one of the others from ../animals/ (AnimalKit), loaded when a race needs it. They have only an idle (the wolf
-// a howl) and a walk on the spot, measured for its speed from the feet; the bear's other gaits and CanonBall are
-// faked for them by playing the walk faster with a bounding body, and a forward roll.
-const BEAR_LEN=2.8,BEAR_GAITS=['Walk','Trot','Run','Sprint'],LEN_K={alligator:1.4},BASES={},READY={}; // BASES: promises, READY: the loaded ones
+// or one of the others from ../animals/ (AnimalKit), loaded when a race needs it. They have an idle and a walk on
+// the spot, the tiger also a trot and a gallop and the elephant a run, each measured for its
+// speed from the feet; beyond their fastest gait they bound, and CanonBall is faked with a forward roll.
+const BEAR_LEN=2.8,BEAR_GAITS=['Walk','Trot','Run','Sprint'],LEN_K={alligator:1.4,elephant:1.4},BASES={},READY={}; // BASES: promises, READY: the loaded ones
 let bearReady=null;
 // only what AnimalKit needs: handing it all of THREE would stop esbuild leaving out the parts of three.js not used
 const KIT3={Matrix4:THREE.Matrix4,Vector3:THREE.Vector3,AnimationMixer:THREE.AnimationMixer};
@@ -1568,12 +1568,13 @@ function loadAnimal(id){
     for(const clip of gltf.animations){const rt=clip.tracks.find(t=>/^(Rig)?Root.*\.position$/.test(t.name));
       if(rt){const v=rt.values,n=v.length;natural[clip.name]=Math.hypot(v[n-3]-v[0],v[n-2]-v[1],v[n-1]-v[2])*rs/clip.duration;clip.tracks=clip.tracks.filter(t=>t!==rt)}}
     const has=n=>gltf.animations.some(c=>c.name===n),bear=id==='bear';
-    if(!bear)natural.Walk=AnimalKit.walkSpeed(KIT3,model,gltf.animations.find(c=>c.name==='Walk'))*model.getWorldScale(new THREE.Vector3()).x||1;
+    if(!bear)for(const[n,v]of AnimalKit.gaitSpeeds(KIT3,model,gltf.animations))natural[n]=v*model.getWorldScale(new THREE.Vector3()).x||1;
+    const cheer=gltf.animations.find(c=>AnimalKit.CHEER.test(c.name));
     return READY[id]={id,wrap,clips:gltf.animations,natural,bear,height:box.max.y-box.min.y,
-      gaits:bear?BEAR_GAITS:['Walk'],
-      // standing about, and having finished (the wolf has no idle, so it stands in its walk, paused, and howls at the end)
+      gaits:bear?BEAR_GAITS:AnimalKit.GAITS.filter(has),
+      // standing about, and having finished (at the end the tiger roars and the elephant raises its trunk)
       idle:has('Stand_Idle_01')?'Stand_Idle_01':has('Idle')?'Idle':'Walk',
-      rest:has('Stand_Breathing_01')?'Stand_Breathing_01':has('Howl')?'Howl':has('Breathing')?'Breathing':has('Idle')?'Idle':'Walk'}})
+      rest:has('Stand_Breathing_01')?'Stand_Breathing_01':cheer?cheer.name:has('Breathing')?'Breathing':has('Idle')?'Idle':'Walk'}})
     .catch(e=>{console.error(e);netNote('Couldn’t load the '+AnimalKit.info(id).name.toLowerCase()+' model.');delete BASES[id];throw e});
 }
 function makeBearModel(color,name,showName,animal){
@@ -1623,8 +1624,9 @@ function poseBear(M,st,dt,c){
   let hy=0,ry=0,rz=0,rx=0;if(M.hop){M.hop.t+=dt;const u=M.hop.t/M.hop.dur;if(u>=1){M.hop=null;M.roll=0}else{hy=4*M.hop.h*u*(1-u);
     // a forward roll about the middle of the body, for an animal with no CanonBall of its own
     if(M.roll){const a=u*Math.PI*2,ch=M.base.height*0.5;rx=a;ry=ch-ch*Math.cos(a);rz=-ch*Math.sin(a)}}}
-  // an animal going faster than its walk can show bounds: its body rises and pitches with each stride
-  if(!M.base.bear&&!M.busy&&M.cur&&M.cur.getClip().name==='Walk'){const k=clamp((sp/(M.base.natural.Walk||1)-2.5)/4,0,1),ph=M.cur.time/M.cur.getClip().duration*Math.PI*2;
+  // an animal going faster than its fastest gait can show bounds: its body rises and pitches with each stride
+  const top=M.base.gaits[M.base.gaits.length-1];
+  if(!M.base.bear&&!M.busy&&M.cur&&M.cur.getClip().name===top){const k=clamp((sp/(M.base.natural[top]||1)-2.5)/4,0,1),ph=M.cur.time/M.cur.getClip().duration*Math.PI*2;
     ry+=Math.abs(Math.sin(ph))*0.22*k*M.base.height;rx+=Math.sin(ph)*0.08*k}
   M.body.position.y=M.y0+hy+ry;M.body.position.z=rz;M.body.rotation.x=rx;
   M.mixer.update(dt);

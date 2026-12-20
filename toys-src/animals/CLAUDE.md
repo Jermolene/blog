@@ -1,10 +1,11 @@
 # Animals
 
-Animals that the bear games offer besides the bear: Bear Beat, Bear Scare, Bowling Bear and Trackaholic (Racers: Animals). Added 2026-12-20.
+Animals that the bear games offer besides the bear: Bear Beat, Bear Scare, Bowling Bear and Trackaholic (Racers: Animals). Added 2026-12-20, with the tiger and elephant the same day (the tiger replaced the lioness, and a stored choice of `lioness` now reads as `tiger`). The rabbit and wolf were dropped too, as they didn't look good; a stored choice of either falls back to the bear. Only the originals of the models in use are kept.
 
 ## The models
 
-These are WildMesh 3D's free demo models from Sketchfab: alligator, honey badger, lioness, rabbit and wolf. They are licensed **CC BY-NC 4.0**, so the author must be credited and they can't be used commercially. The bear (CC BY 4.0) is by the same author.
+- **WildMesh 3D's free demo models from Sketchfab:** alligator and honey badger. They are licensed **CC BY-NC 4.0**, so the author must be credited and they can't be used commercially. The bear (CC BY 4.0) is by the same author.
+- **Animal Animator's tiger and elephant:** licensed **CC BY 4.0**. The tiger's six see-through fur shells (295k of its 340k triangles) are left out by the build. It looks almost the same without them.
 
 Jeremy accepted the NC licence for jermolene.com, a personal site with no ads. Each game names the chosen animal with its credit and licence. The originals, with their `license.txt` files, are in `originals/<id>/`.
 
@@ -14,13 +15,15 @@ The demo versions have only two or three clips each, and the build renames them:
 |---|---|
 | alligator | Idle, Walk |
 | honey badger | Idle, Walk |
-| lioness | Breathing, Idle, Walk |
-| rabbit | Idle, Walk |
-| wolf | Howl, Walk (no idle) |
+| tiger | Idle, Walk, Trot, Gallop, Roar |
+| elephant | Idle, Walk, Run, Eating, Attack (raises its trunk) |
 
-All of them face +z. Their walks stay on the spot, with no root motion.
+All of them face +z. Their gaits stay on the spot, with no root motion. The elephant's walk clip holds two strides.
 
-Their rigs are named differently from the bear's. Theirs use `Head_08`, `Pelvis_02`, `Root_01` and `LegFLAnkle`; the alligator uses `Spine1` and `LeftFoot`/`LeftHand` and has no pelvis or root bone. The bear's use `RigHead_021` and so on.
+Their rigs are named differently from the bear's (`RigHead_021` and so on):
+
+- **WildMesh demos:** `Head_08`, `Pelvis_02`, `Root_01` and `LegFLAnkle`. The alligator uses `Spine1` and `LeftFoot`/`LeftHand` and has no pelvis or root bone.
+- **Animal Animator:** `DEF-head`, `DEF-neck.01` (the elephant's `DEF-neck_01`), `DEF-foot.L` and `DEF-hand.L` (the elephant's `DEF-pad_fore.L` and `DEF-pad_hind.L`). three.js takes the dots out of these names as it loads them.
 
 ## Files
 
@@ -28,11 +31,11 @@ Their rigs are named differently from the bear's. Theirs use `Head_08`, `Pelvis_
 originals/<id>/            the Sketchfab glTF downloads, with license.txt
 tools/build.mjs            originals -> static-assets/games/animals/<id>.js (npm install here first)
 tools/viewer.html          shows one animal and measures it: serve the blog folder, open
-                           /toys-src/animals/tools/viewer.html?wolf&Walk
+                           /toys-src/animals/tools/viewer.html?tiger&Walk
 static-assets/games/animals/kit.js   AnimalKit, which the games load (hand-written, not built)
 ```
 
-`build.mjs` slims each model the way Bowling Bear's bear is slimmed. It converts the materials to metal/rough, makes the textures 512 px WebP, quantises the meshes and compresses them with meshopt. Each model then becomes a script that adds itself to `window.ANIMAL_MODELS`, at 0.34–0.75 MB each. A script is used rather than `fetch()` so that the games work when opened from disk.
+`build.mjs` slims each model the way Bowling Bear's bear is slimmed. It converts the materials to metal/rough, makes the textures 512 px WebP, quantises the meshes and compresses them with meshopt. Each model then becomes a script that adds itself to `window.ANIMAL_MODELS`, at 0.39–1.62 MB each (the elephant is the largest). A script is used rather than `fetch()` so that the games work when opened from disk.
 
 ## AnimalKit (`static-assets/games/animals/kit.js`)
 
@@ -42,7 +45,8 @@ AnimalKit is a classic script that provides the following:
 - **The choice.** `AnimalKit.chosen` is stored in localStorage as `jermolene-animal` and shared by all four games.
 - **Loading.** `load(id, base)` injects the animal's script once and returns its GLB.
 - **Bones.** `rig(model)` finds head, back, root, necks and feet in either naming scheme.
-- **Walking speed.** `walkSpeed(THREE, model, clip)` gives the speed a walk on the spot implies, worked out from how far the feet sweep.
+- **Walking speed.** `walkSpeed(THREE, model, clip)` gives the speed a gait on the spot implies, worked out from how far the feet sweep and how many strides the clip holds. `gaitSpeeds()` does this for each of `GAITS` (Walk, Trot, Run, Gallop) that the animal has. A gallop goes further than its feet sweep, so it is put at least a third faster than the gait before it.
+- **The cheer.** `CHEER` matches the one-shot an animal celebrates with: a roar or a raised trunk (`Howl` would count too).
 
 On `walkSpeed`, built games pass `{Matrix4, Vector3, AnimationMixer}` rather than the whole THREE namespace. Passing the namespace stops esbuild leaving out the unused parts of three.js, which added 110 KB to Trackaholic.
 
@@ -50,19 +54,19 @@ The games load the animals from `../animals/`, or from `../../games/animals/` fo
 
 ## How each game fakes the bear's moves
 
+The tiger and elephant use their own gaits, and the games' fakes begin beyond their fastest gait. Their cheer is played at a strike, on finding honey and at the finish. A model without an idle would stand still in its walk.
+
 - **Bear Scare:**
   - Without the bear's jump, the animal hops in fright.
-  - The wolf stands still in its walk, paused, and howls when it finds honey.
-  - The alligator is drawn 1.5× longer.
+  - The alligator is drawn 1.5× longer and the elephant 1.4× (in every game).
 - **Trackaholic:**
   - The four gaits are the walk, played up to 4.5× and with a bounding body above 2.5×.
   - CanonBall becomes a forward roll.
-  - The wolf howls at the finish.
   - Your animal is the "You:" button. It reaches the host in the hello message, or as `{t:'animal'}` when changed on the waiting screen.
   - The bots take the animals nobody has chosen.
 - **Bowling Bear:**
   - Aliases map the bear's idle names to the animal's idle.
-  - CanonBall becomes a roll (the wolf howls instead) and Hit_Sitting_F01 becomes toppling over.
+  - CanonBall becomes a roll (or the cheer) and Hit_Sitting_F01 becomes toppling over.
   - Dances use the routine's turns and hip moves, with the walk stepping to the beat, a bounce and a sway.
   - Each device shows its own choice of animal.
 - **Bear Beat:**

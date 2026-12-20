@@ -23,7 +23,7 @@ const sun = new THREE.DirectionalLight(0xffffff, 2); sun.position.set(3, 5, 4); 
 const root = gltf.scene; scene.add(root); root.updateMatrixWorld(true);
 const bones = []; root.traverse(o => { if (o.isBone) bones.push(o); });
 const find = re => bones.find(b => re.test(b.name));
-const head = find(/^(Rig)?Head_/), pelvis = find(/Pelvis_/) || find(/Spine1_/), rootBone = find(/^(Rig)?Root_/);
+const RG = AnimalKit.rig(root), head = RG.head, pelvis = RG.back, rootBone = RG.root;
 const box = new THREE.Box3().setFromObject(root), size = box.getSize(new THREE.Vector3());
 const hp = head.getWorldPosition(new THREE.Vector3()), pp = pelvis.getWorldPosition(new THREE.Vector3());
 const mixer = new THREE.AnimationMixer(root), clip = gltf.animations.find(c => c.name === clipName);
@@ -36,6 +36,7 @@ const R = window.REPORT = { id, walkSpeed: +AnimalKit.walkSpeed(THREE, root, glt
 	headMinusPelvis: hp.clone().sub(pp).toArray().map(v => +v.toFixed(3)),
 	bones: [head?.name, pelvis?.name, rootBone?.name], rootMotion: motion && motion.toArray().map(v => +v.toFixed(3)),
 	meshes: (() => { let n = 0; root.traverse(o => { if (o.isSkinnedMesh) n++; }); return n; })() };
+window.GAITS = AnimalKit.gaitSpeeds(THREE, root, gltf.animations).map(([n, v]) => [n, +v.toFixed(2)]); R.feet = AnimalKit.rig(root).feet.map(b => b.name);
 document.getElementById('r').textContent = JSON.stringify(R, null, 1);
 if (clip) mixer.clipAction(clip).play();
 const c = box.getCenter(new THREE.Vector3()), d = Math.max(size.x, size.y, size.z) * 2.2;

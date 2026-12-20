@@ -12,7 +12,7 @@ Each toy's notes are in its `CLAUDE.md` or `HANDOVER.md`. Read them before makin
 | `meadow-games` | **Built**: `python3 tools/build.py --site` writes `index.html` and `models.js` | Source for three apps (only Meadow Games is published), the CC0 animal models, tests |
 | `shared` | | Code that the built toys share: `lan.js` (LAN play over WebRTC and QR codes), the vendored QR libraries, and `test/lan.mjs` |
 | `bowling-bear` | **Built** by `build.mjs` | Source (`src/index.html` and `src/bear-model.js`); notes; the original table-mode handover (`handover/`); the bear model (CC BY 4.0) and `tools/build_toy_model.py`, which writes `src/bear-model.js`; the handover's tests |
-| `animals` | `static-assets/games/animals/` is **built** by `tools/build.mjs`, except `kit.js` | The alligator, honey badger, lioness, rabbit and wolf (CC BY-NC 4.0) that the bear games offer besides the bear; notes, a viewer and the originals |
+| `animals` | `static-assets/games/animals/` is **built** by `tools/build.mjs`, except `kit.js` | The alligator and honey badger (CC BY-NC 4.0) and the tiger and elephant (CC BY 4.0) that the bear games offer besides the bear; notes, a viewer and the originals |
 | `bear-beat` | Edited in place | Notes; the bear model and `tools/build_toy_model.py`; tests |
 | `bear-scare` | Edited in place | Handover notes (wiring in the real bear is the first thing on its list) |
 | `trackaholic` | **Built** by `build.mjs` | Source (`src/index.html` and `src/car-model.js`); handover notes; the car model (CC BY 4.0) and `tools/build_car_model.py`, which writes `src/car-model.js`; `test/gameplay.mjs`, a headless test of the handling with simulated drivers, compared with a committed baseline |
