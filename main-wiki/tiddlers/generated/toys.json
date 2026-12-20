@@ -169,18 +169,18 @@
 		"screenshot": "/screenshots/toys/fractaliser.webp"
 	},
 	{
-		"title": "Toys/jpegulator",
-		"caption": "Jpegulator",
+		"title": "Toys/jpegged",
+		"caption": "Jpegged",
 		"description": "Turn PNG, WebP, TIFF and other images into JPEGs, cropped and resized alike, one at a time or a whole folder into a ZIP",
-		"route": "tools/jpegulator",
+		"route": "tools/jpegged",
 		"section": "tools",
-		"url": "/tools/jpegulator/",
+		"url": "/tools/jpegged/",
 		"tags": "toy",
 		"text": "",
 		"category": "tools",
 		"tagline": "Turn any image into a JPEG, cropped and resized, one at a time or a whole folder",
 		"theme-color": "#efece4",
-		"screenshot": "/screenshots/tools/jpegulator.webp"
+		"screenshot": "/screenshots/tools/jpegged.webp"
 	},
 	{
 		"title": "Toys/jumbleword",
@@ -337,18 +337,18 @@
 		"screenshot": "/screenshots/games/plong.webp"
 	},
 	{
-		"title": "Toys/qr-codulator",
-		"caption": "QR Codulator",
+		"title": "Toys/qr-codifier",
+		"caption": "QR Codifier",
 		"description": "Make QR codes for links, text, Wi-Fi, contacts, email, phone calls, texts, WhatsApp, places, calendar events and bank transfers; style them, add a logo, check they still scan and save them as PNG, JPEG, WebP, SVG, PDF or EPS",
-		"route": "tools/qr-codulator",
+		"route": "tools/qr-codifier",
 		"section": "tools",
-		"url": "/tools/qr-codulator/",
+		"url": "/tools/qr-codifier/",
 		"tags": "toy",
 		"text": "",
 		"category": "tools",
 		"tagline": "QR codes of every kind, styled, checked and saved in every useful format",
 		"theme-color": "#f2ede3",
-		"screenshot": "/screenshots/tools/qr-codulator.webp"
+		"screenshot": "/screenshots/tools/qr-codifier.webp"
 	},
 	{
 		"title": "Toys/quadrille",

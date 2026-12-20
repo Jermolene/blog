@@ -1,6 +1,6 @@
-# QR Codulator
+# QR Codifier
 
-Edited in place: `static-assets/tools/qr-codulator/index.html` is the source. The encoder (`qrcode.js`, Kazuhiko Arase's qrcode-generator, MIT) and the reader (`jsQR.min.js`, Apache 2.0, with `LICENSE-jsqr`) are copies of the ones in `toys-src/shared/vendor/`, loaded as ordinary scripts so the tool works opened from disk.
+Edited in place: `static-assets/tools/qr-codifier/index.html` is the source. The encoder (`qrcode.js`, Kazuhiko Arase's qrcode-generator, MIT) and the reader (`jsQR.min.js`, Apache 2.0, with `LICENSE-jsqr`) are copies of the ones in `toys-src/shared/vendor/`, loaded as ordinary scripts so the tool works opened from disk.
 
 How it fits together (the page's header comment has more):
 - Each content type in `TYPES` lists its fields and builds the text that goes in the code. Byte mode is switched to UTF-8; all-digit and upper-case-only payloads use the denser numeric and alphanumeric modes.

@@ -24,7 +24,7 @@ Each toy's notes are in its `CLAUDE.md` or `HANDOVER.md`. Read them before makin
 | `radialator` | Edited in place | Notes, the reference image it reproduces and its render checks (`tools/`, Python and Playwright) |
 | `lozengineer` | Edited in place | Handover notes, the reference image it reproduces, the tool that decoded it and its regression test (`tools/`) |
 | `canon-eos-r10-field-guide` | Edited in place | Handover notes and `tools/screenshot.sh`, a headless render check |
-| `qr-codulator` | Edited in place | Notes and `tests/smoke.mjs`, which reads back every content type and style and decodes each saved format |
+| `qr-codifier` | Edited in place | Notes and `tests/smoke.mjs`, which reads back every content type and style and decodes each saved format |
 | `vectorious` | Edited in place | Handover notes, test images and the Python tracing experiments behind it |
 
 A built toy starts with a comment naming the script that builds it. Don't edit it directly: change the source here, rebuild, and commit both.

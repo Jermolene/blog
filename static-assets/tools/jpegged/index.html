@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Jpegulator</title>
+<title>Jpegged</title>
 <meta name="description" content="Turn PNG, WebP, TIFF and other images into JPEGs, cropped and resized alike, one at a time or a whole folder into a ZIP">
 <meta name="toy-tagline" content="Turn any image into a JPEG, cropped and resized, one at a time or a whole folder">
 <meta name="toy-category" content="tools">
@@ -155,7 +155,7 @@
 <body>
 
 <header>
-  <h1><a href="/tools/">Jpegulator</a></h1>
+  <h1><a href="/tools/">Jpegged</a></h1>
   <div class="buttons">
     <button id="open">Open images</button>
     <button id="samples">Samples</button>
@@ -270,7 +270,7 @@
 "use strict";
 
 /*
-Jpegulator — images in, JPEGs out.
+Jpegged — images in, JPEGs out.
 
 Drop in one image or a pile of them. Every image goes through the same recipe,
 and the recipe is the only state that matters:
@@ -922,7 +922,7 @@ const DEFAULT_SETTINGS = {
   resize:"none", width:1600, height:1200, long:1600, percent:50, enlarge:false,
   quality:85, background:"#ffffff"
 };
-const SETTINGS_KEY = "jpegulator-settings";
+const SETTINGS_KEY = "jpegged-settings";
 const CARD_PIXELS = 240;       // longest side of the thumbnails kept for each image
 const PREVIEW_PIXELS = 2400;   // longest side of the selected image as shown on stage
 
@@ -941,7 +941,8 @@ let fullLoading = null;
 
 function loadSettings(){
   try {
-    const stored = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}");
+    // Settings saved before the rename from Jpegulator are under the old key
+    const stored = JSON.parse(localStorage.getItem(SETTINGS_KEY) || localStorage.getItem("jpegulator-settings") || "{}");
     return Object.assign({}, DEFAULT_SETTINGS, stored);
   } catch(_) {
     return Object.assign({}, DEFAULT_SETTINGS);

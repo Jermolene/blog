@@ -1,5 +1,5 @@
-// Smoke test of the published page, static-assets/tools/qr-codulator/index.html, opened from disk.
-// Run from toys-src/qr-codulator: node tests/smoke.mjs   (needs toys-src's npm install, with Chromium)
+// Smoke test of the published page, static-assets/tools/qr-codifier/index.html, opened from disk.
+// Run from toys-src/qr-codifier: node tests/smoke.mjs   (needs toys-src's npm install, with Chromium)
 // Every content type and every shape reads back; a logo turns up the error correction; too much text is refused;
 // each saved file (PNG, JPEG, WebP, SVG, PDF) decodes to the same text with jsQR, using rsvg-convert, pdftoppm
 // and ImageMagick where they are installed (they're skipped if not); the EPS is checked for its structure; phone width.
@@ -13,9 +13,9 @@ import { createRequire } from 'module';
 import { fileURLToPath } from 'url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const dir = path.join(here, '..', '..', '..', 'static-assets', 'tools', 'qr-codulator');
+const dir = path.join(here, '..', '..', '..', 'static-assets', 'tools', 'qr-codifier');
 const jsQR = createRequire(import.meta.url)(path.join(dir, 'jsQR.min.js'));
-const out = fs.mkdtempSync(path.join(os.tmpdir(), 'qr-codulator-'));
+const out = fs.mkdtempSync(path.join(os.tmpdir(), 'qr-codifier-'));
 const has = cmd => { try { execFileSync('which', [cmd], {stdio: 'ignore'}); return true; } catch(e) { return false; } };
 
 const b = await chromium.launch();
@@ -61,7 +61,7 @@ await pick('Contact'); await p.selectOption('#f_fmt', 'mecard');
 assert.ok((await payload()).startsWith('MECARD:N:Lovelace,Ada;TEL:+447700900000;'), 'MeCard');
 
 // ----- Every shape, with and without a logo, at every error correction level for square modules -----
-await pick('Link'); await fill('url', 'https://jermolene.com/tools/qr-codulator/');
+await pick('Link'); await fill('url', 'https://jermolene.com/tools/qr-codifier/');
 for(const m of ['square', 'rounded', 'dots', 'tiles', 'diamonds'])
   for(const f of ['square', 'rounded', 'circle', 'leaf']) {
     await p.selectOption('#modStyle', m); await p.selectOption('#eyeStyle', f);
@@ -103,13 +103,13 @@ await pick('Text'); await fill('text', 'x'.repeat(3000));
 await p.waitForTimeout(100);
 assert.ok((await p.textContent('#empty')).includes('Too much'), 'overflow message');
 assert.ok(await p.isDisabled('[data-save=png]'), 'saving is off with no code');
-await fill('text', 'QR Codulator test ✓');
+await fill('text', 'QR Codifier test ✓');
 await p.fill('#logoSize', '22');
 await p.selectOption('#modStyle', 'rounded'); await p.selectOption('#eyeStyle', 'leaf');
 await p.fill('#fg', '#1a3a6b');
 await p.check('#transparent');
 assert.ok((await check()).startsWith('✓'), 'final style reads');
-const expected = 'QR Codulator test ✓';
+const expected = 'QR Codifier test ✓';
 
 // ----- Saved files -----
 const saved = {};
@@ -120,7 +120,7 @@ for(const kind of ['png', 'jpg', 'webp', 'svg', 'pdf', 'eps']) {
   saved[kind] = f;
 }
 console.log('saved', Object.values(saved).map(f => path.basename(f) + ' ' + fs.statSync(f).size).join(', '));
-assert.strictEqual(path.basename(saved.png), 'qr-qr-codulator-test.png', 'file name from the content');
+assert.strictEqual(path.basename(saved.png), 'qr-qr-codifier-test.png', 'file name from the content');
 
 function decode(file) {
   // ImageMagick flattens onto white, as a scanner sees a see-through code on paper

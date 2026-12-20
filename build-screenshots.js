@@ -112,13 +112,13 @@ const recipes = {
 		await page.evaluate(`(() => { let s = 3; Math.random = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; surprise(); })()`);
 		await page.wait(1500);
 	},
-	"tools/jpegulator": async page => {
+	"tools/jpegged": async page => {
 		await page.click("#samples2");
 		await page.wait(2000);
 	},
-	"tools/qr-codulator": async page => {
+	"tools/qr-codifier": async page => {
 		// Fresh settings, then a styled code rather than plain squares
-		await page.evaluate(`(() => { localStorage.removeItem("qr-codulator"); modStyle.value = "rounded"; eyeStyle.value = "rounded"; eyeOwn.checked = true; eyeCol.value = "#7a3b2e"; update(); })()`);
+		await page.evaluate(`(() => { localStorage.removeItem("qr-codifier"); modStyle.value = "rounded"; eyeStyle.value = "rounded"; eyeOwn.checked = true; eyeCol.value = "#7a3b2e"; update(); })()`);
 		await page.wait(500);
 	},
 	"tools/lenticulator": async page => {
@@ -239,7 +239,7 @@ const closeups = {
 	"toys/patternising": {clip: {x: 140, y: 200, width: 460, height: 460}},
 	"toys/fractaliser": {clip: {x: 330, y: 110, width: 500, height: 500}},
 	"tools/canon-eos-r10-field-guide": {clip: {x: 125, y: 190, width: 480, height: 480}},
-	"tools/jpegulator": {clip: {x: 330, y: 230, width: 560, height: 560}},
+	"tools/jpegged": {clip: {x: 330, y: 230, width: 560, height: 560}},
 	"games/jumbleword": {clip: {x: 40, y: 228, width: 480, height: 480}},
 	"toys/clockwork-marble-flick": {clip: {x: 480, y: 560, width: 240, height: 240}},
 	"toys/knottery": {clip: {x: 300, y: 120, width: 600, height: 600}},
@@ -251,7 +251,7 @@ const closeups = {
 	"games/meadow-games": {clip: {x: 180, y: 150, width: 620, height: 620}},
 	"toys/mimic": {clip: {x: 30, y: 300, width: 500, height: 500}},
 	"tools/over-underiser": {clip: {x: 290, y: 90, width: 620, height: 620}},
-	"tools/qr-codulator": {clip: {x: 465, y: 61, width: 660, height: 660}},
+	"tools/qr-codifier": {clip: {x: 465, y: 61, width: 660, height: 660}},
 	"games/plong": {clip: {x: 0, y: 0, width: 1200, height: 800}},
 	"games/quizbuzz": {clip: {x: 160, y: 0, width: 600, height: 600}},
 	"toys/quadrille": {clip: {x: 150, y: 213, width: 376, height: 376}},
