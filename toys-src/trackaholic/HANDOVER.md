@@ -381,3 +381,7 @@ A dozen variants are instanced along the street front (facing the road, inland o
 - `test/gameplay.mjs` unchanged.
 
 **Not verified:** frame rate on the iPad with traffic, debris and the heavier look pass; how the crashes feel to drive; multiplayer with traffic between real devices.
+
+## Racers: Animals (2026-12-20)
+
+"Racers: Bears" is now "Racers: Animals" (still `'bears'` in the settings and messages). Each entrant has an `animal`: people their own choice (the "You:" button, sent in the hello or as `{t:'animal'}`), and bots the animals nobody has chosen. `loadAnimal(id)` loads each one once, from `../animals/`. The other animals walk faster with a bounding body in place of the bear's gaits, roll forward in place of CanonBall, and the wolf howls at the finish. See `toys-src/animals/CLAUDE.md`.

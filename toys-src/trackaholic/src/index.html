@@ -213,9 +213,10 @@ body.racing #pills{display:none}
         <span class="lbl">Laps</span><button class="btn small" id="soloLapsM" type="button" aria-label="Fewer laps">−</button><b id="soloLaps">3</b><button class="btn small" id="soloLapsP" type="button" aria-label="More laps">+</button>
         <button class="btn small" id="soloNew" type="button">New track</button>
         <button class="btn small racersBtn" type="button">Racers: Cars</button>
+        <button class="btn small animalBtn" type="button" hidden>You: Bear</button>
         <button class="btn small trafficBtn" type="button">Traffic: On</button></div>
       <div class="meta" id="soloMeta"></div>
-      <div class="credit">Car: “Car Concept” by Eric Chadwick / Darmstadt Graphics Group, from the Khronos glTF Sample Assets, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, based on a CC0 model by Unity Fan. Logos removed, recoloured and simplified. Bear: “Realistic Animated Bear 3D Model” by WildMesh 3D, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, slimmed and tinted.</div>
+      <div class="credit">Car: “Car Concept” by Eric Chadwick / Darmstadt Graphics Group, from the Khronos glTF Sample Assets, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, based on a CC0 model by Unity Fan. Logos removed, recoloured and simplified. Bear: “Realistic Animated Bear 3D Model” by WildMesh 3D, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; alligator, honey badger, lioness, rabbit and wolf: WildMesh 3D’s free demo models, <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>; slimmed and tinted.</div>
     </div>
   </section>
 
@@ -231,6 +232,7 @@ body.racing #pills{display:none}
           <span class="lbl">Laps</span><button class="btn small" id="lapsM" type="button" aria-label="Fewer laps">−</button><b id="lapsN">3</b><button class="btn small" id="lapsP" type="button" aria-label="More laps">+</button>
           <button class="btn small" id="hostNew" type="button">New track</button>
           <button class="btn small racersBtn" type="button">Racers: Cars</button>
+        <button class="btn small animalBtn" type="button" hidden>You: Bear</button>
         <button class="btn small trafficBtn" type="button">Traffic: On</button></div>
         <div class="row"><button class="btn small" id="hostDrive" type="button" aria-pressed="true">Drive on this device: Yes</button><input type="text" id="hostName" maxlength="14" autocomplete="off" placeholder="Your name" aria-label="Your name" style="flex:1;width:auto;min-width:8em"></div>
         <div class="row"><button class="btn pri" id="bStart" type="button">Start race</button></div>
@@ -264,6 +266,7 @@ body.racing #pills{display:none}
       <h2 id="waitTitle">You’re <em>in</em></h2>
       <p class="tag" id="waitMsg">Waiting for the host to start the race.</p>
       <div class="meta" id="waitMeta"></div>
+      <div class="row"><button class="btn small animalBtn" type="button" hidden>You: Bear</button></div>
     </div>
   </section>
 
@@ -284,6 +287,8 @@ body.racing #pills{display:none}
 <script data-inline src="../../shared/vendor/jsQR.min.js"></script>
 <script data-inline src="car-model.js"></script>
 <script data-inline src="../../bowling-bear/src/bear-model.js"></script>
+<!-- the other animals (WildMesh 3D, CC BY-NC 4.0) load from ../animals/ when a race needs them; see kit.js there -->
+<script src="../animals/kit.js"></script>
 <script data-inline src="../../shared/lan.js"></script>
 <script type="importmap" data-dev>
 {"imports":{
@@ -1538,27 +1543,42 @@ function poseCar(M,st){
    (invisible), so speeds, drifting, nitro, bumps and lap times are the same; only the look and the sound change.
    The bear is parsed once and each racer gets a SkeletonUtils clone with its own mixer. Root motion is stripped,
    after measuring it, so each gait plays at the speed the bear really goes (as in Bowling Bear). ----- */
-const BEAR_LEN=2.8,BEAR_GAITS=['Walk','Trot','Run','Sprint'];
-let BEAR_BASE=null,bearReady=null;
-function loadBear(){
-  bearReady=new Promise((ok,bad)=>{const bin=Uint8Array.from(atob(window.BOWLING_BEAR_GLB),ch=>ch.charCodeAt(0));delete window.BOWLING_BEAR_GLB;
-    const l=new GLTFLoader();l.setMeshoptDecoder(MeshoptDecoder);l.parse(bin.buffer,'',ok,bad)}).then(gltf=>{
+// Racers: Animals (still 'bears' in the settings and messages, as it began) gives each racer an animal: the bear,
+// or one of the others from ../animals/ (AnimalKit), loaded when a race needs it. They have only an idle (the wolf
+// a howl) and a walk on the spot, measured for its speed from the feet; the bear's other gaits and CanonBall are
+// faked for them by playing the walk faster with a bounding body, and a forward roll.
+const BEAR_LEN=2.8,BEAR_GAITS=['Walk','Trot','Run','Sprint'],LEN_K={alligator:1.4},BASES={},READY={}; // BASES: promises, READY: the loaded ones
+let bearReady=null;
+// only what AnimalKit needs: handing it all of THREE would stop esbuild leaving out the parts of three.js not used
+const KIT3={Matrix4:THREE.Matrix4,Vector3:THREE.Vector3,AnimationMixer:THREE.AnimationMixer};
+const myAnimal=()=>window.AnimalKit?AnimalKit.chosen:'bear';
+function loadBear(){return bearReady=loadAnimal('bear')}
+function loadAnimal(id){
+  if(BASES[id])return BASES[id];
+  const glb=id==='bear'?Promise.resolve(Uint8Array.from(atob(window.BOWLING_BEAR_GLB),ch=>ch.charCodeAt(0)).buffer):AnimalKit.load(id,'../animals/');
+  return BASES[id]=glb.then(buf=>new Promise((ok,bad)=>{const l=new GLTFLoader();l.setMeshoptDecoder(MeshoptDecoder);l.parse(buf,'',ok,bad)})).then(gltf=>{
     const model=gltf.scene,wrap=new THREE.Group();wrap.add(model);
     model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.frustumCulled=false;const m=o.material;if(m){m.side=THREE.FrontSide;m.metalness=0;m.roughness=Math.max(0.75,m.roughness??0.8)}}});
-    model.updateMatrixWorld(true);let head=null,pelvis=null,rootBone=null;
-    model.traverse(o=>{if(o.isBone){if(/RigHead/.test(o.name))head=o;if(/RigPelvis/.test(o.name))pelvis=o;if(/RigRoot/.test(o.name))rootBone=o}});
+    model.updateMatrixWorld(true);const rig=AnimalKit.rig(model);
     // face +z (the car's forward), worked out from the head and pelvis; scale to BEAR_LEN nose to tail; feet on y=0
-    const f=head.getWorldPosition(new THREE.Vector3()).sub(pelvis.getWorldPosition(new THREE.Vector3()));wrap.rotation.y=-Math.atan2(f.x,f.z);wrap.updateMatrixWorld(true);
-    let box=new THREE.Box3().setFromObject(model);wrap.scale.setScalar(BEAR_LEN/(box.max.z-box.min.z));wrap.updateMatrixWorld(true);
+    const f=rig.head.getWorldPosition(new THREE.Vector3()).sub(rig.back.getWorldPosition(new THREE.Vector3()));wrap.rotation.y=-Math.atan2(f.x,f.z);wrap.updateMatrixWorld(true);
+    let box=new THREE.Box3().setFromObject(model);wrap.scale.setScalar(BEAR_LEN*(LEN_K[id]||1)/(box.max.z-box.min.z));wrap.updateMatrixWorld(true);
     box=new THREE.Box3().setFromObject(model);wrap.position.y=-box.min.y;wrap.updateMatrixWorld(true);
-    const rsv=rootBone.parent.getWorldScale(new THREE.Vector3()),rs=(rsv.x+rsv.y+rsv.z)/3,natural={};
-    for(const clip of gltf.animations){const rt=clip.tracks.find(t=>/RigRoot.*\.position$/.test(t.name));
+    const rsv=rig.root?rig.root.parent.getWorldScale(new THREE.Vector3()):new THREE.Vector3(1,1,1),rs=(rsv.x+rsv.y+rsv.z)/3,natural={};
+    for(const clip of gltf.animations){const rt=clip.tracks.find(t=>/^(Rig)?Root.*\.position$/.test(t.name));
       if(rt){const v=rt.values,n=v.length;natural[clip.name]=Math.hypot(v[n-3]-v[0],v[n-2]-v[1],v[n-1]-v[2])*rs/clip.duration;clip.tracks=clip.tracks.filter(t=>t!==rt)}}
-    BEAR_BASE={wrap,clips:gltf.animations,natural};return BEAR_BASE}).catch(e=>{console.error(e);netNote('Couldn’t load the bear model.');throw e});
-  return bearReady;
+    const has=n=>gltf.animations.some(c=>c.name===n),bear=id==='bear';
+    if(!bear)natural.Walk=AnimalKit.walkSpeed(KIT3,model,gltf.animations.find(c=>c.name==='Walk'))*model.getWorldScale(new THREE.Vector3()).x||1;
+    return READY[id]={id,wrap,clips:gltf.animations,natural,bear,height:box.max.y-box.min.y,
+      gaits:bear?BEAR_GAITS:['Walk'],
+      // standing about, and having finished (the wolf has no idle, so it stands in its walk, paused, and howls at the end)
+      idle:has('Stand_Idle_01')?'Stand_Idle_01':has('Idle')?'Idle':'Walk',
+      rest:has('Stand_Breathing_01')?'Stand_Breathing_01':has('Howl')?'Howl':has('Breathing')?'Breathing':has('Idle')?'Idle':'Walk'}})
+    .catch(e=>{console.error(e);netNote('Couldn’t load the '+AnimalKit.info(id).name.toLowerCase()+' model.');delete BASES[id];throw e});
 }
-function makeBearModel(color,name,showName){
-  const root=new THREE.Group(),body=SkeletonUtils.clone(BEAR_BASE.wrap);root.add(body);
+function makeBearModel(color,name,showName,animal){
+  const base=READY[animal]||READY.bear;
+  const root=new THREE.Group(),body=SkeletonUtils.clone(base.wrap);root.add(body);
   // the player colour dyes the fur: its lightness, coloured, mixed in a bit over half way, so racers can be told apart
   // and the fur keeps its texture (just multiplying brown by a colour only gives darker browns)
   const tint=new THREE.Color(color),cache=new Map();
@@ -1566,20 +1586,21 @@ function makeBearModel(color,name,showName){
     c.customProgramCacheKey=()=>'bearDye';c.onBeforeCompile=sh=>{sh.uniforms.dye={value:tint};
       sh.fragmentShader='uniform vec3 dye;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n{float l=dot(diffuseColor.rgb,vec3(.299,.587,.114));diffuseColor.rgb=mix(diffuseColor.rgb,dye*min(1.,l*2.4),.62);}')};
     cache.set(o.material,c)}o.material=cache.get(o.material)});
-  const mixer=new THREE.AnimationMixer(body),actions={};for(const clip of BEAR_BASE.clips)actions[clip.name]=mixer.clipAction(clip);
+  const mixer=new THREE.AnimationMixer(body),actions={};for(const clip of base.clips)actions[clip.name]=mixer.clipAction(clip);
   const blob=new THREE.Mesh(new THREE.PlaneGeometry(1.5,BEAR_LEN*1.05),new THREE.MeshBasicMaterial({map:SPRITE,color:0x000000,transparent:true,opacity:0.5,depthWrite:false}));blob.rotation.x=-Math.PI/2;blob.position.y=0.03;root.add(blob);
   let tag=null;
   if(showName){const tex=canvasTex(256,64,(g,w,h)=>{g.font='700 34px "Chakra Petch", sans-serif';g.textAlign='center';g.textBaseline='middle';g.lineWidth=6;g.strokeStyle='rgba(20,15,46,.85)';g.strokeText(name,w/2,h/2);g.fillStyle='#fff';g.fillText(name,w/2,h/2)},true,false);
-    tag=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,depthTest:false,transparent:true,sizeAttenuation:false}));tag.scale.set(0.16,0.04,1);tag.position.y=1.9;tag.renderOrder=5;root.add(tag)}
-  return{bear:true,root,body,mixer,actions,cur:null,busy:false,hop:null,air:0,airDone:false,lastV:null,cool:0,step:0,y0:body.position.y,tag,blob,wheels:[],brake:null,
-    paws:['LF','RF','LB','RB'].map(k=>{let o=null;body.traverse(b=>{if(!o&&new RegExp('^Rig'+k+'LegDigit11').test(b.name))o=b});return o&&{o,min:null,last:null}}).filter(Boolean)};
+    tag=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,depthTest:false,transparent:true,sizeAttenuation:false}));tag.scale.set(0.16,0.04,1);tag.position.y=Math.max(1.9,base.height+0.45);tag.renderOrder=5;root.add(tag)}
+  return{bear:true,base,root,body,mixer,actions,cur:null,busy:false,hop:null,roll:0,air:0,airDone:false,lastV:null,cool:0,step:0,y0:body.position.y,tag,blob,wheels:[],brake:null,
+    paws:(base.bear?['LF','RF','LB','RB'].map(k=>{let o=null;body.traverse(b=>{if(!o&&new RegExp('^Rig'+k+'LegDigit11').test(b.name))o=b});return o}):AnimalKit.rig(body).feet).filter(Boolean).map(o=>({o,min:null,last:null}))};
 }
 function bearPlay(M,name,{loop=true,fade=0.3,ts=1}={}){const a=M.actions[name];if(!a)return null;
   if(M.cur===a&&loop){a.timeScale=ts;return a}
   a.reset();a.setLoop(loop?THREE.LoopRepeat:THREE.LoopOnce,Infinity);a.clampWhenFinished=!loop;a.timeScale=ts;a.enabled=true;a.setEffectiveWeight(1);a.fadeIn(fade).play();
   if(M.cur&&M.cur!==a)M.cur.fadeOut(fade);M.cur=a;return a}
 // a one-shot: CanonBall (curled up) over a crest, or with a little hop when bumped
-function bearReact(M,name,{ts=1,hop=0}={}){const a=bearPlay(M,name,{loop:false,fade:0.12,ts});if(!a)return;
+function bearReact(M,name,{ts=1,hop=0}={}){const a=bearPlay(M,name,{loop:false,fade:0.12,ts});
+  if(!a){M.busy=0.75;M.roll=1e-6;M.hop={t:0,dur:0.75,h:Math.max(hop,0.9)};return}
   M.busy=a.getClip().duration/ts;if(hop)M.hop={t:0,dur:Math.min(M.busy,0.8),h:hop}}
 function poseBear(M,st,dt,c){
   M.root.position.copy(st.p).sub(_v1.copy(CAR.com).applyQuaternion(st.q));M.root.quaternion.copy(st.q);
@@ -1594,16 +1615,22 @@ function poseBear(M,st,dt,c){
     if(M.air>0.18&&sp>8){bearReact(M,'CanonBall',{ts:1.6});M.cool=1.5}
     else if(bump>45&&sp>2){bearReact(M,'CanonBall',{ts:2,hop:0.6});M.cool=1.5}}
   if(!M.busy){
-    if(sp<0.5)bearPlay(M,c&&c.done?'Stand_Breathing_01':'Stand_Idle_01',{fade:0.4});
-    else{const N=BEAR_BASE.natural;let best='Walk',bd=1e9;for(const n of BEAR_GAITS){const d=Math.abs(Math.log(sp/(N[n]||1)));if(d<bd){bd=d;best=n}}
-      // past a sprint the legs just go faster, up to a point; going backwards walks backwards
-      bearPlay(M,best,{fade:0.25,ts:clamp(sp/(N[best]||1),0.5,3.2)*(vf<0?-1:1)})}}
-  let hy=0;if(M.hop){M.hop.t+=dt;const u=M.hop.t/M.hop.dur;if(u>=1)M.hop=null;else hy=4*M.hop.h*u*(1-u)}
-  M.body.position.y=M.y0+hy;
+    const B=M.base,rest=c&&c.done?B.rest:B.idle;
+    if(sp<0.5)bearPlay(M,rest,{fade:0.4,ts:rest==='Walk'?0:1});
+    else{const N=B.natural;let best='Walk',bd=1e9;for(const n of B.gaits){const d=Math.abs(Math.log(sp/(N[n]||1)));if(d<bd){bd=d;best=n}}
+      // past a sprint the legs just go faster, up to a point (further for a walk standing in for every gait); going backwards walks backwards
+      bearPlay(M,best,{fade:0.25,ts:clamp(sp/(N[best]||1),0.5,B.bear?3.2:4.5)*(vf<0?-1:1)})}}
+  let hy=0,ry=0,rz=0,rx=0;if(M.hop){M.hop.t+=dt;const u=M.hop.t/M.hop.dur;if(u>=1){M.hop=null;M.roll=0}else{hy=4*M.hop.h*u*(1-u);
+    // a forward roll about the middle of the body, for an animal with no CanonBall of its own
+    if(M.roll){const a=u*Math.PI*2,ch=M.base.height*0.5;rx=a;ry=ch-ch*Math.cos(a);rz=-ch*Math.sin(a)}}}
+  // an animal going faster than its walk can show bounds: its body rises and pitches with each stride
+  if(!M.base.bear&&!M.busy&&M.cur&&M.cur.getClip().name==='Walk'){const k=clamp((sp/(M.base.natural.Walk||1)-2.5)/4,0,1),ph=M.cur.time/M.cur.getClip().duration*Math.PI*2;
+    ry+=Math.abs(Math.sin(ph))*0.22*k*M.base.height;rx+=Math.sin(ph)*0.08*k}
+  M.body.position.y=M.y0+hy+ry;M.body.position.z=rz;M.body.rotation.x=rx;
   M.mixer.update(dt);
 }
 // footfalls for this device's bear: two per stride of whatever gait is playing
-function bearSteps(M,c){if(!M||!M.bear||!ac||!M.cur||M.busy)return;const a=M.cur,d=a.getClip().duration;if(!BEAR_GAITS.includes(a.getClip().name))return;
+function bearSteps(M,c){if(!M||!M.bear||!ac||!M.cur||M.busy)return;const a=M.cur,d=a.getClip().duration;if(!M.base.gaits.includes(a.getClip().name)||!a.timeScale)return;
   const k=Math.floor(a.time/d*2);if(k!==M.step){M.step=k;const sp=Math.abs(c.v.dot(_v1.set(0,0,1).applyQuaternion(c.q)));thud(0.12+Math.min(0.35,sp*0.012),180+Math.min(220,sp*5)+Math.random()*60)}}
 
 /* ----- tyre smoke ----- */
@@ -1901,7 +1928,12 @@ function playerInput(dt){
 /* ================= game state ================= */
 const G={mode:'solo',phase:'title',cars:[],me:null,t0:0,raceId:0,seed:0,land:LANDS[store.get('trackaholic.land')]?store.get('trackaholic.land'):'dusk',laps:+(store.get('trackaholic.laps')||3),racers:QS.has('bears')||store.get('trackaholic.racers')==='bears'?'bears':'cars',racersNow:'cars',traffic:store.get('trackaholic.traffic')==='off'?'off':'on',trafficNow:false,results:null,finAt:0};
 // Racers: Cars or Bears, chosen for the whole race by whoever starts it (solo, or the host); bots follow
-function paintRacers(){for(const b of document.querySelectorAll('.racersBtn'))b.textContent='Racers: '+(G.racers==='bears'?'Bears':'Cars')}
+function paintRacers(){for(const b of document.querySelectorAll('.racersBtn'))b.textContent='Racers: '+(G.racers==='bears'?'Animals':'Cars');
+  for(const b of document.querySelectorAll('.animalBtn')){b.textContent='You: '+AnimalKit.info(myAnimal()).name;b.hidden=G.mode!=='guest'&&G.racers!=='bears'}}
+// your animal, the same choice as in the other bear games; a phone tells the host
+for(const b of document.querySelectorAll('.animalBtn'))b.onclick=()=>{const A=AnimalKit.ANIMALS,i=A.findIndex(a=>a.id===myAnimal());
+  AnimalKit.chosen=A[(i+1)%A.length].id;paintRacers();loadAnimal(myAnimal()).catch(()=>{});
+  if(G.mode==='guest')NET.send({t:'animal',a:myAnimal()});else if(G.mode==='host'&&HOST.phase==='lobby')HOST.lobbyUpdate()};
 for(const b of document.querySelectorAll('.racersBtn'))b.onclick=()=>{G.racers=G.racers==='bears'?'cars':'bears';store.set('trackaholic.racers',G.racers);paintRacers();if(G.mode==='host'&&HOST.phase==='lobby')HOST.lobbyUpdate()};
 paintRacers();
 // Traffic: On or Off, chosen with the race like the racers
@@ -1909,9 +1941,13 @@ function paintTraffic(){for(const b of document.querySelectorAll('.trafficBtn'))
 for(const b of document.querySelectorAll('.trafficBtn'))b.onclick=()=>{G.traffic=G.traffic==='on'?'off':'on';store.set('trackaholic.traffic',G.traffic);paintTraffic();if(G.mode==='host'&&HOST.phase==='lobby')HOST.lobbyUpdate()};
 paintTraffic();
 G.riders=G.cars; // the network code calls them riders
+function botAnimals(ents,seed){const taken=new Set(ents.filter(e=>e.animal).map(e=>e.animal)),A=AnimalKit.ANIMALS.map(a=>a.id),k=seed%A.length;
+  const order=A.slice(k).concat(A.slice(0,k)),free=order.filter(id=>!taken.has(id)),pool=free.length?free:order;let j=0;
+  for(const e of ents)if(!e.animal)e.animal=pool[j++%pool.length]}
 const raceClock=()=>(now()-G.t0)/1000*SPEED;
 async function setupRace(spec){ // spec: {seed, land, raceId, entrants:[{id,name,color,kind}], meId, cd, laps, racers}
-  await carReady;G.racersNow=spec.racers==='bears'?'bears':'cars';if(G.racersNow==='bears')await bearReady;
+  await carReady;G.racersNow=spec.racers==='bears'?'bears':'cars';
+  if(G.racersNow==='bears'){await bearReady;for(const e of spec.entrants){try{await loadAnimal(AnimalKit.info(e.animal).id)}catch(err){e.animal='bear'}}}
   if(!courseIs(spec.seed,spec.land))rebuildCourse(spec.seed,spec.land||'dusk');
   for(const c of G.cars)if(c.model)world.remove(c.model.root);
   G.raceId=spec.raceId;G.seed=spec.seed;G.laps=spec.laps||G.laps;G.results=null;G.finAt=0;G.resT=0;
@@ -1920,7 +1956,7 @@ async function setupRace(spec){ // spec: {seed, land, raceId, entrants:[{id,name
     if(e.kind==='bot'){const R=mulberry32(spec.seed+i*31),a=c.ai;a.skill=0.86+R()*0.16;a.R=R; // the same track and grid make the same race
       a.delay=Math.round((0.35+R()*0.45)*HZ);a.resp=1.3+R()*0.9;a.maxA=3+R()*3;a.maxV=2.5+R()*1.8}
     placeCar(c,i);
-    c.model=(G.racersNow==='bears'?makeBearModel:makeCarModel)(e.color,e.name,e.id!==spec.meId);world.add(c.model.root);
+    c.model=(G.racersNow==='bears'?makeBearModel:makeCarModel)(e.color,e.name,e.id!==spec.meId,AnimalKit.info(e.animal).id);world.add(c.model.root);
     c.rs={p:c.p.clone(),q:c.q.clone(),v:new THREE.Vector3(),steer:0,brk:0,rev:false,wc:c.wc.slice(),spin:[0,0,0,0],prog:c.prog,done:false,thr:0};
     return c});
   G.me=G.cars.find(c=>c.id===spec.meId)||null;
@@ -2018,7 +2054,7 @@ function showTitle(){G.mode='solo';G.phase='title';showHUD(false);showScreen('sT
   if(!courseIs(G.seed,G.land))rebuildCourse(G.seed);paintLands();
   const best=store.get('trackaholic.best.'+G.seed+'.'+G.laps);$('#soloMeta').textContent='Track '+G.seed+' · '+Math.round(T.L)+' m lap'+(best?' · best '+fmtT(+best):'')}
 async function startSolo(){initAudio();G.mode='solo';
-  const ents=[{id:'me',name:'You',color:COLORS[0],kind:'human'}];for(let i=0;i<soloBots;i++)ents.push({id:'b'+i,name:BOT_NAMES[i],color:COLORS[i+1],kind:'bot'});
+  const ents=[{id:'me',name:'You',color:COLORS[0],kind:'human',animal:myAnimal()}];for(let i=0;i<soloBots;i++)ents.push({id:'b'+i,name:BOT_NAMES[i],color:COLORS[i+1],kind:'bot'});botAnimals(ents,G.seed);
   showScreen('none');await setupRace({seed:G.seed,land:G.land,raceId:++G.raceId,entrants:ents,meId:'me',cd:3.5,laps:G.laps,racers:G.racers,traffic:G.traffic});showHUD(true)}
 $('#bSolo').onclick=()=>{askTilt();startSolo()};
 $('#soloBotsM').onclick=()=>{soloBots=Math.max(0,soloBots-1);store.set('trackaholic.bots',soloBots);$('#soloBots').textContent=soloBots};
@@ -2190,6 +2226,7 @@ const HOST={lan:null,players:[],bots:+(store.get('trackaholic.hostbots')||2),pha
     if(!p){const used=new Set(this.players.map(q=>q.color)),me=this.me();if(me)used.add(me.color);const color=COLORS.find(c=>!used.has(c))||COLORS[this.players.length%COLORS.length];
       this.players.push(p={id,name:String(info.name||'Driver').slice(0,14),color,gone:false})}
     else if(info.name)p.name=String(info.name).slice(0,14);
+    if(info.animal)p.animal=AnimalKit.info(info.animal).id;
     if(p.gone){p.gone=false;const r=G.riders.find(x=>x.id===id);if(r&&info.race===G.raceId)r.gone=false}
     this.sendTo(id,{t:'welcome',id});this.note();this.lobbyUpdate();
     if(this.phase!=='lobby'&&!(this.spec&&info.race===this.spec.raceId))this.sendTo(id,{t:'spectate',spec:this.spec});
@@ -2197,6 +2234,7 @@ const HOST={lan:null,players:[],bots:+(store.get('trackaholic.hostbots')||2),pha
   receive(from,m){
     const p=this.players.find(q=>q.id===from);
     if(!p)return;
+    if(m.t==='animal'){p.animal=AnimalKit.info(m.a).id;return}
     if(m.t==='st'&&m.k===G.raceId){const r=G.riders.find(x=>x.id===from);if(r){pushBuf(r,m.a);r.lastSt=now()}}
     else if(m.t==='fin'&&m.k===G.raceId){const r=G.riders.find(x=>x.id===from);if(r&&!r.done){r.done=true;r.time=+m.time||0;r.pen=+m.pen||0;onFinish(r)}}
     else if(m.t==='ev'&&m.k===G.raceId){const r=G.riders.find(x=>x.id===from);if(r)toast(r,m.kind,String(m.text).slice(0,40))}
@@ -2210,14 +2248,15 @@ const HOST={lan:null,players:[],bots:+(store.get('trackaholic.hostbots')||2),pha
     $('#roster').innerHTML=(me?'<li><span class="sw" style="background:'+me.color+'"></span>'+esc(me.name)+'<small>this device</small></li>':'')+(this.players.length||me?this.players.map(p=>'<li><span class="sw" style="background:'+p.color+'"></span>'+esc(p.name)+(p.gone?'<small>lost</small>':this.lan&&this.lan.away().includes(p.id)?'<small>reconnecting</small>':'')+'</li>').join(''):'<li><small style="margin:0">No drivers yet</small></li>');
     $('#bStart').disabled=!CAR_BASE||(!me&&!this.players.filter(p=>!p.gone).length&&!this.bots);$('#lapsN').textContent=G.laps;
     const nd=this.players.length+(me?1:0);
-    $('#hostMeta').textContent='Track '+G.seed+' · '+G.laps+' laps · '+(G.racers==='bears'?'bears · ':'')+(G.traffic==='on'?'traffic · ':'')+nd+' driver'+(nd===1?'':'s')+(this.bots?' + '+this.bots+' bot'+(this.bots>1?'s':''):'');
+    $('#hostMeta').textContent='Track '+G.seed+' · '+G.laps+' laps · '+(G.racers==='bears'?'animals · ':'')+(G.traffic==='on'?'traffic · ':'')+nd+' driver'+(nd===1?'':'s')+(this.bots?' + '+this.bots+' bot'+(this.bots>1?'s':''):'');
     this.broadcast({t:'lobby',seed:G.seed,land:G.land,laps:G.laps,racers:G.racers,traffic:G.traffic,phase:this.phase,players:(me?[me]:[]).concat(this.players.map(p=>({id:p.id,name:p.name,color:p.color})))});
   },
   start(){
     initAudio();this.phase='race';$('#tvJoinCard').hidden=true;
-    const me=this.me(),ents=(me?[{...me,kind:'human'}]:[]).concat(this.players.filter(p=>!p.gone).map(p=>({id:p.id,name:p.name,color:p.color,kind:'human'})));
+    const me=this.me(),ents=(me?[{...me,kind:'human',animal:myAnimal()}]:[]).concat(this.players.filter(p=>!p.gone).map(p=>({id:p.id,name:p.name,color:p.color,kind:'human',animal:p.animal||'bear'})));
     const used=new Set(ents.map(e=>e.color));let bi=0;
     for(let i=0;i<this.bots;i++){const color=COLORS.find(c=>!used.has(c))||COLORS[(i+3)%8];used.add(color);ents.push({id:'b'+i,name:BOT_NAMES[(G.seed+i)%BOT_NAMES.length],color,kind:'bot'})}
+    botAnimals(ents,G.seed);
     this.spec={seed:G.seed,land:G.land,raceId:G.raceId+1,entrants:ents,cd:4.5,laps:G.laps,racers:G.racers,traffic:G.traffic};
     this.broadcast({t:'start',spec:this.spec});showScreen('none');setupRace({...this.spec,meId:me?me.id:null}).then(()=>{if(!G.me){TV.focus=null;TV.t=99}showHUD(true)});
   },
@@ -2229,7 +2268,7 @@ const HOST={lan:null,players:[],bots:+(store.get('trackaholic.hostbots')||2),pha
 /* ================= guest (phone) ================= */
 const GU={lan:null,id:null,lobby:null,
   init(code){
-    G.mode='guest';G.phase='join';NET.send=m=>{if(this.lan)this.lan.send(m)};showScreen('sJoin');
+    G.mode='guest';G.phase='join';NET.send=m=>{if(this.lan)this.lan.send(m)};paintRacers();showScreen('sJoin');
     $('#nameIn').value=store.get('trackaholic.name')||'';
     $('#bCopyReply').onclick=e=>copyText(this.lan&&this.lan.reply,e.currentTarget);
     if(!TA_LAN.ok){setStatus('#joinStatus','This browser can’t join. Try Safari or Chrome.',true);return}
@@ -2239,7 +2278,7 @@ const GU={lan:null,id:null,lobby:null,
   async join(code){
     try{$('#bJoin').disabled=true;setStatus('#joinStatus','Making a reply…');
       this.lan=TA_LAN.guest({
-        hello:()=>({name:store.get('trackaholic.name')||'Driver',race:(G.phase==='count'||G.phase==='race')&&G.me?G.raceId:null}),
+        hello:()=>({name:store.get('trackaholic.name')||'Driver',animal:myAnimal(),race:(G.phase==='count'||G.phase==='race')&&G.me?G.raceId:null}),
         onReply:rc=>{window.FL_REPLY=rc;LAN.drawQR($('#qrReply'),rc,720);showScreen('sReply');setStatus('#replyStatus','Waiting for the host to read it…')},
         onOpen:({back})=>{if(back)netNote('')},
         onMessage:m=>{try{this.receive(m)}catch(err){console.warn(err)}},
@@ -2256,7 +2295,7 @@ const GU={lan:null,id:null,lobby:null,
     else if(m.t==='lobby'){this.lobby=m;if(m.laps)G.laps=m.laps;if(!courseIs(m.seed,m.land)){G.seed=m.seed;G.land=m.land||'dusk';rebuildCourse(m.seed,G.land)}
       const me=m.players.find(p=>p.id===this.id);
       if(me)$('#waitTitle').innerHTML='You’re <em style="color:'+me.color+'">in</em>, '+esc(me.name);
-      $('#waitMeta').textContent=m.players.length+' driver'+(m.players.length===1?'':'s')+' · '+LANDS[G.land].name.toLowerCase()+', track '+m.seed+' · '+(m.laps||G.laps)+' laps'+(m.racers==='bears'?' · bears':'')+(m.traffic==='on'?' · traffic':'');
+      $('#waitMeta').textContent=m.players.length+' driver'+(m.players.length===1?'':'s')+' · '+LANDS[G.land].name.toLowerCase()+', track '+m.seed+' · '+(m.laps||G.laps)+' laps'+(m.racers==='bears'?' · animals':'')+(m.traffic==='on'?' · traffic':'');
       if(G.phase==='lobby'||G.phase==='join'){G.phase='lobby';showScreen('sWait');$('#waitMsg').textContent='Waiting for the host to start the race.'}}
     else if(m.t==='start'){const inRace=m.spec.entrants.some(e=>e.id===this.id);showScreen('none');setupRace({...m.spec,meId:inRace?this.id:null}).then(()=>{showHUD(true);if(!inRace)callout('Watching','good')})}
     else if(m.t==='spectate'){showScreen('none');setupRace({...m.spec,meId:null,cd:0}).then(()=>showHUD(true))}

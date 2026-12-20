@@ -52,3 +52,7 @@ Must stay publishable as a claude.ai artifact single page: CDN scripts only from
 - Idle is Stand_Breathing_01. `scared()` plays CanonBall once, then shivers with the head turning back and forth. `happy()` is a procedural double hop. `look()` turns the neck and head bones (30/30/40%) on top of the clip, restoring them before each mixer update, because the mixer skips writing unchanged values.
 - `ProcBear` stays as the fallback until the model has parsed. `CONFIG.BEAR_GLB` and dropping a `.glb` on the page still work, with the meshopt decoder.
 - Checked headless: walk, wait at a T, jump scare, turn; no errors. Not yet seen on the iPad. The ink pass draws some crease lines across the bear's back, which may want a higher crease threshold.
+
+## Other animals (2026-12-20)
+
+The start screen offers the five WildMesh animals besides the bear (see `toys-src/animals/CLAUDE.md`). `GlbBear` finds bones with `AnimalKit.rig`. It measures an animal's on-the-spot walk from its feet. It fakes the fright jump with a hop, and the wolf, which has no idle, stands still in its walk and howls when it finds honey. The credit names the chosen animal.

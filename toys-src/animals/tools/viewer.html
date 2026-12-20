@@ -1,0 +1,45 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Animals viewer</title>
+<!-- Serve the blog folder (python3 -m http.server) and open /toys-src/animals/tools/viewer.html?wolf&Walk.
+     Shows one animal from static-assets/games/animals/ playing a clip, and writes its measurements
+     (size, facing, root motion) to window.REPORT and the page. -->
+<style>body{margin:0;font:13px system-ui;background:#cfd8c8}canvas{display:block}#r{position:fixed;left:8px;top:8px;white-space:pre;background:#fffc;padding:6px}</style>
+<div id="r"></div>
+<script src="../../../static-assets/games/animals/kit.js"></script>
+<script type="importmap">{"imports":{"three":"../../node_modules/three/build/three.module.js","three/addons/":"../../node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+const [id, clipName = 'Walk'] = location.search.slice(1).split('&');
+await new Promise((ok, no) => { const s = document.createElement('script'); s.src = `../../../static-assets/games/animals/${id}.js`; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+const A = window.ANIMAL_MODELS[id], bytes = Uint8Array.from(atob(A.glb), c => c.charCodeAt(0));
+const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+const gltf = await new Promise((ok, no) => loader.parse(bytes.buffer, '', ok, no));
+const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, .01, 1000);
+const ren = new THREE.WebGLRenderer({ antialias: true }); ren.setSize(innerWidth, innerHeight); ren.setPixelRatio(devicePixelRatio); document.body.appendChild(ren.domElement);
+const sun = new THREE.DirectionalLight(0xffffff, 2); sun.position.set(3, 5, 4); scene.add(new THREE.HemisphereLight(0xffffff, 0x556644, 2), sun);
+const root = gltf.scene; scene.add(root); root.updateMatrixWorld(true);
+const bones = []; root.traverse(o => { if (o.isBone) bones.push(o); });
+const find = re => bones.find(b => re.test(b.name));
+const head = find(/^(Rig)?Head_/), pelvis = find(/Pelvis_/) || find(/Spine1_/), rootBone = find(/^(Rig)?Root_/);
+const box = new THREE.Box3().setFromObject(root), size = box.getSize(new THREE.Vector3());
+const hp = head.getWorldPosition(new THREE.Vector3()), pp = pelvis.getWorldPosition(new THREE.Vector3());
+const mixer = new THREE.AnimationMixer(root), clip = gltf.animations.find(c => c.name === clipName);
+// Root motion over one loop of the clip
+const r0 = rootBone ? rootBone.getWorldPosition(new THREE.Vector3()) : null;
+let motion = null;
+if (rootBone && clip) { const act = mixer.clipAction(clip).play(); mixer.update(0); const a = rootBone.getWorldPosition(new THREE.Vector3()); mixer.update(clip.duration - 1e-3); const b = rootBone.getWorldPosition(new THREE.Vector3()); motion = b.sub(a); act.stop(); mixer.setTime(0); }
+const R = window.REPORT = { id, walkSpeed: +AnimalKit.walkSpeed(THREE, root, gltf.animations.find(c => c.name === 'Walk')).toFixed(3), walkSpeedPerLength: +(AnimalKit.walkSpeed(THREE, root, gltf.animations.find(c => c.name === 'Walk')) / size.z).toFixed(3), clips: gltf.animations.map(c => c.name + ' ' + c.duration.toFixed(2) + 's'),
+	size: size.toArray().map(v => +v.toFixed(3)), min: box.min.toArray().map(v => +v.toFixed(3)),
+	headMinusPelvis: hp.clone().sub(pp).toArray().map(v => +v.toFixed(3)),
+	bones: [head?.name, pelvis?.name, rootBone?.name], rootMotion: motion && motion.toArray().map(v => +v.toFixed(3)),
+	meshes: (() => { let n = 0; root.traverse(o => { if (o.isSkinnedMesh) n++; }); return n; })() };
+document.getElementById('r').textContent = JSON.stringify(R, null, 1);
+if (clip) mixer.clipAction(clip).play();
+const c = box.getCenter(new THREE.Vector3()), d = Math.max(size.x, size.y, size.z) * 2.2;
+cam.position.set(c.x + d * .8, c.y + d * .45, c.z + d * .8); cam.lookAt(c);
+const clock = new THREE.Clock();
+ren.setAnimationLoop(() => { mixer.update(clock.getDelta()); ren.render(scene, cam); });
+</script>

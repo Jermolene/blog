@@ -209,3 +209,7 @@ A tap that touches either bear (alley or table) pokes it: `pokeBear()` casts the
 ## Seeded computer bowlers (2026-11-05)
 
 Round the table, the computer bowlers' plans (`aiPlan`, `gauss`) draw from `aiR`, a mulberry32 stream made afresh in `startGame()` from `aiSeed`. Set `__bbTable.seed = n` before `startGame()` to replay a game's plans; `__bbTable.seed` reads the current game's seed. Two all-computer 3-frame games with seed 12345 bowled the same rolls headlessly, though the physics isn't guaranteed to match step for step. Sounds and the bear's choice of dance still use `Math.random`.
+
+## Other animals (2026-12-20)
+
+The lobby's "Your animal" choice swaps the alley mascot, and the table one when a game starts, for one of the five WildMesh animals (see `toys-src/animals/CLAUDE.md`). `makeBear(length, groundY, animal)` aliases the bear's idle names to the animal's, plays the walk for every gait, and fakes CanonBall (a roll; the wolf howls) and Hit_Sitting_F01 (toppling over) in `update()` through `bear.fx`. Dances keep the routines' turns and hip moves but skip `BearDance`'s bone posing. Each device shows its own choice, so nothing goes over the network.
