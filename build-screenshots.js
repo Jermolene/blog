@@ -429,6 +429,9 @@ async function launchChrome(executable) {
 	// Chrome's sandbox is unavailable on some CI runners; we only load our own pages
 	if(process.env.CI) {
 		args.unshift("--no-sandbox");
+		// The runners have no GPU, and from Chrome 159 WebGL is disabled there unless
+		// software rendering is asked for; without it the WebGL games never start
+		args.unshift("--use-angle=swiftshader","--enable-unsafe-swiftshader");
 	}
 	const chrome = childProcess.spawn(executable,args,{stdio: ["ignore","ignore","pipe"]});
 	const endpoint = await new Promise((resolve,reject) => {
