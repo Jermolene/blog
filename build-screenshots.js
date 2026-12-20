@@ -62,6 +62,11 @@ const VIEWPORT = {width: 1200, height: 800},
 	// up the whole build, as Meadow Games did once on the CI runner
 	TARGET_TIMEOUT = 120000;
 
+// Targets too heavy to capture on the CI runner: with no GPU, Chrome draws
+// WebGL on the CPU, at a frame every 7 to 40 seconds for these, so they run
+// out of time. CI keeps their old screenshots; capture them locally and commit
+const LOCAL_ONLY = ["toys/sunthesis","games/marble-flick","games/trackaholic"];
+
 function withTimeout(promise,ms,what) {
 	let timer;
 	return Promise.race([
@@ -620,7 +625,7 @@ async function main() {
 			}
 		});
 	}
-	const stale = allTargets.filter(target => {
+	let stale = allTargets.filter(target => {
 		if(only.length && only.indexOf(target.path) === -1) {
 			return false;
 		}
@@ -631,9 +636,20 @@ async function main() {
 		target.hash = hashTarget(target);
 		return force || manifest[target.path] !== target.hash || !fs.existsSync(target.outputFile) || (target.closeupFile && !fs.existsSync(target.closeupFile));
 	});
+	let skipped = 0;
+	if(process.env.CI) {
+		stale = stale.filter(target => {
+			if(LOCAL_ONLY.indexOf(target.path) === -1) {
+				return true;
+			}
+			console.log("build-screenshots: warning: " + target.path + " is out of date but too slow to capture on CI; capture it locally and commit it");
+			skipped++;
+			return false;
+		});
+	}
 	if(!stale.length) {
 		writeManifest(manifest);
-		console.log("build-screenshots: all screenshots are up to date");
+		console.log("build-screenshots: " + (skipped ? "nothing else to capture" : "all screenshots are up to date"));
 		return;
 	}
 	const executable = findChrome();
