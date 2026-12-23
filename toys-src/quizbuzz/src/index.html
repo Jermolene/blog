@@ -451,23 +451,28 @@ const ORD=n=>n+(['th','st','nd','rd'][(n%100>>3^1&&n%10)]||'th');
 
 /* ============ question bank (lightly scrambled so the answers aren't readable in the source) ============ */
 const BANK_DATA="__BANK__";
-const CATS={hist:'History',geo:'Geography',tv:'TV & Radio',film:'Film',music:'Pop Music',sport:'Sport',food:'Food & Drink',words:'Books & Words',sci:'Science & Nature',xmas:'Christmas & Miscellany'};
+const CATS={hist:'History',geo:'Geography',tv:'TV & Radio',film:'Film',music:'Pop Music',sport:'Sport',food:'Food & Drink',words:'Books & Words',sci:'Science & Nature',xmas:'Christmas & Miscellany',ap:'Alan Partridge'};
+// question sets: the ten general categories, a themed set (its own category, split into subcategories), or everything
+const THEMES=['ap'],QSETS=[['general','General knowledge'],['ap','Alan Partridge'],['mix','Both']];
+function inSet(q){const s=H.settings.qs;return s==='mix'||(s==='general'?!THEMES.includes(q.c):q.c===s)}
+function catName(q){return q.s&&H.settings.qs===q.c?`${CATS[q.c]} · ${q.s}`:CATS[q.c]||''}
 const Bank={all:[],used:new Set(store.get('qb.used',[])),lastCat:null};
 (function decode(){
   const key='quizbuzz',bin=atob(BANK_DATA),b=new Uint8Array(bin.length);
   for(let i=0;i<bin.length;i++)b[i]=bin.charCodeAt(i)^key.charCodeAt(i%key.length);
   Bank.all=JSON.parse(new TextDecoder().decode(b));
 })();
-function unseenCount(){return Bank.all.filter(q=>!Bank.used.has(q.id)).length}
 function drawQuestion(diffs){
-  let pool=Bank.all.filter(q=>!Bank.used.has(q.id));
-  if(pool.length<12){Bank.used.clear();pool=Bank.all.slice()}
-  let p=pool.filter(q=>diffs.includes(q.d)&&q.c!==Bank.lastCat);
-  if(!p.length)p=pool.filter(q=>q.c!==Bank.lastCat);
+  // in a themed set the subcategories take the place of categories, so two in a row come from different eras
+  const all=Bank.all.filter(inSet),cat=q=>H.settings.qs===q.c?q.s:q.c;
+  let pool=all.filter(q=>!Bank.used.has(q.id));
+  if(pool.length<12){all.forEach(q=>Bank.used.delete(q.id));pool=all}
+  let p=pool.filter(q=>diffs.includes(q.d)&&cat(q)!==Bank.lastCat);
+  if(!p.length)p=pool.filter(q=>cat(q)!==Bank.lastCat);
   if(!p.length)p=pool;
-  const q=pick(p);Bank.used.add(q.id);store.set('qb.used',[...Bank.used]);Bank.lastCat=q.c;
+  const q=pick(p);Bank.used.add(q.id);store.set('qb.used',[...Bank.used]);Bank.lastCat=cat(q);
   const order=shuffle([0,1,2,3]);
-  return {id:q.id,c:q.c,d:q.d,text:q.q,opts:order.map(i=>q.a[i]),k:order.indexOf(q.k)};
+  return {id:q.id,c:q.c,s:q.s,d:q.d,text:q.q,opts:order.map(i=>q.a[i]),k:order.indexOf(q.k)};
 }
 
 /* ============ sound (synthesised, starts on first tap) ============ */
@@ -591,7 +596,7 @@ const TOD_RECHARGE=25000;
 const DEFAULT_NAMES=['Pat','Chris','Sam','Jo','Alex','Viv'];
 
 const H={phase:'lobby',players:[],ri:-1,qi:0,q:null,qStart:0,qDur:15000,answers:{},gen:0,next:null,banner:null,chooser:null,cracker:null,lineup:[],
-  settings:Object.assign({role:'play',length:1,toddler:true,bots:true,sound:true},store.get('qb.settings',{})),
+  settings:Object.assign({role:'play',length:1,qs:'general',toddler:true,bots:true,sound:true},store.get('qb.settings',{})),
   flagged:store.get('qb.flagged',[]),lastTick:0,tod:{readyAt:0,n:0},fxSeq:0};
 function saveSettings(){store.set('qb.settings',H.settings)}
 function makeLineup(){return ['draw',...shuffle(MIDDLE).slice(0,[2,3,5][H.settings.length]||3),'furlong']}
@@ -844,7 +849,7 @@ function abandon(){Join.ov=false;Clock.ev.forEach(e=>e.dead=true);Clock.ev=[];H.
   Clock.paused=false;$('#pausedOv').hidden=true;sync()}
 
 /* ============ what each pad sees ============ */
-function tutOpts(){return {lineup:H.lineup,toddler:H.settings.toddler,role:H.settings.role,bank:Bank.all.length}}
+function tutOpts(){return {lineup:H.lineup,toddler:H.settings.toddler,role:H.settings.role,bank:Bank.all.filter(inSet).length}}
 function padView(p){
   const r=round(),ph=H.phase;
   const base={name:p.name,seat:p.seat,score:p.score,fx:p.fx||null,hearts:r&&r.id==='lives'&&ph!=='intro'?p.hearts:null};
@@ -853,8 +858,8 @@ function padView(p){
   if(ph==='lineup')return {...base,s:'msg',h:'Tonight’s rounds',p:H.lineup.map(id=>ROUNDS[id].name).join(' · ')};
   if(ph==='intro')return {...base,s:'msg',h:r.name,p:r.blurb};
   if(ph==='bet'){
-    if(p.bet)return {...base,s:'msg',h:`Bet ${p.bet}`,p:`On ${CATS[H.q.c]}. Waiting for the others…`};
-    return {...base,s:'bet',cat:CATS[H.q.c],opts:betOptions(p)};
+    if(p.bet)return {...base,s:'msg',h:`Bet ${p.bet}`,p:`On ${catName(H.q)}. Waiting for the others…`};
+    return {...base,s:'bet',cat:catName(H.q),opts:betOptions(p)};
   }
   if(ph==='q'){
     if(r.id==='lives'&&p.out)return {...base,s:'msg',h:'You’re out',p:'No hearts left. Cheer on the others!'};
@@ -949,14 +954,14 @@ function renderStage(deltas){
     const last=H.ri===H.lineup.length-1;
     pane=`<div class="pane card"><div class="k">${last?'The final round':`Round ${ord(H.ri)} of ${H.lineup.length}`}</div><div class="big${r.name.length>16?' mid':''}">${esc(r.name)}</div><p>${esc(r.blurb)}</p></div>`;
   } else if(ph==='bet'){
-    pane=`<div class="pane card"><div class="k">${esc(r.name)} · Question ${H.qi+1} of ${roundLen(r)}</div><p style="margin-top:8px">The category is</p><div class="big mid">${esc(CATS[H.q.c])}</div><p>Place your bets on your buzzer.</p><div class="betters">${H.players.map(p=>`<span class="chip s${p.seat}" style="background:var(--seat)">${esc(p.name)}${p.bet?' ✓':''}</span>`).join('')}</div>${lampsHTML()}</div>`;
+    pane=`<div class="pane card"><div class="k">${esc(r.name)} · Question ${H.qi+1} of ${roundLen(r)}</div><p style="margin-top:8px">The category is</p><div class="big mid">${esc(catName(H.q))}</div><p>Place your bets on your buzzer.</p><div class="betters">${H.players.map(p=>`<span class="chip s${p.seat}" style="background:var(--seat)">${esc(p.name)}${p.bet?' ✓':''}</span>`).join('')}</div>${lampsHTML()}</div>`;
   } else if(['q','reveal','crackwrong','pass','steal','stolen'].includes(ph)&&H.q){
     const q=H.q,showWho=ph!=='q';
     const who=i=>showWho?H.players.filter(p=>p.ans&&p.ans.i===i).map(p=>`<span class="chip s${p.seat}" style="background:var(--seat)">${esc(p.name.slice(0,4))}</span>`).join(''):'';
     const head=r.id==='cracker'&&H.cracker?`${esc(P(H.cracker.holder).name)} holds the cracker`
       :r.id==='lives'?`${esc(r.name)} · ${live().length} still standing`
       :`${esc(r.name)} · Question ${H.qi+1} of ${roundLen(r)}`;
-    pane=`<div class="pane"><div class="eyebrow"><span>${head}</span><span class="cat">${esc(CATS[q.c]||'')}</span></div>
+    pane=`<div class="pane"><div class="eyebrow"><span>${head}</span><span class="cat">${esc(catName(q))}</span></div>
       ${r.id==='count'?'<div class="worth">Worth<b id="worth">1000</b></div>':''}
       <div class="qtext${q.text.length>80?' long':''}">${esc(q.text)}</div>
       <div class="opts">${q.opts.map((o,i)=>`<div class="opt${i===q.k&&ph!=='q'?' right':''}"><div class="let c${i}">${LETTERS[i]}</div><div class="ot">${esc(o)}</div><div class="who">${who(i)}</div></div>`).join('')}</div>
@@ -1167,6 +1172,7 @@ function renderHost(){
   if(lobby)$('#settings').innerHTML=
     seg('Host','role',[['play','Playing'],['host','Quizmaster']])+
     seg('Length','length',[[0,'Short'],[1,'Standard'],[2,'Long']])+
+    seg('Question set','qs',QSETS)+
     `<div class="setting wide"><span>Running order</span><span class="lineup">${H.lineup.map(id=>esc(ROUNDS[id].name)).join(' \u00b7 ')}</span><button type="button" class="hb" id="bShuffle">Shuffle</button></div>`+
     seg('Toddler button','toddler',[[true,'On'],[false,'Off']])+
     (MODE==='studio'?seg('Robot players','bots',[[true,'On'],[false,'Off']]):'')+

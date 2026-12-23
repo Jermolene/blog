@@ -1,0 +1,604 @@
+{
+  "code": "ap",
+  "category": "Alan Partridge",
+  "questions": [
+    {
+      "id": "ap-01",
+      "subcategory": "On Air",
+      "question": "On which programme did Alan Partridge first appear?",
+      "answer": "On the Hour",
+      "wrong": [
+        "The Day Today",
+        "Knowing Me Knowing You",
+        "Spitting Image"
+      ],
+      "hint": "He started out on the radio.",
+      "explanation": "Alan began on BBC Radio 4's news spoof On the Hour in 1991. The show moved to television as The Day Today."
+    },
+    {
+      "id": "ap-02",
+      "subcategory": "On Air",
+      "question": "What was Alan's job on On the Hour?",
+      "answer": "Sports reporter",
+      "wrong": [
+        "Weatherman",
+        "Travel news presenter",
+        "Showbiz correspondent"
+      ],
+      "hint": "Think goals and results.",
+      "explanation": "He was the sports presenter, a role he kept when the show moved to television."
+    },
+    {
+      "id": "ap-03",
+      "subcategory": "On Air",
+      "question": "Which station first broadcast Knowing Me Knowing You, in 1992?",
+      "answer": "BBC Radio 4",
+      "wrong": [
+        "BBC Radio 2",
+        "BBC Radio 1",
+        "Radio Norwich"
+      ],
+      "hint": "Same home as On the Hour.",
+      "explanation": "The radio series ran for six episodes on Radio 4 from December 1992, then moved to BBC Two in 1994."
+    },
+    {
+      "id": "ap-04",
+      "subcategory": "On Air",
+      "question": "Knowing Me Knowing You takes its name from a song by which band?",
+      "answer": "ABBA",
+      "wrong": [
+        "Wings",
+        "The Carpenters",
+        "Bucks Fizz"
+      ],
+      "hint": "Swedish.",
+      "explanation": "ABBA's song was also the show's theme. Alan's \"Aha!\" comes from the same place."
+    },
+    {
+      "id": "ap-05",
+      "subcategory": "On Air",
+      "question": "What is Alan's middle name?",
+      "answer": "Gordon",
+      "wrong": [
+        "Geoffrey",
+        "Graham",
+        "Gerald"
+      ],
+      "hint": "Also the first name of a golfer he punches.",
+      "explanation": "He is Alan Gordon Partridge."
+    },
+    {
+      "id": "ap-06",
+      "subcategory": "On Air",
+      "question": "Alan's son is also named after an ABBA song. What is he called?",
+      "answer": "Fernando",
+      "wrong": [
+        "Benny",
+        "Björn",
+        "Andante"
+      ],
+      "hint": "Hear the drums.",
+      "explanation": "Fernando is his son with ex-wife Carol. They also have a daughter, Denise."
+    },
+    {
+      "id": "ap-07",
+      "subcategory": "Chat Show",
+      "question": "On which channel did the TV version of Knowing Me Knowing You air in 1994?",
+      "answer": "BBC Two",
+      "wrong": [
+        "BBC One",
+        "Channel 4",
+        "ITV"
+      ],
+      "hint": "The BBC's second channel.",
+      "explanation": "Six episodes on BBC Two from September 1994, plus the 1995 Christmas special."
+    },
+    {
+      "id": "ap-08",
+      "subcategory": "Chat Show",
+      "question": "Who led the house band on Knowing Me Knowing You?",
+      "answer": "Glenn Ponder",
+      "wrong": [
+        "Dave Clifton",
+        "Jed Maxwell",
+        "Chris Feather"
+      ],
+      "hint": "Rhymes with wonder.",
+      "explanation": "Glenn Ponder was played by Steve Brown, who also wrote the show's music."
+    },
+    {
+      "id": "ap-09",
+      "subcategory": "Chat Show",
+      "question": "How does the final episode of the 1994 TV series end?",
+      "answer": "Alan accidentally shoots a guest",
+      "wrong": [
+        "The set catches fire",
+        "Alan is arrested on air",
+        "The band walks out"
+      ],
+      "hint": "It ends in a bang.",
+      "explanation": "The series closes with Alan accidentally shooting a guest."
+    },
+    {
+      "id": "ap-10",
+      "subcategory": "Chat Show",
+      "question": "In the Christmas special Knowing Me, Knowing Yule, Alan ends his TV career by attacking which BBC figure?",
+      "answer": "Tony Hayers",
+      "wrong": [
+        "Glenn Ponder",
+        "Dave Clifton",
+        "Michael"
+      ],
+      "hint": "The same man later hears about Monkey Tennis.",
+      "explanation": "Tony Hayers is the BBC's chief commissioning editor. He vows Alan will never work on television again."
+    },
+    {
+      "id": "ap-11",
+      "subcategory": "Chat Show",
+      "question": "When Alan punches Tony Hayers in Knowing Me, Knowing Yule, what is on his hand?",
+      "answer": "A roast turkey",
+      "wrong": [
+        "A boxing glove",
+        "A Christmas cracker",
+        "A golf club cover"
+      ],
+      "hint": "It was meant to be stuffed.",
+      "explanation": "The turkey was left over from the cookery segment. He also punches the golfer Gordon Heron."
+    },
+    {
+      "id": "ap-12",
+      "subcategory": "Chat Show",
+      "question": "What was the world's biggest Christmas cracker on Knowing Me, Knowing Yule meant to contain?",
+      "answer": "A kidney dialysis machine",
+      "wrong": [
+        "A Rover Vitesse",
+        "A signed ABBA album",
+        "A year's supply of Toblerone"
+      ],
+      "hint": "It was for a hospital.",
+      "explanation": "It was for Norwich Children's Hospital. The cracker caught fire, the record failed and the machine had to be sent back."
+    },
+    {
+      "id": "ap-13",
+      "subcategory": "Chat Show",
+      "question": "A salesman dressed as Father Christmas plugs cars on Knowing Me, Knowing Yule. Which make?",
+      "answer": "Rover",
+      "wrong": [
+        "Lexus",
+        "Vauxhall",
+        "Ford"
+      ],
+      "hint": "Alan drove an 800.",
+      "explanation": "Mike Taylor pushes the Rover Vitesse Fastback, and Hayers objects to the product placement."
+    },
+    {
+      "id": "ap-14",
+      "subcategory": "Travel Tavern",
+      "question": "Which hotel is Alan living in during the first series of I'm Alan Partridge?",
+      "answer": "The Linton Travel Tavern",
+      "wrong": [
+        "The Norwich Travel Lodge",
+        "The Broadland Motor Inn",
+        "The Fenland Rest"
+      ],
+      "hint": "Tavern, not inn.",
+      "explanation": "The Linton Travel Tavern is his roadside home after his TV career collapses."
+    },
+    {
+      "id": "ap-15",
+      "subcategory": "Travel Tavern",
+      "question": "What is Alan's desperate final suggestion when pitching programme ideas to the BBC?",
+      "answer": "Monkey Tennis",
+      "wrong": [
+        "Cooking in Prison",
+        "Inner-City Sumo",
+        "Youth Hostelling with Chris Eubank"
+      ],
+      "hint": "It comes out as a question.",
+      "explanation": "All four are real pitches from \"A Room with an Alan\". \"Monkey Tennis?\" is the last throw of the dice."
+    },
+    {
+      "id": "ap-16",
+      "subcategory": "Travel Tavern",
+      "question": "Who was going to join Alan on his proposed arm wrestling show?",
+      "answer": "Chas & Dave",
+      "wrong": [
+        "Paul Daniels",
+        "Roy Walker",
+        "Keith Chegwin"
+      ],
+      "hint": "Rockney.",
+      "explanation": "The proposed show was Arm Wrestling with Chas & Dave."
+    },
+    {
+      "id": "ap-17",
+      "subcategory": "Travel Tavern",
+      "question": "Which of these is NOT the title of an I'm Alan Partridge episode?",
+      "answer": "The Alan Who Knew Too Much",
+      "wrong": [
+        "Watership Alan",
+        "Never Say Alan Again",
+        "Alan Wide Shut"
+      ],
+      "hint": "Three are real film puns.",
+      "explanation": "Real titles include Basic Alan, BraveAlan and I Know What Alan Did Last Summer."
+    },
+    {
+      "id": "ap-18",
+      "subcategory": "Travel Tavern",
+      "question": "Where is Alan living at the start of series 2?",
+      "answer": "In a static caravan beside his unfinished house",
+      "wrong": [
+        "Above a Norwich petrol station",
+        "In a converted lighthouse",
+        "At his mother's bungalow"
+      ],
+      "hint": "Building work is involved.",
+      "explanation": "He shares the caravan with his Ukrainian girlfriend Sonja while the house is built."
+    },
+    {
+      "id": "ap-19",
+      "subcategory": "Travel Tavern",
+      "question": "What is the name of Alan's autobiography within the show?",
+      "answer": "Bouncing Back",
+      "wrong": [
+        "Partridge Rising",
+        "Back of the Net",
+        "I, Partridge"
+      ],
+      "hint": "Optimistic, given the circumstances.",
+      "explanation": "Bouncing Back is the in-show book. I, Partridge: We Need to Talk About Alan was a real 2011 tie-in."
+    },
+    {
+      "id": "ap-20",
+      "subcategory": "Travel Tavern",
+      "question": "What is the first name of Alan's long-suffering PA?",
+      "answer": "Lynn",
+      "wrong": [
+        "Jill",
+        "Susan",
+        "Sophie"
+      ],
+      "hint": "Surname Benfield.",
+      "explanation": "Lynn Benfield, played by Felicity Montagu."
+    },
+    {
+      "id": "ap-21",
+      "subcategory": "Travel Tavern",
+      "question": "What was Michael, the Geordie handyman, before he worked at the Travel Tavern?",
+      "answer": "A soldier",
+      "wrong": [
+        "A miner",
+        "A shipbuilder",
+        "A fisherman"
+      ],
+      "hint": "He was in the forces.",
+      "explanation": "Michael, played by Simon Greenall, is an ex-soldier."
+    },
+    {
+      "id": "ap-22",
+      "subcategory": "Travel Tavern",
+      "question": "What was Alan's pre-breakfast show on Radio Norwich called?",
+      "answer": "Up With the Partridge",
+      "wrong": [
+        "Partridge in the Morning",
+        "Wake Up with Alan",
+        "Norfolk Sunrise"
+      ],
+      "hint": "It's very early.",
+      "explanation": "A graveyard slot. In series 2 he moves to the late-night Norfolk Nights."
+    },
+    {
+      "id": "ap-23",
+      "subcategory": "Travel Tavern",
+      "question": "In the first episode, what does Alan hit Tony Hayers with before fleeing?",
+      "answer": "A block of cheese",
+      "wrong": [
+        "A trouser press",
+        "A Toblerone",
+        "A frozen turkey"
+      ],
+      "hint": "Smell my…",
+      "explanation": "Hayers turns down a second series, so Alan hits him with cheese and runs."
+    },
+    {
+      "id": "ap-24",
+      "subcategory": "Travel Tavern",
+      "question": "Which Norwich detective drama does Alan pitch to Tony Hayers?",
+      "answer": "Swallow",
+      "wrong": [
+        "Heron",
+        "Plover",
+        "Kestrel"
+      ],
+      "hint": "A bird, naturally.",
+      "explanation": "Swallow goes nowhere, leading to the run of increasingly desperate ideas."
+    },
+    {
+      "id": "ap-25",
+      "subcategory": "Travel Tavern",
+      "question": "In \"Watership Alan\", what do angry farmers drop on him from a bridge?",
+      "answer": "A dead cow",
+      "wrong": [
+        "A bale of hay",
+        "A tractor tyre",
+        "A sack of sugar beet"
+      ],
+      "hint": "Livestock.",
+      "explanation": "After he insults farmers on air, they follow him to a video shoot on the Norfolk Broads. He ends up in a neck brace."
+    },
+    {
+      "id": "ap-26",
+      "subcategory": "Travel Tavern",
+      "question": "In \"Basic Alan\", which road does Alan walk along to fetch screenwash?",
+      "answer": "The M11",
+      "wrong": [
+        "The A47",
+        "The M25",
+        "The A11"
+      ],
+      "hint": "The motorway towards Cambridge.",
+      "explanation": "He's the only guest at the Tavern during repairs, which goes about as well as you'd expect."
+    },
+    {
+      "id": "ap-27",
+      "subcategory": "Travel Tavern",
+      "question": "What does Alan judge in \"Towering Alan\"?",
+      "answer": "A vegetable competition",
+      "wrong": [
+        "A beauty contest",
+        "A dog show",
+        "A sandcastle contest"
+      ],
+      "hint": "Prize marrows.",
+      "explanation": "He judges a vegetable competition in Swaffham, in the episode where Tony Hayers dies."
+    },
+    {
+      "id": "ap-28",
+      "subcategory": "Travel Tavern",
+      "question": "Describing his breakdown, Alan says he drove to Dundee in his bare feet, eating a lot of what?",
+      "answer": "Toblerone",
+      "wrong": [
+        "Mars bars",
+        "Twix",
+        "Kit Kats"
+      ],
+      "hint": "Triangular.",
+      "explanation": "It's one of the best-known lines from series 2."
+    },
+    {
+      "id": "ap-29",
+      "subcategory": "Travel Tavern",
+      "question": "What nationality is Sonja, Alan's girlfriend in series 2?",
+      "answer": "Ukrainian",
+      "wrong": [
+        "Polish",
+        "Russian",
+        "Latvian"
+      ],
+      "hint": "Kyiv.",
+      "explanation": "Sonja is played by Amelia Bullmore."
+    },
+    {
+      "id": "ap-30",
+      "subcategory": "Travel Tavern",
+      "question": "Which car brand does Alan worship?",
+      "answer": "Lexus",
+      "wrong": [
+        "BMW",
+        "Saab",
+        "Audi"
+      ],
+      "hint": "Japanese luxury.",
+      "explanation": "He's a devoted Lexus man, though over the years he has also driven Rovers, a Vauxhall and a Kia."
+    },
+    {
+      "id": "ap-31",
+      "subcategory": "Travel Tavern",
+      "question": "Which James Bond is Alan's favourite?",
+      "answer": "Roger Moore",
+      "wrong": [
+        "Sean Connery",
+        "Timothy Dalton",
+        "Pierce Brosnan"
+      ],
+      "hint": "Raised eyebrow.",
+      "explanation": "Alan is a big Bond fan, and Roger Moore is the one he loves most."
+    },
+    {
+      "id": "ap-32",
+      "subcategory": "Travel Tavern",
+      "question": "Which band does Alan call \"the band the Beatles could have been\"?",
+      "answer": "Wings",
+      "wrong": [
+        "ELO",
+        "The Monkees",
+        "Oasis"
+      ],
+      "hint": "Paul McCartney's next band.",
+      "explanation": "Alan's love of Wings is one of the show's most quoted opinions."
+    },
+    {
+      "id": "ap-33",
+      "subcategory": "Travel Tavern",
+      "question": "In a famous car-park scene, which name does Alan keep shouting at someone too far away to hear?",
+      "answer": "Dan",
+      "wrong": [
+        "Ben",
+        "Tony",
+        "Michael"
+      ],
+      "hint": "Three letters, many times.",
+      "explanation": "\"Dan. Dan. DAN! DAN! DAN!\" goes on far longer than it should."
+    },
+    {
+      "id": "ap-34",
+      "subcategory": "The Comeback",
+      "question": "Who plays Pat Farrell, the sacked DJ who besieges the radio station in Alpha Papa (2013)?",
+      "answer": "Colm Meaney",
+      "wrong": [
+        "Brendan Gleeson",
+        "Liam Cunningham",
+        "Stephen Rea"
+      ],
+      "hint": "Deep Space Nine.",
+      "explanation": "Colm Meaney plays Farrell in the 2013 film."
+    },
+    {
+      "id": "ap-35",
+      "subcategory": "The Comeback",
+      "question": "Which radio station is besieged in Alpha Papa, and is also home to Mid Morning Matters?",
+      "answer": "North Norfolk Digital",
+      "wrong": [
+        "Radio Norwich",
+        "Broadland FM",
+        "Anglia Sound"
+      ],
+      "hint": "It went digital.",
+      "explanation": "Radio Norwich was his home in the 1990s. By Mid Morning Matters he's on North Norfolk Digital."
+    },
+    {
+      "id": "ap-36",
+      "subcategory": "The Comeback",
+      "question": "Who directed Alpha Papa?",
+      "answer": "Declan Lowney",
+      "wrong": [
+        "Armando Iannucci",
+        "Edgar Wright",
+        "Ben Wheatley"
+      ],
+      "hint": "He also directed Father Ted.",
+      "explanation": "Declan Lowney directed the film, released in August 2013."
+    },
+    {
+      "id": "ap-37",
+      "subcategory": "The Comeback",
+      "question": "Who plays Sidekick Simon on Mid Morning Matters?",
+      "answer": "Tim Key",
+      "wrong": [
+        "Tim Vine",
+        "Joe Wilkinson",
+        "Kevin Eldon"
+      ],
+      "hint": "A poet and comedian.",
+      "explanation": "Tim Key plays Simon Denton, Alan's long-suffering co-host."
+    },
+    {
+      "id": "ap-38",
+      "subcategory": "The Comeback",
+      "question": "Who is Alan's co-host on This Time with Alan Partridge?",
+      "answer": "Jennie Gresham",
+      "wrong": [
+        "Sonja",
+        "Lynn Benfield",
+        "Jill"
+      ],
+      "hint": "She's the professional one.",
+      "explanation": "Jennie Gresham is played by Susannah Fielding."
+    },
+    {
+      "id": "ap-39",
+      "subcategory": "The Comeback",
+      "question": "This Time with Alan Partridge mainly sends up which kind of programme?",
+      "answer": "Magazine shows like The One Show",
+      "wrong": [
+        "News shows like Newsnight",
+        "Car shows like Top Gear",
+        "Rural shows like Countryfile"
+      ],
+      "hint": "Early evening sofa.",
+      "explanation": "The BBC One show parodies magazine programmes such as The One Show. It ran for two series, in 2019 and 2021."
+    },
+    {
+      "id": "ap-40",
+      "subcategory": "The Comeback",
+      "question": "Alan's third memoir, Big Beacon, follows his TV comeback alongside the restoration of what?",
+      "answer": "A lighthouse",
+      "wrong": [
+        "A windmill",
+        "A seaside pier",
+        "A narrowboat"
+      ],
+      "hint": "The title is a clue.",
+      "explanation": "He restores an old lighthouse in a Kent coastal village. It follows I, Partridge (2011) and Nomad (2016)."
+    },
+    {
+      "id": "ap-41",
+      "subcategory": "The Comeback",
+      "question": "In Nomad, Alan walks from Norwich in the footsteps of his father. Where to?",
+      "answer": "Dungeness",
+      "wrong": [
+        "Land's End",
+        "John o' Groats",
+        "Skegness"
+      ],
+      "hint": "A nuclear power station in Kent.",
+      "explanation": "His father once drove to Dungeness for a job interview. Alan walks it, with a big detour."
+    },
+    {
+      "id": "ap-42",
+      "subcategory": "The Comeback",
+      "question": "Welcome to the Places of My Life (2012) is Alan's guided tour of which county?",
+      "answer": "Norfolk",
+      "wrong": [
+        "Suffolk",
+        "Cambridgeshire",
+        "Kent"
+      ],
+      "hint": "Home turf.",
+      "explanation": "A one-hour Sky Atlantic special touring Norfolk."
+    },
+    {
+      "id": "ap-43",
+      "subcategory": "The Comeback",
+      "question": "What is From the Oasthouse (2020)?",
+      "answer": "An Audible podcast",
+      "wrong": [
+        "A BBC Four documentary",
+        "A live stage tour",
+        "A cookery book"
+      ],
+      "hint": "You listen to it.",
+      "explanation": "Alan's podcast covers family, relationships and the culture wars. Later series followed in 2022 and 2023."
+    },
+    {
+      "id": "ap-44",
+      "subcategory": "The Comeback",
+      "question": "What was Alan's 2022 live tour called?",
+      "answer": "Stratagem",
+      "wrong": [
+        "Bouncing Back",
+        "Monkey Tennis Live",
+        "Back of the Net"
+      ],
+      "hint": "A motivational talk.",
+      "explanation": "In Stratagem, Alan gives a motivational talk on identity politics and the culture wars."
+    },
+    {
+      "id": "ap-45",
+      "subcategory": "The Comeback",
+      "question": "Alan Partridge's Scissored Isle (2016) is a mockumentary about what?",
+      "answer": "Britain's class divide",
+      "wrong": [
+        "The NHS",
+        "Seaside decline",
+        "Brexit"
+      ],
+      "hint": "Haves and have-nots.",
+      "explanation": "Alan investigates the British class divide, with mixed success."
+    },
+    {
+      "id": "ap-46",
+      "subcategory": "The Comeback",
+      "question": "Which brothers have co-written Alan since Mid Morning Matters?",
+      "answer": "Neil and Rob Gibbons",
+      "wrong": [
+        "Ed and Tom Gamble",
+        "Joe and Will Pemberton",
+        "Sam and Matt Barclay"
+      ],
+      "hint": "A primate surname.",
+      "explanation": "Neil and Rob Gibbons co-write with Steve Coogan, following earlier work with Armando Iannucci and Peter Baynham."
+    }
+  ]
+}

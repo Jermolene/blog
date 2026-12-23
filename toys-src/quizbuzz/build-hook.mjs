@@ -1,6 +1,6 @@
 // Quizbuzz's part of toys-src/build.mjs: the question bank and fonts go in before the shared build,
 // and afterwards the page is also written as the Claude artifact version and a standalone copy for the tests.
-import {readFile, writeFile} from 'node:fs/promises';
+import {readFile, readdir, writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 
@@ -24,6 +24,22 @@ async function bank(dir) {
       if (seen.has(key)) return;
       seen.add(key);
       out.push({id: c + '-' + createHash('sha1').update(key).digest('hex').slice(0, 6), c, d: it.d, q: it.q.trim(), a: a.map(s => s.trim()), k: it.k});
+    });
+  }
+  // themed sets (questions/themes/*.json, one category each, e.g. Alan Partridge): {code, category, questions:[{subcategory, question, answer, wrong, d?}]}
+  // carry their code as c and their subcategory as s; the game offers each as a question set of its own
+  const tdir = join(dir, 'questions/themes');
+  for (const f of (await readdir(tdir)).filter(f => f.endsWith('.json')).sort()) {
+    const t = await readJSON(join(tdir, f));
+    t.questions.forEach((it, i) => {
+      const a = [it.answer, ...it.wrong].map(s => s.trim()), d = it.d || 2;
+      if (a.length !== 4 || new Set(a).size !== 4 || ![1, 2, 3].includes(d)) throw new Error(`bad question ${f} ${i}: ${JSON.stringify(it)}`);
+      const key = it.question.trim().toLowerCase();
+      if (seen.has(key)) return;
+      seen.add(key);
+      const k = createHash('sha1').update(key).digest()[0] % 4, opts = a.slice(1);
+      opts.splice(k, 0, a[0]);
+      out.push({id: t.code + '-' + createHash('sha1').update(key).digest('hex').slice(0, 6), c: t.code, s: it.subcategory, d, q: it.question.trim(), a: opts, k});
     });
   }
   const raw = Buffer.from(JSON.stringify(out));
