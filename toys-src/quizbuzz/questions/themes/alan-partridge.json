@@ -81,6 +81,42 @@
       "explanation": "Fernando is his son with ex-wife Carol. They also have a daughter, Denise."
     },
     {
+      "id": "ap-47",
+      "subcategory": "On Air",
+      "question": "Which actor plays Alan Partridge?",
+      "answer": "Steve Coogan",
+      "wrong": [
+        "Rob Brydon",
+        "Hugh Dennis",
+        "Patrick Marber"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-48",
+      "subcategory": "On Air",
+      "question": "Who created Alan Partridge with Steve Coogan, and produced On the Hour?",
+      "answer": "Armando Iannucci",
+      "wrong": [
+        "Chris Morris",
+        "Graham Linehan",
+        "Charlie Brooker"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ap-49",
+      "subcategory": "On Air",
+      "question": "Which football club does Alan support?",
+      "answer": "Norwich City",
+      "wrong": [
+        "Ipswich Town",
+        "Cambridge United",
+        "Colchester United"
+      ],
+      "d": 1
+    },
+    {
       "id": "ap-07",
       "subcategory": "Chat Show",
       "question": "On which channel did the TV version of Knowing Me Knowing You air in 1994?",
@@ -170,6 +206,30 @@
       ],
       "hint": "Alan drove an 800.",
       "explanation": "Mike Taylor pushes the Rover Vitesse Fastback, and Hayers objects to the product placement."
+    },
+    {
+      "id": "ap-50",
+      "subcategory": "Chat Show",
+      "question": "Which one-word catchphrase did Alan coin on Knowing Me Knowing You?",
+      "answer": "Aha!",
+      "wrong": [
+        "Lovely!",
+        "Smashing!",
+        "Super!"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-51",
+      "subcategory": "Chat Show",
+      "question": "Which football-flavoured phrase does Alan shout when he's pleased with himself?",
+      "answer": "Back of the net!",
+      "wrong": [
+        "Get in there!",
+        "What a goal!",
+        "Top bins!"
+      ],
+      "d": 1
     },
     {
       "id": "ap-14",
@@ -432,6 +492,150 @@
       "explanation": "\"Dan. Dan. DAN! DAN! DAN!\" goes on far longer than it should."
     },
     {
+      "id": "ap-52",
+      "subcategory": "Travel Tavern",
+      "question": "What is the name of Alan's wife, who has thrown him out by the start of I'm Alan Partridge?",
+      "answer": "Carol",
+      "wrong": [
+        "Sonja",
+        "Susan",
+        "Jennie"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ap-53",
+      "subcategory": "Travel Tavern",
+      "question": "In which year did I'm Alan Partridge first air?",
+      "answer": "1997",
+      "wrong": [
+        "1994",
+        "2000",
+        "2002"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ap-54",
+      "subcategory": "Travel Tavern",
+      "question": "Who plays Alan's PA, Lynn?",
+      "answer": "Felicity Montagu",
+      "wrong": [
+        "Amelia Bullmore",
+        "Sally Phillips",
+        "Rebecca Front"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ap-55",
+      "subcategory": "Travel Tavern",
+      "question": "What is Lynn's surname?",
+      "answer": "Benfield",
+      "wrong": [
+        "Benson",
+        "Bradley",
+        "Barnard"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ap-56",
+      "subcategory": "Travel Tavern",
+      "question": "Who plays Sophie, the Travel Tavern receptionist?",
+      "answer": "Sally Phillips",
+      "wrong": [
+        "Felicity Montagu",
+        "Julia Davis",
+        "Doon Mackichan"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ap-57",
+      "subcategory": "Travel Tavern",
+      "question": "Who plays Michael, the Geordie Travel Tavern worker?",
+      "answer": "Simon Greenall",
+      "wrong": [
+        "Tim Healy",
+        "Jimmy Nail",
+        "Kevin Whately"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ap-58",
+      "subcategory": "Travel Tavern",
+      "question": "Who plays BBC commissioning editor Tony Hayers?",
+      "answer": "David Schneider",
+      "wrong": [
+        "Patrick Marber",
+        "Kevin Eldon",
+        "Peter Baynham"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ap-59",
+      "subcategory": "Travel Tavern",
+      "question": "What is the name of Alan's obsessive \"biggest fan\" in series 1?",
+      "answer": "Jed",
+      "wrong": [
+        "Dan",
+        "Ben",
+        "Ted"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ap-60",
+      "subcategory": "Travel Tavern",
+      "question": "In \"To Kill a Mocking Alan\", Jed reveals a tattoo of what across his chest?",
+      "answer": "Alan's face",
+      "wrong": [
+        "A Lexus",
+        "The Norwich City badge",
+        "A partridge in a pear tree"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ap-61",
+      "subcategory": "Travel Tavern",
+      "question": "Alan passes off Jed's house as his own to impress executives from which broadcaster?",
+      "answer": "RTÉ",
+      "wrong": [
+        "Sky",
+        "ITV",
+        "Channel 4"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ap-62",
+      "subcategory": "Travel Tavern",
+      "question": "What is Skirmish, Alan's TV show in series 2?",
+      "answer": "A military-themed quiz",
+      "wrong": [
+        "A cookery contest",
+        "A paintball game show",
+        "A debating programme"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ap-63",
+      "subcategory": "Travel Tavern",
+      "question": "Skirmish goes out on which digital channel?",
+      "answer": "UK Conquest",
+      "wrong": [
+        "UK Gold",
+        "Bravo",
+        "Challenge TV"
+      ],
+      "d": 3
+    },
+    {
       "id": "ap-34",
       "subcategory": "The Comeback",
       "question": "Who plays Pat Farrell, the sacked DJ who besieges the radio station in Alpha Papa (2013)?",
@@ -469,6 +673,18 @@
       ],
       "hint": "He also directed Father Ted.",
       "explanation": "Declan Lowney directed the film, released in August 2013."
+    },
+    {
+      "id": "ap-69",
+      "subcategory": "The Comeback",
+      "question": "In Alpha Papa, what are North Norfolk Digital's new owners rebranding the station as?",
+      "answer": "Shape",
+      "wrong": [
+        "Pulse",
+        "Vibe",
+        "Norfolk Gold"
+      ],
+      "d": 2
     },
     {
       "id": "ap-37",
@@ -599,6 +815,66 @@
       ],
       "hint": "A primate surname.",
       "explanation": "Neil and Rob Gibbons co-write with Steve Coogan, following earlier work with Armando Iannucci and Peter Baynham."
+    },
+    {
+      "id": "ap-64",
+      "subcategory": "The Comeback",
+      "question": "Mid Morning Matters began online in 2010, made for which lager's comedy website?",
+      "answer": "Foster's",
+      "wrong": [
+        "Carling",
+        "Stella Artois",
+        "Carlsberg"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ap-65",
+      "subcategory": "The Comeback",
+      "question": "What is the surname of Sidekick Simon on Mid Morning Matters?",
+      "answer": "Denton",
+      "wrong": [
+        "Dawson",
+        "Driscoll",
+        "Dunn"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ap-66",
+      "subcategory": "The Comeback",
+      "question": "On which channel did This Time with Alan Partridge air in 2019?",
+      "answer": "BBC One",
+      "wrong": [
+        "BBC Two",
+        "Sky Atlantic",
+        "ITV"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-67",
+      "subcategory": "The Comeback",
+      "question": "Who plays Alan's co-host Jennie Gresham on This Time?",
+      "answer": "Susannah Fielding",
+      "wrong": [
+        "Olivia Colman",
+        "Sophie Winkleman",
+        "Rosamund Pike"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ap-68",
+      "subcategory": "The Comeback",
+      "question": "What was the title of Alan's first memoir, published in 2011?",
+      "answer": "I, Partridge: We Need to Talk About Alan",
+      "wrong": [
+        "Bouncing Back",
+        "Nomad",
+        "Big Beacon"
+      ],
+      "d": 2
     }
   ]
 }
