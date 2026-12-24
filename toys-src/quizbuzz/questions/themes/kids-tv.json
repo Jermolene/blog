@@ -1,0 +1,522 @@
+{
+  "code": "kids",
+  "category": "Bluey & Duggee",
+  "questions": [
+    {
+      "id": "kd-01",
+      "subcategory": "Bluey",
+      "question": "What breed of dog is Bluey?",
+      "answer": "Blue Heeler",
+      "wrong": [
+        "Border Collie",
+        "Kelpie",
+        "Australian Shepherd"
+      ],
+      "d": 1
+    },
+    {
+      "id": "kd-02",
+      "subcategory": "Bluey",
+      "question": "What breed of dog is Bingo?",
+      "answer": "Red Heeler",
+      "wrong": [
+        "Red Setter",
+        "Golden Retriever",
+        "Dingo"
+      ],
+      "d": 1
+    },
+    {
+      "id": "kd-03",
+      "subcategory": "Bluey",
+      "question": "What is Bluey's dad called?",
+      "answer": "Bandit",
+      "wrong": [
+        "Stripe",
+        "Rad",
+        "Pat"
+      ],
+      "d": 1
+    },
+    {
+      "id": "kd-04",
+      "subcategory": "Bluey",
+      "question": "What is Bluey's mum called?",
+      "answer": "Chilli",
+      "wrong": [
+        "Trixie",
+        "Frisky",
+        "Calypso"
+      ],
+      "d": 1
+    },
+    {
+      "id": "kd-05",
+      "subcategory": "Bluey",
+      "question": "What is Bandit's job?",
+      "answer": "Archaeologist",
+      "wrong": [
+        "Builder",
+        "Vet",
+        "Pilot"
+      ],
+      "d": 2
+    },
+    {
+      "id": "kd-06",
+      "subcategory": "Bluey",
+      "question": "Where does Chilli work?",
+      "answer": "Airport security",
+      "wrong": [
+        "A hospital",
+        "A bakery",
+        "A school"
+      ],
+      "d": 2
+    },
+    {
+      "id": "kd-07",
+      "subcategory": "Bluey",
+      "question": "In which city is Bluey set?",
+      "answer": "Brisbane",
+      "wrong": [
+        "Sydney",
+        "Melbourne",
+        "Perth"
+      ],
+      "d": 1
+    },
+    {
+      "id": "kd-08",
+      "subcategory": "Bluey",
+      "question": "Who created Bluey?",
+      "answer": "Joe Brumm",
+      "wrong": [
+        "Grant Orchard",
+        "Daley Pearson",
+        "Neville Astley"
+      ],
+      "d": 3
+    },
+    {
+      "id": "kd-09",
+      "subcategory": "Bluey",
+      "question": "Which Brisbane studio makes Bluey?",
+      "answer": "Ludo Studio",
+      "wrong": [
+        "Studio AKA",
+        "Aardman",
+        "Blue Zoo"
+      ],
+      "d": 3
+    },
+    {
+      "id": "kd-10",
+      "subcategory": "Bluey",
+      "question": "Who voices Bandit?",
+      "answer": "David McCormack",
+      "wrong": [
+        "Hugh Jackman",
+        "Joff Bush",
+        "Eric Bana"
+      ],
+      "d": 3
+    },
+    {
+      "id": "kd-11",
+      "subcategory": "Bluey",
+      "question": "Who voices Chilli?",
+      "answer": "Melanie Zanetti",
+      "wrong": [
+        "Megan Washington",
+        "Claudia O'Doherty",
+        "Rose Byrne"
+      ],
+      "d": 3
+    },
+    {
+      "id": "kd-12",
+      "subcategory": "Bluey",
+      "question": "Who composes Bluey's music, including its theme?",
+      "answer": "Joff Bush",
+      "wrong": [
+        "Joe Brumm",
+        "Tim Minchin",
+        "Daniel Johns"
+      ],
+      "d": 3
+    },
+    {
+      "id": "kd-13",
+      "subcategory": "Bluey",
+      "question": "What are the names of Bluey's cousins, Uncle Stripe's daughters?",
+      "answer": "Muffin and Socks",
+      "wrong": [
+        "Coco and Snickers",
+        "Honey and Indy",
+        "Chloe and Lila"
+      ],
+      "d": 2
+    },
+    {
+      "id": "kd-14",
+      "subcategory": "Bluey",
+      "question": "Which of Bluey's cousins usually runs about on all fours?",
+      "answer": "Socks",
+      "wrong": [
+        "Muffin",
+        "Bingo",
+        "Lucky"
+      ],
+      "d": 2
+    },
+    {
+      "id": "kd-15",
+      "subcategory": "Bluey",
+      "question": "Who is Bluey's best friend, a Dalmatian?",
+      "answer": "Chloe",
+      "wrong": [
+        "Lila",
+        "Honey",
+        "Judo"
+      ],
+      "d": 2
+    },
+    {
+      "id": "kd-16",
+      "subcategory": "Bluey",
+      "question": "What is the name of Bluey's teacher?",
+      "answer": "Calypso",
+      "wrong": [
+        "Frisky",
+        "Janelle",
+        "Trixie"
+      ],
+      "d": 2
+    },
+    {
+      "id": "kd-17",
+      "subcategory": "Bluey",
+      "question": "What breed of dog is Calypso?",
+      "answer": "Australian Shepherd",
+      "wrong": [
+        "Blue Heeler",
+        "Poodle",
+        "Border Collie"
+      ],
+      "d": 3
+    },
+    {
+      "id": "kd-18",
+      "subcategory": "Bluey",
+      "question": "Bluey's school friend Mackenzie, a Border Collie, comes from which country?",
+      "answer": "New Zealand",
+      "wrong": [
+        "England",
+        "Scotland",
+        "Canada"
+      ],
+      "d": 3
+    },
+    {
+      "id": "kd-19",
+      "subcategory": "Bluey",
+      "question": "What is the name of Lucky's dad, the Heelers' Labrador neighbour?",
+      "answer": "Pat",
+      "wrong": [
+        "Bob",
+        "Mort",
+        "Stripe"
+      ],
+      "d": 3
+    },
+    {
+      "id": "kd-20",
+      "subcategory": "Bluey",
+      "question": "What is the name of Chilli's dad, a retired soldier?",
+      "answer": "Mort",
+      "wrong": [
+        "Bob",
+        "Pat",
+        "Chris"
+      ],
+      "d": 3
+    },
+    {
+      "id": "kd-21",
+      "subcategory": "Bluey",
+      "question": "Bluey and Bingo play two old ladies in \"Grannies\". What are their names?",
+      "answer": "Janet and Rita",
+      "wrong": [
+        "Joan and Rita",
+        "Janet and Mavis",
+        "Doreen and Pat"
+      ],
+      "d": 2
+    },
+    {
+      "id": "kd-22",
+      "subcategory": "Bluey",
+      "question": "In \"Keepy Uppy\", what must the family stop from touching the floor?",
+      "answer": "A balloon",
+      "wrong": [
+        "A feather",
+        "A football",
+        "A bubble"
+      ],
+      "d": 1
+    },
+    {
+      "id": "kd-23",
+      "subcategory": "Bluey",
+      "question": "In \"Magic Xylophone\", what happens when it's played?",
+      "answer": "People freeze",
+      "wrong": [
+        "People shrink",
+        "People swap places",
+        "People sing"
+      ],
+      "d": 1
+    },
+    {
+      "id": "kd-24",
+      "subcategory": "Bluey",
+      "question": "In \"Bob Bilby\", what is Bob Bilby?",
+      "answer": "Bingo's kindy class puppet",
+      "wrong": [
+        "Bandit's childhood teddy",
+        "A neighbour's dog",
+        "Bluey's goldfish"
+      ],
+      "d": 2
+    },
+    {
+      "id": "kd-25",
+      "subcategory": "Bluey",
+      "question": "What is the name of Bingo's favourite toy rabbit, who goes with her into space in \"Sleepytime\"?",
+      "answer": "Floppy",
+      "wrong": [
+        "Fluffy",
+        "Bunny",
+        "Hoppy"
+      ],
+      "d": 3
+    },
+    {
+      "id": "kd-26",
+      "subcategory": "Bluey",
+      "question": "In \"Hammerbarn\", Bluey and Bingo make little homes where?",
+      "answer": "In the trolley",
+      "wrong": [
+        "Under the shelves",
+        "In the garden centre",
+        "In the car boot"
+      ],
+      "d": 2
+    },
+    {
+      "id": "kd-27",
+      "subcategory": "Bluey",
+      "question": "In \"The Sign\", who gets married?",
+      "answer": "Uncle Rad and Frisky",
+      "wrong": [
+        "Uncle Stripe and Trixie",
+        "Calypso and Pat",
+        "Nana and Grandad"
+      ],
+      "d": 2
+    },
+    {
+      "id": "kd-28",
+      "subcategory": "Bluey",
+      "question": "What is Frisky to Bluey and Bingo, besides becoming their aunt?",
+      "answer": "Their godmother",
+      "wrong": [
+        "Their teacher",
+        "Their swimming coach",
+        "Their neighbour"
+      ],
+      "d": 3
+    },
+    {
+      "id": "kd-29",
+      "subcategory": "Bluey",
+      "question": "In \"The Sign\", why are the Heelers about to leave their house?",
+      "answer": "They're moving for Bandit's work",
+      "wrong": [
+        "It's being knocked down",
+        "A flood",
+        "They've won a new one"
+      ],
+      "d": 2
+    },
+    {
+      "id": "kd-30",
+      "subcategory": "Hey Duggee",
+      "question": "What kind of club does Duggee run?",
+      "answer": "The Squirrel Club",
+      "wrong": [
+        "The Acorn Club",
+        "The Badger Club",
+        "The Puppy Club"
+      ],
+      "d": 1
+    },
+    {
+      "id": "kd-31",
+      "subcategory": "Hey Duggee",
+      "question": "What do the Squirrels earn at the end of each activity?",
+      "answer": "A badge",
+      "wrong": [
+        "A sticker",
+        "A medal",
+        "A biscuit"
+      ],
+      "d": 1
+    },
+    {
+      "id": "kd-32",
+      "subcategory": "Hey Duggee",
+      "question": "What does Duggee give the Squirrels, a big cuddle with its own name?",
+      "answer": "The Duggee Hug",
+      "wrong": [
+        "The Squirrel Squeeze",
+        "The Woof Wrap",
+        "The Badge Bundle"
+      ],
+      "d": 1
+    },
+    {
+      "id": "kd-33",
+      "subcategory": "Hey Duggee",
+      "question": "What kind of animal is Tag?",
+      "answer": "A rhinoceros",
+      "wrong": [
+        "A hippo",
+        "An elephant",
+        "A warthog"
+      ],
+      "d": 1
+    },
+    {
+      "id": "kd-34",
+      "subcategory": "Hey Duggee",
+      "question": "What kind of animal is Betty?",
+      "answer": "An octopus",
+      "wrong": [
+        "A squid",
+        "A jellyfish",
+        "A starfish"
+      ],
+      "d": 1
+    },
+    {
+      "id": "kd-35",
+      "subcategory": "Hey Duggee",
+      "question": "What kind of animal is Roly?",
+      "answer": "A hippo",
+      "wrong": [
+        "A rhinoceros",
+        "A pig",
+        "A walrus"
+      ],
+      "d": 1
+    },
+    {
+      "id": "kd-36",
+      "subcategory": "Hey Duggee",
+      "question": "What kind of animal is Happy?",
+      "answer": "A crocodile",
+      "wrong": [
+        "A frog",
+        "A lizard",
+        "A turtle"
+      ],
+      "d": 1
+    },
+    {
+      "id": "kd-37",
+      "subcategory": "Hey Duggee",
+      "question": "What kind of animal is Norrie?",
+      "answer": "A mouse",
+      "wrong": [
+        "A hamster",
+        "A rabbit",
+        "A squirrel"
+      ],
+      "d": 1
+    },
+    {
+      "id": "kd-38",
+      "subcategory": "Hey Duggee",
+      "question": "Who narrates Hey Duggee?",
+      "answer": "Alexander Armstrong",
+      "wrong": [
+        "Richard Osman",
+        "Stephen Fry",
+        "Bill Bailey"
+      ],
+      "d": 2
+    },
+    {
+      "id": "kd-39",
+      "subcategory": "Hey Duggee",
+      "question": "Who created Hey Duggee?",
+      "answer": "Grant Orchard",
+      "wrong": [
+        "Joe Brumm",
+        "Neville Astley",
+        "Mark Baker"
+      ],
+      "d": 3
+    },
+    {
+      "id": "kd-40",
+      "subcategory": "Hey Duggee",
+      "question": "Which London studio makes Hey Duggee?",
+      "answer": "Studio AKA",
+      "wrong": [
+        "Aardman",
+        "Ludo Studio",
+        "Astley Baker Davies"
+      ],
+      "d": 3
+    },
+    {
+      "id": "kd-41",
+      "subcategory": "Hey Duggee",
+      "question": "In which year was Hey Duggee first shown on CBeebies?",
+      "answer": "2014",
+      "wrong": [
+        "2008",
+        "2011",
+        "2018"
+      ],
+      "d": 2
+    },
+    {
+      "id": "kd-42",
+      "subcategory": "Hey Duggee",
+      "question": "In \"The Stick Badge\", Roly's talking stick turns out to be what?",
+      "answer": "A stick insect",
+      "wrong": [
+        "A magic wand",
+        "A twig fairy",
+        "A caterpillar"
+      ],
+      "d": 2
+    },
+    {
+      "id": "kd-43",
+      "subcategory": "Hey Duggee",
+      "question": "What does Stick sing over and over in his famous song?",
+      "answer": "Stick!",
+      "wrong": [
+        "Twig!",
+        "Woof!",
+        "Dance!"
+      ],
+      "d": 1
+    }
+  ]
+}
