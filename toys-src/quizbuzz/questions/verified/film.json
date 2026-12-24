@@ -254,18 +254,6 @@
  {
   "c": "film",
   "d": 2,
-  "q": "In Gregory's Girl (1980), which sport does Dorothy play?",
-  "a": [
-   "Hockey",
-   "Rugby",
-   "Tennis",
-   "Football"
-  ],
-  "k": 3
- },
- {
-  "c": "film",
-  "d": 2,
   "q": "What is the name of the sheep in A Close Shave?",
   "a": [
    "Shaun",
@@ -560,18 +548,6 @@
    "Jude Law",
    "Hugh Grant",
    "Rupert Everett"
-  ],
-  "k": 0
- },
- {
-  "c": "film",
-  "d": 2,
-  "q": "Chariots of Fire is about which Olympic Games?",
-  "a": [
-   "Paris 1924",
-   "London 1948",
-   "London 1908",
-   "Berlin 1936"
   ],
   "k": 0
  },

@@ -5,7 +5,7 @@ import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 
 const KEY = Buffer.from('quizbuzz');
-const CATS = ['hist', 'geo', 'tv', 'film', 'music', 'sport', 'food', 'words', 'sci', 'xmas'];
+const CATS = ['hist', 'geo', 'tv', 'film', 'music', 'food', 'words', 'sci', 'xmas'];
 const FONTS = [['Shrikhand', 400, 'fontsource-shrikhand-5.3.0/package/files/shrikhand-latin-400-normal.woff2'],
   ['Michroma', 400, 'fontsource-michroma-5.3.0/package/files/michroma-latin-400-normal.woff2'],
   ...[400, 500, 600, 700, 800].map(w => ['Jost', w, `fontsource-jost-5.3.0/package/files/jost-latin-${w}-normal.woff2`])];

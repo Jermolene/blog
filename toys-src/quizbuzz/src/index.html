@@ -454,7 +454,7 @@ const ORD=n=>n+(['th','st','nd','rd'][(n%100>>3^1&&n%10)]||'th');
 
 /* ============ question bank (lightly scrambled so the answers aren't readable in the source) ============ */
 const BANK_DATA="__BANK__";
-const CATS={hist:'History',geo:'Geography',tv:'TV & Radio',film:'Film',music:'Pop Music',sport:'Sport',food:'Food & Drink',words:'Books & Words',sci:'Science & Nature',xmas:'Christmas & Miscellany',ap:'Alan Partridge',kids:'Bluey & Duggee'};
+const CATS={hist:'History',geo:'Geography',tv:'TV & Radio',film:'Film',music:'Pop Music',food:'Food & Drink',words:'Books & Words',sci:'Science & Nature',xmas:'Christmas & Miscellany',ap:'Alan Partridge',kids:'Bluey & Duggee'};
 // question sets, ticked in the lobby: the ten general categories and the themed sets (each its own category, split into subcategories)
 const THEMES=['ap','kids'],QSETS=[['general','General knowledge'],['ap','Alan Partridge'],['kids','Bluey & Duggee']];
 function inSet(q){return H.settings.sets.includes(THEMES.includes(q.c)?q.c:'general')}
@@ -1014,7 +1014,7 @@ const ROUND_ART={
   pick:()=>mpod(30,150,1,'Sam','lit','900')+mpod(260,150,3,'Alex','','1200')+`<div class="coin">300</div><div class="dl" style="left:46px;top:280px;color:var(--ok)">+300</div><div class="dl" style="left:278px;top:280px;color:var(--coral)">−300</div>`,
   cracker:()=>mpod(10,180,0,'Pat')+mpod(145,180,4,'Viv')+mpod(280,180,5,'Chris')+crackerSVG().replace('class="cracker wob"','class="tcrk"')+'<div class="bang">BANG!</div>',
   count:()=>`<div class="tworth">Worth<b>1000</b></div><div class="tlamps">${'<i class="lamp on"></i>'.repeat(15)}</div><div class="tpen">Wrong answer: −250</div>`,
-  wager:()=>`<div class="wcat">The category is<b>Sport</b></div><div class="chips"><i>100</i><i class="up">250</i><i>500</i></div><div class="wout"><span class="g">Right +250</span><span class="r">Wrong −250</span></div>`,
+  wager:()=>`<div class="wcat">The category is<b>Film</b></div><div class="chips"><i>100</i><i class="up">250</i><i>500</i></div><div class="wout"><span class="g">Right +250</span><span class="r">Wrong −250</span></div>`,
   lives:()=>`<div class="hrt"><i>${HEART}</i><i>${HEART}</i><i class="brk">${HEART}</i></div><div class="hcap">Each heart left: 250</div>`,
   furlong:()=>`<div class="mtrack">${[[1,230],[3,290],[5,170]].map(([s,d],i)=>`<div class="ml"><div class="mh s${s}" style="--d:${d}px;animation-delay:${.3+i*.15}s">${HORSE}</div></div>`).join('')}</div>`
 };

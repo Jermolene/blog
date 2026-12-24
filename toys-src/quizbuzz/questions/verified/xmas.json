@@ -290,18 +290,6 @@
  {
   "c": "xmas",
   "d": 1,
-  "q": "What is the maximum break in snooker?",
-  "a": [
-   "140",
-   "150",
-   "147",
-   "180"
-  ],
-  "k": 2
- },
- {
-  "c": "xmas",
-  "d": 1,
   "q": "Who wrote 'A Christmas Carol' in 1843?",
   "a": [
    "Charles Dickens",
@@ -514,18 +502,6 @@
    "Michael Ball"
   ],
   "k": 1
- },
- {
-  "c": "xmas",
-  "d": 2,
-  "q": "What is the highest possible checkout in darts?",
-  "a": [
-   "170",
-   "180",
-   "167",
-   "160"
-  ],
-  "k": 0
  },
  {
   "c": "xmas",
@@ -1010,30 +986,6 @@
  {
   "c": "xmas",
   "d": 1,
-  "q": "How many players are in a cricket team?",
-  "a": [
-   "11",
-   "10",
-   "12",
-   "9"
-  ],
-  "k": 0
- },
- {
-  "c": "xmas",
-  "d": 1,
-  "q": "At which racecourse is the Grand National run?",
-  "a": [
-   "Cheltenham",
-   "Epsom",
-   "Ascot",
-   "Aintree"
-  ],
-  "k": 3
- },
- {
-  "c": "xmas",
-  "d": 1,
   "q": "Land's End is in which county?",
   "a": [
    "Devon",
@@ -1394,30 +1346,6 @@
  {
   "c": "xmas",
   "d": 2,
-  "q": "How many times did Red Rum win the Grand National?",
-  "a": [
-   "Two",
-   "Four",
-   "Seven",
-   "Three"
-  ],
-  "k": 3
- },
- {
-  "c": "xmas",
-  "d": 2,
-  "q": "How many points is the pink ball worth in snooker?",
-  "a": [
-   "Five",
-   "Seven",
-   "Six",
-   "Four"
-  ],
-  "k": 2
- },
- {
-  "c": "xmas",
-  "d": 2,
   "q": "A diamond wedding anniversary marks how many years?",
   "a": [
    "50",
@@ -1570,17 +1498,5 @@
    "Sole"
   ],
   "k": 1
- },
- {
-  "c": "xmas",
-  "d": 3,
-  "q": "How many balls, excluding the cue ball, start a snooker frame?",
-  "a": [
-   "21",
-   "15",
-   "22",
-   "18"
-  ],
-  "k": 0
  }
 ]

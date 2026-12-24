@@ -351,6 +351,246 @@
       "d": 2
     },
     {
+      "id": "kd-44",
+      "subcategory": "Bluey",
+      "question": "How old is Bluey?",
+      "answer": "Six",
+      "wrong": [
+        "Four",
+        "Five",
+        "Seven"
+      ],
+      "d": 2
+    },
+    {
+      "id": "kd-45",
+      "subcategory": "Bluey",
+      "question": "How old is Bingo?",
+      "answer": "Four",
+      "wrong": [
+        "Three",
+        "Five",
+        "Six"
+      ],
+      "d": 2
+    },
+    {
+      "id": "kd-46",
+      "subcategory": "Bluey",
+      "question": "What is the name of Uncle Stripe's wife?",
+      "answer": "Trixie",
+      "wrong": [
+        "Frisky",
+        "Chilli",
+        "Janelle"
+      ],
+      "d": 2
+    },
+    {
+      "id": "kd-47",
+      "subcategory": "Bluey",
+      "question": "What are the names of Bandit's parents?",
+      "answer": "Bob and Chris",
+      "wrong": [
+        "Mort and Chris",
+        "Bob and Janet",
+        "Pat and Rita"
+      ],
+      "d": 3
+    },
+    {
+      "id": "kd-48",
+      "subcategory": "Bluey",
+      "question": "Where does Bandit's brother, Uncle Rad, work?",
+      "answer": "On an oil rig",
+      "wrong": [
+        "On a fishing boat",
+        "In a mine",
+        "At a ski resort"
+      ],
+      "d": 3
+    },
+    {
+      "id": "kd-49",
+      "subcategory": "Bluey",
+      "question": "Who is the Heelers' next-door neighbour, a sporty boy?",
+      "answer": "Lucky",
+      "wrong": [
+        "Rusty",
+        "Jack",
+        "Judo"
+      ],
+      "d": 2
+    },
+    {
+      "id": "kd-50",
+      "subcategory": "Bluey",
+      "question": "What breed of dog is Judo, Bluey's bossy neighbour?",
+      "answer": "Chow Chow",
+      "wrong": [
+        "Pug",
+        "Pomeranian",
+        "Shih Tzu"
+      ],
+      "d": 3
+    },
+    {
+      "id": "kd-51",
+      "subcategory": "Bluey",
+      "question": "What breed of dog is Bluey's friend Honey?",
+      "answer": "Beagle",
+      "wrong": [
+        "Labrador",
+        "Cocker Spaniel",
+        "Basset Hound"
+      ],
+      "d": 3
+    },
+    {
+      "id": "kd-52",
+      "subcategory": "Bluey",
+      "question": "What breed of dog is Bluey's friend Indy?",
+      "answer": "Afghan Hound",
+      "wrong": [
+        "Saluki",
+        "Greyhound",
+        "Poodle"
+      ],
+      "d": 3
+    },
+    {
+      "id": "kd-53",
+      "subcategory": "Bluey",
+      "question": "What breed of dog is Bluey's friend Coco?",
+      "answer": "Poodle",
+      "wrong": [
+        "Bichon Frise",
+        "Maltese",
+        "Dalmatian"
+      ],
+      "d": 2
+    },
+    {
+      "id": "kd-54",
+      "subcategory": "Bluey",
+      "question": "What breed of dog is Bluey's friend Snickers?",
+      "answer": "Dachshund",
+      "wrong": [
+        "Corgi",
+        "Jack Russell",
+        "Beagle"
+      ],
+      "d": 2
+    },
+    {
+      "id": "kd-55",
+      "subcategory": "Bluey",
+      "question": "What breed of dog is Bluey's friend Rusty, whose dad is in the army?",
+      "answer": "Red Kelpie",
+      "wrong": [
+        "Red Heeler",
+        "Red Setter",
+        "Dingo"
+      ],
+      "d": 3
+    },
+    {
+      "id": "kd-56",
+      "subcategory": "Bluey",
+      "question": "What is Unicorse?",
+      "answer": "Bandit's rude unicorn puppet",
+      "wrong": [
+        "Bingo's toy horse",
+        "A ride at the fair",
+        "Chilli's childhood pony"
+      ],
+      "d": 2
+    },
+    {
+      "id": "kd-57",
+      "subcategory": "Bluey",
+      "question": "In \"Camping\", Bluey makes friends with a boy who speaks only French. What is he called?",
+      "answer": "Jean-Luc",
+      "wrong": [
+        "Pierre",
+        "Jacques",
+        "Louis"
+      ],
+      "d": 2
+    },
+    {
+      "id": "kd-58",
+      "subcategory": "Bluey",
+      "question": "Which piece of classical music runs through \"Sleepytime\"?",
+      "answer": "Jupiter, from Holst's The Planets",
+      "wrong": [
+        "Clair de Lune",
+        "The Blue Danube",
+        "Morning, from Peer Gynt"
+      ],
+      "d": 3
+    },
+    {
+      "id": "kd-59",
+      "subcategory": "Bluey",
+      "question": "In \"Baby Race\", Chilli remembers Bluey as a baby learning to do what?",
+      "answer": "Walk",
+      "wrong": [
+        "Talk",
+        "Swim",
+        "Sleep through the night"
+      ],
+      "d": 2
+    },
+    {
+      "id": "kd-60",
+      "subcategory": "Bluey",
+      "question": "What is the name of the Bluey stage show?",
+      "answer": "Bluey's Big Play",
+      "wrong": [
+        "Bluey Live!",
+        "Bluey's Big Day Out",
+        "Let's Play Bluey"
+      ],
+      "d": 2
+    },
+    {
+      "id": "kd-61",
+      "subcategory": "Bluey",
+      "question": "On which Australian channel did Bluey first air, in 2018?",
+      "answer": "ABC Kids",
+      "wrong": [
+        "Nickelodeon",
+        "Nine",
+        "SBS"
+      ],
+      "d": 2
+    },
+    {
+      "id": "kd-62",
+      "subcategory": "Bluey",
+      "question": "Roughly how long is an ordinary episode of Bluey?",
+      "answer": "7 minutes",
+      "wrong": [
+        "3 minutes",
+        "15 minutes",
+        "22 minutes"
+      ],
+      "d": 2
+    },
+    {
+      "id": "kd-63",
+      "subcategory": "Bluey",
+      "question": "Which studio is releasing the Bluey feature film?",
+      "answer": "Walt Disney Studios",
+      "wrong": [
+        "Universal",
+        "Warner Bros.",
+        "DreamWorks"
+      ],
+      "d": 2
+    },
+    {
       "id": "kd-30",
       "subcategory": "Hey Duggee",
       "question": "What kind of club does Duggee run?",
@@ -517,6 +757,90 @@
         "Dance!"
       ],
       "d": 1
+    },
+    {
+      "id": "kd-64",
+      "subcategory": "Hey Duggee",
+      "question": "Duggee doesn't really talk. What does he say instead?",
+      "answer": "Woof",
+      "wrong": [
+        "Hello",
+        "Squirrels!",
+        "Hooray"
+      ],
+      "d": 1
+    },
+    {
+      "id": "kd-65",
+      "subcategory": "Hey Duggee",
+      "question": "Who is Enid?",
+      "answer": "Duggee's cat",
+      "wrong": [
+        "A Squirrel",
+        "Duggee's mum",
+        "The narrator"
+      ],
+      "d": 2
+    },
+    {
+      "id": "kd-66",
+      "subcategory": "Hey Duggee",
+      "question": "Which troublemaker steals fruit in \"The Jam Badge\"?",
+      "answer": "Naughty Monkey",
+      "wrong": [
+        "Cheeky Squirrel",
+        "The Rabbits",
+        "Enid"
+      ],
+      "d": 2
+    },
+    {
+      "id": "kd-67",
+      "subcategory": "Hey Duggee",
+      "question": "The Rabbits who live in the field by the clubhouse mostly sound like what?",
+      "answer": "Hippies",
+      "wrong": [
+        "Pirates",
+        "Cowboys",
+        "Robots"
+      ],
+      "d": 3
+    },
+    {
+      "id": "kd-68",
+      "subcategory": "Hey Duggee",
+      "question": "One of the Rabbits speaks which language?",
+      "answer": "French",
+      "wrong": [
+        "Spanish",
+        "German",
+        "Italian"
+      ],
+      "d": 3
+    },
+    {
+      "id": "kd-69",
+      "subcategory": "Hey Duggee",
+      "question": "Who voices Duggee?",
+      "answer": "Sander Jones",
+      "wrong": [
+        "Alexander Armstrong",
+        "Grant Orchard",
+        "Tom Hiddleston"
+      ],
+      "d": 3
+    },
+    {
+      "id": "kd-70",
+      "subcategory": "Hey Duggee",
+      "question": "What is the name of the Hey Duggee spin-off series?",
+      "answer": "Hey Duggee's Squirrel Club",
+      "wrong": [
+        "Duggee's Day Out",
+        "Squirrels Assemble",
+        "Little Duggee"
+      ],
+      "d": 3
     }
   ]
 }

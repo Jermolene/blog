@@ -1514,18 +1514,6 @@
  {
   "c": "food",
   "d": 3,
-  "q": "As a teenager, Gordon Ramsay had trials with which football club?",
-  "a": [
-   "Aberdeen",
-   "Celtic",
-   "Rangers",
-   "Hearts"
-  ],
-  "k": 2
- },
- {
-  "c": "food",
-  "d": 3,
   "q": "Lardy cake is traditionally associated with which county?",
   "a": [
    "Cumbria",
