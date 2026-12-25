@@ -1,0 +1,498 @@
+{
+  "code": "food",
+  "category": "Food & Drink",
+  "questions": [
+    {
+      "id": "fd-01",
+      "subcategory": "British Classics",
+      "question": "In a Devon cream tea, what traditionally goes on the scone first?",
+      "answer": "Clotted cream",
+      "wrong": [
+        "Strawberry jam",
+        "Butter",
+        "Honey"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fd-02",
+      "subcategory": "British Classics",
+      "question": "An Arbroath smokie is which smoked fish?",
+      "answer": "Haddock",
+      "wrong": [
+        "Herring",
+        "Mackerel",
+        "Trout"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fd-03",
+      "subcategory": "British Classics",
+      "question": "A Bedfordshire clanger is a suet pastry with a savoury end and what at the other?",
+      "answer": "A sweet filling",
+      "wrong": [
+        "A boiled egg",
+        "Cheese and onion",
+        "Black pudding"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fd-04",
+      "subcategory": "British Classics",
+      "question": "Fat Rascals, rich fruity scones, are a speciality of which Yorkshire tea rooms?",
+      "answer": "Bettys",
+      "wrong": [
+        "Lyons",
+        "Kardomah",
+        "Fortnum & Mason"
+      ],
+      "d": 3
+    },
+    {
+      "id": "fd-05",
+      "subcategory": "British Classics",
+      "question": "The soft, floppy oatcake, often filled with cheese and bacon, is a speciality of which county?",
+      "answer": "Staffordshire",
+      "wrong": [
+        "Northumberland",
+        "Kent",
+        "Devon"
+      ],
+      "d": 3
+    },
+    {
+      "id": "fd-06",
+      "subcategory": "British Classics",
+      "question": "Besides chicken and leeks, which fruit traditionally goes into cock-a-leekie soup?",
+      "answer": "Prunes",
+      "wrong": [
+        "Apricots",
+        "Apples",
+        "Cranberries"
+      ],
+      "d": 3
+    },
+    {
+      "id": "fd-07",
+      "subcategory": "British Classics",
+      "question": "Blue Vinny is a traditional blue cheese from which county?",
+      "answer": "Dorset",
+      "wrong": [
+        "Devon",
+        "Somerset",
+        "Cornwall"
+      ],
+      "d": 3
+    },
+    {
+      "id": "fd-08",
+      "subcategory": "British Classics",
+      "question": "An Ulster fry traditionally includes soda farls and which other bread?",
+      "answer": "Potato bread",
+      "wrong": [
+        "English muffins",
+        "Naan",
+        "Bagels"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fd-09",
+      "subcategory": "World Kitchen",
+      "question": "In Austria, a dish sold as Wiener Schnitzel must be made from which meat?",
+      "answer": "Veal",
+      "wrong": [
+        "Pork",
+        "Chicken",
+        "Turkey"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fd-10",
+      "subcategory": "World Kitchen",
+      "question": "Paella comes from the region around which Spanish city?",
+      "answer": "Valencia",
+      "wrong": [
+        "Seville",
+        "Barcelona",
+        "Bilbao"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fd-11",
+      "subcategory": "World Kitchen",
+      "question": "Biltong, a dried cured meat, originated in which country?",
+      "answer": "South Africa",
+      "wrong": [
+        "Australia",
+        "Argentina",
+        "The Netherlands"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fd-12",
+      "subcategory": "World Kitchen",
+      "question": "Pizza Margherita is said to be named after a queen of which country?",
+      "answer": "Italy",
+      "wrong": [
+        "Spain",
+        "Greece",
+        "Portugal"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fd-13",
+      "subcategory": "World Kitchen",
+      "question": "Halloumi cheese comes from which island?",
+      "answer": "Cyprus",
+      "wrong": [
+        "Crete",
+        "Sicily",
+        "Malta"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fd-14",
+      "subcategory": "World Kitchen",
+      "question": "Ceviche, raw fish 'cooked' in citrus juice, is the national dish of which country?",
+      "answer": "Peru",
+      "wrong": [
+        "Brazil",
+        "Spain",
+        "Cuba"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fd-15",
+      "subcategory": "World Kitchen",
+      "question": "Sushi rice is seasoned with sugar, salt and what?",
+      "answer": "Rice vinegar",
+      "wrong": [
+        "Light soy sauce",
+        "Lime juice",
+        "Fish sauce"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fd-16",
+      "subcategory": "World Kitchen",
+      "question": "In the 1930s, which country's cheese makers promoted fondue as its national dish?",
+      "answer": "Switzerland",
+      "wrong": [
+        "Austria",
+        "Belgium",
+        "Netherlands"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fd-17",
+      "subcategory": "World Kitchen",
+      "question": "Greek tzatziki is yoghurt mixed with cucumber and which pungent ingredient?",
+      "answer": "Garlic",
+      "wrong": [
+        "Onion",
+        "Horseradish",
+        "Mustard"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fd-18",
+      "subcategory": "Drinks",
+      "question": "By US law, bourbon must be made from at least 51% of which grain?",
+      "answer": "Corn",
+      "wrong": [
+        "Rye",
+        "Barley",
+        "Wheat"
+      ],
+      "d": 3
+    },
+    {
+      "id": "fd-19",
+      "subcategory": "Drinks",
+      "question": "Drambuie is Scotch whisky blended with herbs, spices and what?",
+      "answer": "Honey",
+      "wrong": [
+        "Cream",
+        "Coffee",
+        "Ginger"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fd-20",
+      "subcategory": "Drinks",
+      "question": "Advocaat is a liqueur made mainly with what?",
+      "answer": "Eggs",
+      "wrong": [
+        "Almonds",
+        "Coconut",
+        "Coffee"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fd-21",
+      "subcategory": "Drinks",
+      "question": "A Snowball cocktail is advocaat topped up with what?",
+      "answer": "Lemonade",
+      "wrong": [
+        "Cola",
+        "Tonic water",
+        "Orange juice"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fd-22",
+      "subcategory": "Drinks",
+      "question": "A Kir is white wine with a dash of liqueur made from which fruit?",
+      "answer": "Blackcurrant",
+      "wrong": [
+        "Raspberry",
+        "Blackberry",
+        "Passion fruit"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fd-23",
+      "subcategory": "Drinks",
+      "question": "A Bellini mixes prosecco with the purée of which fruit?",
+      "answer": "Peach",
+      "wrong": [
+        "Strawberry",
+        "Raspberry",
+        "Mango"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fd-24",
+      "subcategory": "Drinks",
+      "question": "Gin, Campari and sweet vermouth in equal parts make which cocktail?",
+      "answer": "Negroni",
+      "wrong": [
+        "Martini",
+        "Gimlet",
+        "Manhattan"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fd-25",
+      "subcategory": "Drinks",
+      "question": "Tequila is distilled from which plant?",
+      "answer": "Agave",
+      "wrong": [
+        "Cactus",
+        "Sugar cane",
+        "Maize"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fd-26",
+      "subcategory": "Drinks",
+      "question": "Which coffee is an espresso 'stained' with a dash of foamed milk?",
+      "answer": "Macchiato",
+      "wrong": [
+        "Americano",
+        "Ristretto",
+        "Lungo"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fd-27",
+      "subcategory": "Drinks",
+      "question": "Ouzo, the Greek spirit, is flavoured mainly with what?",
+      "answer": "Aniseed",
+      "wrong": [
+        "Mint",
+        "Lemon",
+        "Juniper"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fd-28",
+      "subcategory": "Drinks",
+      "question": "Calvados is an apple brandy from which French region?",
+      "answer": "Normandy",
+      "wrong": [
+        "Burgundy",
+        "Alsace",
+        "Provence"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fd-29",
+      "subcategory": "Sweets & Puddings",
+      "question": "The sponge of a sticky toffee pudding is made with which chopped fruit?",
+      "answer": "Dates",
+      "wrong": [
+        "Figs",
+        "Prunes",
+        "Apricots"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fd-30",
+      "subcategory": "Sweets & Puddings",
+      "question": "Banoffee pie was created in the early 1970s at a restaurant in which county?",
+      "answer": "Sussex",
+      "wrong": [
+        "Kent",
+        "Devon",
+        "Surrey"
+      ],
+      "d": 3
+    },
+    {
+      "id": "fd-31",
+      "subcategory": "Sweets & Puddings",
+      "question": "Besides golden syrup, what is the main filling of a treacle tart?",
+      "answer": "Breadcrumbs",
+      "wrong": [
+        "Oats",
+        "Rice",
+        "Desiccated coconut"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fd-32",
+      "subcategory": "Sweets & Puddings",
+      "question": "Tiramisu's Italian name means what?",
+      "answer": "Pick me up",
+      "wrong": [
+        "Sweet dream",
+        "Little cloud",
+        "Coffee kiss"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fd-33",
+      "subcategory": "Sweets & Puddings",
+      "question": "Peach Melba was named after an Australian what?",
+      "answer": "Opera singer",
+      "wrong": [
+        "Ballerina",
+        "Novelist",
+        "Music hall star"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fd-34",
+      "subcategory": "Sweets & Puddings",
+      "question": "The pavlova is named after a Russian what?",
+      "answer": "Ballerina",
+      "wrong": [
+        "Tsarina",
+        "Opera singer",
+        "Poet"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fd-35",
+      "subcategory": "Sweets & Puddings",
+      "question": "Which brand launched Angel Delight in 1967?",
+      "answer": "Bird's",
+      "wrong": [
+        "Chivers",
+        "Hartley's",
+        "Rowntree's"
+      ],
+      "d": 3
+    },
+    {
+      "id": "fd-36",
+      "subcategory": "Sweets & Puddings",
+      "question": "A Sherbet Fountain comes with a stick of what for dipping?",
+      "answer": "Liquorice",
+      "wrong": [
+        "Rock",
+        "Toffee",
+        "Barley sugar"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fd-37",
+      "subcategory": "Sweets & Puddings",
+      "question": "A clootie dumpling is cooked wrapped in what?",
+      "answer": "A cloth",
+      "wrong": [
+        "Foil",
+        "Pastry",
+        "Cabbage leaves"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fd-38",
+      "subcategory": "Sweets & Puddings",
+      "question": "The shell of a flying saucer sweet is made of what?",
+      "answer": "Rice paper",
+      "wrong": [
+        "Chocolate",
+        "Marshmallow",
+        "Gelatine"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fd-39",
+      "subcategory": "Sweets & Puddings",
+      "question": "A silver sixpence is traditionally hidden in which festive food for luck?",
+      "answer": "Christmas pudding",
+      "wrong": [
+        "Mince pie",
+        "Yule log",
+        "Trifle"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fd-40",
+      "subcategory": "Sweets & Puddings",
+      "question": "How is a tarte Tatin famously baked?",
+      "answer": "Upside down",
+      "wrong": [
+        "In a water bath",
+        "Without pastry",
+        "On a griddle"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fd-41",
+      "subcategory": "Sweets & Puddings",
+      "question": "According to his adverts, Mr Kipling makes exceedingly good what?",
+      "answer": "Cakes",
+      "wrong": [
+        "Pies",
+        "Biscuits",
+        "Tarts"
+      ],
+      "d": 1
+    }
+  ]
+}

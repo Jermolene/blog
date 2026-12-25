@@ -1,0 +1,582 @@
+{
+  "code": "peep",
+  "category": "Peep Show",
+  "questions": [
+    {
+      "id": "ps-01",
+      "subcategory": "Mark & Jeremy",
+      "question": "In which South London town is Mark and Jez’s flat?",
+      "answer": "Croydon",
+      "wrong": [
+        "Bromley",
+        "Lewisham",
+        "Sutton"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ps-02",
+      "subcategory": "Mark & Jeremy",
+      "question": "What is the name of the block where Mark and Jez’s flat is?",
+      "answer": "Apollo House",
+      "wrong": [
+        "Mercury House",
+        "Jupiter Court",
+        "Orion Heights"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-03",
+      "subcategory": "Mark & Jeremy",
+      "question": "What is Jez’s surname?",
+      "answer": "Usbourne",
+      "wrong": [
+        "Upton",
+        "Underwood",
+        "Ashworth"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-04",
+      "subcategory": "Mark & Jeremy",
+      "question": "At which university did Mark and Jez meet?",
+      "answer": "Dartmouth",
+      "wrong": [
+        "Durham",
+        "Exeter",
+        "Loughborough"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-05",
+      "subcategory": "Mark & Jeremy",
+      "question": "What is the name of the credit firm where Mark works for most of the series?",
+      "answer": "JLB Credit",
+      "wrong": [
+        "MBL Loans",
+        "Apollo Finance",
+        "Croydon Capital"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ps-06",
+      "subcategory": "Mark & Jeremy",
+      "question": "What do Mark and Jez call themselves as a double act?",
+      "answer": "The El Dude Brothers",
+      "wrong": [
+        "The Apollo Boys",
+        "The Croydon Kids",
+        "The Flatmate Brothers"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-07",
+      "subcategory": "Mark & Jeremy",
+      "question": "What does Jez call the antique revolver found while clearing out his great-aunt’s house?",
+      "answer": "Gunny",
+      "wrong": [
+        "Pistol Pete",
+        "Old Bessie",
+        "Bang Bang"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-08",
+      "subcategory": "Mark & Jeremy",
+      "question": "Complete the title of Mark’s business book: “Business Secrets of the …”",
+      "answer": "Pharaohs",
+      "wrong": [
+        "Romans",
+        "Vikings",
+        "Ancient Greeks"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-09",
+      "subcategory": "Mark & Jeremy",
+      "question": "Which birthday does Jez celebrate in the very last episode?",
+      "answer": "His 40th",
+      "wrong": [
+        "His 30th",
+        "His 35th",
+        "His 50th"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ps-10",
+      "subcategory": "Mark & Jeremy",
+      "question": "In series 8, Jez does a week’s training course to become what?",
+      "answer": "A life coach",
+      "wrong": [
+        "A personal trainer",
+        "A driving instructor",
+        "An estate agent"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-11",
+      "subcategory": "Mark & Jeremy",
+      "question": "What is Mark and Sophie’s baby son called?",
+      "answer": "Ian",
+      "wrong": [
+        "Dan",
+        "Alan",
+        "Jeremy"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-12",
+      "subcategory": "Mark & Jeremy",
+      "question": "Mark has a worrying interest in which period of history?",
+      "answer": "The Second World War",
+      "wrong": [
+        "The Hundred Years’ War",
+        "The Wild West",
+        "The Victorians"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ps-13",
+      "subcategory": "Friends & Foes",
+      "question": "What is Sophie’s surname?",
+      "answer": "Chapman",
+      "wrong": [
+        "Chambers",
+        "Chandler",
+        "Charlton"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ps-14",
+      "subcategory": "Friends & Foes",
+      "question": "At his wedding to Molly, what is Super Hans’s real first name revealed to be?",
+      "answer": "Simon",
+      "wrong": [
+        "Steve",
+        "Gary",
+        "Colin"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-15",
+      "subcategory": "Friends & Foes",
+      "question": "What is Johnson’s first name?",
+      "answer": "Alan",
+      "wrong": [
+        "Gordon",
+        "Martin",
+        "Clive"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-16",
+      "subcategory": "Friends & Foes",
+      "question": "Mark’s colleague and rival Jeff Heaney comes from which part of England?",
+      "answer": "Merseyside",
+      "wrong": [
+        "Tyneside",
+        "Yorkshire",
+        "East Anglia"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-17",
+      "subcategory": "Friends & Foes",
+      "question": "What is Dobby’s job when Mark first meets her at JLB?",
+      "answer": "IT technician",
+      "wrong": [
+        "Receptionist",
+        "Accountant",
+        "Security guard"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-18",
+      "subcategory": "Friends & Foes",
+      "question": "In series 8, Dobby is offered a job in which city?",
+      "answer": "New York",
+      "wrong": [
+        "Paris",
+        "Sydney",
+        "Barcelona"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ps-19",
+      "subcategory": "Friends & Foes",
+      "question": "In the very first episode, Mark and Jez compete for which neighbour?",
+      "answer": "Toni",
+      "wrong": [
+        "Big Suze",
+        "Elena",
+        "Nancy"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-20",
+      "subcategory": "Friends & Foes",
+      "question": "When Jez first meets Zahra, why is her boyfriend Ben in hospital?",
+      "answer": "He’s in a coma",
+      "wrong": [
+        "He broke his leg",
+        "He works there",
+        "He had his tonsils out"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-21",
+      "subcategory": "Friends & Foes",
+      "question": "Mark’s JLB colleague Gerard is his rival for which woman?",
+      "answer": "Dobby",
+      "wrong": [
+        "Sophie",
+        "Big Suze",
+        "April"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-22",
+      "subcategory": "Friends & Foes",
+      "question": "Mark has a fling with April. Her husband Angus is an expert in which history?",
+      "answer": "Byzantine",
+      "wrong": [
+        "Viking",
+        "Ancient Egyptian",
+        "Roman British"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ps-23",
+      "subcategory": "Friends & Foes",
+      "question": "Mark’s parents come to Christmas lunch. What are they called?",
+      "answer": "Dan and Pam",
+      "wrong": [
+        "Ian and Penny",
+        "Ray and Gwen",
+        "Martin and Jackie"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ps-24",
+      "subcategory": "Friends & Foes",
+      "question": "Which of Mark’s relatives does Jez have a fling with?",
+      "answer": "His sister Sarah",
+      "wrong": [
+        "His cousin Kate",
+        "His aunt Liz",
+        "His niece Joanne"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-25",
+      "subcategory": "Famous Moments",
+      "question": "Mark takes Sophie on a mini-break to propose. In which Somerset hills?",
+      "answer": "The Quantocks",
+      "wrong": [
+        "The Mendips",
+        "The Malverns",
+        "The Chilterns"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-26",
+      "subcategory": "Famous Moments",
+      "question": "Which future Doctor Who star plays the professor whose class Mark joins as a mature student?",
+      "answer": "Peter Capaldi",
+      "wrong": [
+        "David Tennant",
+        "Matt Smith",
+        "Christopher Eccleston"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ps-27",
+      "subcategory": "Famous Moments",
+      "question": "In “The Love Bunker”, Dobby’s ex Simon invites the gang on what day out?",
+      "answer": "Paintballing",
+      "wrong": [
+        "Go-karting",
+        "Laser tag",
+        "Clay pigeon shooting"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ps-28",
+      "subcategory": "Famous Moments",
+      "question": "In the Christmas episode, Mark gives Jez firelighters and what?",
+      "answer": "Kitchen tongs",
+      "wrong": [
+        "A cheese grater",
+        "Oven gloves",
+        "A tea towel"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ps-29",
+      "subcategory": "Famous Moments",
+      "question": "Mark joins Sophie’s dance class to win her over. What is it called?",
+      "answer": "Rainbow Rhythms",
+      "wrong": [
+        "Funky Feet",
+        "Body Groove",
+        "Groove Generation"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ps-30",
+      "subcategory": "Famous Moments",
+      "question": "Complete Mark’s line: “Four ___, Jeremy? Four? That’s insane.”",
+      "answer": "Naan",
+      "wrong": [
+        "Poppadoms",
+        "Bhajis",
+        "Samosas"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ps-31",
+      "subcategory": "Famous Moments",
+      "question": "Complete Super Hans’s line: “People like ___ and voted for the Nazis. You can’t trust people.”",
+      "answer": "Coldplay",
+      "wrong": [
+        "Keane",
+        "Travis",
+        "Snow Patrol"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ps-32",
+      "subcategory": "Famous Moments",
+      "question": "Complete Mark’s line: “___ are just Cornflakes for people who can’t face reality.”",
+      "answer": "Frosties",
+      "wrong": [
+        "Coco Pops",
+        "Rice Krispies",
+        "Shreddies"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ps-33",
+      "subcategory": "Famous Moments",
+      "question": "Complete Mark’s line: “Hitler promised not to invade ___, Jeremy. Welcome to the real world!”",
+      "answer": "Czechoslovakia",
+      "wrong": [
+        "Switzerland",
+        "Spain",
+        "Ireland"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ps-34",
+      "subcategory": "Famous Moments",
+      "question": "Complete Super Hans’s line: “The secret ingredient is …”",
+      "answer": "Crime",
+      "wrong": [
+        "Love",
+        "Gravy",
+        "Patience"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ps-35",
+      "subcategory": "Famous Moments",
+      "question": "Complete Mark’s line: “We like ___. Even the new ones.”",
+      "answer": "Taggart",
+      "wrong": [
+        "Morse",
+        "Bergerac",
+        "Midsomer Murders"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ps-36",
+      "subcategory": "Famous Moments",
+      "question": "Which of these is a name used by Jez and Super Hans’s band?",
+      "answer": "Danny Dyer’s Chocolate Homunculus",
+      "wrong": [
+        "The Kettering Conference Experience",
+        "Badger Sandwich",
+        "Mister Corrigan’s Velvet Rhinoceros"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-37",
+      "subcategory": "Famous Moments",
+      "question": "What is the name of the JLB project Mark leads, presented at a conference in Kettering?",
+      "answer": "Project Zeus",
+      "wrong": [
+        "Project Apollo",
+        "Project Titan",
+        "Project Hermes"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ps-38",
+      "subcategory": "Behind the Scenes",
+      "question": "Which channel first showed Peep Show?",
+      "answer": "Channel 4",
+      "wrong": [
+        "BBC Three",
+        "ITV",
+        "Sky One"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ps-39",
+      "subcategory": "Behind the Scenes",
+      "question": "In which year was Peep Show first broadcast?",
+      "answer": "2003",
+      "wrong": [
+        "1999",
+        "2001",
+        "2006"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-40",
+      "subcategory": "Behind the Scenes",
+      "question": "Who played Super Hans?",
+      "answer": "Matt King",
+      "wrong": [
+        "Neil Fitzmaurice",
+        "Paterson Joseph",
+        "Jim Howick"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-41",
+      "subcategory": "Behind the Scenes",
+      "question": "Which future Oscar winner played Sophie?",
+      "answer": "Olivia Colman",
+      "wrong": [
+        "Emma Thompson",
+        "Kate Winslet",
+        "Rachel Weisz"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ps-42",
+      "subcategory": "Behind the Scenes",
+      "question": "Peep Show was created by Jesse Armstrong and which writing partner?",
+      "answer": "Sam Bain",
+      "wrong": [
+        "Armando Iannucci",
+        "Graham Linehan",
+        "Chris Morris"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-43",
+      "subcategory": "Behind the Scenes",
+      "question": "Jesse Armstrong went on to create which HBO drama?",
+      "answer": "Succession",
+      "wrong": [
+        "Mad Men",
+        "Breaking Bad",
+        "The Wire"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ps-44",
+      "subcategory": "Behind the Scenes",
+      "question": "Which student sitcom did Armstrong and Bain create after Peep Show began?",
+      "answer": "Fresh Meat",
+      "wrong": [
+        "The Inbetweeners",
+        "Green Wing",
+        "Gavin & Stacey"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-45",
+      "subcategory": "Behind the Scenes",
+      "question": "From series 2, the theme is “Flagpole Sitta”. Which band recorded it?",
+      "answer": "Harvey Danger",
+      "wrong": [
+        "Weezer",
+        "Green Day",
+        "Barenaked Ladies"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ps-46",
+      "subcategory": "Behind the Scenes",
+      "question": "Peep Show is famous for filming many scenes how?",
+      "answer": "From characters’ viewpoints",
+      "wrong": [
+        "Entirely in black and white",
+        "In one continuous take",
+        "In front of a live audience"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ps-47",
+      "subcategory": "Behind the Scenes",
+      "question": "In 2009, which Peep Show star won the BAFTA for Comedy Performance?",
+      "answer": "David Mitchell",
+      "wrong": [
+        "Robert Webb",
+        "Olivia Colman",
+        "Paterson Joseph"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ps-48",
+      "subcategory": "Behind the Scenes",
+      "question": "Which BBC Two sketch show also starred David Mitchell and Robert Webb?",
+      "answer": "That Mitchell and Webb Look",
+      "wrong": [
+        "Big Train",
+        "The Fast Show",
+        "The Armstrong & Miller Show"
+      ],
+      "d": 1
+    }
+  ]
+}

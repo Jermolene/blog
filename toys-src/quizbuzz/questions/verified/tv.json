@@ -86,18 +86,6 @@
  {
   "c": "tv",
   "d": 1,
-  "q": "Who hosted the darts quiz Bullseye?",
-  "a": [
-   "Bob Monkhouse",
-   "Jim Bowen",
-   "Les Dennis",
-   "Ted Rogers"
-  ],
-  "k": 1
- },
- {
-  "c": "tv",
-  "d": 1,
   "q": "Whose catchphrase was \"Nice to see you, to see you nice\"?",
   "a": [
    "Des O'Connor",

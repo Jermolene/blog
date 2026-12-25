@@ -1,0 +1,582 @@
+{
+  "code": "animals",
+  "category": "Animals for Children",
+  "questions": [
+    {
+      "id": "an-01",
+      "subcategory": "Pets & Farm",
+      "question": "Which farm animal says ‘baa’?",
+      "answer": "Sheep",
+      "wrong": [
+        "Cow",
+        "Pig",
+        "Horse"
+      ],
+      "d": 1
+    },
+    {
+      "id": "an-02",
+      "subcategory": "Pets & Farm",
+      "question": "What is a baby sheep called?",
+      "answer": "Lamb",
+      "wrong": [
+        "Calf",
+        "Foal",
+        "Kid"
+      ],
+      "d": 1
+    },
+    {
+      "id": "an-03",
+      "subcategory": "Pets & Farm",
+      "question": "What is a baby horse called?",
+      "answer": "Foal",
+      "wrong": [
+        "Calf",
+        "Lamb",
+        "Cub"
+      ],
+      "d": 1
+    },
+    {
+      "id": "an-04",
+      "subcategory": "Pets & Farm",
+      "question": "What is a baby goat called?",
+      "answer": "Kid",
+      "wrong": [
+        "Lamb",
+        "Calf",
+        "Chick"
+      ],
+      "d": 2
+    },
+    {
+      "id": "an-05",
+      "subcategory": "Pets & Farm",
+      "question": "What is a mother sheep called?",
+      "answer": "Ewe",
+      "wrong": [
+        "Sow",
+        "Mare",
+        "Nanny"
+      ],
+      "d": 2
+    },
+    {
+      "id": "an-06",
+      "subcategory": "Pets & Farm",
+      "question": "What is a young boy chicken called?",
+      "answer": "Cockerel",
+      "wrong": [
+        "Gander",
+        "Drake",
+        "Ram"
+      ],
+      "d": 2
+    },
+    {
+      "id": "an-07",
+      "subcategory": "Pets & Farm",
+      "question": "What should most of a pet rabbit’s food be?",
+      "answer": "Hay",
+      "wrong": [
+        "Carrots",
+        "Bread",
+        "Apples"
+      ],
+      "d": 2
+    },
+    {
+      "id": "an-08",
+      "subcategory": "Pets & Farm",
+      "question": "Why do pigs roll in mud?",
+      "answer": "To keep cool",
+      "wrong": [
+        "To get warm",
+        "To find food",
+        "To hide"
+      ],
+      "d": 1
+    },
+    {
+      "id": "an-09",
+      "subcategory": "Pets & Farm",
+      "question": "A horse’s height is measured in what?",
+      "answer": "Hands",
+      "wrong": [
+        "Feet",
+        "Paws",
+        "Hooves"
+      ],
+      "d": 2
+    },
+    {
+      "id": "an-10",
+      "subcategory": "Pets & Farm",
+      "question": "Where did pet guinea pigs first come from?",
+      "answer": "South America",
+      "wrong": [
+        "Africa",
+        "Australia",
+        "India"
+      ],
+      "d": 3
+    },
+    {
+      "id": "an-11",
+      "subcategory": "Wild Animals",
+      "question": "Which animal is the tallest in the world?",
+      "answer": "Giraffe",
+      "wrong": [
+        "Elephant",
+        "Camel",
+        "Ostrich"
+      ],
+      "d": 1
+    },
+    {
+      "id": "an-12",
+      "subcategory": "Wild Animals",
+      "question": "Which is the fastest animal on land?",
+      "answer": "Cheetah",
+      "wrong": [
+        "Lion",
+        "Horse",
+        "Zebra"
+      ],
+      "d": 1
+    },
+    {
+      "id": "an-13",
+      "subcategory": "Wild Animals",
+      "question": "What do giant pandas mostly eat?",
+      "answer": "Bamboo",
+      "wrong": [
+        "Honey",
+        "Bananas",
+        "Carrots"
+      ],
+      "d": 1
+    },
+    {
+      "id": "an-14",
+      "subcategory": "Wild Animals",
+      "question": "Koalas munch the leaves of which tree?",
+      "answer": "Eucalyptus",
+      "wrong": [
+        "Oak",
+        "Apple",
+        "Palm"
+      ],
+      "d": 2
+    },
+    {
+      "id": "an-15",
+      "subcategory": "Wild Animals",
+      "question": "What is a baby kangaroo called?",
+      "answer": "Joey",
+      "wrong": [
+        "Cub",
+        "Foal",
+        "Puppy"
+      ],
+      "d": 1
+    },
+    {
+      "id": "an-16",
+      "subcategory": "Wild Animals",
+      "question": "What is a group of lions called?",
+      "answer": "Pride",
+      "wrong": [
+        "Pack",
+        "Flock",
+        "Herd"
+      ],
+      "d": 2
+    },
+    {
+      "id": "an-17",
+      "subcategory": "Wild Animals",
+      "question": "Animals that are awake at night are called what?",
+      "answer": "Nocturnal",
+      "wrong": [
+        "Hibernating",
+        "Migrating",
+        "Grazing"
+      ],
+      "d": 2
+    },
+    {
+      "id": "an-18",
+      "subcategory": "Wild Animals",
+      "question": "Which bird calls ‘twit-twoo’ at night?",
+      "answer": "Owl",
+      "wrong": [
+        "Robin",
+        "Duck",
+        "Pigeon"
+      ],
+      "d": 1
+    },
+    {
+      "id": "an-19",
+      "subcategory": "Wild Animals",
+      "question": "Where do wild polar bears live?",
+      "answer": "The Arctic",
+      "wrong": [
+        "Antarctica",
+        "Africa",
+        "The Amazon"
+      ],
+      "d": 2
+    },
+    {
+      "id": "an-20",
+      "subcategory": "Wild Animals",
+      "question": "Where could you see wild penguins?",
+      "answer": "Antarctica",
+      "wrong": [
+        "The Arctic",
+        "Iceland",
+        "Greenland"
+      ],
+      "d": 2
+    },
+    {
+      "id": "an-21",
+      "subcategory": "Wild Animals",
+      "question": "What colour is a polar bear’s skin, under its fur?",
+      "answer": "Black",
+      "wrong": [
+        "White",
+        "Pink",
+        "Yellow"
+      ],
+      "d": 3
+    },
+    {
+      "id": "an-22",
+      "subcategory": "Wild Animals",
+      "question": "Which animal can change the colour of its skin?",
+      "answer": "Chameleon",
+      "wrong": [
+        "Hippo",
+        "Zebra",
+        "Giraffe"
+      ],
+      "d": 1
+    },
+    {
+      "id": "an-23",
+      "subcategory": "Wild Animals",
+      "question": "What is inside a camel’s hump?",
+      "answer": "Fat",
+      "wrong": [
+        "Water",
+        "Milk",
+        "Sand"
+      ],
+      "d": 2
+    },
+    {
+      "id": "an-24",
+      "subcategory": "Wild Animals",
+      "question": "What is the biggest kind of cat?",
+      "answer": "Tiger",
+      "wrong": [
+        "Lion",
+        "Leopard",
+        "Cheetah"
+      ],
+      "d": 2
+    },
+    {
+      "id": "an-25",
+      "subcategory": "Under the Sea",
+      "question": "Whales breathe air through what?",
+      "answer": "A blowhole",
+      "wrong": [
+        "Gills",
+        "Their tail",
+        "Their fins"
+      ],
+      "d": 2
+    },
+    {
+      "id": "an-26",
+      "subcategory": "Under the Sea",
+      "question": "How many arms does an octopus have?",
+      "answer": "Eight",
+      "wrong": [
+        "Six",
+        "Ten",
+        "Four"
+      ],
+      "d": 1
+    },
+    {
+      "id": "an-27",
+      "subcategory": "Under the Sea",
+      "question": "How many arms do most starfish have?",
+      "answer": "Five",
+      "wrong": [
+        "Four",
+        "Six",
+        "Eight"
+      ],
+      "d": 1
+    },
+    {
+      "id": "an-28",
+      "subcategory": "Under the Sea",
+      "question": "What kind of animal is a dolphin?",
+      "answer": "Mammal",
+      "wrong": [
+        "Fish",
+        "Reptile",
+        "Insect"
+      ],
+      "d": 2
+    },
+    {
+      "id": "an-29",
+      "subcategory": "Under the Sea",
+      "question": "Which fish, like Nemo, hides in sea anemones?",
+      "answer": "Clownfish",
+      "wrong": [
+        "Goldfish",
+        "Pufferfish",
+        "Shark"
+      ],
+      "d": 1
+    },
+    {
+      "id": "an-30",
+      "subcategory": "Under the Sea",
+      "question": "In a seahorse family, who carries the eggs?",
+      "answer": "The dad",
+      "wrong": [
+        "The mum",
+        "Both",
+        "Nobody"
+      ],
+      "d": 2
+    },
+    {
+      "id": "an-31",
+      "subcategory": "Under the Sea",
+      "question": "How many brains does a jellyfish have?",
+      "answer": "None",
+      "wrong": [
+        "One",
+        "Two",
+        "Three"
+      ],
+      "d": 2
+    },
+    {
+      "id": "an-32",
+      "subcategory": "Under the Sea",
+      "question": "Where do sea turtles lay their eggs?",
+      "answer": "On beaches",
+      "wrong": [
+        "In the sea",
+        "In trees",
+        "In caves"
+      ],
+      "d": 1
+    },
+    {
+      "id": "an-33",
+      "subcategory": "Under the Sea",
+      "question": "A narwhal’s long tusk is really a what?",
+      "answer": "Tooth",
+      "wrong": [
+        "Horn",
+        "Nose",
+        "Fin"
+      ],
+      "d": 3
+    },
+    {
+      "id": "an-34",
+      "subcategory": "Under the Sea",
+      "question": "A killer whale is really the biggest kind of what?",
+      "answer": "Dolphin",
+      "wrong": [
+        "Shark",
+        "Seal",
+        "Fish"
+      ],
+      "d": 3
+    },
+    {
+      "id": "an-35",
+      "subcategory": "Under the Sea",
+      "question": "What is a group of fish called?",
+      "answer": "School",
+      "wrong": [
+        "Herd",
+        "Flock",
+        "Pack"
+      ],
+      "d": 2
+    },
+    {
+      "id": "an-36",
+      "subcategory": "Amazing Facts",
+      "question": "Which of these animals lays eggs?",
+      "answer": "Crocodile",
+      "wrong": [
+        "Dog",
+        "Horse",
+        "Elephant"
+      ],
+      "d": 1
+    },
+    {
+      "id": "an-37",
+      "subcategory": "Amazing Facts",
+      "question": "Which furry animal lays eggs?",
+      "answer": "Platypus",
+      "wrong": [
+        "Koala",
+        "Kangaroo",
+        "Rabbit"
+      ],
+      "d": 2
+    },
+    {
+      "id": "an-38",
+      "subcategory": "Amazing Facts",
+      "question": "What makes flamingos pink?",
+      "answer": "Their food",
+      "wrong": [
+        "Sunshine",
+        "Cold water",
+        "Mud"
+      ],
+      "d": 2
+    },
+    {
+      "id": "an-39",
+      "subcategory": "Amazing Facts",
+      "question": "Which dinosaur had three horns on its face?",
+      "answer": "Triceratops",
+      "wrong": [
+        "T. rex",
+        "Stegosaurus",
+        "Diplodocus"
+      ],
+      "d": 1
+    },
+    {
+      "id": "an-40",
+      "subcategory": "Amazing Facts",
+      "question": "Which dinosaur’s name means ‘tyrant lizard king’?",
+      "answer": "T. rex",
+      "wrong": [
+        "Triceratops",
+        "Diplodocus",
+        "Velociraptor"
+      ],
+      "d": 2
+    },
+    {
+      "id": "an-41",
+      "subcategory": "Amazing Facts",
+      "question": "Which animals alive today are a kind of dinosaur?",
+      "answer": "Birds",
+      "wrong": [
+        "Lizards",
+        "Crocodiles",
+        "Frogs"
+      ],
+      "d": 2
+    },
+    {
+      "id": "an-42",
+      "subcategory": "Amazing Facts",
+      "question": "The world’s smallest bird is a kind of what?",
+      "answer": "Hummingbird",
+      "wrong": [
+        "Wren",
+        "Blue tit",
+        "Goldfinch"
+      ],
+      "d": 3
+    },
+    {
+      "id": "an-43",
+      "subcategory": "Amazing Facts",
+      "question": "Which animal does cube-shaped poo?",
+      "answer": "Wombat",
+      "wrong": [
+        "Rabbit",
+        "Koala",
+        "Sheep"
+      ],
+      "d": 3
+    },
+    {
+      "id": "an-44",
+      "subcategory": "Amazing Facts",
+      "question": "How do most bats find their way in the dark?",
+      "answer": "Echoes",
+      "wrong": [
+        "Moonlight",
+        "Their tails",
+        "Glowing eyes"
+      ],
+      "d": 2
+    },
+    {
+      "id": "an-45",
+      "subcategory": "Amazing Facts",
+      "question": "Which garden animal sleeps through the winter?",
+      "answer": "Hedgehog",
+      "wrong": [
+        "Robin",
+        "Squirrel",
+        "Fox"
+      ],
+      "d": 1
+    },
+    {
+      "id": "an-46",
+      "subcategory": "Amazing Facts",
+      "question": "What do ladybirds love to eat?",
+      "answer": "Greenfly",
+      "wrong": [
+        "Leaves",
+        "Honey",
+        "Worms"
+      ],
+      "d": 2
+    },
+    {
+      "id": "an-47",
+      "subcategory": "Amazing Facts",
+      "question": "What is a baby frog called?",
+      "answer": "Tadpole",
+      "wrong": [
+        "Caterpillar",
+        "Cub",
+        "Duckling"
+      ],
+      "d": 1
+    },
+    {
+      "id": "an-48",
+      "subcategory": "Amazing Facts",
+      "question": "How many legs does an insect have?",
+      "answer": "Six",
+      "wrong": [
+        "Four",
+        "Eight",
+        "Ten"
+      ],
+      "d": 1
+    }
+  ]
+}

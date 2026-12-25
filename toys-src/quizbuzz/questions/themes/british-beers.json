@@ -1,0 +1,546 @@
+{
+  "code": "beer",
+  "category": "British Beers",
+  "questions": [
+    {
+      "id": "bb-01",
+      "subcategory": "Adverts & Slogans",
+      "question": "Which lager 'refreshes the parts other beers cannot reach'?",
+      "answer": "Heineken",
+      "wrong": [
+        "Kronenbourg 1664",
+        "Skol",
+        "Harp"
+      ],
+      "d": 1
+    },
+    {
+      "id": "bb-02",
+      "subcategory": "Adverts & Slogans",
+      "question": "Adverts ending 'I bet he drinks…' were for which lager?",
+      "answer": "Carling Black Label",
+      "wrong": [
+        "Heineken",
+        "Skol",
+        "Kestrel"
+      ],
+      "d": 1
+    },
+    {
+      "id": "bb-03",
+      "subcategory": "Adverts & Slogans",
+      "question": "Which bitter was advertised as 'The Cream of Manchester'?",
+      "answer": "Boddingtons",
+      "wrong": [
+        "Robinsons",
+        "Thwaites",
+        "Greenall Whitley"
+      ],
+      "d": 1
+    },
+    {
+      "id": "bb-04",
+      "subcategory": "Adverts & Slogans",
+      "question": "George, a bear in a pork-pie hat, advertised which lager?",
+      "answer": "Hofmeister",
+      "wrong": [
+        "Harp",
+        "Skol",
+        "Kronenbourg"
+      ],
+      "d": 2
+    },
+    {
+      "id": "bb-05",
+      "subcategory": "Adverts & Slogans",
+      "question": "Chas & Dave's song 'Gertcha' was used in 1979 adverts for which beer?",
+      "answer": "Courage Best",
+      "wrong": [
+        "Double Diamond",
+        "Truman's",
+        "Whitbread Tankard"
+      ],
+      "d": 2
+    },
+    {
+      "id": "bb-06",
+      "subcategory": "Adverts & Slogans",
+      "question": "Comedian Jack Dee starred in 1990s adverts for which bitter?",
+      "answer": "John Smith's",
+      "wrong": [
+        "Tetley's",
+        "Boddingtons",
+        "Webster's Yorkshire"
+      ],
+      "d": 1
+    },
+    {
+      "id": "bb-07",
+      "subcategory": "Adverts & Slogans",
+      "question": "Which beer 'works wonders', according to its famous slogan?",
+      "answer": "Double Diamond",
+      "wrong": [
+        "Watneys Red",
+        "Party Seven",
+        "Whitbread Tankard"
+      ],
+      "d": 1
+    },
+    {
+      "id": "bb-08",
+      "subcategory": "Adverts & Slogans",
+      "question": "Adverts said Australians 'wouldn't give a XXXX' for any other lager. Which?",
+      "answer": "Castlemaine",
+      "wrong": [
+        "Foster's",
+        "Swan",
+        "Victoria Bitter"
+      ],
+      "d": 1
+    },
+    {
+      "id": "bb-09",
+      "subcategory": "Adverts & Slogans",
+      "question": "Which lager was sold in Britain as 'Reassuringly expensive'?",
+      "answer": "Stella Artois",
+      "wrong": [
+        "Grolsch",
+        "Peroni",
+        "Kronenbourg 1664"
+      ],
+      "d": 1
+    },
+    {
+      "id": "bb-10",
+      "subcategory": "Breweries & Brands",
+      "question": "Which brewery's red triangle became the UK's first registered trade mark, in 1876?",
+      "answer": "Bass",
+      "wrong": [
+        "Whitbread",
+        "Worthington",
+        "Courage"
+      ],
+      "d": 2
+    },
+    {
+      "id": "bb-11",
+      "subcategory": "Breweries & Brands",
+      "question": "Theakston's Old Peculier is brewed in which North Yorkshire town?",
+      "answer": "Masham",
+      "wrong": [
+        "Malton",
+        "Thirsk",
+        "Ripon"
+      ],
+      "d": 3
+    },
+    {
+      "id": "bb-12",
+      "subcategory": "Breweries & Brands",
+      "question": "Which Yorkshire town is home to both John Smith's and Samuel Smith's breweries?",
+      "answer": "Tadcaster",
+      "wrong": [
+        "Masham",
+        "Keighley",
+        "Huddersfield"
+      ],
+      "d": 2
+    },
+    {
+      "id": "bb-13",
+      "subcategory": "Breweries & Brands",
+      "question": "Timothy Taylor's Landlord is brewed in which West Yorkshire town?",
+      "answer": "Keighley",
+      "wrong": [
+        "Halifax",
+        "Huddersfield",
+        "Wakefield"
+      ],
+      "d": 3
+    },
+    {
+      "id": "bb-14",
+      "subcategory": "Breweries & Brands",
+      "question": "Fuller's London Pride is brewed at the Griffin Brewery in which part of London?",
+      "answer": "Chiswick",
+      "wrong": [
+        "Wandsworth",
+        "Mortlake",
+        "Southwark"
+      ],
+      "d": 2
+    },
+    {
+      "id": "bb-15",
+      "subcategory": "Breweries & Brands",
+      "question": "Until 2006, Young's beers were brewed at the Ram Brewery in which part of London?",
+      "answer": "Wandsworth",
+      "wrong": [
+        "Chiswick",
+        "Bermondsey",
+        "Greenwich"
+      ],
+      "d": 2
+    },
+    {
+      "id": "bb-16",
+      "subcategory": "Breweries & Brands",
+      "question": "Adnams brewery is based in which Suffolk seaside town?",
+      "answer": "Southwold",
+      "wrong": [
+        "Aldeburgh",
+        "Felixstowe",
+        "Lowestoft"
+      ],
+      "d": 2
+    },
+    {
+      "id": "bb-17",
+      "subcategory": "Breweries & Brands",
+      "question": "Greene King has brewed for over 200 years in which Suffolk town?",
+      "answer": "Bury St Edmunds",
+      "wrong": [
+        "Ipswich",
+        "Sudbury",
+        "Newmarket"
+      ],
+      "d": 2
+    },
+    {
+      "id": "bb-18",
+      "subcategory": "Breweries & Brands",
+      "question": "Shepherd Neame, which calls itself Britain's oldest brewer, is in which Kent town?",
+      "answer": "Faversham",
+      "wrong": [
+        "Canterbury",
+        "Maidstone",
+        "Tonbridge"
+      ],
+      "d": 3
+    },
+    {
+      "id": "bb-19",
+      "subcategory": "Breweries & Brands",
+      "question": "Wadworth 6X is brewed in which Wiltshire town?",
+      "answer": "Devizes",
+      "wrong": [
+        "Swindon",
+        "Salisbury",
+        "Chippenham"
+      ],
+      "d": 3
+    },
+    {
+      "id": "bb-20",
+      "subcategory": "Breweries & Brands",
+      "question": "Harveys Sussex Best Bitter is brewed in which town?",
+      "answer": "Lewes",
+      "wrong": [
+        "Brighton",
+        "Hastings",
+        "Chichester"
+      ],
+      "d": 2
+    },
+    {
+      "id": "bb-21",
+      "subcategory": "Breweries & Brands",
+      "question": "Which Cornish brewery makes Tribute pale ale?",
+      "answer": "St Austell",
+      "wrong": [
+        "Sharp's",
+        "Skinner's",
+        "Wadworth"
+      ],
+      "d": 2
+    },
+    {
+      "id": "bb-22",
+      "subcategory": "Breweries & Brands",
+      "question": "Sharp's Doom Bar ale is named after what?",
+      "answer": "A sandbank",
+      "wrong": [
+        "A shipwreck",
+        "A lighthouse",
+        "A smugglers' inn"
+      ],
+      "d": 2
+    },
+    {
+      "id": "bb-23",
+      "subcategory": "Breweries & Brands",
+      "question": "Iron Maiden's Trooper beer is brewed by Robinsons in which town?",
+      "answer": "Stockport",
+      "wrong": [
+        "Bolton",
+        "Oldham",
+        "Ashton-under-Lyne"
+      ],
+      "d": 3
+    },
+    {
+      "id": "bb-24",
+      "subcategory": "Breweries & Brands",
+      "question": "Tennent's Lager is brewed at the Wellpark Brewery in which city?",
+      "answer": "Glasgow",
+      "wrong": [
+        "Edinburgh",
+        "Dundee",
+        "Aberdeen"
+      ],
+      "d": 1
+    },
+    {
+      "id": "bb-25",
+      "subcategory": "Breweries & Brands",
+      "question": "On Tyneside, Newcastle Brown Ale is nicknamed what?",
+      "answer": "The Dog",
+      "wrong": [
+        "The Toon",
+        "The Blaydon",
+        "The Geordie"
+      ],
+      "d": 2
+    },
+    {
+      "id": "bb-26",
+      "subcategory": "Styles & Brewing",
+      "question": "Milk stout, such as Mackeson, gets its sweetness from what?",
+      "answer": "Lactose",
+      "wrong": [
+        "Honey",
+        "Cream",
+        "Vanilla"
+      ],
+      "d": 2
+    },
+    {
+      "id": "bb-27",
+      "subcategory": "Styles & Brewing",
+      "question": "Isinglass, used to clear cask beer, is made from what?",
+      "answer": "Fish",
+      "wrong": [
+        "Seaweed",
+        "Egg whites",
+        "Pigs' trotters"
+      ],
+      "d": 3
+    },
+    {
+      "id": "bb-28",
+      "subcategory": "Styles & Brewing",
+      "question": "The word lager comes from a German verb meaning what?",
+      "answer": "To store",
+      "wrong": [
+        "To brew",
+        "To chill",
+        "To pour"
+      ],
+      "d": 2
+    },
+    {
+      "id": "bb-29",
+      "subcategory": "Styles & Brewing",
+      "question": "Porter, the dark beer, was first brewed in the 18th century in which city?",
+      "answer": "London",
+      "wrong": [
+        "Dublin",
+        "Bristol",
+        "Edinburgh"
+      ],
+      "d": 1
+    },
+    {
+      "id": "bb-30",
+      "subcategory": "Styles & Brewing",
+      "question": "Mild ale gets its name from having less of what than bitter?",
+      "answer": "Hops",
+      "wrong": [
+        "Malt",
+        "Colour",
+        "Yeast"
+      ],
+      "d": 2
+    },
+    {
+      "id": "bb-31",
+      "subcategory": "Styles & Brewing",
+      "question": "Fuggles and Goldings are traditional English varieties of what?",
+      "answer": "Hops",
+      "wrong": [
+        "Barley",
+        "Yeast",
+        "Apples"
+      ],
+      "d": 1
+    },
+    {
+      "id": "bb-32",
+      "subcategory": "Styles & Brewing",
+      "question": "How many gallons does a firkin of beer hold?",
+      "answer": "Nine",
+      "wrong": [
+        "Six",
+        "Eighteen",
+        "Thirty-six"
+      ],
+      "d": 3
+    },
+    {
+      "id": "bb-33",
+      "subcategory": "Styles & Brewing",
+      "question": "What small peg is pushed into the top of a cask of ale to vent it?",
+      "answer": "A spile",
+      "wrong": [
+        "A tundish",
+        "A gimlet",
+        "A toggle"
+      ],
+      "d": 3
+    },
+    {
+      "id": "bb-34",
+      "subcategory": "Styles & Brewing",
+      "question": "A 'sparkler' nozzle, for a creamy head on cask ale, is favoured in which part of England?",
+      "answer": "The North",
+      "wrong": [
+        "The South East",
+        "The West Country",
+        "East Anglia"
+      ],
+      "d": 2
+    },
+    {
+      "id": "bb-35",
+      "subcategory": "Pubs & History",
+      "question": "The nonic pint glass has a bulge near the top to stop what?",
+      "answer": "The rim chipping",
+      "wrong": [
+        "Spilling",
+        "The beer going flat",
+        "Condensation"
+      ],
+      "d": 2
+    },
+    {
+      "id": "bb-36",
+      "subcategory": "Pubs & History",
+      "question": "In which year was CAMRA founded?",
+      "answer": "1971",
+      "wrong": [
+        "1965",
+        "1977",
+        "1983"
+      ],
+      "d": 3
+    },
+    {
+      "id": "bb-37",
+      "subcategory": "Pubs & History",
+      "question": "CAMRA began life as the Campaign for the what of Ale?",
+      "answer": "Revitalisation",
+      "wrong": [
+        "Return",
+        "Rescue",
+        "Restoration"
+      ],
+      "d": 3
+    },
+    {
+      "id": "bb-38",
+      "subcategory": "Pubs & History",
+      "question": "Which keg beer did Monty Python mock in their travel agent sketch?",
+      "answer": "Watneys Red Barrel",
+      "wrong": [
+        "Double Diamond",
+        "Whitbread Tankard",
+        "Worthington E"
+      ],
+      "d": 2
+    },
+    {
+      "id": "bb-39",
+      "subcategory": "Pubs & History",
+      "question": "Which name has long been the most common for pubs in Britain?",
+      "answer": "The Red Lion",
+      "wrong": [
+        "The Crown",
+        "The Royal Oak",
+        "The White Hart"
+      ],
+      "d": 1
+    },
+    {
+      "id": "bb-40",
+      "subcategory": "Pubs & History",
+      "question": "The Royal Oak pub name recalls which king hiding in a tree?",
+      "answer": "Charles II",
+      "wrong": [
+        "Charles I",
+        "James II",
+        "Henry VIII"
+      ],
+      "d": 1
+    },
+    {
+      "id": "bb-41",
+      "subcategory": "Pubs & History",
+      "question": "In which year did smoking in pubs become illegal in England?",
+      "answer": "2007",
+      "wrong": [
+        "2004",
+        "2005",
+        "2010"
+      ],
+      "d": 2
+    },
+    {
+      "id": "bb-42",
+      "subcategory": "Pubs & History",
+      "question": "In 2011, which measure became legal for draught beer in British pubs?",
+      "answer": "Two-thirds of a pint",
+      "wrong": [
+        "A quarter of a pint",
+        "Three-quarters of a pint",
+        "A litre"
+      ],
+      "d": 3
+    },
+    {
+      "id": "bb-43",
+      "subcategory": "Pubs & History",
+      "question": "In the 1960s, the Milk Marketing Board promoted which pub meal?",
+      "answer": "Ploughman's lunch",
+      "wrong": [
+        "Scampi in a basket",
+        "Pie and peas",
+        "Steak and chips"
+      ],
+      "d": 2
+    },
+    {
+      "id": "bb-44",
+      "subcategory": "Pubs & History",
+      "question": "Hogarth's 1751 print 'Beer Street' was paired with which other print?",
+      "answer": "Gin Lane",
+      "wrong": [
+        "Rum Alley",
+        "Brandy Row",
+        "Wine Court"
+      ],
+      "d": 1
+    },
+    {
+      "id": "bb-45",
+      "subcategory": "Pubs & History",
+      "question": "Which Nottingham inn claims to date from 1189 and to be England's oldest?",
+      "answer": "Ye Olde Trip to Jerusalem",
+      "wrong": [
+        "Ye Olde Cheshire Cheese",
+        "The George Inn",
+        "The Prospect of Whitby"
+      ],
+      "d": 2
+    }
+  ]
+}

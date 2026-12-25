@@ -1,0 +1,546 @@
+{
+  "code": "modfam",
+  "category": "Modern Family",
+  "questions": [
+    {
+      "id": "mf-01",
+      "subcategory": "The Pritchetts",
+      "question": "What does Jay Pritchett’s company sell?",
+      "answer": "Closets and blinds",
+      "wrong": [
+        "Kitchens and bathrooms",
+        "Carpets and rugs",
+        "Garden furniture"
+      ],
+      "d": 2
+    },
+    {
+      "id": "mf-02",
+      "subcategory": "The Pritchetts",
+      "question": "Which country is Gloria from?",
+      "answer": "Colombia",
+      "wrong": [
+        "Venezuela",
+        "Mexico",
+        "Ecuador"
+      ],
+      "d": 1
+    },
+    {
+      "id": "mf-03",
+      "subcategory": "The Pritchetts",
+      "question": "Who plays Jay Pritchett?",
+      "answer": "Ed O’Neill",
+      "wrong": [
+        "Ted Danson",
+        "Tim Allen",
+        "Kelsey Grammer"
+      ],
+      "d": 1
+    },
+    {
+      "id": "mf-04",
+      "subcategory": "The Pritchetts",
+      "question": "Before Modern Family, Ed O’Neill was famous as which sitcom dad?",
+      "answer": "Al Bundy",
+      "wrong": [
+        "Dan Conner",
+        "Tim Taylor",
+        "Ray Barone"
+      ],
+      "d": 2
+    },
+    {
+      "id": "mf-05",
+      "subcategory": "The Pritchetts",
+      "question": "What is the name of Jay’s beloved dog?",
+      "answer": "Stella",
+      "wrong": [
+        "Bella",
+        "Lola",
+        "Roxanne"
+      ],
+      "d": 2
+    },
+    {
+      "id": "mf-06",
+      "subcategory": "The Pritchetts",
+      "question": "What is Manny’s surname?",
+      "answer": "Delgado",
+      "wrong": [
+        "Pritchett",
+        "Ramírez",
+        "Torres"
+      ],
+      "d": 2
+    },
+    {
+      "id": "mf-07",
+      "subcategory": "The Pritchetts",
+      "question": "Which Cheers star plays DeDe, Jay’s first wife?",
+      "answer": "Shelley Long",
+      "wrong": [
+        "Kirstie Alley",
+        "Rhea Perlman",
+        "Bebe Neuwirth"
+      ],
+      "d": 3
+    },
+    {
+      "id": "mf-08",
+      "subcategory": "The Pritchetts",
+      "question": "What is the name of Jay and Gloria’s son, born in series four?",
+      "answer": "Joe",
+      "wrong": [
+        "Jack",
+        "Sam",
+        "Max"
+      ],
+      "d": 1
+    },
+    {
+      "id": "mf-09",
+      "subcategory": "The Pritchetts",
+      "question": "What kind of business does Gloria start, from a family recipe?",
+      "answer": "Hot sauce",
+      "wrong": [
+        "Perfume",
+        "Hair salon",
+        "Bakery"
+      ],
+      "d": 2
+    },
+    {
+      "id": "mf-10",
+      "subcategory": "The Pritchetts",
+      "question": "Who plays Gloria?",
+      "answer": "Sofía Vergara",
+      "wrong": [
+        "Eva Mendes",
+        "Salma Hayek",
+        "Penélope Cruz"
+      ],
+      "d": 1
+    },
+    {
+      "id": "mf-11",
+      "subcategory": "The Dunphys",
+      "question": "What is Phil Dunphy’s job?",
+      "answer": "Estate agent",
+      "wrong": [
+        "Car salesman",
+        "Dentist",
+        "Insurance broker"
+      ],
+      "d": 1
+    },
+    {
+      "id": "mf-12",
+      "subcategory": "The Dunphys",
+      "question": "Which hobby does Phil love to perform for anyone who will watch?",
+      "answer": "Magic",
+      "wrong": [
+        "Juggling",
+        "Ventriloquism",
+        "Stand-up comedy"
+      ],
+      "d": 1
+    },
+    {
+      "id": "mf-13",
+      "subcategory": "The Dunphys",
+      "question": "What is Phil’s book of life lessons called?",
+      "answer": "Phil’s-osophy",
+      "wrong": [
+        "The Phil Files",
+        "Dunphy’s Rules",
+        "Phil Good Facts"
+      ],
+      "d": 2
+    },
+    {
+      "id": "mf-14",
+      "subcategory": "The Dunphys",
+      "question": "What does Phil call his cool-dad style of parenting?",
+      "answer": "Peerenting",
+      "wrong": [
+        "Bro-parenting",
+        "Dad-vising",
+        "Cool-dadding"
+      ],
+      "d": 3
+    },
+    {
+      "id": "mf-15",
+      "subcategory": "The Dunphys",
+      "question": "In series one, what does Phil keep tripping on but never fix?",
+      "answer": "A step",
+      "wrong": [
+        "The garage door",
+        "The garden gate",
+        "The kitchen tap"
+      ],
+      "d": 2
+    },
+    {
+      "id": "mf-16",
+      "subcategory": "The Dunphys",
+      "question": "Who does Haley Dunphy marry?",
+      "answer": "Dylan",
+      "wrong": [
+        "Andy",
+        "Arvin",
+        "Sanjay"
+      ],
+      "d": 1
+    },
+    {
+      "id": "mf-17",
+      "subcategory": "The Dunphys",
+      "question": "What are the names of Haley’s twins?",
+      "answer": "Poppy and George",
+      "wrong": [
+        "Daisy and Jack",
+        "Rose and Henry",
+        "Ruby and Charlie"
+      ],
+      "d": 2
+    },
+    {
+      "id": "mf-18",
+      "subcategory": "The Dunphys",
+      "question": "Which university does Alex Dunphy attend?",
+      "answer": "Caltech",
+      "wrong": [
+        "MIT",
+        "Stanford",
+        "Harvard"
+      ],
+      "d": 2
+    },
+    {
+      "id": "mf-19",
+      "subcategory": "The Dunphys",
+      "question": "In the final episode, where does Alex move for a research job?",
+      "answer": "Switzerland",
+      "wrong": [
+        "Germany",
+        "Japan",
+        "New Zealand"
+      ],
+      "d": 2
+    },
+    {
+      "id": "mf-20",
+      "subcategory": "The Dunphys",
+      "question": "What is the name of Phil’s smug rival estate agent?",
+      "answer": "Gil Thorpe",
+      "wrong": [
+        "Andy Bailey",
+        "Pepper Saltzman",
+        "Javier Delgado"
+      ],
+      "d": 3
+    },
+    {
+      "id": "mf-21",
+      "subcategory": "The Dunphys",
+      "question": "Who plays Claire Dunphy?",
+      "answer": "Julie Bowen",
+      "wrong": [
+        "Courteney Cox",
+        "Lisa Kudrow",
+        "Jenna Fischer"
+      ],
+      "d": 1
+    },
+    {
+      "id": "mf-22",
+      "subcategory": "The Dunphys",
+      "question": "Who plays Phil Dunphy?",
+      "answer": "Ty Burrell",
+      "wrong": [
+        "Steve Carell",
+        "Rob Riggle",
+        "Greg Kinnear"
+      ],
+      "d": 1
+    },
+    {
+      "id": "mf-23",
+      "subcategory": "The Dunphys",
+      "question": "For which holiday does Claire turn the house into a haunted house?",
+      "answer": "Halloween",
+      "wrong": [
+        "Christmas",
+        "Thanksgiving",
+        "Fourth of July"
+      ],
+      "d": 1
+    },
+    {
+      "id": "mf-24",
+      "subcategory": "The Dunphys",
+      "question": "Which actor plays Luke Dunphy?",
+      "answer": "Nolan Gould",
+      "wrong": [
+        "Rico Rodriguez",
+        "Reid Ewing",
+        "Jeremy Maguire"
+      ],
+      "d": 2
+    },
+    {
+      "id": "mf-25",
+      "subcategory": "Mitchell & Cam",
+      "question": "What is Mitchell’s job?",
+      "answer": "Lawyer",
+      "wrong": [
+        "Accountant",
+        "Architect",
+        "Doctor"
+      ],
+      "d": 1
+    },
+    {
+      "id": "mf-26",
+      "subcategory": "Mitchell & Cam",
+      "question": "What is the name of Cam’s clown alter ego?",
+      "answer": "Fizbo",
+      "wrong": [
+        "Bonko",
+        "Giggles",
+        "Pickles"
+      ],
+      "d": 1
+    },
+    {
+      "id": "mf-27",
+      "subcategory": "Mitchell & Cam",
+      "question": "At whose birthday party does Fizbo the clown first appear?",
+      "answer": "Luke’s",
+      "wrong": [
+        "Lily’s",
+        "Manny’s",
+        "Alex’s"
+      ],
+      "d": 2
+    },
+    {
+      "id": "mf-28",
+      "subcategory": "Mitchell & Cam",
+      "question": "From which country do Mitchell and Cam adopt Lily?",
+      "answer": "Vietnam",
+      "wrong": [
+        "China",
+        "Cambodia",
+        "South Korea"
+      ],
+      "d": 1
+    },
+    {
+      "id": "mf-29",
+      "subcategory": "Mitchell & Cam",
+      "question": "Which song plays as Cam first presents baby Lily to the family?",
+      "answer": "Circle of Life",
+      "wrong": [
+        "Hakuna Matata",
+        "Can You Feel the Love Tonight",
+        "Over the Rainbow"
+      ],
+      "d": 2
+    },
+    {
+      "id": "mf-30",
+      "subcategory": "Mitchell & Cam",
+      "question": "Which US state did Cam grow up in, on a farm?",
+      "answer": "Missouri",
+      "wrong": [
+        "Kansas",
+        "Iowa",
+        "Nebraska"
+      ],
+      "d": 2
+    },
+    {
+      "id": "mf-31",
+      "subcategory": "Mitchell & Cam",
+      "question": "Which subject does Cam first teach at school?",
+      "answer": "Music",
+      "wrong": [
+        "Art",
+        "Drama",
+        "Science"
+      ],
+      "d": 2
+    },
+    {
+      "id": "mf-32",
+      "subcategory": "Mitchell & Cam",
+      "question": "What is the name of Mitchell and Cam’s cat?",
+      "answer": "Larry",
+      "wrong": [
+        "Barry",
+        "Gary",
+        "Harry"
+      ],
+      "d": 2
+    },
+    {
+      "id": "mf-33",
+      "subcategory": "Mitchell & Cam",
+      "question": "Who steps in to officiate at Mitch and Cam’s wedding?",
+      "answer": "Phil",
+      "wrong": [
+        "Jay",
+        "Claire",
+        "Pepper"
+      ],
+      "d": 2
+    },
+    {
+      "id": "mf-34",
+      "subcategory": "Mitchell & Cam",
+      "question": "Who plays Mitch and Cam’s flamboyant friend Pepper Saltzman?",
+      "answer": "Nathan Lane",
+      "wrong": [
+        "Matthew Broderick",
+        "Neil Patrick Harris",
+        "Sean Hayes"
+      ],
+      "d": 2
+    },
+    {
+      "id": "mf-35",
+      "subcategory": "Mitchell & Cam",
+      "question": "What is the name of the baby boy Mitch and Cam adopt in the final series?",
+      "answer": "Rexford",
+      "wrong": [
+        "Rupert",
+        "Ramsey",
+        "Reginald"
+      ],
+      "d": 3
+    },
+    {
+      "id": "mf-36",
+      "subcategory": "Mitchell & Cam",
+      "question": "Who plays Mitchell Pritchett?",
+      "answer": "Jesse Tyler Ferguson",
+      "wrong": [
+        "Sean Hayes",
+        "Neil Patrick Harris",
+        "Joseph Gordon-Levitt"
+      ],
+      "d": 2
+    },
+    {
+      "id": "mf-37",
+      "subcategory": "Behind the Scenes",
+      "question": "Steven Levitan created Modern Family with which writer?",
+      "answer": "Christopher Lloyd",
+      "wrong": [
+        "Chuck Lorre",
+        "Greg Daniels",
+        "Christopher Guest"
+      ],
+      "d": 3
+    },
+    {
+      "id": "mf-38",
+      "subcategory": "Behind the Scenes",
+      "question": "Which American network first showed Modern Family?",
+      "answer": "ABC",
+      "wrong": [
+        "NBC",
+        "CBS",
+        "Fox"
+      ],
+      "d": 1
+    },
+    {
+      "id": "mf-39",
+      "subcategory": "Behind the Scenes",
+      "question": "How many series of Modern Family were made?",
+      "answer": "11",
+      "wrong": [
+        "9",
+        "10",
+        "12"
+      ],
+      "d": 2
+    },
+    {
+      "id": "mf-40",
+      "subcategory": "Behind the Scenes",
+      "question": "How many Emmys in a row did it win for Outstanding Comedy Series?",
+      "answer": "Five",
+      "wrong": [
+        "Three",
+        "Four",
+        "Six"
+      ],
+      "d": 2
+    },
+    {
+      "id": "mf-41",
+      "subcategory": "Behind the Scenes",
+      "question": "In what style is Modern Family filmed?",
+      "answer": "Mockumentary",
+      "wrong": [
+        "Studio audience sitcom",
+        "Animation",
+        "Found footage"
+      ],
+      "d": 1
+    },
+    {
+      "id": "mf-42",
+      "subcategory": "Behind the Scenes",
+      "question": "What was Modern Family’s working title?",
+      "answer": "My American Family",
+      "wrong": [
+        "American Family Values",
+        "All in the Family",
+        "The Pritchetts"
+      ],
+      "d": 3
+    },
+    {
+      "id": "mf-43",
+      "subcategory": "Behind the Scenes",
+      "question": "Before Modern Family, Steven Levitan created which NBC sitcom?",
+      "answer": "Just Shoot Me!",
+      "wrong": [
+        "Will & Grace",
+        "Spin City",
+        "Everybody Loves Raymond"
+      ],
+      "d": 3
+    },
+    {
+      "id": "mf-44",
+      "subcategory": "Behind the Scenes",
+      "question": "Modern Family began in 2009. In what year did its final episode air?",
+      "answer": "2020",
+      "wrong": [
+        "2018",
+        "2019",
+        "2021"
+      ],
+      "d": 2
+    },
+    {
+      "id": "mf-45",
+      "subcategory": "Behind the Scenes",
+      "question": "In early plans, what nationality was the show’s unseen documentary maker?",
+      "answer": "Dutch",
+      "wrong": [
+        "Swedish",
+        "German",
+        "Danish"
+      ],
+      "d": 3
+    }
+  ]
+}

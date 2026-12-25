@@ -1,0 +1,558 @@
+{
+  "code": "xmusic",
+  "category": "Christmas Music",
+  "questions": [
+    {
+      "id": "cm-01",
+      "subcategory": "Christmas Pop",
+      "question": "In Slade's 'Merry Xmas Everybody', what are you hanging up on the wall?",
+      "answer": "A stocking",
+      "wrong": [
+        "A wreath",
+        "Paper chains",
+        "Christmas cards"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-02",
+      "subcategory": "Christmas Pop",
+      "question": "What was the highest UK chart position of Wizzard's 'I Wish It Could Be Christmas Everyday' in 1973?",
+      "answer": "Number 4",
+      "wrong": [
+        "Number 1",
+        "Number 2",
+        "Number 10"
+      ],
+      "d": 3
+    },
+    {
+      "id": "cm-03",
+      "subcategory": "Christmas Pop",
+      "question": "In Wham!'s 'Last Christmas', what did the singer give away last Christmas?",
+      "answer": "His heart",
+      "wrong": [
+        "A ring",
+        "His number",
+        "A kiss"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-04",
+      "subcategory": "Christmas Pop",
+      "question": "Wham!'s 'Last Christmas' video was filmed at which Swiss ski resort?",
+      "answer": "Saas-Fee",
+      "wrong": [
+        "Zermatt",
+        "Verbier",
+        "St Moritz"
+      ],
+      "d": 3
+    },
+    {
+      "id": "cm-05",
+      "subcategory": "Christmas Pop",
+      "question": "Which Boomtown Rats singer co-wrote 'Do They Know It's Christmas?'?",
+      "answer": "Bob Geldof",
+      "wrong": [
+        "Paul Weller",
+        "Phil Collins",
+        "Sting"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-06",
+      "subcategory": "Christmas Pop",
+      "question": "In 'Do They Know It's Christmas?', what won't there be in Africa this Christmas time?",
+      "answer": "Snow",
+      "wrong": [
+        "Holly",
+        "Turkey",
+        "Tinsel"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-07",
+      "subcategory": "Christmas Pop",
+      "question": "In 'Fairytale of New York', which choir is singing 'Galway Bay'?",
+      "answer": "The NYPD choir",
+      "wrong": [
+        "The Harlem choir",
+        "A Dublin boys' choir",
+        "St Patrick's choir"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-08",
+      "subcategory": "Christmas Pop",
+      "question": "Who sang 'Driving Home for Christmas'?",
+      "answer": "Chris Rea",
+      "wrong": [
+        "Chris de Burgh",
+        "Chris Norman",
+        "Rick Astley"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-09",
+      "subcategory": "Christmas Pop",
+      "question": "In 'Driving Home for Christmas', Chris Rea is 'top to toe' in what?",
+      "answer": "Tailbacks",
+      "wrong": [
+        "Snowdrifts",
+        "Tinsel",
+        "Wrapping paper"
+      ],
+      "d": 3
+    },
+    {
+      "id": "cm-10",
+      "subcategory": "Christmas Pop",
+      "question": "Which former Beatle released 'Wonderful Christmastime' in 1979?",
+      "answer": "Paul McCartney",
+      "wrong": [
+        "John Lennon",
+        "George Harrison",
+        "Ringo Starr"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-11",
+      "subcategory": "Christmas Pop",
+      "question": "Bing Crosby sang 'Peace on Earth/Little Drummer Boy' with which star?",
+      "answer": "David Bowie",
+      "wrong": [
+        "Elton John",
+        "Marc Bolan",
+        "Rod Stewart"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-12",
+      "subcategory": "Christmas Pop",
+      "question": "Johnny Marks wrote 'Rudolph the Red-Nosed Reindeer' and which other Christmas hit?",
+      "answer": "Rockin' Around the Christmas Tree",
+      "wrong": [
+        "White Christmas",
+        "Jingle Bell Rock",
+        "Let It Snow!"
+      ],
+      "d": 3
+    },
+    {
+      "id": "cm-13",
+      "subcategory": "Christmas Number Ones",
+      "question": "Who had the 1972 Christmas No.1 'Long Haired Lover from Liverpool'?",
+      "answer": "Little Jimmy Osmond",
+      "wrong": [
+        "Donny Osmond",
+        "David Cassidy",
+        "Michael Jackson"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-14",
+      "subcategory": "Christmas Number Ones",
+      "question": "Whose 'When a Child Is Born' was the 1976 Christmas No.1?",
+      "answer": "Johnny Mathis",
+      "wrong": [
+        "Andy Williams",
+        "Perry Como",
+        "Engelbert Humperdinck"
+      ],
+      "d": 3
+    },
+    {
+      "id": "cm-15",
+      "subcategory": "Christmas Number Ones",
+      "question": "Which group took 'Mary's Boy Child' to Christmas No.1 in 1978?",
+      "answer": "Boney M.",
+      "wrong": [
+        "ABBA",
+        "The Nolans",
+        "Brotherhood of Man"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-16",
+      "subcategory": "Christmas Number Ones",
+      "question": "Which a cappella group had the 1983 Christmas No.1 with 'Only You'?",
+      "answer": "The Flying Pickets",
+      "wrong": [
+        "The King's Singers",
+        "The Housemartins",
+        "The Swingle Singers"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-17",
+      "subcategory": "Christmas Number Ones",
+      "question": "Which song gave the late Jackie Wilson the 1986 Christmas No.1?",
+      "answer": "Reet Petite",
+      "wrong": [
+        "Higher and Higher",
+        "Lonely Teardrops",
+        "Stand by Me"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-18",
+      "subcategory": "Christmas Number Ones",
+      "question": "Which Cliff Richard song was the 1990 Christmas No.1?",
+      "answer": "Saviour's Day",
+      "wrong": [
+        "The Millennium Prayer",
+        "Little Town",
+        "Living Doll"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-19",
+      "subcategory": "Christmas Number Ones",
+      "question": "Which children's TV character had the 2000 Christmas No.1?",
+      "answer": "Bob the Builder",
+      "wrong": [
+        "Postman Pat",
+        "Fireman Sam",
+        "Noddy"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-20",
+      "subcategory": "Christmas Number Ones",
+      "question": "'Mad World', the 2003 Christmas No.1, was first a hit for which band?",
+      "answer": "Tears for Fears",
+      "wrong": [
+        "Duran Duran",
+        "Depeche Mode",
+        "Talk Talk"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-21",
+      "subcategory": "Christmas Number Ones",
+      "question": "Who wrote 'Hallelujah', Alexandra Burke's 2008 Christmas No.1?",
+      "answer": "Leonard Cohen",
+      "wrong": [
+        "Jeff Buckley",
+        "Bob Dylan",
+        "Paul Simon"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-22",
+      "subcategory": "Christmas Number Ones",
+      "question": "Which choirmaster led the Military Wives to the 2011 Christmas No.1?",
+      "answer": "Gareth Malone",
+      "wrong": [
+        "Howard Goodall",
+        "John Rutter",
+        "Karl Jenkins"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-23",
+      "subcategory": "Christmas Number Ones",
+      "question": "LadBaby's 2018 Christmas No.1 reworked 'We Built This City' to be about what?",
+      "answer": "Sausage rolls",
+      "wrong": [
+        "Mince pies",
+        "Pigs in blankets",
+        "Brussels sprouts"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-24",
+      "subcategory": "Christmas Number Ones",
+      "question": "Which duo had the UK Christmas No.1 in both 2023 and 2024?",
+      "answer": "Wham!",
+      "wrong": [
+        "Pet Shop Boys",
+        "Erasure",
+        "Eurythmics"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-25",
+      "subcategory": "Carols",
+      "question": "Who wrote the poem that became the carol 'In the Bleak Midwinter'?",
+      "answer": "Christina Rossetti",
+      "wrong": [
+        "Elizabeth Barrett Browning",
+        "Emily Brontë",
+        "Cecil Frances Alexander"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-26",
+      "subcategory": "Carols",
+      "question": "'Silent Night' was first performed in 1818 in which present-day country?",
+      "answer": "Austria",
+      "wrong": [
+        "Germany",
+        "Switzerland",
+        "Poland"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-27",
+      "subcategory": "Carols",
+      "question": "Who wrote the words of 'Hark! The Herald Angels Sing'?",
+      "answer": "Charles Wesley",
+      "wrong": [
+        "Isaac Watts",
+        "John Newton",
+        "William Blake"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-28",
+      "subcategory": "Carols",
+      "question": "'O Come, All Ye Faithful' is often sung in Latin under which title?",
+      "answer": "Adeste Fideles",
+      "wrong": [
+        "Gloria in Excelsis",
+        "Gaudete",
+        "Veni Emmanuel"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-29",
+      "subcategory": "Carols",
+      "question": "In real life, Good King Wenceslas was the duke of where?",
+      "answer": "Bohemia",
+      "wrong": [
+        "Bavaria",
+        "Poland",
+        "Hungary"
+      ],
+      "d": 3
+    },
+    {
+      "id": "cm-30",
+      "subcategory": "Carols",
+      "question": "Which carol brings 'tidings of comfort and joy'?",
+      "answer": "God Rest Ye Merry, Gentlemen",
+      "wrong": [
+        "The First Nowell",
+        "Good King Wenceslas",
+        "We Three Kings"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-31",
+      "subcategory": "Carols",
+      "question": "In 'We Wish You a Merry Christmas', which pudding do the singers demand?",
+      "answer": "Figgy pudding",
+      "wrong": [
+        "Sticky toffee pudding",
+        "Bread and butter pudding",
+        "Spotted dick"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-32",
+      "subcategory": "Carols",
+      "question": "In 'The Twelve Days of Christmas', how many swans are a-swimming?",
+      "answer": "Seven",
+      "wrong": [
+        "Six",
+        "Eight",
+        "Nine"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-33",
+      "subcategory": "Carols",
+      "question": "In 'Away in a Manger', the little Lord Jesus lays down his sweet what?",
+      "answer": "Head",
+      "wrong": [
+        "Hands",
+        "Feet",
+        "Crown"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-34",
+      "subcategory": "Carols",
+      "question": "'Carol of the Bells' is based on a New Year song from which country?",
+      "answer": "Ukraine",
+      "wrong": [
+        "Russia",
+        "Poland",
+        "Hungary"
+      ],
+      "d": 3
+    },
+    {
+      "id": "cm-35",
+      "subcategory": "Carols",
+      "question": "Steeleye Span's 1973 hit 'Gaudete' is sung in which language?",
+      "answer": "Latin",
+      "wrong": [
+        "Gaelic",
+        "Old English",
+        "Welsh"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-36",
+      "subcategory": "Carols",
+      "question": "The Nine Lessons and Carols service was first held in 1880 at which cathedral?",
+      "answer": "Truro",
+      "wrong": [
+        "Exeter",
+        "Winchester",
+        "Lincoln"
+      ],
+      "d": 3
+    },
+    {
+      "id": "cm-37",
+      "subcategory": "Classical & Screen",
+      "question": "Who composed the ballet The Nutcracker?",
+      "answer": "Tchaikovsky",
+      "wrong": [
+        "Prokofiev",
+        "Rimsky-Korsakov",
+        "Stravinsky"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-38",
+      "subcategory": "Classical & Screen",
+      "question": "Which bell-like instrument features in the Nutcracker's Dance of the Sugar Plum Fairy?",
+      "answer": "Celesta",
+      "wrong": [
+        "Glockenspiel",
+        "Harpsichord",
+        "Xylophone"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-39",
+      "subcategory": "Classical & Screen",
+      "question": "Handel's Messiah was first performed in 1742 in which city?",
+      "answer": "Dublin",
+      "wrong": [
+        "London",
+        "Bath",
+        "Edinburgh"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-40",
+      "subcategory": "Classical & Screen",
+      "question": "Who composed 'Walking in the Air' for The Snowman?",
+      "answer": "Howard Blake",
+      "wrong": [
+        "Andrew Lloyd Webber",
+        "John Rutter",
+        "Karl Jenkins"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-41",
+      "subcategory": "Classical & Screen",
+      "question": "Which Welsh choirboy took 'Walking in the Air' into the top five in 1985?",
+      "answer": "Aled Jones",
+      "wrong": [
+        "Charlotte Church",
+        "Bryn Terfel",
+        "Tom Jones"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-42",
+      "subcategory": "Classical & Screen",
+      "question": "Irving Berlin's 'White Christmas' was first heard in which 1942 film?",
+      "answer": "Holiday Inn",
+      "wrong": [
+        "White Christmas",
+        "Going My Way",
+        "Meet Me in St. Louis"
+      ],
+      "d": 3
+    },
+    {
+      "id": "cm-43",
+      "subcategory": "Classical & Screen",
+      "question": "Who composed the music for the film Home Alone (1990)?",
+      "answer": "John Williams",
+      "wrong": [
+        "Danny Elfman",
+        "James Horner",
+        "Hans Zimmer"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-44",
+      "subcategory": "Classical & Screen",
+      "question": "In Love Actually, Hugh Grant's Prime Minister dances to a song by which group?",
+      "answer": "The Pointer Sisters",
+      "wrong": [
+        "The Supremes",
+        "Sister Sledge",
+        "The Three Degrees"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-45",
+      "subcategory": "Classical & Screen",
+      "question": "'I Believe in Father Christmas' borrows 'Troika', a tune by which composer?",
+      "answer": "Prokofiev",
+      "wrong": [
+        "Tchaikovsky",
+        "Rimsky-Korsakov",
+        "Shostakovich"
+      ],
+      "d": 3
+    },
+    {
+      "id": "cm-46",
+      "subcategory": "Classical & Screen",
+      "question": "In the film Elf (2003), which song does Jovie lead to power Santa's sleigh?",
+      "answer": "Santa Claus Is Comin' to Town",
+      "wrong": [
+        "Jingle Bells",
+        "Rudolph the Red-Nosed Reindeer",
+        "Here Comes Santa Claus"
+      ],
+      "d": 2
+    }
+  ]
+}

@@ -194,18 +194,6 @@
  {
   "c": "music",
   "d": 1,
-  "q": "At which London stadium was the UK half of Live Aid held?",
-  "a": [
-   "White City",
-   "Crystal Palace",
-   "Twickenham",
-   "Wembley"
-  ],
-  "k": 3
- },
- {
-  "c": "music",
-  "d": 1,
   "q": "Kate Bush's 1978 debut hit shares its title with a novel by whom?",
   "a": [
    "Charlotte Brontë",

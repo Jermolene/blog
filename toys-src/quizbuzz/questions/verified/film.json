@@ -913,18 +913,6 @@
  },
  {
   "c": "film",
-  "d": 1,
-  "q": "In Billy Elliot (2000), what does Billy secretly take up?",
-  "a": [
-   "Brass band",
-   "Ballet",
-   "Boxing",
-   "Football"
-  ],
-  "k": 1
- },
- {
-  "c": "film",
   "d": 2,
   "q": "What is Leonardo DiCaprio's character called in Titanic?",
   "a": [

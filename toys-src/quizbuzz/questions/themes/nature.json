@@ -1,0 +1,546 @@
+{
+  "code": "nature",
+  "category": "Nature",
+  "questions": [
+    {
+      "id": "na-01",
+      "subcategory": "British Wildlife",
+      "question": "When brown hares ‘box’ in spring, who is usually fighting whom?",
+      "answer": "A female and a male",
+      "wrong": [
+        "Two males",
+        "Two females",
+        "A mother and her young"
+      ],
+      "d": 3
+    },
+    {
+      "id": "na-02",
+      "subcategory": "British Wildlife",
+      "question": "Which is Britain’s smallest land mammal?",
+      "answer": "Pygmy shrew",
+      "wrong": [
+        "Harvest mouse",
+        "Common shrew",
+        "Hazel dormouse"
+      ],
+      "d": 2
+    },
+    {
+      "id": "na-03",
+      "subcategory": "British Wildlife",
+      "question": "Which animal, hunted out of Britain by the 16th century, is now back building dams?",
+      "answer": "Beaver",
+      "wrong": [
+        "Otter",
+        "Water vole",
+        "Wild boar"
+      ],
+      "d": 1
+    },
+    {
+      "id": "na-04",
+      "subcategory": "British Wildlife",
+      "question": "Which recovering predator helps red squirrels by keeping down grey squirrels?",
+      "answer": "Pine marten",
+      "wrong": [
+        "Polecat",
+        "Stoat",
+        "Scottish wildcat"
+      ],
+      "d": 2
+    },
+    {
+      "id": "na-05",
+      "subcategory": "British Wildlife",
+      "question": "Which animal can turn white in a northern winter, all but its black tail tip?",
+      "answer": "Stoat",
+      "wrong": [
+        "Weasel",
+        "Polecat",
+        "Mink"
+      ],
+      "d": 2
+    },
+    {
+      "id": "na-06",
+      "subcategory": "British Wildlife",
+      "question": "Ratty in ‘The Wind in the Willows’ is really which animal?",
+      "answer": "Water vole",
+      "wrong": [
+        "Brown rat",
+        "Field mouse",
+        "Shrew"
+      ],
+      "d": 2
+    },
+    {
+      "id": "na-07",
+      "subcategory": "British Wildlife",
+      "question": "The glow-worm is actually a kind of what?",
+      "answer": "Beetle",
+      "wrong": [
+        "Worm",
+        "Moth",
+        "Fly"
+      ],
+      "d": 2
+    },
+    {
+      "id": "na-08",
+      "subcategory": "British Wildlife",
+      "question": "What is the autumn mating season of red deer called?",
+      "answer": "The rut",
+      "wrong": [
+        "The lek",
+        "The moult",
+        "The rout"
+      ],
+      "d": 1
+    },
+    {
+      "id": "na-09",
+      "subcategory": "British Wildlife",
+      "question": "Which British seal’s Latin name means ‘hook-nosed sea pig’?",
+      "answer": "Grey seal",
+      "wrong": [
+        "Common seal",
+        "Harp seal",
+        "Hooded seal"
+      ],
+      "d": 3
+    },
+    {
+      "id": "na-10",
+      "subcategory": "British Wildlife",
+      "question": "A ‘mermaid’s purse’ on the beach is the egg case of what?",
+      "answer": "Shark or skate",
+      "wrong": [
+        "Spider crab",
+        "Jellyfish",
+        "Sea urchin"
+      ],
+      "d": 2
+    },
+    {
+      "id": "na-11",
+      "subcategory": "British Wildlife",
+      "question": "What is the world’s largest fish?",
+      "answer": "Whale shark",
+      "wrong": [
+        "Basking shark",
+        "Great white shark",
+        "Ocean sunfish"
+      ],
+      "d": 1
+    },
+    {
+      "id": "na-12",
+      "subcategory": "British Wildlife",
+      "question": "Besides the platypus, which mammal lays eggs?",
+      "answer": "Echidna",
+      "wrong": [
+        "Wombat",
+        "Pangolin",
+        "Armadillo"
+      ],
+      "d": 3
+    },
+    {
+      "id": "na-13",
+      "subcategory": "British Wildlife",
+      "question": "Which tiny animal is nicknamed the ‘water bear’?",
+      "answer": "Tardigrade",
+      "wrong": [
+        "Water flea",
+        "Sea monkey",
+        "Mud puppy"
+      ],
+      "d": 3
+    },
+    {
+      "id": "na-14",
+      "subcategory": "British Wildlife",
+      "question": "Which land animal has the longest pregnancy, about 22 months?",
+      "answer": "Elephant",
+      "wrong": [
+        "Giraffe",
+        "Rhinoceros",
+        "Hippopotamus"
+      ],
+      "d": 1
+    },
+    {
+      "id": "na-15",
+      "subcategory": "Birds",
+      "question": "Which summer visitor screams round rooftops and lands only to nest?",
+      "answer": "Swift",
+      "wrong": [
+        "Swallow",
+        "House martin",
+        "Sand martin"
+      ],
+      "d": 2
+    },
+    {
+      "id": "na-16",
+      "subcategory": "Birds",
+      "question": "Whose song is said to go ‘a little bit of bread and no cheese’?",
+      "answer": "Yellowhammer",
+      "wrong": [
+        "Chaffinch",
+        "Greenfinch",
+        "Linnet"
+      ],
+      "d": 2
+    },
+    {
+      "id": "na-17",
+      "subcategory": "Birds",
+      "question": "In the 1940 song, which bird sang in Berkeley Square?",
+      "answer": "Nightingale",
+      "wrong": [
+        "Blackbird",
+        "Song thrush",
+        "Skylark"
+      ],
+      "d": 1
+    },
+    {
+      "id": "na-18",
+      "subcategory": "Birds",
+      "question": "What is the UK’s largest bird of prey?",
+      "answer": "White-tailed eagle",
+      "wrong": [
+        "Golden eagle",
+        "Osprey",
+        "Northern goshawk"
+      ],
+      "d": 2
+    },
+    {
+      "id": "na-19",
+      "subcategory": "Birds",
+      "question": "Which fish-eating bird of prey returned to nest at Loch Garten in 1954?",
+      "answer": "Osprey",
+      "wrong": [
+        "Golden eagle",
+        "Hen harrier",
+        "Buzzard"
+      ],
+      "d": 2
+    },
+    {
+      "id": "na-20",
+      "subcategory": "Birds",
+      "question": "Which crow nests in noisy treetop colonies that give us the word ‘rookery’?",
+      "answer": "Rook",
+      "wrong": [
+        "Raven",
+        "Jackdaw",
+        "Carrion crow"
+      ],
+      "d": 1
+    },
+    {
+      "id": "na-21",
+      "subcategory": "Birds",
+      "question": "Which bird makes the longest yearly migration of any animal?",
+      "answer": "Arctic tern",
+      "wrong": [
+        "Swallow",
+        "Cuckoo",
+        "Albatross"
+      ],
+      "d": 2
+    },
+    {
+      "id": "na-22",
+      "subcategory": "Birds",
+      "question": "Which is the world’s largest grouse, found in Scottish pinewoods?",
+      "answer": "Capercaillie",
+      "wrong": [
+        "Black grouse",
+        "Ptarmigan",
+        "Red grouse"
+      ],
+      "d": 3
+    },
+    {
+      "id": "na-23",
+      "subcategory": "Birds",
+      "question": "A group of crows is traditionally called a what?",
+      "answer": "Murder",
+      "wrong": [
+        "Charm",
+        "Gaggle",
+        "Murmuration"
+      ],
+      "d": 1
+    },
+    {
+      "id": "na-24",
+      "subcategory": "Birds",
+      "question": "Which bird lays the largest egg for its body size?",
+      "answer": "Kiwi",
+      "wrong": [
+        "Ostrich",
+        "Emu",
+        "Albatross"
+      ],
+      "d": 2
+    },
+    {
+      "id": "na-25",
+      "subcategory": "Trees & Plants",
+      "question": "Which tree’s winged seeds spin down like helicopters?",
+      "answer": "Sycamore",
+      "wrong": [
+        "Oak",
+        "Beech",
+        "Horse chestnut"
+      ],
+      "d": 1
+    },
+    {
+      "id": "na-26",
+      "subcategory": "Trees & Plants",
+      "question": "In Britain, mistletoe grows most often on which tree?",
+      "answer": "Apple",
+      "wrong": [
+        "Holly",
+        "Oak",
+        "Beech"
+      ],
+      "d": 2
+    },
+    {
+      "id": "na-27",
+      "subcategory": "Trees & Plants",
+      "question": "Which British tree is threatened by ‘dieback’ disease, first found here in 2012?",
+      "answer": "Ash",
+      "wrong": [
+        "Oak",
+        "Beech",
+        "Rowan"
+      ],
+      "d": 2
+    },
+    {
+      "id": "na-28",
+      "subcategory": "Trees & Plants",
+      "question": "Which leaf is traditionally rubbed on a nettle sting?",
+      "answer": "Dock",
+      "wrong": [
+        "Ivy",
+        "Holly",
+        "Bramble"
+      ],
+      "d": 1
+    },
+    {
+      "id": "na-29",
+      "subcategory": "Trees & Plants",
+      "question": "Which plant turns Scottish moors purple in late summer?",
+      "answer": "Heather",
+      "wrong": [
+        "Gorse",
+        "Bracken",
+        "Lavender"
+      ],
+      "d": 1
+    },
+    {
+      "id": "na-30",
+      "subcategory": "Trees & Plants",
+      "question": "Which flower is worn on St David’s Day as the national flower of Wales?",
+      "answer": "Daffodil",
+      "wrong": [
+        "Rose",
+        "Thistle",
+        "Shamrock"
+      ],
+      "d": 1
+    },
+    {
+      "id": "na-31",
+      "subcategory": "Trees & Plants",
+      "question": "‘When it’s out of bloom, kissing’s out of fashion’ is said of which shrub?",
+      "answer": "Gorse",
+      "wrong": [
+        "Broom",
+        "Hawthorn",
+        "Heather"
+      ],
+      "d": 2
+    },
+    {
+      "id": "na-32",
+      "subcategory": "Trees & Plants",
+      "question": "Hawthorn is also named after which month?",
+      "answer": "May",
+      "wrong": [
+        "April",
+        "June",
+        "March"
+      ],
+      "d": 2
+    },
+    {
+      "id": "na-33",
+      "subcategory": "Trees & Plants",
+      "question": "The world’s tallest living tree is which kind?",
+      "answer": "Coast redwood",
+      "wrong": [
+        "Giant sequoia",
+        "Douglas fir",
+        "Mountain ash"
+      ],
+      "d": 2
+    },
+    {
+      "id": "na-34",
+      "subcategory": "Trees & Plants",
+      "question": "Which plant has the world’s largest single flower?",
+      "answer": "Rafflesia",
+      "wrong": [
+        "Sunflower",
+        "Giant water lily",
+        "Lotus"
+      ],
+      "d": 2
+    },
+    {
+      "id": "na-35",
+      "subcategory": "Trees & Plants",
+      "question": "The Venus flytrap grows wild only in which part of the world?",
+      "answer": "The Carolinas, USA",
+      "wrong": [
+        "Western Australia",
+        "Borneo",
+        "Madagascar"
+      ],
+      "d": 3
+    },
+    {
+      "id": "na-36",
+      "subcategory": "Trees & Plants",
+      "question": "Which wild flower carpets British woods with blue in spring?",
+      "answer": "Bluebell",
+      "wrong": [
+        "Cornflower",
+        "Forget-me-not",
+        "Speedwell"
+      ],
+      "d": 1
+    },
+    {
+      "id": "na-37",
+      "subcategory": "Weather & Landscape",
+      "question": "What is a spell of warm, calm weather in autumn traditionally called?",
+      "answer": "Indian summer",
+      "wrong": [
+        "Dog days",
+        "Halcyon days",
+        "Cold snap"
+      ],
+      "d": 1
+    },
+    {
+      "id": "na-38",
+      "subcategory": "Weather & Landscape",
+      "question": "By legend, rain on St Swithin’s Day means rain for how many days?",
+      "answer": "40",
+      "wrong": [
+        "7",
+        "12",
+        "100"
+      ],
+      "d": 1
+    },
+    {
+      "id": "na-39",
+      "subcategory": "Weather & Landscape",
+      "question": "Officially, fog means you can see less than how far?",
+      "answer": "1,000 metres",
+      "wrong": [
+        "100 metres",
+        "10 metres",
+        "5 kilometres"
+      ],
+      "d": 3
+    },
+    {
+      "id": "na-40",
+      "subcategory": "Weather & Landscape",
+      "question": "Which towering cloud brings thunder and lightning?",
+      "answer": "Cumulonimbus",
+      "wrong": [
+        "Cirrus",
+        "Stratus",
+        "Altocumulus"
+      ],
+      "d": 2
+    },
+    {
+      "id": "na-41",
+      "subcategory": "Weather & Landscape",
+      "question": "In 2018, what nickname was given to Britain’s icy blast from Siberia?",
+      "answer": "Beast from the East",
+      "wrong": [
+        "Siberian Express",
+        "The Big Freeze",
+        "Snowmageddon"
+      ],
+      "d": 1
+    },
+    {
+      "id": "na-42",
+      "subcategory": "Weather & Landscape",
+      "question": "Which BBC weatherman told viewers in October 1987 not to worry about a hurricane?",
+      "answer": "Michael Fish",
+      "wrong": [
+        "Ian McCaskill",
+        "Bill Giles",
+        "John Kettley"
+      ],
+      "d": 1
+    },
+    {
+      "id": "na-43",
+      "subcategory": "Weather & Landscape",
+      "question": "What are the White Cliffs of Dover made of?",
+      "answer": "Chalk",
+      "wrong": [
+        "Sandstone",
+        "Granite",
+        "Clay"
+      ],
+      "d": 1
+    },
+    {
+      "id": "na-44",
+      "subcategory": "Weather & Landscape",
+      "question": "How were most of the Norfolk Broads formed?",
+      "answer": "Flooded peat diggings",
+      "wrong": [
+        "Melting glaciers",
+        "Sea floods",
+        "Beaver dams"
+      ],
+      "d": 3
+    },
+    {
+      "id": "na-45",
+      "subcategory": "Weather & Landscape",
+      "question": "Dartmoor’s tors, such as Haytor, are made of which rock?",
+      "answer": "Granite",
+      "wrong": [
+        "Chalk",
+        "Slate",
+        "Sandstone"
+      ],
+      "d": 2
+    }
+  ]
+}
