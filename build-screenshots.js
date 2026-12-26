@@ -152,7 +152,7 @@ const recipes = {
 		await page.click("#bSolo");
 		await page.wait(4000);
 	},
-	"games/frustrators": async page => {
+	"games/frustraitors": async page => {
 		// Let the practice castle's robots arrive, so the guests line up under the welcome
 		await page.wait(4000);
 	},
@@ -257,7 +257,7 @@ const closeups = {
 	"tools/over-underiser": {clip: {x: 290, y: 90, width: 620, height: 620}},
 	"tools/qr-codifier": {clip: {x: 465, y: 61, width: 660, height: 660}},
 	"games/plong": {clip: {x: 0, y: 0, width: 1200, height: 800}},
-	"games/frustrators": {clip: {x: 110, y: 10, width: 500, height: 500}},
+	"games/frustraitors": {clip: {x: 110, y: 10, width: 500, height: 500}},
 	"games/quizbuzz": {clip: {x: 160, y: 0, width: 600, height: 600}},
 	"toys/quadrille": {clip: {x: 150, y: 213, width: 376, height: 376}},
 	"toys/radialator": {clip: {x: 150, y: 173, width: 560, height: 560}},

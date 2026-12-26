@@ -24,10 +24,47 @@ const CLIP_NAMES = [[/^\d+_(Idle|Walk|Trot|Run|Gallop|Roar|Eating|Attack)$/], [/
 	[/_(Idle)$/], [/_(Breathing)$/], [/_(Howl)$/],
 	// the cat's: its idle, walk and run, eating and a jump; the rest (washing, sleeping, a scratching post...) are left out
 	[/^A_idle$/, 'Idle'], [/^A_walk$/, 'Walk'], [/^A_run$/, 'Run'], [/^A_eat_no_loop$/, 'Eating'], [/^A_jump_idle_noloop$/, 'Jump'],
+	// the rhino's and T. rex's single clips (Cinema 4D's names): the rhino walks; the T. rex's is sorted out below
+	[/^CINEMA_4D_Principal$/, 'Walk'], [/^CINEMA_4D_Main$/, 'Main'],
 	[/^(AtoB|B_\w+|C_\w+|A_nail\w+|A_hang|A_punch_R)$/, null]],
-	NAMES = { tiger: 'Tiger', elephant: 'Elephant', cat: 'Cat' },
+	NAMES = { tiger: 'Tiger', elephant: 'Elephant', cat: 'Cat', rhino: 'Rhino', 't-rex': 'T. rex' },
 	// quarter: 1 turns +x to +z; centre: the middle of the animal's box in x and z, measured with tools/viewer.html
-	TURN = { cat: { quarter: 1, centre: [38.48, 5.173] } };
+	TURN = { cat: { quarter: 1, centre: [38.48, 5.173] }, rhino: { quarter: 1, centre: [8.98, -0.17] } },
+	// clips cut from a longer one: [from, to, loop]. The T. rex's single clip is a 15 s performance: it stands still,
+	// roars and thrashes about, then strides off. A looped cut has its travel taken out, so it stays on the spot,
+	// and eases back into its first pose over its last 0.4 s (9.467 to 13 s is the closest match, found by search)
+	CUTS = { 't-rex': { from: 'Main', clips: { Idle: [0, 1.4], Roar: [1.5, 9.4, true], Walk: [9.467, 13, true] } } };
+
+// a channel's value at time t (linear keys; quaternions are normalised and kept on the same side)
+function sample(sampler, t) {
+	const inp = sampler.getInput().getArray(), out = sampler.getOutput().getArray(), n = sampler.getOutput().getElementSize();
+	let k = 0; while (k < inp.length - 1 && inp[k + 1] <= t) k++;
+	const k2 = Math.min(k + 1, inp.length - 1), u = k2 === k || t <= inp[k] ? 0 : Math.min(1, (t - inp[k]) / (inp[k2] - inp[k]));
+	const a = Array.from(out.slice(n * k, n * k + n)), b = Array.from(out.slice(n * k2, n * k2 + n));
+	if (n === 4 && a.reduce((s, x, i) => s + x * b[i], 0) < 0) b.forEach((x, i) => b[i] = -x);
+	const v = a.map((x, i) => x + (b[i] - x) * u);
+	if (n === 4) { const l = Math.hypot(...v); return v.map(x => x / l); }
+	return v;
+}
+function cut(doc, src, name, [t0, t1, loop]) {
+	const anim = doc.createAnimation(name), fps = 30, N = Math.round((t1 - t0) * fps), ease = loop ? Math.round(0.4 * fps) : 0;
+	const times = new Float32Array(N + 1).map((_, i) => i / fps), input = doc.createAccessor().setType('SCALAR').setArray(times);
+	for (const ch of src.listChannels()) {
+		const s = ch.getSampler(), n = s.getOutput().getElementSize(), path = ch.getTargetPath(),
+			first = sample(s, t0), last = sample(s, t1), out = new Float32Array((N + 1) * n);
+		for (let i = 0; i <= N; i++) {
+			let v = sample(s, t0 + i / fps);
+			// the travel comes out of a looped cut, then the last frames ease into the first
+			if (loop && path === 'translation') v = v.map((x, j) => x - (last[j] - first[j]) * i / N);
+			if (loop && i > N - ease) { const w = (i - (N - ease)) / ease;
+				if (n === 4 && v.reduce((a, x, j) => a + x * first[j], 0) < 0) v = v.map(x => -x);
+				v = v.map((x, j) => x + (first[j] - x) * w); if (n === 4) { const l = Math.hypot(...v); v = v.map(x => x / l); } }
+			out.set(v, i * n);
+		}
+		const smp = doc.createAnimationSampler().setInput(input).setOutput(doc.createAccessor().setType(s.getOutput().getType()).setArray(out)).setInterpolation('LINEAR');
+		anim.addSampler(smp).addChannel(doc.createAnimationChannel().setTargetNode(ch.getTargetNode()).setTargetPath(path).setSampler(smp));
+	}
+}
 
 await MeshoptEncoder.ready;
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.encoder': MeshoptEncoder, 'meshopt.decoder': MeshoptDecoder });
@@ -47,6 +84,11 @@ for (const id of fs.readdirSync(originals).sort()) {
 		if (!rule) throw new Error(`${id}: no name for clip ${a.getName()}`);
 		if (rule[1] === null) { a.dispose(); continue; }
 		a.setName(rule[1] || a.getName().match(rule[0])[1]);
+	}
+	if (CUTS[id]) {
+		const { from, clips } = CUTS[id], src = doc.getRoot().listAnimations().find(a => a.getName() === from);
+		for (const [name, span] of Object.entries(clips)) cut(doc, src, name, span);
+		src.dispose();
 	}
 	// turn and move an animal to face +z from the origin, as the others do (the cat faces +x, 38 units out)
 	if (TURN[id]) {

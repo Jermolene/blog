@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<title>Frustrators</title>
+<title>Frustraitors</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -228,7 +228,7 @@ body.solo,body.solo *{touch-action:none}
     <div class="candles r"><i class="candle"></i><i class="candle"></i><i class="candle"></i></div>
     <canvas id="snow" width="1600" height="900"></canvas>
     <div class="garland"></div>
-    <div class="title">FRUSTRATORS</div>
+    <div class="title">FRUSTRAITORS</div>
     <div class="plaque l" id="dayPl"></div><div class="plaque r" id="potPl"></div>
     <div class="scene" id="scene"></div>
     <div class="banner" id="banner"></div>
@@ -328,7 +328,7 @@ function makeLoopback(onHostMsg){
   return {connect(pid,onGuestMsg){guests.set(pid,onGuestMsg);return {send:m=>setTimeout(()=>onHostMsg(pid,JSON.parse(JSON.stringify(m))),LAT())}},
     send(pid,m){const g=guests.get(pid);if(g){const c=JSON.stringify(m);setTimeout(()=>g(JSON.parse(c)),LAT())}},seen(){return Date.now()}};
 }
-const CHANNEL='frustrators-1';
+const CHANNEL='frustraitors-1';
 function makeChannelHost(onHostMsg){
   const bc=new BroadcastChannel(CHANNEL),last=new Map();
   bc.onmessage=e=>{const d=e.data;if(!d||d.to!=='host'||!d.from)return;last.set(d.from,Date.now());if(d.m&&d.m.t!=='ping')onHostMsg(d.from,d.m)};
@@ -339,7 +339,7 @@ function makeChannelGuest(pid,onMsg){
   const send=m=>bc.postMessage({to:'host',from:pid,m});setInterval(()=>send({t:'ping'}),2000);setTimeout(()=>send({t:'hello'}),50);
   return {send};
 }
-const FR_LAN=LAN.game({id:'FR',name:'Frustrators',channel:'castle',store:'fr'});
+const FR_LAN=LAN.game({id:'FR',name:'Frustraitors',channel:'castle',store:'fr'});
 const RTC_OK=FR_LAN.ok;
 function makeRtcHost(onHostMsg){
   const api={joinURL:'',status:'',onChange:()=>{}};
@@ -689,14 +689,14 @@ function syncAwayNote(){
 function seg(label,key,opts){return `<div class="setting"><span>${label}</span><div class="seg">${opts.map(([v,t])=>`<button type="button" data-set="${key}" data-val="${v}" aria-pressed="${H.settings[key]===v}">${t}</button>`).join('')}</div></div>`}
 function renderHost(){
   const lobby=H.phase==='lobby',btn=(id,t,cls='',dis=false)=>`<button type="button" class="hb ${cls}" id="${id}" ${dis?'disabled':''}>${t}</button>`;
-  $('#hostbar').innerHTML=lobby?btn('bStart','Start the game','primary',H.players.length<4)
+  $('#hostbar').innerHTML=lobby?btn('bStart','Start the game','primary',H.players.length<4)+(MODE==='host'?btn('bPractice','Back to practice'):'')
     :[H.phase==='game'?btn('bNext','Next',H.waiting?'primary':'',!H.waiting):'',H.phase==='game'?btn('bPause',Clock.paused?'Resume':'Pause'):'',
       hostLAN()?btn('bJoin',Join.ov?'Hide join code':'Join code',!Join.ov&&H.players.some(p=>p.away)?'alert':''):'',btn('bEnd',H.phase==='end'?'New game':'End game')].join('');
   $('#settings').hidden=!lobby;
   if(lobby)$('#settings').innerHTML=seg('Traitors','traitors',[[0,'Auto'],[1,'1'],[2,'2'],[3,'3']])+seg('Round Table talk','talk',[[60,'1 min'],[180,'3 min'],[300,'5 min']])+
     (MODE==='studio'?seg('Robots','bots',[[true,'On'],[false,'Off']]):'')+seg('Sound','sound',[[true,'On'],[false,'Off']]);
   const n=H.players.length;
-  $('#note').innerHTML=lobby?`${MODE==='host'?'Everyone plays on their own phone, the host too: nothing secret ever appears on this screen. ':MODE==='studio'?'Practice: you are phone 1; robots play the rest. ':''}Auto picks ${n?traitorCount(n):'1–3'} traitor${traitorCount(n)===1?'':'s'}${n?` for ${n} guests`:''} (1 up to 5 guests, 2 up to 8, then 3). Best with 6 or more.`
+  $('#note').innerHTML=lobby?`${MODE==='host'?'Everyone plays on their own phone, the host too: nothing secret ever appears on this screen. ':MODE==='studio'?'Practice: you are phone 1; robots play the rest. ':''}Auto picks ${n?traitorCount(n):'1–3'} traitor${n&&traitorCount(n)===1?'':'s'}${n?` for ${n} guests`:''} (1 up to 5 guests, 2 up to 8, then 3). Best with 6 or more.`
     :'Next skips the current wait. The game carries on by itself otherwise.';
   $('#pausedOv').hidden=!Clock.paused;
 }
@@ -707,6 +707,8 @@ document.addEventListener('click',e=>{
   else if(b.id==='bNext'){H.skip=true}
   else if(b.id==='bPause'){Clock.paused=!Clock.paused;renderHost()}
   else if(b.id==='bJoin'){Join.ov=!Join.ov;renderStage();renderHost()}
+  else if(b.id==='bPractice'){const n=H.players.length;
+    if(!n||confirm(`${n===1?'One guest has':n+' guests have'} joined. Leave them and go back to the practice castle?`)){history.replaceState(null,'',location.pathname+location.search);location.reload()}}
   else if(b.id==='bEnd'){if(H.phase==='end'||confirm('End this game and go back to the lobby?'))endGame()}
 });
 /* the Round Table clock */
@@ -744,7 +746,7 @@ class Pad{
     for(const ev of ['pointerup','pointercancel','blur'])(ev==='blur'?window:document).addEventListener(ev,()=>this.peek(false));
     this.el.addEventListener('contextmenu',e=>e.preventDefault());
     this.el.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')this.join()});
-    if(opts.solo&&!opts.rtc){this.render({s:'msg',h:'Frustrators',p:'Looking for the castle…'});setTimeout(()=>{if(!this.view)this.render({s:'msg',h:'Frustrators',p:'On a phone? Scan the code on the big screen to join.'})},3000)}
+    if(opts.solo&&!opts.rtc){this.render({s:'msg',h:'Frustraitors',p:'Looking for the castle…'});setTimeout(()=>{if(!this.view)this.render({s:'msg',h:'Frustraitors',p:'On a phone? Scan the code on the big screen to join.'})},3000)}
     else{this.view={s:'join'};this.render(this.view);this.botAct()}
   }
   send(m){if(!this.dead)this.link.send(m)}
@@ -801,12 +803,12 @@ class Pad{
     if(v.k!=null&&(!this.entry||this.entry.k!==v.k)){clearTimeout(this.entry&&this.entry.t);this.entry={k:v.k,list:[],s:'',at:0}}
     const peeking=el.classList.contains('peeking');
     el.className='pad'+(v.seat!=null?' s'+v.seat:'');
-    const top=`<div class="top"><span class="n">${esc(v.name||this.opts.label||'Frustrators')}</span><span class="pot">${v.pot!=null?MONEY(v.pot):''}</span></div>`;
+    const top=`<div class="top"><span class="n">${esc(v.name||this.opts.label||'Frustraitors')}</span><span class="pot">${v.pot!=null?MONEY(v.pot):''}</span></div>`;
     const locked=v.mine!==undefined&&v.mine!==null,lockLine=locked?'<div class="lock">Locked in. Look at the big screen.</div>':'<div class="lock"></div>';
     let body='';
-    if(v.s==='join'){const nm=this.opts.solo?store.get('fr.name',''):(DEFAULT_NAMES[this.opts.n]||'');body=`<div class="msg"><h2>Frustrators</h2><p>What’s your name?</p></div><input maxlength="12" value="${esc(nm)}" placeholder="Your name" autocomplete="off" aria-label="Your name"><button type="button" class="go">Enter the castle</button>`}
+    if(v.s==='join'){const nm=this.opts.solo?store.get('fr.name',''):(DEFAULT_NAMES[this.opts.n]||'');body=`<div class="msg"><h2>Frustraitors</h2><p>What’s your name?</p></div><input maxlength="12" value="${esc(nm)}" placeholder="Your name" autocomplete="off" aria-label="Your name"><button type="button" class="go">Enter the castle</button>`}
     else if(v.s==='msg')body=`<div class="msg"><h2>${esc(v.h||'')}</h2>${v.p?`<p>${v.p}</p>`:''}</div>${v.btn?(locked?'<div class="lock">Thank you. Watch the big screen.</div>':`<button type="button" class="go" data-ready ${v.needPeek&&this.peekK!==v.k?'disabled':''}>${esc(v.btn)}</button>`):''}`;
-    else if(v.s==='rtcjoin')body=`<div class="msg"><h2>Frustrators</h2><p>You’ve found the castle.</p></div><button type="button" class="go" data-rtc>Join the game</button>`;
+    else if(v.s==='rtcjoin')body=`<div class="msg"><h2>Frustraitors</h2><p>You’ve found the castle.</p></div><button type="button" class="go" data-rtc>Join the game</button>`;
     else if(v.s==='reply'){el.classList.add('replyv');body=`<img class="rqr" src="${v.qr}" alt="Reply code"><p class="rq">Hold this up to the big screen’s camera</p><button type="button" class="rcopy" data-copy>Copy code as text</button>`}
     else if(v.s==='lost')body=`<div class="msg"><h2>Lost the castle</h2><p>To get back in, with your role and place:</p><ol><li>Ask the host to tap <b>Join code</b></li><li>Scan it with your phone’s camera</li><li>Tap <b>Join the game</b></li></ol></div>`;
     else if(v.s==='q')body=`<div class="ph">Question ${v.n} of 4</div><div class="pq">${esc(v.text)}</div>${v.opts.map((o,i)=>`<button type="button" class="ab${v.mine===i?' mine':''}" data-a="${i}" ${locked?'disabled':''}><i>${LETTERS[i]}</i><span>${esc(o)}</span></button>`).join('')}${lockLine}`;
@@ -862,8 +864,8 @@ if(MODE==='pad'){
   for(const ev of ['gesturestart','gesturechange'])document.addEventListener(ev,e=>e.preventDefault());
   document.addEventListener('touchmove',e=>{if(e.target.tagName!=='INPUT')e.preventDefault()},{passive:false});
   const cell=document.createElement('div');cell.className='solocell';document.body.appendChild(cell);
-  if(JOIN_CODE){const pid=guestId(true);const pad=new Pad(cell,pid,{solo:true,label:'Frustrators',rtc:JOIN_CODE,link:()=>{const L={g:null,send:m=>L.g&&L.g.send(m)};return L}});pad.render({s:'rtcjoin'});window.__soloPad=pad}
-  else{const pid=guestId(false);new Pad(cell,pid,{solo:true,label:'Frustrators',link:cb=>makeChannelGuest(pid,cb)})}
+  if(JOIN_CODE){const pid=guestId(true);const pad=new Pad(cell,pid,{solo:true,label:'Frustraitors',rtc:JOIN_CODE,link:()=>{const L={g:null,send:m=>L.g&&L.g.send(m)};return L}});pad.render({s:'rtcjoin'});window.__soloPad=pad}
+  else{const pid=guestId(false);new Pad(cell,pid,{solo:true,label:'Frustraitors',link:cb=>makeChannelGuest(pid,cb)})}
 }else{
   fitBox($('#stageFit'),1600,900,()=>Math.max(260,innerHeight*(MODE==='host'?.84:.62)));
   if(hostLAN()){net.rtc.onChange=refreshJoinQR;net.rtc.start().catch(e=>{net.rtc.status='This device can’t make join codes: '+e.message;refreshJoinQR()})}

@@ -1,5 +1,5 @@
 // LAN play in all four games, through toys-src/shared/lan.js: a host and two phones in separate Chromium processes.
-//   node shared/test/lan.mjs [quizbuzz|frustrators|bowling-bear|trackaholic ...]      (from toys-src, after node build.mjs)
+//   node shared/test/lan.mjs [quizbuzz|frustraitors|bowling-bear|trackaholic ...]      (from toys-src, after node build.mjs)
 // Serves static-assets/games on port 8770. The host's camera is bypassed: each reply code is handed to the host as
 // the camera (or a paste) would. Checks joining by link and by a code put into an open page, the QR sizes, a phone
 // coming back over a spare after its link is killed or goes silent, a reloaded phone rejoining into its old place,
@@ -18,8 +18,8 @@ const GAMES={
     async join(pg,name){await pg.click('[data-rtc="player"]')},
     async named(pg,name,again){if(again)return;await pg.waitForSelector('.go',{timeout:15000});await pg.fill('.pad input',name);await pg.click('.go')},
     roster:'H.players.map(p=>p.name)'},
-  frustrators:{id:'FR',hostSize:[1180,820],
-    async host(pg){await pg.goto(BASE+'frustrators/#host')},
+  frustraitors:{id:'FR',hostSize:[1180,820],
+    async host(pg){await pg.goto(BASE+'frustraitors/#host')},
     async join(pg,name){await pg.click('[data-rtc]')},
     async named(pg,name,again){if(again)return;await pg.waitForSelector('.pad input',{timeout:15000});await pg.fill('.pad input',name);await pg.click('.go')},
     roster:'H.players.map(p=>p.name)'},

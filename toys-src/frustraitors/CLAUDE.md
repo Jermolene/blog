@@ -1,18 +1,18 @@
-# Frustrators
+# Frustraitors
 
-A game of traitors for a family Christmas, after Werewolf and the TV show The Traitors. Started 2026-12-26 at Jeremy's request. British English throughout, family-friendly (children of about 8 and up in the room), so it's gently spooky with no gore.
+A game of traitors for a family Christmas, after Werewolf and the TV show The Traitors. Started 2026-12-26 at Jeremy's request, as Frustrators; renamed Frustraitors the same day (game id `FR` and the `fr.*` storage keys kept). British English throughout, family-friendly (children of about 8 and up in the room), so it's gently spooky with no gore.
 
 Built like Quizbuzz, and from the same parts: a castle's great hall on the big screen (an iPad on `#host`, AirPlayed), everyone's phone joined by QR code over the Wi-Fi (`toys-src/shared/lan.js`, game id `FR`), and in the practice castle (no hash) eight phones on the page with robots.
 
 ## Build and run
 
 ```
-cd ..; node build.mjs frustrators
+cd ..; node build.mjs frustraitors
 ```
 
-Writes `../../static-assets/games/frustrators/index.html` and `frustrators-standalone.html` here (gitignored, for tests). `build-hook.mjs` takes Quizbuzz's question bank (`bank()` from `../quizbuzz/build-hook.mjs`), keeps the general knowledge questions of difficulty 1–2 (984 at the start) and scrambles them the same way. Fonts are Cinzel and Lora from Google Fonts, with serif fallbacks offline. After a rebuild run `node build-toys.js`, `node build-screenshots.js games/frustrators` and `node build-social.js games/frustrators` in the blog root.
+Writes `../../static-assets/games/frustraitors/index.html` and `frustraitors-standalone.html` here (gitignored, for tests). `build-hook.mjs` takes Quizbuzz's question bank (`bank()` from `../quizbuzz/build-hook.mjs`), keeps the general knowledge questions of difficulty 1–2 (984 at the start) and scrambles them the same way. Fonts are Cinzel and Lora from Google Fonts, with serif fallbacks offline. After a rebuild run `node build-toys.js`, `node build-screenshots.js games/frustraitors` and `node build-social.js games/frustraitors` in the blog root.
 
-Test hook: `?speed=20` runs the clock and robots twenty times faster. `node shared/test/lan.mjs frustrators` (from `toys-src`) joins two phones over real WebRTC, drops and brings them back.
+Test hook: `?speed=20` runs the clock and robots twenty times faster. `node shared/test/lan.mjs frustraitors` (from `toys-src`) joins two phones over real WebRTC, drops and brings them back.
 
 ## Decisions (Jeremy, 2026-12-26)
 
@@ -43,6 +43,7 @@ Lobby (4–12 guests; traitors Auto = 1 up to 5 guests, 2 up to 8, then 3, or se
 
 - **The host is the authority**; the game is one async script, `runGame()`, using `until(done, ms)` and `beat(ms)` on a pausable virtual clock. Ending a game bumps `GEN`, and the old script stops at its next wait. The host's **Next** cuts the current wait short.
 - **Phones are dumb**: `show(p, view)` sends a complete screen, plus name, seat, pot and `secret`; a rejoin resends it. `ask(list, view)` opens a question with a fresh `k`; phones answer `{t:'resp', k, v}` and stale answers are ignored. Screens (`s`): `join`, `msg` (optional `btn`, `needPeek`), `q`, `pick`, `yesno`, `seq`, `num`, `react`, plus `rtcjoin`, `reply`, `lost`.
+- In `#host` the lobby has **Back to practice**, which returns to the practice castle (asking first if anyone has joined).
 - Transports, join card, away notice and phone controls (act on pointer, no scrolling, rotation fix) are Quizbuzz's.
 
 ## Not yet done

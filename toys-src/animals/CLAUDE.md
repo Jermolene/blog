@@ -8,6 +8,8 @@ Animals that the bear games offer besides the bear: Bear Beat, Bear Scare, Bowli
 - **Animal Animator's tiger and elephant:** licensed **CC BY 4.0**. The tiger's six see-through fur shells (295k of its 340k triangles) are left out by the build. It looks almost the same without them.
 - **hino's cat** (“cat animation”, listed on Sketchfab under the account blam): licensed **CC BY 4.0**. It has 14 clips; the build keeps five and drops the rest (washing, sleeping, the scratching post, hanging, a paw swipe). It faces +x about 38 units from the origin, so the build turns and centres it (`TURN` in `build.mjs`, measured with the viewer).
 
+- **GremorySaiyan's rhino** (“Rhino Animation Walk”) and **Tarek Saad's T. rex** (“Rigged T-Rex Fabulous”), both **CC BY 4.0**, added 2026-12-26 (first in Bear Beat alone, then in all four games the same day; each game draws them 1.3× and 1.6× the bear's length). The rhino faces +x, so the build turns it. The T. rex's single clip is a 15 s performance (stands, roars and thrashes, strides off), so the build cuts it (`CUTS`) into Idle (0–1.4 s), Roar (1.5–9.4 s, its cheer) and Walk (9.467–13 s, the closest loop by a search over its poses); the looped cuts have their travel taken out and ease into their first pose over the last 0.4 s. Bear Beat doesn't rear a two-legged animal up for the hind-leg routines.
+
 Jeremy accepted the NC licence for jermolene.com, a personal site with no ads. Each game names the chosen animal with its credit and licence. The originals, with their `license.txt` files, are in `originals/<id>/`.
 
 The demo versions have only two or three clips each, and the build renames them:
@@ -19,6 +21,8 @@ The demo versions have only two or three clips each, and the build renames them:
 | tiger | Idle, Walk, Trot, Gallop, Roar |
 | elephant | Idle, Walk, Run, Eating, Attack (raises its trunk) |
 | cat | Idle, Walk, Run, Jump (a leap, its cheer), Eating |
+| rhino | Walk |
+| T. rex | Idle, Roar, Walk (cut from one clip) |
 
 All of them face +z (the cat once the build has turned it). Their gaits stay on the spot, with no root motion. The elephant's walk clip holds two strides.
 
@@ -26,6 +30,8 @@ Their rigs are named differently from the bear's (`RigHead_021` and so on):
 
 - **WildMesh demos:** `Head_08`, `Pelvis_02`, `Root_01` and `LegFLAnkle`. The alligator uses `Spine1` and `LeftFoot`/`LeftHand` and has no pelvis or root bone.
 - **Animal Animator:** `DEF-head`, `DEF-neck.01` (the elephant's `DEF-neck_01`), `DEF-foot.L` and `DEF-hand.L` (the elephant's `DEF-pad_fore.L` and `DEF-pad_hind.L`). three.js takes the dots out of these names as it loads them.
+- **The rhino:** 3ds Max biped bones, `Bip01_Head_010`, `Bip01_Pelvis_05`, `Bip01_L_Foot_037`, `Bip01_L_Hand_022`.
+- **The T. rex:** `jt_Head_C_08`, `jt_Hips_C_031`, `jt_Foot_L_053`; its little arms (`jt_Wrist_L`) aren't counted as feet.
 - **The cat:** `cu_cat_head_029`, `cu_cat_hips_03`, `cu_cat_neck0_00`, `cu_cat_L_foot_07` and `cu_cat_R_hand_047`. `rig()` maps them through a small table (`CAT`).
 
 ## Files
