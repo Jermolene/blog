@@ -43,6 +43,8 @@ Test hook: `?speed=6` runs the game clock and robots six times faster.
 - **Phones are dumb.** After any change the host calls `sync()`, which sends every player a complete snapshot of their screen from `padView(p)` and the toddler `todView()`. Reconnection is therefore free: resend the snapshot.
 - **Messages up** (phone → host): `hello`, `join {name}`, `ready {v}`, `ans {q, i}`, `bet {v}`, `choose {target}`, `chaos {target}` (toddler), `ping`.
 - **Messages down**: a view object; `s` names the screen (`join`, `tut`, `msg`, `q`, `bet`, `verdict`, `choose`, `watch`, `toddler`).
+- **Phone controls (2026-12-26)**: answers, bets, targets and toddler hits act on `pointerdown`; other pad buttons on `pointerup` within 30 px of the button, because iOS drops the click when a finger slides a little. Copy and Join wait for the click (Safari wants it for the clipboard and camera). `#pad` and `#toddler` pages are `position:fixed`, `touch-action:none`, with touchmove and gesture events cancelled, so they never scroll, pan or zoom. `layout()` clears a capped width before measuring, which is what kept a phone narrow after turning landscape and back.
+- **Drop-outs (2026-12-26)**: an away player gets a mustard notice on the stage (`syncAwayNote`) saying how to get back in, the Join code button turns mustard, and the phone's "Lost the studio" screen gives the three steps.
 - **Transport seam** (top of the script, "transports"): host side needs `send(pid, msg)` and `seen(pid)` (last-heard time for away detection); guest side needs `send(msg)` and calls back with each view. Implementations: `makeLoopback` (studio), `makeChannelHost` / `makeChannelGuest` (multi-window), `makeRtcHost` / `makeRtcGuest` (LAN), and `makeMultiHost` (channel + LAN together, used by `#host`). Away: silent for 6 s → podium dims, treated as no answer.
 
 ## LAN transport
@@ -78,9 +80,11 @@ Line-up: Quick on the Draw, then 2/3/5 random middle rounds (Short/Standard/Long
 
 Scores never go below zero.
 
+The podiums stand in score order, highest on the left (seat order while tied), and slide when it changes (`slidePods`, Web Animations, so the constant redraws don't restart a slide). The order is held while a question is up. Since 2026-12-26.
+
 ## The toddler
 
-Decision: real power, and the toddler chooses whom to attack. Their phone shows a big coloured circle (initial) per player. A tap throws something at that player's podium, then a 25 s recharge ring. During a question, if the target can still answer: one of **freeze** (their buttons iced for 6 s), **jumble** (their answer buttons reorder), or **pie** (−150). At other times always **pie**. In the lobby a tap just makes confetti. Turned off with the Toddler button setting.
+Decision: real power, and the toddler chooses whom to attack. Their phone shows a big coloured circle (initial) per player. A tap throws something at that player's podium, then a 25 s recharge ring. During a question, if the target can still answer: one of **freeze** (their buttons iced for 6 s), **jumble** (their answer buttons reorder), or **pie** (−150). At other times always **pie**. In the lobby a tap just makes confetti. Turned off with the Toddler button setting. The toddler's phone and the lobby (under the setting) say what the buttons do.
 
 ## Host role
 
