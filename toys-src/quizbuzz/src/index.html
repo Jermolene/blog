@@ -1270,7 +1270,7 @@ class Pad{
     /* A tap whose finger slides a little loses its click, so buttons act on the pointer instead: answers, bets, targets and
        toddler hits as soon as the finger lands (like a buzzer), other buttons when it lifts anywhere near where it landed.
        The copy and join buttons wait for the click, which Safari needs for the clipboard and the camera. */
-    let down=null,acted=0;
+    let down=null,acted=-1e9;
     const act=b=>{acted=performance.now();this.press(b)};
     this.el.addEventListener('pointerdown',e=>{const b=e.target.closest('button');down=null;if(!b||b.disabled||b.matches('[data-copy],[data-rtc]'))return;if(b.matches('[data-a],[data-bet],[data-t],[data-hit]'))act(b);else down=b});
     this.el.addEventListener('pointerup',e=>{const b=down;down=null;if(!b||!b.isConnected||b.disabled)return;const r=b.getBoundingClientRect(),m=30;if(e.clientX>r.left-m&&e.clientX<r.right+m&&e.clientY>r.top-m&&e.clientY<r.bottom+m)act(b)});

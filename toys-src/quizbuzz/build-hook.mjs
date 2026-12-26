@@ -13,7 +13,7 @@ const readJSON = async p => JSON.parse(await readFile(p, 'utf8'));
 const tryJSON = p => readJSON(p).catch(e => {if (e.code === 'ENOENT') return []; throw e;});
 
 // the bank from questions/verified (or QB_BANK), deduplicated, XOR-scrambled with the key so answers aren't readable in the source
-async function bank(dir) {
+export async function bank(dir) {
   const src = join(dir, process.env.QB_BANK || 'questions/verified'), out = [], seen = new Set();
   for (const c of CATS) {
     const items = [...await readJSON(join(src, c + '.json')), ...await tryJSON(join(src, c + '.pending.json')), ...await tryJSON(join(src, c + '.unverified.json'))];

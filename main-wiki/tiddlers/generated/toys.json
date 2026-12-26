@@ -169,6 +169,20 @@
 		"screenshot": "/screenshots/toys/fractaliser.webp"
 	},
 	{
+		"title": "Toys/frustrators",
+		"caption": "Frustrators",
+		"description": "A game of traitors for a family Christmas: secret roles on everyone's phone, quizzes, missions and secret tasks, and a Round Table on the big screen where the castle tries to banish the traitors before they murder everyone",
+		"route": "games/frustrators",
+		"section": "games",
+		"url": "/games/frustrators/",
+		"tags": "toy",
+		"text": "",
+		"category": "games",
+		"tagline": "Traitors at Christmas: secret roles on every phone, a Round Table on the big screen",
+		"theme-color": "#120c18",
+		"screenshot": "/screenshots/games/frustrators.webp"
+	},
+	{
 		"title": "Toys/jpegged",
 		"caption": "Jpegged",
 		"description": "Turn PNG, WebP, TIFF and other images into JPEGs, cropped and resized alike, one at a time or a whole folder into a ZIP",

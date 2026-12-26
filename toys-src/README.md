@@ -7,6 +7,7 @@ Each toy's notes are in its `CLAUDE.md` or `HANDOVER.md`. Read them before makin
 | Toy | Published file is | What's here |
 |---|---|---|
 | `quizbuzz` | **Built** by `build.mjs` (with `build-hook.mjs` for the question bank and fonts) | Source (`src/index.html`), question bank, fonts, tests |
+| `frustrators` | **Built** by `build.mjs` (with `build-hook.mjs`, which takes Quizbuzz's general knowledge questions) | Source (`src/index.html`) and notes |
 | `plong` | **Built** by `build.mjs` (with `build-hook.mjs` for the font and the artifact copy) | Source (`src/index.html`), the Press Start 2P font, handover notes, `tests/` (robot games and a real-WebRTC LAN test) |
 | `arterial-britain` | **Built**: `python3 build.py` inlines the road data and fonts into `app.html` | Source, the road network and the script that made it from OS Open Roads (`prep.py`), fonts, tests |
 | `meadow-games` | **Built**: `python3 tools/build.py --site` writes `index.html` and `models.js` | Source for three apps (only Meadow Games is published), the CC0 animal models, tests |
@@ -32,7 +33,7 @@ A built toy starts with a comment naming the script that builds it. Don't edit i
 
 ## Building the multiplayer games
 
-Quizbuzz, Bowling Bear, Trackaholic and Plong are built from `<toy>/src/index.html` by `build.mjs`:
+Quizbuzz, Frustrators, Bowling Bear, Trackaholic and Plong are built from `<toy>/src/index.html` by `build.mjs`:
 
 ```
 node build.mjs                     # all of them
@@ -46,7 +47,7 @@ Each published page is a single file that needs nothing but itself, Google Fonts
 
 A toy can add a `build-hook.mjs` with `before(html)` and `after(html)` for anything else (Quizbuzz's question bank and fonts, and its artifact copies).
 
-**LAN play** is the same in Quizbuzz, Bowling Bear and Trackaholic (Plong still has its own, from its handover): `shared/lan.js`, whose header explains joining, the codes and reconnecting. A game makes `LAN.game({id, name, channel, store})` and uses its `host()` or `guest()` with callbacks for its own messages; the page also gets `LAN.drawQR`, the in-game scanner (`scan`) and `LAN.takeHash` for a code that arrives in the address. Change it there, rebuild all three, and run `node shared/test/lan.mjs`: a host and two phones per game in separate Chromium processes, joining, reconnecting over the spare links, rejoining after a reload and the messages for wrong codes. Codes carry the protocol version (`V`), so bump it when a change means old and new pages can't talk.
+**LAN play** is the same in Quizbuzz, Frustrators, Bowling Bear and Trackaholic (Plong still has its own, from its handover): `shared/lan.js`, whose header explains joining, the codes and reconnecting. A game makes `LAN.game({id, name, channel, store})` and uses its `host()` or `guest()` with callbacks for its own messages; the page also gets `LAN.drawQR`, the in-game scanner (`scan`) and `LAN.takeHash` for a code that arrives in the address. Change it there, rebuild all three, and run `node shared/test/lan.mjs`: a host and two phones per game in separate Chromium processes, joining, reconnecting over the spare links, rejoining after a reload and the messages for wrong codes. Codes carry the protocol version (`V`), so bump it when a change means old and new pages can't talk.
 
 ## Setting up
 
