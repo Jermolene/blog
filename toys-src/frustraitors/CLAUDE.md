@@ -23,7 +23,7 @@ Test hook: `?speed=20` runs the clock and robots twenty times faster. `node shar
 
 ## How a game goes
 
-Lobby (4–12 guests; traitors Auto = 1 up to 5 guests, 2 up to 8, then 3, or set 1–3) → everyone looks at their role → day after day:
+Lobby (4–12 guests; traitors Auto = 1 up to 6 guests, 2 up to 9, then 3, so six guests get one traitor and at least two Round Tables, or set 1–3) → everyone looks at their role → day after day:
 
 1. **Breakfast** (from day 2): who was murdered, or that a shield saved someone.
 2. **Secret task**: each living guest gets a dare (`DARES`) to do in the room unnoticed.
@@ -43,6 +43,7 @@ Lobby (4–12 guests; traitors Auto = 1 up to 5 guests, 2 up to 8, then 3, or se
 
 - **The host is the authority**; the game is one async script, `runGame()`, using `until(done, ms)` and `beat(ms)` on a pausable virtual clock. Ending a game bumps `GEN`, and the old script stops at its next wait. The host's **Next** cuts the current wait short.
 - **Phones are dumb**: `show(p, view)` sends a complete screen, plus name, seat, pot and `secret`; a rejoin resends it. `ask(list, view)` opens a question with a fresh `k`; phones answer `{t:'resp', k, v}` and stale answers are ignored. Screens (`s`): `join`, `msg` (optional `btn`, `needPeek`), `q`, `pick`, `yesno`, `seq`, `num`, `react`, plus `rtcjoin`, `reply`, `lost`.
+- **End game** during a game asks first, then reveals every role and the pot (`endEarly`, stage `end` with `w:'E'`); the traitors still in it are told they got away with it. **New game** then goes back to the lobby.
 - In `#host` the lobby has **Back to practice**, which returns to the practice castle (asking first if anyone has joined).
 - Transports, join card, away notice and phone controls (act on pointer, no scrolling, rotation fix) are Quizbuzz's.
 
