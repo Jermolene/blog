@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Hit or Miss</title>
+<meta name="description" content="A geography game for one to four players round one tablet or phone. Everyone pins the same city or town on a blank map of Great Britain, with only the coast, rivers and lochs to go by, and the map turns to face whoever's go it is. The closest pin takes the round">
+<meta name="toy-tagline" content="Pin the town on a blank map of Britain: closest wins">
+<meta name="toy-category" content="games">
+<meta name="theme-color" content="#9fc6cc">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="../pwa.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: a school wall map on the table. Full-bleed canvas map that turns to face the current
+   player; one paper plate per seat, each facing its own player. Single theme by choice. */
+:root{
+  color-scheme:light;
+  --ink:#15303a; --ink-soft:#4b6570; --paper:#f6f1e1; --paper-2:#e6dfc8;
+  --sea:#9fc6cc; --signal:#e4502a;
+  --display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
+  --body:"Barlow","Helvetica Neue",Arial,sans-serif;
+  --pw:min(204px,46vmin);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--sea);color:var(--ink);font:16px/1.4 var(--body);overflow:hidden;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--signal);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#map{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+</style>
+<canvas id="map" aria-label="Blank map of Great Britain"></canvas>
+
+<style>
+/* one plate per seat, anchored at that seat's edge or corner and turned to face it */
+.plate{position:fixed;width:var(--pw);transform-origin:0 0;background:var(--paper);border:2px solid var(--ink);border-radius:6px;
+  overflow:hidden;opacity:.72;transition:opacity .25s, box-shadow .25s;animation:plateIn .3s ease-out both}
+.plate.on{opacity:1;box-shadow:0 0 0 4px var(--c)}
+@keyframes plateIn{from{opacity:0}}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:8px;background:var(--c);color:#fff;padding:4px 9px 3px;
+  font:700 19px/1.1 var(--display);letter-spacing:.03em;text-transform:uppercase}
+.ph .pn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ph .ps{font-variant-numeric:tabular-nums;flex:none}
+.pb{padding:6px 9px 9px;display:flex;flex-direction:column;gap:5px}
+.pr{font:500 11px/1.2 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);display:flex;justify-content:space-between;gap:6px}
+.pc{font:700 28px/.95 var(--display);text-transform:uppercase;overflow-wrap:anywhere;text-wrap:balance}
+.pf{min-height:40px;display:flex;flex-direction:column;justify-content:center;gap:5px;font:500 14px/1.25 var(--body);color:var(--ink-soft)}
+.pf b{font:700 24px/1 var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
+.pf .best{color:var(--signal);font:700 15px/1 var(--display);letter-spacing:.05em;text-transform:uppercase;margin-left:6px}
+.btn{font:700 20px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;padding:11px 12px 10px;width:100%;
+  background:var(--ink);color:var(--paper);border:2px solid var(--ink);border-radius:4px;cursor:pointer}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:var(--paper);color:var(--ink)}
+.plate .btn{background:var(--c);border-color:var(--ink);color:#fff}
+.bar{height:5px;border:1.5px solid var(--ink);border-top:0;align-self:flex-start}
+.barL{font:500 11px/1 var(--body);color:var(--ink-soft)}
+</style>
+<div id="plates"></div>
+
+<style>
+#veil{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;
+  background:rgba(21,48,58,.34);overflow:hidden}
+.card{width:min(420px,100%,88vmin);max-height:min(100%,92vmin);overflow:auto;background:var(--paper);border:2px solid var(--ink);border-radius:6px;
+  padding:16px 18px 18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 6px 0 rgba(21,48,58,.3);animation:cardIn .3s ease-out both}
+#setup{width:min(420px,100%);max-height:100%} /* only the final card turns, so only that one has to fit either way round */
+@keyframes cardIn{from{opacity:0;scale:.96}}
+.card h2{font:700 38px/.95 var(--display);text-transform:uppercase;margin:0;text-wrap:balance}
+.card p{margin:0;color:var(--ink-soft)}
+.eyebrow{font:500 12px/1.2 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.field{display:flex;flex-direction:column;gap:6px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:2px solid var(--ink);border-radius:4px;overflow:hidden}
+.seg button{background:none;border:0;border-left:2px solid var(--ink);padding:9px 4px 8px;font:600 18px/1 var(--display);
+  letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+#who{display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px;align-items:center}
+#seatmap{width:112px;display:block}
+#names{display:flex;flex-direction:column;gap:5px}
+.nm{display:flex;align-items:center;gap:6px;border:1.5px solid var(--ink);border-radius:4px;padding:0 8px;background:#fffdf4}
+.nm i{flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--ink);font:700 12px/15px var(--display);color:#fff;text-align:center;font-style:normal}
+.nm input{flex:1;min-width:0;border:0;background:none;padding:7px 0;outline:none;-webkit-user-select:text;user-select:text}
+.nm:focus-within{outline:3px solid var(--signal);outline-offset:1px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td,th{padding:6px 4px;border-bottom:1px solid var(--paper-2);text-align:left}
+th{font:500 12px/1.2 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+td.n,th.n{text-align:right}
+td i{display:inline-block;width:14px;height:14px;border-radius:50%;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:6px}
+tr.first td{font-weight:600}
+</style>
+<div id="veil">
+  <section class="card" id="setup">
+    <h2>Hit or Miss</h2>
+    <p>Everyone pins the same place on a blank map. The map turns to face whoever's go it is. Closest pin takes the round.</p>
+    <div class="field"><div class="eyebrow">Players</div>
+      <div class="seg" id="segN"></div>
+      <div id="who"><svg id="seatmap" aria-hidden="true"></svg><div id="names"></div></div>
+      <div class="eyebrow" id="seatNote"></div>
+    </div>
+    <div class="field"><div class="eyebrow">Places</div>
+      <div class="seg" id="segT">
+        <button type="button" data-v="1">Cities</button><button type="button" data-v="3">Mixed</button><button type="button" data-v="2">Towns</button>
+      </div>
+    </div>
+    <div class="field"><div class="eyebrow">Rounds</div>
+      <div class="seg" id="segR">
+        <button type="button" data-v="5">5</button><button type="button" data-v="10">10</button><button type="button" data-v="15">15</button>
+      </div>
+    </div>
+    <button class="btn" id="start" type="button">Start</button>
+  </section>
+
+  <section class="card" id="final" hidden>
+    <div class="eyebrow">Final standings</div>
+    <h2 id="finalHead"></h2>
+    <table><thead><tr><th>Player</th><th class="n" id="thWins">Rounds won</th><th class="n">Average miss</th></tr></thead><tbody id="finalRows"></tbody></table>
+    <button class="btn" id="again" type="button">Play again</button>
+    <button class="btn ghost" id="change" type="button">Change players</button>
+  </section>
+</div>
+
+<script data-inline src="map-data.js"></script>
+<script>
+'use strict';
+// ---------- places: [name, lat, lon, tier]  (1 = city, 2 = town) ----------
+const PLACES=[
+['London',51.507,-0.128,1],['Birmingham',52.480,-1.903,1],['Manchester',53.480,-2.243,1],['Glasgow',55.861,-4.250,1],
+['Edinburgh',55.953,-3.189,1],['Liverpool',53.408,-2.991,1],['Leeds',53.800,-1.549,1],['Sheffield',53.381,-1.470,1],
+['Bristol',51.455,-2.588,1],['Newcastle upon Tyne',54.978,-1.618,1],['Cardiff',51.481,-3.179,1],['Nottingham',52.954,-1.158,1],
+['Leicester',52.637,-1.133,1],['Southampton',50.909,-1.404,1],['Portsmouth',50.805,-1.087,1],['Plymouth',50.376,-4.143,1],
+['Aberdeen',57.149,-2.094,1],['Dundee',56.462,-2.971,1],['Inverness',57.478,-4.224,1],['Swansea',51.621,-3.944,1],
+['Oxford',51.752,-1.258,1],['Cambridge',52.205,0.122,1],['Norwich',52.630,1.297,1],['Brighton',50.823,-0.137,1],
+['Hull',53.745,-0.336,1],['York',53.960,-1.083,1],['Exeter',50.722,-3.527,1],['Carlisle',54.892,-2.933,1],
+['Stoke-on-Trent',53.003,-2.180,1],['Coventry',52.407,-1.511,1],['Bath',51.381,-2.359,1],['Dover',51.128,1.313,1],
+['Penzance',50.119,-5.537,2],['Truro',50.263,-5.051,2],['Barnstaple',51.080,-4.058,2],['Taunton',51.015,-3.103,2],
+['Bournemouth',50.720,-1.880,2],['Salisbury',51.068,-1.795,2],['Winchester',51.060,-1.310,2],['Canterbury',51.280,1.079,2],
+['Hastings',50.855,0.573,2],['Ipswich',52.057,1.148,2],['Colchester',51.890,0.903,2],['Peterborough',52.573,-0.241,2],
+['Lincoln',53.231,-0.540,2],["King's Lynn",52.752,0.396,2],['Great Yarmouth',52.607,1.729,2],['Northampton',52.237,-0.895,2],
+['Milton Keynes',52.041,-0.759,2],['Reading',51.455,-0.971,2],['Swindon',51.558,-1.782,2],['Gloucester',51.865,-2.244,2],
+['Worcester',52.193,-2.221,2],['Hereford',52.056,-2.716,2],['Shrewsbury',52.708,-2.754,2],['Derby',52.922,-1.477,2],
+['Chester',53.191,-2.891,2],['Blackpool',53.817,-3.036,2],['Lancaster',54.047,-2.801,2],['Kendal',54.327,-2.746,2],
+['Whitby',54.486,-0.614,2],['Scarborough',54.283,-0.400,2],['Middlesbrough',54.574,-1.235,2],['Durham',54.776,-1.575,2],
+['Sunderland',54.906,-1.381,2],['Berwick-upon-Tweed',55.770,-2.005,2],['Harrogate',53.992,-1.541,2],['Doncaster',53.523,-1.133,2],
+['Grimsby',53.567,-0.081,2],['Beverley',53.845,-0.427,2],['Aberystwyth',52.415,-4.083,2],['Bangor',53.228,-4.129,2],
+['Wrexham',53.046,-2.993,2],['Newport',51.588,-2.998,2],['Pembroke',51.674,-4.915,2],['Holyhead',53.309,-4.633,2],
+['Llandudno',53.324,-3.827,2],['Stirling',56.117,-3.937,2],['Perth',56.396,-3.437,2],['Fort William',56.820,-5.105,2],
+['Oban',56.415,-5.471,2],['Ayr',55.458,-4.629,2],['Dumfries',55.070,-3.605,2],['Stranraer',54.903,-5.027,2],
+['St Andrews',56.340,-2.797,2],['Thurso',58.594,-3.522,2],['Wick',58.439,-3.093,2],['Ullapool',57.895,-5.161,2],
+['Stornoway',58.209,-6.387,2],['Kirkwall',58.981,-2.960,2],['Lerwick',60.155,-1.145,2],['Portree',57.413,-6.196,2],
+['Luton',51.879,-0.417,2],['Southend-on-Sea',51.538,0.711,2],['Cheltenham',51.900,-2.078,2],['Stratford-upon-Avon',52.192,-1.708,2],
+['Skegness',53.144,0.337,2],['Barrow-in-Furness',54.111,-3.227,2],['Whitehaven',54.549,-3.589,2],['Hexham',54.972,-2.101,2],
+['Elgin',57.649,-3.318,2],['Weymouth',50.614,-2.457,2],['Newquay',50.413,-5.076,2],['Bude',50.830,-4.545,2],
+['Margate',51.389,1.386,2],['Aviemore',57.195,-3.826,2]];
+const COLORS=['#c8321f','#1c63c4','#1f8a4c','#7a45b8'];
+const SOLO_HIT_KM=30;
+
+// ---------- state ----------
+let S={phase:'setup',n:2,names:['','','',''],tier:1,rounds:10,
+  list:[],r:0,order:[],turn:0,pins:{},wins:[],km:[],scored:false};
+try{const o=JSON.parse(localStorage.getItem('hit-or-miss.setup')||'null');
+  if(o){S.n=Math.min(4,Math.max(1,o.n||2));S.names=(o.names||S.names).slice(0,4);while(S.names.length<4)S.names.push('');S.tier=o.tier||1;S.rounds=o.rounds||10}}catch(e){}
+const saveSetup=()=>{try{localStorage.setItem('hit-or-miss.setup',JSON.stringify({n:S.n,names:S.names,tier:S.tier,rounds:S.rounds}))}catch(e){}};
+const $=id=>document.getElementById(id);
+const pname=i=>(S.names[i]||'').trim()||('Player '+(i+1));
+const pmark=i=>((S.names[i]||'').trim()[0]||String(i+1)).toUpperCase(); // on the pin: an initial, or the player's number
+const place=()=>PLACES[S.list[S.r]];
+const cur=()=>S.order[S.turn];
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// ---------- seats: ends of the device for 1-2 players, corners for 3-4 ----------
+let W=0,H=0,DPR=1,SEATS=[];
+function seats(n){
+  const q=Math.PI/4;
+  if(n===1)return[{x:W/2,y:H,a:0}];
+  if(n===2)return W>=H?[{x:0,y:H/2,a:Math.PI/2},{x:W,y:H/2,a:-Math.PI/2}]:[{x:W/2,y:H,a:0},{x:W/2,y:0,a:Math.PI}];
+  return[{x:0,y:H,a:q,c:1},{x:0,y:0,a:3*q,c:1},{x:W,y:0,a:-3*q,c:1},{x:W,y:H,a:-q,c:1}].slice(0,n);
+}
+const plateW=()=>Math.min(204,Math.min(W,H)*.46);
+const plateGap=s=>s.c?plateW()/2+8:10;
+
+// ---------- projection & view (scale, map centre, rotation) ----------
+const K=Math.cos(55*Math.PI/180);
+const proj=(lon,lat)=>[(lon+3.4)*K,55.3-lat];
+const unproj=(x,y)=>[x/K-3.4,55.3-y];
+const HB=(()=>{const a=proj(-8.9,61.0),b=proj(2.2,49.7);return{x0:a[0],y0:a[1],x1:b[0],y1:b[1]}})();
+const cv=$('map'),ctx=cv.getContext('2d');
+let view={s:50,cx:0,cy:0,a:0},vFrom=null,vTo=null,vT0=0,vDur=800,homeS=50;
+function fitPts(pts,a,m,minExt){
+  const c=Math.cos(a),s=Math.sin(a);let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+  for(const [x,y] of pts){const rx=x*c-y*s,ry=x*s+y*c;x0=Math.min(x0,rx);x1=Math.max(x1,rx);y0=Math.min(y0,ry);y1=Math.max(y1,ry)}
+  const ex=Math.max(x1-x0,minExt||0),ey=Math.max(y1-y0,minExt||0),mx=(x0+x1)/2,my=(y0+y1)/2;
+  return{s:Math.min((W-2*m)/ex,(H-2*m)/ey),cx:mx*c+my*s,cy:-mx*s+my*c,a};
+}
+function home(seat){
+  if(seat.c)return fitPts([[HB.x0,HB.y0],[HB.x1,HB.y0],[HB.x1,HB.y1],[HB.x0,HB.y1]],seat.a,44);
+  // in the player's own frame the map is upright: leave room for their plate at the near edge
+  const side=Math.abs(Math.sin(seat.a))>.5,fw=side?H:W,fh=side?W:H,P=Math.min(150,fh*.2),m=18;
+  const s=Math.min((fw-2*m)/(HB.x1-HB.x0),(fh-P-2*m)/(HB.y1-HB.y0));
+  return{s,cx:(HB.x0+HB.x1)/2,cy:(HB.y0+HB.y1)/2+P/(2*s),a:seat.a};
+}
+function toScr(mx,my){const dx=(mx-view.cx)*view.s,dy=(my-view.cy)*view.s,c=Math.cos(view.a),s=Math.sin(view.a);return[W/2+dx*c-dy*s,H/2+dx*s+dy*c]}
+function toMap(x,y){const px=x-W/2,py=y-H/2,c=Math.cos(view.a),s=Math.sin(view.a);return[(px*c+py*s)/view.s+view.cx,(-px*s+py*c)/view.s+view.cy]}
+const llScr=(lon,lat)=>{const p=proj(lon,lat);return toScr(p[0],p[1])};
+function flyTo(v,dur){
+  if(reduced){view=v;vTo=null;dirty=true;return}
+  let d=v.a-view.a;d=Math.atan2(Math.sin(d),Math.cos(d));
+  vFrom={...view};vTo={...v,a:view.a+d};vT0=performance.now();vDur=dur||(Math.abs(d)>.05?900:600);dirty=true;
+}
+function km(lon1,lat1,lon2,lat2){
+  const r=Math.PI/180,a=Math.sin((lat2-lat1)*r/2)**2+Math.cos(lat1*r)*Math.cos(lat2*r)*Math.sin((lon2-lon1)*r/2)**2;
+  return 12742*Math.asin(Math.sqrt(a));
+}
+function measure(){
+  DPR=Math.min(window.devicePixelRatio||1,3);W=innerWidth;H=innerHeight;
+  cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
+  SEATS=seats(S.n);dirty=true;
+}
+
+// ---------- map drawing ----------
+let MAP=null;
+function mkPath(arrs,close){
+  const p=new Path2D();
+  for(const a of arrs){for(let i=0;i<a.length;i+=2){const q=proj(a[i],a[i+1]);i?p.lineTo(q[0],q[1]):p.moveTo(q[0],q[1])}if(close)p.closePath()}
+  return p;
+}
+function drawMap(){
+  if(!MAP)return;
+  const s=view.s;
+  ctx.save();ctx.translate(W/2,H/2);ctx.rotate(view.a);ctx.scale(s,s);ctx.translate(-view.cx,-view.cy);
+  ctx.lineJoin='round';ctx.lineCap='round';
+  for(const [w,c] of [[.42,'#abcfd3'],[.27,'#bbd9db'],[.13,'#cfe5e4']]){ctx.lineWidth=w;ctx.strokeStyle=c;ctx.stroke(MAP.other);ctx.stroke(MAP.gb)}
+  ctx.fillStyle='#dcdccd';ctx.fill(MAP.other);
+  ctx.lineWidth=.9/s;ctx.strokeStyle='#6f8a8f';ctx.stroke(MAP.other);
+  ctx.fillStyle='#f6f1e1';ctx.fill(MAP.gb);
+  ctx.lineWidth=1.25/s;ctx.strokeStyle='#15303a';ctx.stroke(MAP.gb);
+  ctx.lineWidth=1.5/s;ctx.strokeStyle='#3f86a6';ctx.stroke(MAP.rivers);
+  ctx.fillStyle='#9fc6cc';ctx.fill(MAP.lakes);ctx.lineWidth=.9/s;ctx.stroke(MAP.lakes);
+  ctx.restore();
+}
+function wedges(){ // a coloured corner for each corner seat
+  for(let i=0;i<SEATS.length;i++){const t=SEATS[i];if(!t.c)continue;
+    const L=(plateGap(t)-3)*Math.SQRT2,sx=t.x?-1:1,sy=t.y?-1:1;
+    ctx.beginPath();ctx.moveTo(t.x,t.y);ctx.lineTo(t.x+sx*L,t.y);ctx.lineTo(t.x,t.y+sy*L);ctx.closePath();
+    ctx.globalAlpha=active()===i?1:.45;ctx.fillStyle=COLORS[i];ctx.fill();ctx.globalAlpha=1}
+}
+function pinGlyph(x,y,color,letter,scale,alpha,ring){
+  ctx.save();ctx.translate(x,y);ctx.rotate(view.a);ctx.scale(scale,scale);ctx.globalAlpha=alpha;
+  if(ring){ctx.beginPath();ctx.arc(0,0,11,0,7);ctx.strokeStyle=color;ctx.lineWidth=4;ctx.stroke()}
+  ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(-4,-10,-12,-14,-12,-24);ctx.arc(0,-24,12,Math.PI,0);ctx.bezierCurveTo(12,-14,4,-10,0,0);ctx.closePath();
+  ctx.fillStyle=color;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#15303a';ctx.stroke();
+  ctx.fillStyle='#fff';ctx.font='700 15px "Barlow Condensed", sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(letter,0,-23.5);
+  ctx.beginPath();ctx.arc(0,0,2.2,0,7);ctx.fillStyle='#15303a';ctx.fill();
+  ctx.restore();
+}
+const easeOut=u=>1-(1-u)**3;
+const back=u=>{const c=1.9;return 1+(c+1)*(u-1)**3+c*(u-1)**2};
+
+// ---------- gestures: drag pans, pinch or wheel zooms, a tap drops the pin ----------
+let aim=null,aimT0=0,pinOut=null;   // current pin; its entry time; a pin that is leaving
+const ptrs=new Map();let tap=null,pinch=null;
+const canTouch=()=>(S.phase==='aim'||S.phase==='reveal')&&!vTo;
+function clampView(){
+  view.s=Math.max(homeS*.7,Math.min(homeS*14,view.s));
+  view.cx=Math.max(HB.x0-1.5,Math.min(HB.x1+1.5,view.cx));view.cy=Math.max(HB.y0-1.5,Math.min(HB.y1+1.5,view.cy));
+}
+function zoomAt(x,y,f){const m=toMap(x,y);view.s*=f;clampView();anchor(m,x,y)}
+function anchor(m,x,y){ // move the view so map point m sits under screen point x,y
+  const px=x-W/2,py=y-H/2,c=Math.cos(view.a),s=Math.sin(view.a);
+  view.cx=m[0]-(px*c+py*s)/view.s;view.cy=m[1]-(-px*s+py*c)/view.s;clampView();dirty=true;
+}
+const pos=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+cv.addEventListener('pointerdown',e=>{
+  if(!canTouch())return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}
+  const p=pos(e);ptrs.set(e.pointerId,p);
+  if(ptrs.size===1)tap={x:p.x,y:p.y,t:performance.now(),m:toMap(p.x,p.y),ok:true};
+  else{if(tap)tap.ok=false;startPinch()}
+});
+function startPinch(){const [a,b]=[...ptrs.values()];const mx=(a.x+b.x)/2,my=(a.y+b.y)/2;pinch={d:Math.hypot(a.x-b.x,a.y-b.y)||1,s:view.s,m:toMap(mx,my)}}
+cv.addEventListener('pointermove',e=>{
+  if(!ptrs.has(e.pointerId))return;e.preventDefault();
+  const p=pos(e);ptrs.set(e.pointerId,p);
+  if(ptrs.size>=2&&pinch){const [a,b]=[...ptrs.values()];
+    view.s=pinch.s*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d;clampView();anchor(pinch.m,(a.x+b.x)/2,(a.y+b.y)/2)}
+  else if(tap){if(Math.hypot(p.x-tap.x,p.y-tap.y)>9)tap.ok=false;if(!tap.ok)anchor(tap.m,p.x,p.y)}
+});
+function up(e){
+  if(!ptrs.has(e.pointerId))return;const p=ptrs.get(e.pointerId);ptrs.delete(e.pointerId);
+  if(ptrs.size===1){pinch=null;const q=[...ptrs.values()][0];tap={x:q.x,y:q.y,t:0,m:toMap(q.x,q.y),ok:false}}
+  if(ptrs.size===0){
+    if(tap&&tap.ok&&e.type==='pointerup'&&performance.now()-tap.t<600&&S.phase==='aim'){
+      const ll=unproj(tap.m[0],tap.m[1]),first=!aim;aim={lon:ll[0],lat:ll[1]};aimT0=performance.now();animate(300);if(first)plates()}
+    tap=null;pinch=null}
+}
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('wheel',e=>{if(!canTouch())return;e.preventDefault();const p=pos(e);zoomAt(p.x,p.y,Math.exp(-e.deltaY*.0018))},{passive:false});
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+
+// ---------- reveal ----------
+let rev=null; // {t0, items:[{i,lon,lat,d,win,at,shown}], end, done, out}
+const fmtKm=d=>d<10?d.toFixed(1)+' km':Math.round(d)+' km';
+function startReveal(){
+  const p=place(),solo=S.n===1;
+  const items=S.order.map(i=>({i,lon:S.pins[i].lon,lat:S.pins[i].lat,d:km(S.pins[i].lon,S.pins[i].lat,p[2],p[1])}));
+  items.sort((a,b)=>b.d-a.d);
+  const best=items[items.length-1];
+  items.forEach((it,k)=>{it.win=solo?it.d<=SOLO_HIT_KM:it===best;it.at=reduced?0:1300+k*500});
+  if(!S.scored){for(const it of items){S.km[it.i]+=it.d;if(it.win)S.wins[it.i]++}S.scored=true}
+  rev={t0:performance.now(),items,best:best.i,end:best.at+(reduced?0:500),done:false,out:0};
+  S.phase='reveal';aim=null;
+  // turn to face the closest player and frame the answer with every pin
+  const a=SEATS[best.i].a,pts=[proj(p[2],p[1]),...items.map(it=>proj(it.lon,it.lat))];
+  const v=fitPts(pts,a,Math.min(190,Math.min(W,H)*.3),1.2);v.s=Math.min(v.s,homeS*6);
+  flyTo(v,900);plates();animate(rev.end+400);
+}
+function drawReveal(now){
+  const p=place(),e=now-rev.t0,[tx,ty]=llScr(p[2],p[1]);
+  const fade=rev.out?Math.max(0,1-(now-rev.out)/200):1;
+  ctx.save();ctx.globalAlpha=fade;
+  for(const it of rev.items){ // dashed line from each pin to the answer
+    if(e<it.at)continue;
+    const [x,y]=llScr(it.lon,it.lat),u=reduced?1:Math.min(1,(e-it.at)/350);
+    ctx.setLineDash([5,5]);ctx.lineWidth=2;ctx.strokeStyle=COLORS[it.i];
+    ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+(tx-x)*u,y+(ty-y)*u);ctx.stroke();
+  }
+  ctx.setLineDash([]);
+  const tu=reduced?1:Math.max(0,Math.min(1,(e-700)/400));
+  if(tu>0){ // the answer, labelled the right way up for the player it faces
+    ctx.translate(tx,ty);ctx.rotate(view.a);ctx.globalAlpha=fade*tu;
+    ctx.beginPath();ctx.arc(0,0,5+16*(1-easeOut(tu)),0,7);ctx.fillStyle='#f6f1e1';ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle='#15303a';ctx.stroke();
+    ctx.beginPath();ctx.arc(0,0,2,0,7);ctx.fillStyle='#15303a';ctx.fill();
+    ctx.font='700 18px "Barlow Condensed", sans-serif';ctx.textBaseline='middle';ctx.textAlign='left';
+    ctx.lineWidth=4;ctx.strokeStyle='#f6f1e1';ctx.lineJoin='round';const label=p[0].toUpperCase();
+    ctx.strokeText(label,11,1);ctx.fillText(label,11,1);
+  }
+  ctx.restore();
+  let changed=false;
+  for(const it of rev.items){
+    if(e<it.at)continue;
+    if(!it.shown){it.shown=true;changed=true}
+    const [x,y]=llScr(it.lon,it.lat),u=reduced?1:Math.min(1,(e-it.at)/260);
+    pinGlyph(x,y,COLORS[it.i],pmark(it.i),.5+.5*back(u),fade*Math.min(1,u*2),rev.done&&it.win);
+  }
+  if(e>=rev.end&&!rev.done){rev.done=true;changed=true}
+  if(changed)plates();
+}
+
+// ---------- frame loop ----------
+let dirty=true,animEnd=0,barKey='';
+const animate=ms=>{animEnd=Math.max(animEnd,performance.now()+ms);dirty=true};
+const active=()=>S.phase==='aim'?cur():S.phase==='reveal'&&rev&&rev.done?rev.best:-1;
+function frame(now){
+  if(vTo){const u=Math.min(1,(now-vT0)/vDur),k=u<.5?4*u*u*u:1-(-2*u+2)**3/2,L=q=>vFrom[q]+(vTo[q]-vFrom[q])*k;
+    view={s:L('s'),cx:L('cx'),cy:L('cy'),a:L('a')};if(u>=1)vTo=null;dirty=true}
+  if(now<animEnd)dirty=true;
+  if(dirty){
+    dirty=false;
+    ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle='#9fc6cc';ctx.fillRect(0,0,W,H);
+    drawMap();wedges();
+    if(S.phase==='aim'&&aim){const [x,y]=llScr(aim.lon,aim.lat),i=cur(),u=reduced?1:Math.min(1,(now-aimT0)/240);
+      pinGlyph(x,y,COLORS[i],pmark(i),.4+.6*back(u),Math.min(1,u*2.5))}
+    if(pinOut){const u=Math.min(1,(now-pinOut.t0)/200);if(u<1){const [x,y]=llScr(pinOut.lon,pinOut.lat);pinGlyph(x,y,pinOut.c,pinOut.l,1-.5*u,1-u)}else pinOut=null}
+    if(S.phase==='reveal'&&rev)drawReveal(now);
+    scaleBar();
+  }
+  requestAnimationFrame(frame);
+}
+function scaleBar(){ // a scale bar on the active plate, kept in step with the zoom
+  const el=$('bar');if(!el)return;
+  const k=[500,200,100,50,20,10,5,2,1].find(k=>k/111.19*view.s<=120)||1,px=Math.round(k/111.19*view.s);
+  if(barKey!==k+':'+px){barKey=k+':'+px;el.style.width=px+'px';$('barL').textContent=k+' km'}
+}
+
+// ---------- plates & flow ----------
+function plates(){
+  barKey='';
+  if(S.phase==='setup'||S.phase==='final'){$('plates').innerHTML='';return}
+  const p=place(),act=active(),solo=S.n===1;
+  const html=SEATS.map((t,i)=>{
+    let f='';
+    if(S.phase==='aim'){
+      if(i===act)f=(aim?`<button class="btn" data-act="lock" type="button">Lock in pin</button>`:`<span>Tap the map to drop your pin. Drag to pan, pinch to zoom.</span>`)+scale();
+      else f=S.pins[i]?'<span>Pin locked in</span>':'<span>Waiting for a go</span>';
+    }else if(rev){
+      const it=rev.items.find(q=>q.i===i);
+      if(it.shown)f=`<span><b>${fmtKm(it.d)}</b>${rev.done&&it.win?`<span class="best">${solo?'Hit':'Closest +1'}</span>`:rev.done&&solo?'<span class="best">Miss</span>':''}</span>`;
+      if(rev.done&&i===act)f+=`<button class="btn" data-act="next" type="button">${S.r+1>=S.list.length?'Final standings':'Next place'}</button>`+scale();
+    }
+    return `<div class="plate${i===act?' on':''}" style="--c:${COLORS[i]};left:${t.x}px;top:${t.y}px;transform:rotate(${t.a}rad) translate(-50%,calc(-100% - ${plateGap(t)}px))">
+      <div class="ph"><span class="pn">${esc(pname(i))}</span><span class="ps">${S.wins[i]}</span></div>
+      <div class="pb"><div class="pr"><span>Where is</span><span>Round ${S.r+1} of ${S.list.length}</span></div><div class="pc">${esc(p[0])}</div><div class="pf">${f}</div></div></div>`;
+  }).join('');
+  const box=$('plates'),had=box.children.length===SEATS.length;
+  box.innerHTML=html;if(had)for(const el of box.children)el.style.animation='none';
+  dirty=true;
+}
+const scale=()=>`<div><div class="barL" id="barL"></div><div class="bar" id="bar"></div></div>`;
+$('plates').addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b||vTo)return;
+  if(b.dataset.act==='lock'&&aim&&S.phase==='aim'){
+    const i=cur();S.pins[i]={lon:aim.lon,lat:aim.lat};
+    pinOut={lon:aim.lon,lat:aim.lat,c:COLORS[i],l:pmark(i),t0:performance.now()};aim=null;animate(260);
+    S.phase='hold';plates();
+    setTimeout(()=>{if(++S.turn<S.n)startTurn();else startReveal()},reduced?0:240);
+  }else if(b.dataset.act==='next'&&rev&&rev.done&&!rev.out){
+    rev.out=performance.now();animate(260);
+    setTimeout(()=>{if(S.r+1<S.list.length){S.r++;startRound()}else finish()},reduced?0:220);
+  }
+});
+function show(id){for(const c of ['setup','final'])$(c).hidden=c!==id;$('veil').hidden=!id}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function newGame(){
+  const pool=PLACES.map((p,i)=>i).filter(i=>S.tier===3||PLACES[i][3]===S.tier);
+  S.list=shuffle(pool).slice(0,S.rounds);S.r=0;S.wins=Array(S.n).fill(0);S.km=Array(S.n).fill(0);
+  measure();show(null);startRound();
+}
+function startRound(){
+  S.order=Array.from({length:S.n},(_,i)=>(i+S.r)%S.n);S.turn=0;S.pins={};S.scored=false;rev=null;
+  startTurn();
+}
+function startTurn(){ // the map resets and turns to face the next player
+  aim=null;S.phase='aim';const v=home(SEATS[cur()]);homeS=v.s;flyTo(v);plates();
+}
+function finish(){
+  S.phase='final';rev=null;plates();
+  const solo=S.n===1,R=S.list.length;
+  const rank=Array.from({length:S.n},(_,i)=>i).sort((a,b)=>S.wins[b]-S.wins[a]||S.km[a]-S.km[b]);
+  const top=rank[0],tie=S.n>1&&S.wins[rank[1]]===S.wins[top];
+  const v=home(SEATS[top]);homeS=v.s;flyTo(v);
+  $('finalHead').textContent=solo?`${S.wins[0]} of ${R} within ${SOLO_HIT_KM} km`:`${pname(top)} wins`+(tie?' on distance':'');
+  $('thWins').textContent=solo?'Hits':'Rounds won';
+  $('finalRows').innerHTML=rank.map((i,k)=>`<tr class="${k?'':'first'}"><td><i style="background:${COLORS[i]}"></i>${esc(pname(i))}</td><td class="n">${S.wins[i]}</td><td class="n">${Math.round(S.km[i]/R)} km</td></tr>`).join('');
+  $('final').style.rotate=SEATS[top].a+'rad';show('final');
+}
+$('again').onclick=()=>newGame();
+$('change').onclick=()=>{S.phase='setup';plates();show('setup');const v=home({a:0});homeS=v.s;flyTo(v)};
+
+// ---------- set-up card ----------
+function seg(id,get,set){
+  const el=$(id);const paint=()=>{for(const b of el.children)b.setAttribute('aria-pressed',String(+b.dataset.v===get()))};
+  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;set(+b.dataset.v);paint();saveSetup()};paint();
+}
+$('segN').innerHTML=[1,2,3,4].map(n=>`<button type="button" data-v="${n}">${n}</button>`).join('');
+function who(){
+  $('names').innerHTML=Array.from({length:S.n},(_,i)=>`<label class="nm"><i style="background:${COLORS[i]}">${i+1}</i><input id="name${i}" maxlength="14" autocomplete="off" placeholder="Player ${i+1}" value="${esc(S.names[i]||'')}" aria-label="Name of player ${i+1}"></label>`).join('');
+  // a little plan of the device showing where each player sits
+  const w=100,h=Math.max(45,Math.min(180,100*H/W)),pad=14,st=seats(S.n);
+  $('seatmap').setAttribute('viewBox',`${-pad} ${-pad} ${w+2*pad} ${h+2*pad}`);
+  $('seatmap').innerHTML=`<rect x="0" y="0" width="${w}" height="${h}" rx="6" fill="#9fc6cc" stroke="#15303a" stroke-width="2.5"/>`+
+    st.map((t,i)=>{const x=t.x/W*w,y=t.y/H*h;return `<circle cx="${x}" cy="${y}" r="11" fill="${COLORS[i]}" stroke="#15303a" stroke-width="2"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="13" fill="#fff">${i+1}</text>`}).join('');
+  $('seatNote').textContent=S.n===1?'Hold it the usual way up':S.n===2?'Sit at the two short ends':'Sit at the corners';
+}
+$('names').addEventListener('input',e=>{const i=+e.target.id.slice(4);S.names[i]=e.target.value;saveSetup()});
+seg('segN',()=>S.n,v=>{S.n=v;measure();who()});seg('segT',()=>S.tier,v=>S.tier=v);seg('segR',()=>S.rounds,v=>S.rounds=v);
+$('start').onclick=()=>newGame();
+
+// ---------- boot ----------
+function relayout(){
+  measure();
+  if(S.phase==='setup'){const v=home({a:0});homeS=v.s;view=v;who()}
+  else if(S.phase==='final')view=home(SEATS[0]);
+  else{const t=SEATS[S.phase==='reveal'&&rev?rev.best:cur()]||SEATS[0],v=home(t);homeS=v.s;if(S.phase!=='reveal'||!rev)view=v;else view.a=t.a}
+  vTo=null;plates();dirty=true;
+}
+addEventListener('resize',relayout);
+{const d=window.HIT_OR_MISS_MAP;MAP={gb:mkPath(d.gb,true),other:mkPath(d.other,true),rivers:mkPath(d.rivers,false),lakes:mkPath(d.lakes,true)}}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{dirty=true});
+relayout();show('setup');requestAnimationFrame(frame);
+</script>
+</body>
+</html>

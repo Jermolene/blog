@@ -170,6 +170,17 @@ const recipes = {
 		await page.evaluate(`dispatchEvent(new KeyboardEvent("keydown",{code: "ArrowUp"}))`);
 		await page.wait(4000);
 	},
+	"games/hit-or-miss": async page => {
+		// Four named players part way through a round, their pins closing in on Birmingham
+		await page.evaluate(`(() => {
+			if(document.getElementById("bTable")) { document.getElementById("bTable").click(); }
+			S.n = 4; S.names = ["Ada","Bert","Cleo","Dot"]; S.rounds = 10; Math.random = () => 0.5; newGame();
+			S.list[0] = PLACES.findIndex(p => p[0] === "Birmingham");
+			S.pins = {0: {lon: -1.2, lat: 52.9}, 1: {lon: -2.9, lat: 52.0}, 2: {lon: -0.9, lat: 51.7}, 3: {lon: -2.6, lat: 53.3}};
+			startReveal();
+		})()`);
+		await page.wait(4500);
+	},
 	"games/plong": async page => {
 		// Reload with every seat a robot and start a local game, to show the
 		// arena in play rather than the menu
@@ -256,6 +267,7 @@ const closeups = {
 	"toys/mimic": {clip: {x: 30, y: 300, width: 500, height: 500}},
 	"tools/over-underiser": {clip: {x: 290, y: 90, width: 620, height: 620}},
 	"tools/qr-codifier": {clip: {x: 465, y: 61, width: 660, height: 660}},
+	"games/hit-or-miss": {clip: {x: 320, y: 120, width: 560, height: 560}},
 	"games/plong": {clip: {x: 0, y: 0, width: 1200, height: 800}},
 	"games/frustraitors": {clip: {x: 110, y: 10, width: 500, height: 500}},
 	"games/quizbuzz": {clip: {x: 160, y: 0, width: 600, height: 600}},
