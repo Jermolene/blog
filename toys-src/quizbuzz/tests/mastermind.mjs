@@ -83,6 +83,19 @@ try{
   assert.deepEqual(chairView.perm,[1,0,3,2],'jumbled buttons missing from the chair’s view');
   assert.ok(chairView.frozenMs>0,'freeze missing from the chair’s view');
 
+  // a freeze ends by itself: with the clock paused the host sends nothing more, and the phone still has to thaw
+  await hit.evaluate("Clock.paused||togglePause()");
+  await hit.waitForTimeout(100);
+  const ice=await hit.evaluate(async()=>{
+    const pad=pads.find(p=>p.pid===H.mm.chair),look=()=>({frozen:!!pad.el.querySelector('.ice'),usable:[...pad.el.querySelectorAll('.ab')].filter(b=>!b.disabled).length});
+    pad.bot=false;
+    pad.onMsg({...padView(P(H.mm.chair)),s:'q',qid:H.q.id,text:H.q.text,opts:H.q.opts,perm:null,locked:null,frozenMs:300});
+    const during=look();
+    await new Promise(r=>setTimeout(r,500));
+    return {during,after:look()};
+  });
+  assert.deepEqual(ice,{during:{frozen:true,usable:0},after:{frozen:false,usable:4}},'the freeze did not end on the phone');
+
   // skipping must not run a subject dry: leave the chair ten questions, then skip more than that
   const left=await hit.evaluate(()=>{
     const c=P(H.mm.chair);Clock.paused||togglePause();

@@ -1495,7 +1495,8 @@ class Pad{
     else if(v.s==='watch')body=`<div class="msg">${crackerSVG().replace('class="cracker wob"','class="wob" width="220"')}<p>${esc(v.p)}</p></div>`;
     else if(v.s==='bet')body=padTimer(v)+`<div class="cat2">The category is</div><div class="catn">${esc(v.cat)}</div><div class="cat2">How much will you bet?</div>${v.opts.map(o=>`<button type="button" class="betb" data-bet="${o}">${o===v.score&&o>100?`All in · ${o}`:o}</button>`).join('')}`;
     else if(v.s==='q'){
-      if(v.frozenMs>0)this.frozenTill=performance.now()+v.frozenMs;
+      // spent once read: the redraw that ends the freeze uses this same view, and must not start another
+      if(v.frozenMs>0){this.frozenTill=performance.now()+v.frozenMs;v.frozenMs=0}
       const frozen=performance.now()<this.frozenTill;
       if(v.locked!=null)el.classList.add('locked');
       const order=v.perm||[0,1,2,3];
