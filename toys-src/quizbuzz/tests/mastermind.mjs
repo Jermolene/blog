@@ -18,7 +18,7 @@ try{
   await tab.evaluate("H.players.forEach(p=>onHostMsg(p.id,{t:'subject',c:'film'}))");
   const view=await tab.evaluate('padView(H.players[0])');
   assert.equal(view.s,'level');
-  assert.deepEqual(view.levels.map(l=>l.n),['Easy','Medium','Hard','Random']);
+  assert.deepEqual(view.levels.map(l=>l.n),['Random','Easy','Medium','Hard']);
   await tab.evaluate("[3,0,2,2,1].forEach((d,i)=>onHostMsg(H.players[i].id,{t:'level',d}))");
 
   const phases=new Set(),asked=new Map(),numbered=new Set();

@@ -1027,7 +1027,7 @@ const RACE_PRIZE=[1500,750,300];
 const TOD_RECHARGE=25000;
 const DEFAULT_NAMES=['Pat','Chris','Sam','Jo','Alex','Viv'];
 ROUNDS.mm={id:'mm',name:'Mastermind',blurb:'',n:10,diffs:[1,2,3],dur:15000};
-const MM_PICK_MS=30000,MM_PTS={1:100,2:200,3:300},MM_LEVELS=[[1,'Easy'],[2,'Medium'],[3,'Hard'],[0,'Random']];
+const MM_PICK_MS=30000,MM_PTS={1:100,2:200,3:300},MM_LEVELS=[[0,'Random'],[1,'Easy'],[2,'Medium'],[3,'Hard']];
 
 const H={phase:'lobby',players:[],ri:-1,qi:0,q:null,qStart:0,qDur:15000,answers:{},gen:0,next:null,banner:null,chooser:null,cracker:null,lineup:[],
   settings:Object.assign({role:'play',length:1,sets:['general','food'],toddler:true,bots:true,sound:true},store.get('qb.settings',{})),

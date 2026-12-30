@@ -87,7 +87,7 @@ The podiums stand in score order, highest on the left (seat order while tied), a
 
 A second game, chosen in the lobby with **Quiz Mode** (`H.settings.game`: `show` or `mm`). Added 2026-12-30 from Fergus Ruston's fork. It is written as additions: the quiz show's rounds are untouched, and the code sits in the `mm…` functions plus `ROUNDS.mm`.
 
-- **Choosing**: on Start every phone picks a specialist subject (any themed set or general category, `mmSubjects`), then a level: Easy, Medium, Hard or Random (`MM_LEVELS`). 30 seconds (`MM_PICK_MS`); anyone who hasn't finished gets Random, and a random subject if they have none (`mmClosePick`).
+- **Choosing**: on Start every phone picks a specialist subject (any themed set or general category, `mmSubjects`), then a level: Random (listed first, as the default), Easy, Medium or Hard (`MM_LEVELS`). 30 seconds (`MM_PICK_MS`); anyone who hasn't finished gets Random, and a random subject if they have none (`mmClosePick`).
 - **No repeats**: players may share a subject. `mmOpen` shows a level as taken once the subject couldn't give everyone on it ten different questions, so a small set holds fewer players. `H.mm.asked` keeps this game's questions apart.
 - **In the chair**: players go in seat order, ten questions each (`ROUNDS.mm.n`), 15 seconds a question, answered on their own phone, which shows "Question 3 of 10". The stage shows the question and the verdict; other phones show who is in the chair.
 - **Scoring**: a right answer scores by the question's own difficulty, 100/200/300 (`MM_PTS`). Random draws 35% easy, 45% medium, 20% hard (`MM_MIX`, `mmRandomLevel`) from whatever the subject has left.
