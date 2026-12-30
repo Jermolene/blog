@@ -1618,5 +1618,725 @@
    "South Africa"
   ],
   "k": 0
+ },
+ {
+  "c": "sci",
+  "d": 1,
+  "q": "What is the chemical formula for water?",
+  "a": [
+   "CO2",
+   "O2",
+   "H2O",
+   "NaCl"
+  ],
+  "k": 2
+ },
+ {
+  "c": "sci",
+  "d": 1,
+  "q": "Which gas must humans breathe in to stay alive?",
+  "a": [
+   "Oxygen",
+   "Nitrogen",
+   "Argon",
+   "Neon"
+  ],
+  "k": 0
+ },
+ {
+  "c": "sci",
+  "d": 1,
+  "q": "Which force pulls a dropped object towards the ground?",
+  "a": [
+   "Friction",
+   "Magnetism",
+   "Air resistance",
+   "Gravity"
+  ],
+  "k": 3
+ },
+ {
+  "c": "sci",
+  "d": 1,
+  "q": "Which organs do fish use to breathe underwater?",
+  "a": [
+   "Fins",
+   "Gills",
+   "Scales",
+   "Swim bladders"
+  ],
+  "k": 1
+ },
+ {
+  "c": "sci",
+  "d": 1,
+  "q": "Which galaxy contains our solar system?",
+  "a": [
+   "Andromeda",
+   "Milky Way",
+   "Triangulum",
+   "Whirlpool"
+  ],
+  "k": 1
+ },
+ {
+  "c": "sci",
+  "d": 2,
+  "q": "An insect's body is divided into how many main sections?",
+  "a": [
+   "Two",
+   "Three",
+   "Four",
+   "Five"
+  ],
+  "k": 1
+ },
+ {
+  "c": "sci",
+  "d": 1,
+  "q": "What is the larva of a butterfly called?",
+  "a": [
+   "Caterpillar",
+   "Maggot",
+   "Grub",
+   "Leatherjacket"
+  ],
+  "k": 0
+ },
+ {
+  "c": "sci",
+  "d": 1,
+  "q": "Which gemstone is the hardest natural substance?",
+  "a": [
+   "Ruby",
+   "Sapphire",
+   "Diamond",
+   "Emerald"
+  ],
+  "k": 2
+ },
+ {
+  "c": "sci",
+  "d": 1,
+  "q": "Which fabric is made from the cocoons of moth caterpillars?",
+  "a": [
+   "Wool",
+   "Cotton",
+   "Linen",
+   "Silk"
+  ],
+  "k": 3
+ },
+ {
+  "c": "sci",
+  "d": 1,
+  "q": "What do we call an animal that eats only plants?",
+  "a": [
+   "Carnivore",
+   "Herbivore",
+   "Insectivore",
+   "Omnivore"
+  ],
+  "k": 1
+ },
+ {
+  "c": "sci",
+  "d": 1,
+  "q": "Which part of a plant draws up water from the soil?",
+  "a": [
+   "Petals",
+   "Roots",
+   "Leaves",
+   "Seeds"
+  ],
+  "k": 1
+ },
+ {
+  "c": "sci",
+  "d": 1,
+  "q": "Which instrument measures temperature?",
+  "a": [
+   "Thermometer",
+   "Hygrometer",
+   "Speedometer",
+   "Altimeter"
+  ],
+  "k": 0
+ },
+ {
+  "c": "sci",
+  "d": 1,
+  "q": "What is molten rock called once it erupts from a volcano?",
+  "a": [
+   "Pumice",
+   "Shale",
+   "Lava",
+   "Slag"
+  ],
+  "k": 2
+ },
+ {
+  "c": "sci",
+  "d": 1,
+  "q": "The Richter scale was devised to measure what?",
+  "a": [
+   "Earthquakes",
+   "Hurricanes",
+   "Tides",
+   "Volcanic eruptions"
+  ],
+  "k": 0
+ },
+ {
+  "c": "sci",
+  "d": 1,
+  "q": "To the nearest day, how long does Earth take to orbit the Sun?",
+  "a": [
+   "364 days",
+   "366 days",
+   "360 days",
+   "365 days"
+  ],
+  "k": 3
+ },
+ {
+  "c": "sci",
+  "d": 1,
+  "q": "Which bones form a cage around the heart and lungs?",
+  "a": [
+   "Shoulder blades",
+   "Ribs",
+   "Hip bones",
+   "Collarbones"
+  ],
+  "k": 1
+ },
+ {
+  "c": "sci",
+  "d": 1,
+  "q": "Which American agency ran the Apollo Moon landings?",
+  "a": [
+   "CIA",
+   "NASA",
+   "NATO",
+   "ESA"
+  ],
+  "k": 1
+ },
+ {
+  "c": "sci",
+  "d": 1,
+  "q": "Which animal is nicknamed the 'ship of the desert'?",
+  "a": [
+   "Llama",
+   "Donkey",
+   "Yak",
+   "Camel"
+  ],
+  "k": 3
+ },
+ {
+  "c": "sci",
+  "d": 1,
+  "q": "How many sides does a hexagon have?",
+  "a": [
+   "Six",
+   "Five",
+   "Seven",
+   "Eight"
+  ],
+  "k": 0
+ },
+ {
+  "c": "sci",
+  "d": 1,
+  "q": "Which lighter-than-air gas is used to fill party balloons?",
+  "a": [
+   "Neon",
+   "Argon",
+   "Helium",
+   "Nitrogen"
+  ],
+  "k": 2
+ },
+ {
+  "c": "sci",
+  "d": 1,
+  "q": "Which naturalist presented the BBC series 'Life on Earth' in 1979?",
+  "a": [
+   "David Bellamy",
+   "Johnny Morris",
+   "Bill Oddie",
+   "David Attenborough"
+  ],
+  "k": 3
+ },
+ {
+  "c": "sci",
+  "d": 2,
+  "q": "Which is the most abundant element in the universe?",
+  "a": [
+   "Helium",
+   "Oxygen",
+   "Hydrogen",
+   "Nitrogen"
+  ],
+  "k": 2
+ },
+ {
+  "c": "sci",
+  "d": 2,
+  "q": "Which is the outermost planet of our solar system?",
+  "a": [
+   "Uranus",
+   "Neptune",
+   "Saturn",
+   "Jupiter"
+  ],
+  "k": 1
+ },
+ {
+  "c": "sci",
+  "d": 2,
+  "q": "Which acid does the human stomach produce to help digest food?",
+  "a": [
+   "Hydrochloric",
+   "Sulphuric",
+   "Citric",
+   "Hydrofluoric"
+  ],
+  "k": 0
+ },
+ {
+  "c": "sci",
+  "d": 2,
+  "q": "Which blood group is often called the 'universal donor'?",
+  "a": [
+   "AB positive",
+   "A positive",
+   "O negative",
+   "B negative"
+  ],
+  "k": 2
+ },
+ {
+  "c": "sci",
+  "d": 2,
+  "q": "How many teeth are in a full adult human set, wisdom teeth included?",
+  "a": [
+   "32",
+   "28",
+   "30",
+   "36"
+  ],
+  "k": 0
+ },
+ {
+  "c": "sci",
+  "d": 2,
+  "q": "What is the hard outer coating of a tooth called?",
+  "a": [
+   "Dentine",
+   "Plaque",
+   "Ivory",
+   "Enamel"
+  ],
+  "k": 3
+ },
+ {
+  "c": "sci",
+  "d": 2,
+  "q": "In 1543, who published the theory that Earth orbits the Sun?",
+  "a": [
+   "Galileo",
+   "Copernicus",
+   "Kepler",
+   "Tycho Brahe"
+  ],
+  "k": 1
+ },
+ {
+  "c": "sci",
+  "d": 2,
+  "q": "What is the unit of electrical resistance?",
+  "a": [
+   "Volt",
+   "Ohm",
+   "Amp",
+   "Watt"
+  ],
+  "k": 1
+ },
+ {
+  "c": "sci",
+  "d": 2,
+  "q": "What is the main gas in the natural gas piped to British homes?",
+  "a": [
+   "Propane",
+   "Butane",
+   "Hydrogen",
+   "Methane"
+  ],
+  "k": 3
+ },
+ {
+  "c": "sci",
+  "d": 2,
+  "q": "Bronze is an alloy of copper and which other metal?",
+  "a": [
+   "Tin",
+   "Zinc",
+   "Lead",
+   "Nickel"
+  ],
+  "k": 0
+ },
+ {
+  "c": "sci",
+  "d": 2,
+  "q": "What is the scientific study of fossils called?",
+  "a": [
+   "Archaeology",
+   "Entomology",
+   "Palaeontology",
+   "Dendrochronology"
+  ],
+  "k": 2
+ },
+ {
+  "c": "sci",
+  "d": 2,
+  "q": "Which fossil hunter made her famous finds at Lyme Regis in the early 1800s?",
+  "a": [
+   "Mary Somerville",
+   "Elizabeth Fry",
+   "Beatrix Potter",
+   "Mary Anning"
+  ],
+  "k": 3
+ },
+ {
+  "c": "sci",
+  "d": 2,
+  "q": "Marble is which type of rock?",
+  "a": [
+   "Igneous",
+   "Sedimentary",
+   "Metamorphic",
+   "Volcanic"
+  ],
+  "k": 2
+ },
+ {
+  "c": "sci",
+  "d": 2,
+  "q": "Which constellation is known as the Hunter?",
+  "a": [
+   "Perseus",
+   "Orion",
+   "Hercules",
+   "Leo"
+  ],
+  "k": 1
+ },
+ {
+  "c": "sci",
+  "d": 2,
+  "q": "Which star is also known as the North Star?",
+  "a": [
+   "Polaris",
+   "Vega",
+   "Rigel",
+   "Arcturus"
+  ],
+  "k": 0
+ },
+ {
+  "c": "sci",
+  "d": 2,
+  "q": "A light year is a measure of what?",
+  "a": [
+   "Time",
+   "Speed",
+   "Distance",
+   "Brightness"
+  ],
+  "k": 2
+ },
+ {
+  "c": "sci",
+  "d": 2,
+  "q": "Which is the largest species of penguin?",
+  "a": [
+   "Emperor",
+   "King",
+   "Gentoo",
+   "Rockhopper"
+  ],
+  "k": 0
+ },
+ {
+  "c": "sci",
+  "d": 2,
+  "q": "Which Russian chemist published his periodic table of the elements in 1869?",
+  "a": [
+   "Pavlov",
+   "Lomonosov",
+   "Sakharov",
+   "Mendeleev"
+  ],
+  "k": 3
+ },
+ {
+  "c": "sci",
+  "d": 2,
+  "q": "What was the name of Apollo 11's lunar module?",
+  "a": [
+   "Columbia",
+   "Eagle",
+   "Intrepid",
+   "Odyssey"
+  ],
+  "k": 1
+ },
+ {
+  "c": "sci",
+  "d": 2,
+  "q": "In December 2015, which British astronaut flew to the International Space Station?",
+  "a": [
+   "Michael Foale",
+   "Tim Peake",
+   "Piers Sellers",
+   "Nicholas Patrick"
+  ],
+  "k": 1
+ },
+ {
+  "c": "sci",
+  "d": 2,
+  "q": "The boson found at CERN in 2012 is named after which British physicist?",
+  "a": [
+   "Paul Dirac",
+   "Roger Penrose",
+   "Fred Hoyle",
+   "Peter Higgs"
+  ],
+  "k": 3
+ },
+ {
+  "c": "sci",
+  "d": 2,
+  "q": "Which unit is used to measure the loudness of sound?",
+  "a": [
+   "Decibel",
+   "Hertz",
+   "Candela",
+   "Pascal"
+  ],
+  "k": 0
+ },
+ {
+  "c": "sci",
+  "d": 2,
+  "q": "What is the common name for nitrous oxide?",
+  "a": [
+   "Marsh gas",
+   "Tear gas",
+   "Laughing gas",
+   "Smelling salts"
+  ],
+  "k": 2
+ },
+ {
+  "c": "sci",
+  "d": 2,
+  "q": "Normal human body temperature is about how many degrees Celsius?",
+  "a": [
+   "35",
+   "39",
+   "41",
+   "37"
+  ],
+  "k": 3
+ },
+ {
+  "c": "sci",
+  "d": 2,
+  "q": "Amber is the fossilised form of what?",
+  "a": [
+   "Honey",
+   "Beeswax",
+   "Tree resin",
+   "Whale blubber"
+  ],
+  "k": 2
+ },
+ {
+  "c": "sci",
+  "d": 2,
+  "q": "Which is the largest living reptile?",
+  "a": [
+   "Komodo dragon",
+   "Saltwater crocodile",
+   "Leatherback sea turtle",
+   "Green anaconda"
+  ],
+  "k": 1
+ },
+ {
+  "c": "sci",
+  "d": 2,
+  "q": "Which great ape lives wild only on Borneo and Sumatra?",
+  "a": [
+   "Orangutan",
+   "Gibbon",
+   "Chimpanzee",
+   "Gorilla"
+  ],
+  "k": 0
+ },
+ {
+  "c": "sci",
+  "d": 3,
+  "q": "At which temperature do the Celsius and Fahrenheit scales show the same number?",
+  "a": [
+   "Zero",
+   "Minus 100",
+   "Minus 40",
+   "Minus 273"
+  ],
+  "k": 2
+ },
+ {
+  "c": "sci",
+  "d": 3,
+  "q": "In which year was Pluto reclassified as a dwarf planet?",
+  "a": [
+   "2006",
+   "1996",
+   "2001",
+   "2012"
+  ],
+  "k": 0
+ },
+ {
+  "c": "sci",
+  "d": 3,
+  "q": "Which Yorkshire-born chemist invented soda water in 1767?",
+  "a": [
+   "Dalton",
+   "Boyle",
+   "Cavendish",
+   "Priestley"
+  ],
+  "k": 3
+ },
+ {
+  "c": "sci",
+  "d": 3,
+  "q": "Which Edinburgh-born physicist's equations united electricity, magnetism and light?",
+  "a": [
+   "Kelvin",
+   "Maxwell",
+   "Joule",
+   "Rutherford"
+  ],
+  "k": 1
+ },
+ {
+  "c": "sci",
+  "d": 3,
+  "q": "By which process do plants lose water vapour through their leaves?",
+  "a": [
+   "Respiration",
+   "Transpiration",
+   "Photosynthesis",
+   "Pollination"
+  ],
+  "k": 1
+ },
+ {
+  "c": "sci",
+  "d": 3,
+  "q": "Which Post Office engineer designed and built the Colossus codebreaking computer?",
+  "a": [
+   "Bill Tutte",
+   "Max Newman",
+   "Gordon Welchman",
+   "Tommy Flowers"
+  ],
+  "k": 3
+ },
+ {
+  "c": "sci",
+  "d": 3,
+  "q": "Which metal has the chemical symbol W?",
+  "a": [
+   "Tungsten",
+   "Titanium",
+   "Zinc",
+   "Platinum"
+  ],
+  "k": 0
+ },
+ {
+  "c": "sci",
+  "d": 3,
+  "q": "Which is the nearest star system to our Sun?",
+  "a": [
+   "Barnard's Star",
+   "Vega",
+   "Alpha Centauri",
+   "Arcturus"
+  ],
+  "k": 2
+ },
+ {
+  "c": "sci",
+  "d": 3,
+  "q": "Which gland in the neck needs iodine to make its hormones?",
+  "a": [
+   "Pituitary",
+   "Adrenal",
+   "Thymus",
+   "Thyroid"
+  ],
+  "k": 3
+ },
+ {
+  "c": "sci",
+  "d": 3,
+  "q": "Which British chemist won the 1964 Nobel Prize in Chemistry?",
+  "a": [
+   "Rosalind Franklin",
+   "Kathleen Lonsdale",
+   "Dorothy Hodgkin",
+   "Marie Stopes"
+  ],
+  "k": 2
+ },
+ {
+  "c": "sci",
+  "d": 3,
+  "q": "Who discovered the first pulsar as a Cambridge research student in 1967?",
+  "a": [
+   "Caroline Herschel",
+   "Jocelyn Bell",
+   "Cecilia Payne",
+   "Margaret Burbidge"
+  ],
+  "k": 1
+ },
+ {
+  "c": "sci",
+  "d": 3,
+  "q": "What is a young eel called?",
+  "a": [
+   "Elver",
+   "Parr",
+   "Smolt",
+   "Sprat"
+  ],
+  "k": 0
  }
 ]

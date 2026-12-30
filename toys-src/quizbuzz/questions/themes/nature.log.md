@@ -144,3 +144,81 @@ Dropped or changed:
 - na-65: no trout among the wrong options, as sea trout also run upriver to spawn.
 - na-63: worded 'red insect', not 'beetle', which is the answer to na-07.
 - Considered and not used: great crested newt, mallard and mistletoe's white berries (too easy to be honest mediums); avocet as the RSPB's emblem and larch (too hard for medium); red grouse and badger facts (the words are in na-22 and na-51); crane fly as daddy-long-legs (the leatherjacket question in `verified/sci.json` has the same answer); no cricket-bat willow (sport).
+
+## 2026-12-30: 60 more questions
+
+- na-101 — Common wasp nests are paper made from chewed wood fibres — https://en.wikipedia.org/wiki/Vespula_vulgaris
+- na-102 — Most starfish have five arms and can regenerate lost ones — https://en.wikipedia.org/wiki/Starfish
+- na-103 — Hermit crabs occupy empty gastropod shells to protect their soft abdomens — https://en.wikipedia.org/wiki/Hermit_crab
+- na-104 — Nocturnal means active at night — https://en.wikipedia.org/wiki/Nocturnality
+- na-105 — Earthworms aerate and mix the soil — https://en.wikipedia.org/wiki/Earthworm
+- na-106 — Blue tit has a blue cap and yellow belly and takes peanuts at feeders; great tit has a black head — https://www.rspb.org.uk/birds-and-wildlife/blue-tit
+- na-107 — Adult male blackbird is glossy black with an orange-yellow bill — https://en.wikipedia.org/wiki/Common_blackbird
+- na-108 — 'One swallow does not make a summer' — https://wordhistories.net/2016/10/24/swallow-summer/
+- na-109 — Mallard drake has a glossy bottle-green head and white collar; teal drake's head is chestnut — https://en.wikipedia.org/wiki/Mallard
+- na-110 — Grey heron catches prey after standing stationary in or beside the water — https://en.wikipedia.org/wiki/Grey_heron
+- na-111 — Weeping willow, with strongly pendulous branches — https://en.wikipedia.org/wiki/Salix_babylonica
+- na-112 — Snowdrops are among the first bulbs to bloom — https://en.wikipedia.org/wiki/Galanthus_nivalis
+- na-113 — The thistle is the floral emblem of Scotland — https://en.wikipedia.org/wiki/Thistle
+- na-114 — Four-leaf clovers are traditionally said to bring good luck — https://en.wikipedia.org/wiki/Four-leaf_clover
+- na-115 — Tree rings are annual growth rings, used to date a tree — https://en.wikipedia.org/wiki/Dendrochronology
+- na-116 — Sweet chestnuts are roasted; raw horse chestnut seed is toxic — https://en.wikipedia.org/wiki/Castanea_sativa and https://en.wikipedia.org/wiki/Aesculus_hippocastanum
+- na-117 — Frost is a layer of ice crystals deposited on a freezing surface — https://en.wikipedia.org/wiki/Frost
+- na-118 — A drought is a period of drier-than-normal conditions — https://en.wikipedia.org/wiki/Drought
+- na-119 — Tides are caused primarily by the Moon's gravity (the Sun's pull is the lesser part) — https://en.wikipedia.org/wiki/Tide
+- na-120 — The aurora borealis is the northern lights — https://en.wikipedia.org/wiki/Aurora
+- na-121 — A blizzard is a severe snowstorm with strong sustained winds — https://en.wikipedia.org/wiki/Blizzard
+- na-122 — Reeves's muntjac, from China, introduced to the UK, called the barking deer — https://en.wikipedia.org/wiki/Reeves%27s_muntjac
+- na-123 — Red admiral has black wings, red bands and white spots — https://en.wikipedia.org/wiki/Vanessa_atalanta
+- na-124 — Basking shark: harmless plankton feeder, mouth wide open, mostly seen in UK waters in summer — https://www.wildlifetrusts.org/wildlife-explorer/marine/fish-including-sharks-skates-and-rays/basking-shark and https://en.wikipedia.org/wiki/Basking_shark
+- na-125 — Hawkers, chasers and darters are groups of British dragonflies — https://www.countrylife.co.uk/nature/six-british-dragonflies-to-spot-in-britain-this-summer-228601
+- na-126 — Brownsea Island, in Poole Harbour, is one of the few places in southern England with red squirrels — https://en.wikipedia.org/wiki/Brownsea_Island
+- na-127 — A female red deer is a hind — https://en.wikipedia.org/wiki/Red_deer
+- na-128 — Harbour porpoise is the smallest cetacean in UK waters — https://www.marine.gov.scot/node/12729
+- na-129 — Curlew is the largest European wading bird, with a down-curved bill — https://www.rspb.org.uk/birds-and-wildlife/curlew
+- na-130 — Barn owl's facial disc is heart-shaped and white — https://en.wikipedia.org/wiki/Western_barn_owl
+- na-131 — Cormorants are often seen standing with wings held out to dry — https://rspb.org.uk/birds-and-wildlife/cormorant
+- na-132 — Coot's white bill and frontal shield give rise to 'as bald as a coot' — https://en.wikipedia.org/wiki/Eurasian_coot
+- na-133 — An eyrie is the nest of an eagle or other bird of prey — https://en.wikipedia.org/wiki/Eyrie
+- na-134 — Eiderdown from the eider's nest was used to fill quilts — https://en.wikipedia.org/wiki/Common_eider
+- na-135 — House martin builds a closed cup nest of mud pellets under eaves; sand martins nest in burrows — https://en.wikipedia.org/wiki/Western_house_martin and https://en.wikipedia.org/wiki/Sand_martin
+- na-136 — Elder flowers and berries are used for cordial and wine — https://en.wikipedia.org/wiki/Sambucus_nigra
+- na-137 — The fruit of the rose is the hip; haws are hawthorn fruit — https://en.wikipedia.org/wiki/Rose_hip and https://en.wikipedia.org/wiki/Crataegus_monogyna
+- na-138 — Bracken, our largest native fern, grows on hillsides and its fronds turn reddish-brown in autumn — https://woodlandtrust.org.uk/trees-woods-and-wildlife/plants/ferns/bracken/
+- na-139 — London plane is the capital's most common tree; its bark breaks away in large flakes — https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/british-trees/a-z-of-british-trees/london-plane
+- na-140 — Japanese knotweed came to Britain as a Victorian garden ornamental (Kew, 1850) and damages paving and buildings; Himalayan balsam is from the Himalayas, giant hogweed from the Caucasus — https://www.countrylife.co.uk/gardens/gardening-tips/japanese-knotweed-came-get-rid-good-185050 and https://en.wikipedia.org/wiki/Heracleum_mantegazzianum
+- na-141 — Monkey puzzle is native to Chile and Argentina — https://en.wikipedia.org/wiki/Araucaria_araucana
+- na-142 — Cirrus are high wispy clouds; cirrus uncinus is called mares' tails — https://en.wikipedia.org/wiki/Cirrus_cloud
+- na-143 — Stalactites hang from cave ceilings; stalagmites rise from the floor — https://en.wikipedia.org/wiki/Stalactite
+- na-144 — A tarn is a mountain lake or pool — https://en.wikipedia.org/wiki/Tarn_(lake)
+- na-145 — U-shaped valleys are formed by glaciation — https://en.wikipedia.org/wiki/U-shaped_valley
+- na-146 — An oxbow lake forms when a river meander is cut off — https://en.wikipedia.org/wiki/Oxbow_lake
+- na-147 — 1976 heatwave and drought; public standpipes in some areas — https://en.wikipedia.org/wiki/1976_British_Isles_heatwave
+- na-148 — The Severn bore steepens as the tide advances inland towards Gloucester — https://en.wikipedia.org/wiki/Severn_bore
+- na-149 — Noctule is the largest bat in Britain — https://woodlandtrust.org.uk/trees-woods-and-wildlife/animals/mammals/noctule-bat
+- na-150 — Smooth snake is the UK's rarest native reptile, on southern heathland — https://www.rspb.org.uk/whats-happening/news/slithering-success-for-uks-most-secretive-snake
+- na-151 — Crepuscular animals are active mainly at twilight, dawn and dusk — https://en.wikipedia.org/wiki/Crepuscular_animal
+- na-152 — Merlin is the UK's smallest bird of prey — https://www.rspb.org.uk/birds-and-wildlife/merlin
+- na-153 — Chough: red bill and red legs; it tops Cornwall's coat of arms — https://en.wikipedia.org/wiki/Red-billed_chough and https://www.cornwall.gov.uk/environment/countryside/wildlife/the-cornish-chough/
+- na-154 — Dunnock is also called the hedge sparrow — https://en.wikipedia.org/wiki/Dunnock
+- na-155 — Larches are among the few deciduous conifers — https://en.wikipedia.org/wiki/Larch
+- na-156 — Wild garlic is also called ramsons — https://woodlandtrust.org.uk/trees-woods-and-wildlife/plants/wild-flowers/wild-garlic/
+- na-157 — Sphagnum, the bog moss, forms raised and blanket bogs — https://en.wikipedia.org/wiki/Sphagnum
+- na-158 — Helm Wind, the only named wind in the British Isles, blows down the Cross Fell escarpment in the Pennines — https://en.wikipedia.org/wiki/Helm_Wind and https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/wind/helm-wind
+- na-159 — Haar is a cold sea fog, most often on the east coast of Scotland — https://en.wikipedia.org/wiki/Haar_(fog)
+- na-160 — Petrichor is the smell of rain on dry ground — https://en.wikipedia.org/wiki/Petrichor
+
+Dropped or changed:
+
+- Lint after the last pass: 35/45/20%, no giveaway, near-duplicate or may-date lines.
+- na-128 was "What is a young eel called?" (Elver): lint showed the identical question had just been added to `verified/sci.json`; replaced with the harbour porpoise.
+- na-148 was the shingle beach joining Portland to the mainland (Chesil Beach): lint showed it mirrors a new `verified/geo.json` question; replaced with the Severn bore. Its wrong options are rivers without a known bore (no Trent, Mersey, Dee or Parrett).
+- Turtle doves on the second day of Christmas: already in `christmas-music.json`. Jurassic Coast, the Needles, Fingal's Cave, Cheddar Gorge: already in `verified/geo.json`.
+- Rowan as 'mountain ash': the wording would contain the answer to na-27.
+- A dove as a symbol of peace, lightning before thunder, Malham Cove's limestone, a male red deer, a baby rabbit: each would give away or be given away by another question in the set.
+- Japanese knotweed 'pushing up through tarmac': sources only say it exploits cracks, so na-140 does not say it.
+- na-149: the Mammal Society notes one known greater mouse-eared bat in the UK is larger; the Woodland Trust and Wildlife Trusts call the noctule the largest, and the mouse-eared is not offered as an option.
+- na-152: by weight a male sparrowhawk can be lighter, but the RSPB calls the merlin the UK's smallest bird of prey.
+- na-131: no shag among the wrong options, as it dries its wings the same way.
+- na-135: no swallow among the wrong options, as it also builds with mud.
+- na-119: 'mainly', as the Sun contributes too.

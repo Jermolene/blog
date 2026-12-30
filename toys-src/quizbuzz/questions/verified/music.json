@@ -1474,5 +1474,725 @@
    "Liverpool"
   ],
   "k": 1
+ },
+ {
+  "c": "music",
+  "d": 1,
+  "q": "Which singer's Memphis home was called Graceland?",
+  "a": [
+   "Elvis Presley",
+   "Johnny Cash",
+   "Jerry Lee Lewis",
+   "Buddy Holly"
+  ],
+  "k": 0
+ },
+ {
+  "c": "music",
+  "d": 1,
+  "q": "Mick Jagger found fame as the lead singer of which band?",
+  "a": [
+   "The Yardbirds",
+   "The Rolling Stones",
+   "The Pretty Things",
+   "The Dave Clark Five"
+  ],
+  "k": 1
+ },
+ {
+  "c": "music",
+  "d": 1,
+  "q": "Who had 1980s hits with 'Like a Virgin' and 'Material Girl'?",
+  "a": [
+   "Paula Abdul",
+   "Belinda Carlisle",
+   "Madonna",
+   "Cyndi Lauper"
+  ],
+  "k": 2
+ },
+ {
+  "c": "music",
+  "d": 1,
+  "q": "Which 1982 Michael Jackson album features 'Billie Jean' and 'Beat It'?",
+  "a": [
+   "Thriller",
+   "Off the Wall",
+   "Bad",
+   "Dangerous"
+  ],
+  "k": 0
+ },
+ {
+  "c": "music",
+  "d": 1,
+  "q": "Which Irish band released the 1987 album 'The Joshua Tree'?",
+  "a": [
+   "Hothouse Flowers",
+   "Clannad",
+   "U2",
+   "The Corrs"
+  ],
+  "k": 2
+ },
+ {
+  "c": "music",
+  "d": 1,
+  "q": "Which singer had solo hits with 'Careless Whisper' and 'Faith'?",
+  "a": [
+   "Paul Young",
+   "George Michael",
+   "Simon Le Bon",
+   "Andrew Ridgeley"
+  ],
+  "k": 1
+ },
+ {
+  "c": "music",
+  "d": 1,
+  "q": "Debbie Harry was the singer of which band?",
+  "a": [
+   "The Bangles",
+   "The Go-Go's",
+   "Blondie",
+   "The Pretenders"
+  ],
+  "k": 2
+ },
+ {
+  "c": "music",
+  "d": 1,
+  "q": "Who had a 1983 number one with 'Total Eclipse of the Heart'?",
+  "a": [
+   "Bonnie Tyler",
+   "Jennifer Rush",
+   "Kim Wilde",
+   "Elkie Brooks"
+  ],
+  "k": 0
+ },
+ {
+  "c": "music",
+  "d": 1,
+  "q": "Which duo recorded 'Bridge over Troubled Water'?",
+  "a": [
+   "Simon & Garfunkel",
+   "Hall & Oates",
+   "The Righteous Brothers",
+   "The Everly Brothers"
+  ],
+  "k": 0
+ },
+ {
+  "c": "music",
+  "d": 1,
+  "q": "'Sultans of Swing' and 'Money for Nothing' were hits for which band?",
+  "a": [
+   "The Moody Blues",
+   "Whitesnake",
+   "Supertramp",
+   "Dire Straits"
+  ],
+  "k": 3
+ },
+ {
+  "c": "music",
+  "d": 1,
+  "q": "Who was the lead singer of The Supremes before going solo in 1970?",
+  "a": [
+   "Diana Ross",
+   "Martha Reeves",
+   "Gladys Knight",
+   "Dionne Warwick"
+  ],
+  "k": 0
+ },
+ {
+  "c": "music",
+  "d": 1,
+  "q": "Siblings Richard and Karen made up which American duo?",
+  "a": [
+   "Donny and Marie",
+   "Peters and Lee",
+   "Captain & Tennille",
+   "The Carpenters"
+  ],
+  "k": 3
+ },
+ {
+  "c": "music",
+  "d": 1,
+  "q": "Which American singer had a 1998 number one with 'Believe'?",
+  "a": [
+   "Cher",
+   "Gloria Estefan",
+   "Celine Dion",
+   "Whitney Houston"
+  ],
+  "k": 0
+ },
+ {
+  "c": "music",
+  "d": 1,
+  "q": "Which reggae star's band was The Wailers?",
+  "a": [
+   "Jimmy Cliff",
+   "Bob Marley",
+   "Desmond Dekker",
+   "Eddy Grant"
+  ],
+  "k": 1
+ },
+ {
+  "c": "music",
+  "d": 1,
+  "q": "Who sang the 1989 hit 'The Best', often called 'Simply the Best'?",
+  "a": [
+   "Chaka Khan",
+   "Aretha Franklin",
+   "Donna Summer",
+   "Tina Turner"
+  ],
+  "k": 3
+ },
+ {
+  "c": "music",
+  "d": 1,
+  "q": "Which Scottish twins sang 'I'm Gonna Be (500 Miles)'?",
+  "a": [
+   "Bros",
+   "The Jesus and Mary Chain",
+   "Hue and Cry",
+   "The Proclaimers"
+  ],
+  "k": 3
+ },
+ {
+  "c": "music",
+  "d": 1,
+  "q": "Which singer named her first three albums '19', '21' and '25'?",
+  "a": [
+   "Duffy",
+   "Adele",
+   "Amy Winehouse",
+   "Dido"
+  ],
+  "k": 1
+ },
+ {
+  "c": "music",
+  "d": 1,
+  "q": "Ronan Keating was a singer in which Irish boy band?",
+  "a": [
+   "East 17",
+   "911",
+   "Westlife",
+   "Boyzone"
+  ],
+  "k": 3
+ },
+ {
+  "c": "music",
+  "d": 1,
+  "q": "Who wrote and sang 'Jolene'?",
+  "a": [
+   "Tammy Wynette",
+   "Olivia Newton-John",
+   "Dolly Parton",
+   "Crystal Gayle"
+  ],
+  "k": 2
+ },
+ {
+  "c": "music",
+  "d": 1,
+  "q": "Who had a 1987 number one with 'Never Gonna Give You Up'?",
+  "a": [
+   "Howard Jones",
+   "Nik Kershaw",
+   "Nick Heyward",
+   "Rick Astley"
+  ],
+  "k": 3
+ },
+ {
+  "c": "music",
+  "d": 1,
+  "q": "Which singer found fame as runner-up on 'Britain's Got Talent' in 2009?",
+  "a": [
+   "Alexandra Burke",
+   "Leona Lewis",
+   "Susan Boyle",
+   "Paul Potts"
+  ],
+  "k": 2
+ },
+ {
+  "c": "music",
+  "d": 2,
+  "q": "Which musician's debut album was 'Tubular Bells'?",
+  "a": [
+   "Rick Wakeman",
+   "Jean-Michel Jarre",
+   "Vangelis",
+   "Mike Oldfield"
+  ],
+  "k": 3
+ },
+ {
+  "c": "music",
+  "d": 2,
+  "q": "Who had a 1978 hit with 'Baker Street'?",
+  "a": [
+   "Gerry Rafferty",
+   "Al Stewart",
+   "Gilbert O'Sullivan",
+   "Chris Rea"
+  ],
+  "k": 0
+ },
+ {
+  "c": "music",
+  "d": 2,
+  "q": "Which girl group was formed on ITV's 'Popstars: The Rivals' in 2002?",
+  "a": [
+   "Sugababes",
+   "Atomic Kitten",
+   "Girls Aloud",
+   "The Saturdays"
+  ],
+  "k": 2
+ },
+ {
+  "c": "music",
+  "d": 2,
+  "q": "Which of the Fab Four had a 1971 solo number one with 'My Sweet Lord'?",
+  "a": [
+   "Paul McCartney",
+   "Ringo Starr",
+   "George Harrison",
+   "John Lennon"
+  ],
+  "k": 2
+ },
+ {
+  "c": "music",
+  "d": 2,
+  "q": "Mick Hucknall was the singer of which band?",
+  "a": [
+   "Johnny Hates Jazz",
+   "Deacon Blue",
+   "Simply Red",
+   "Wet Wet Wet"
+  ],
+  "k": 2
+ },
+ {
+  "c": "music",
+  "d": 2,
+  "q": "Andy Bell was the singer in which synth-pop duo?",
+  "a": [
+   "Erasure",
+   "The Communards",
+   "Blancmange",
+   "Dollar"
+  ],
+  "k": 0
+ },
+ {
+  "c": "music",
+  "d": 2,
+  "q": "Which band had a 1982 hit with 'Golden Brown'?",
+  "a": [
+   "Siouxsie and the Banshees",
+   "The Stranglers",
+   "The Damned",
+   "Buzzcocks"
+  ],
+  "k": 1
+ },
+ {
+  "c": "music",
+  "d": 2,
+  "q": "Freddie Mercury recorded 'Barcelona' with which opera singer?",
+  "a": [
+   "Victoria de los Ángeles",
+   "Montserrat Caballé",
+   "Lesley Garrett",
+   "Kiri Te Kanawa"
+  ],
+  "k": 1
+ },
+ {
+  "c": "music",
+  "d": 2,
+  "q": "Kylie Minogue's first UK number one, in 1988, was which song?",
+  "a": [
+   "Je ne sais pas pourquoi",
+   "I Should Be So Lucky",
+   "Hand on Your Heart",
+   "The Loco-Motion"
+  ],
+  "k": 1
+ },
+ {
+  "c": "music",
+  "d": 2,
+  "q": "Damon Albarn co-created which cartoon band in 1998?",
+  "a": [
+   "The Archies",
+   "Josie and the Pussycats",
+   "Gorillaz",
+   "The Banana Splits"
+  ],
+  "k": 2
+ },
+ {
+  "c": "music",
+  "d": 2,
+  "q": "What was the title of Oasis's 1994 debut album?",
+  "a": [
+   "Heathen Chemistry",
+   "Definitely Maybe",
+   "Be Here Now",
+   "The Masterplan"
+  ],
+  "k": 1
+ },
+ {
+  "c": "music",
+  "d": 2,
+  "q": "Robert Smith found fame as the frontman of which band?",
+  "a": [
+   "Echo & the Bunnymen",
+   "The Cure",
+   "Bauhaus",
+   "The Mission"
+  ],
+  "k": 1
+ },
+ {
+  "c": "music",
+  "d": 2,
+  "q": "Norman Cook, once of The Housemartins, became which hit-making DJ?",
+  "a": [
+   "Fatboy Slim",
+   "Moby",
+   "Pete Tong",
+   "Paul Oakenfold"
+  ],
+  "k": 0
+ },
+ {
+  "c": "music",
+  "d": 2,
+  "q": "Physicist Brian Cox played keyboards with which 1990s pop group?",
+  "a": [
+   "Lighthouse Family",
+   "The Beloved",
+   "D:Ream",
+   "M People"
+  ],
+  "k": 2
+ },
+ {
+  "c": "music",
+  "d": 2,
+  "q": "Singer Bruce Dickinson, also an airline pilot, fronted which heavy metal band?",
+  "a": [
+   "Judas Priest",
+   "Motörhead",
+   "Saxon",
+   "Iron Maiden"
+  ],
+  "k": 3
+ },
+ {
+  "c": "music",
+  "d": 2,
+  "q": "Who sang 'Nobody Does It Better', the theme from 'The Spy Who Loved Me'?",
+  "a": [
+   "Carly Simon",
+   "Rita Coolidge",
+   "Nancy Sinatra",
+   "Gladys Knight"
+  ],
+  "k": 0
+ },
+ {
+  "c": "music",
+  "d": 2,
+  "q": "'Teenage Kicks' was a 1978 single by which Derry band?",
+  "a": [
+   "Stiff Little Fingers",
+   "The Rezillos",
+   "The Skids",
+   "The Undertones"
+  ],
+  "k": 3
+ },
+ {
+  "c": "music",
+  "d": 2,
+  "q": "Eric Clapton, Jack Bruce and Ginger Baker formed which 1960s trio?",
+  "a": [
+   "Free",
+   "The Nice",
+   "Traffic",
+   "Cream"
+  ],
+  "k": 3
+ },
+ {
+  "c": "music",
+  "d": 2,
+  "q": "Which West Country band had a 1976 number one with 'The Combine Harvester'?",
+  "a": [
+   "The Wurzels",
+   "Lindisfarne",
+   "Chas & Dave",
+   "The Barron Knights"
+  ],
+  "k": 0
+ },
+ {
+  "c": "music",
+  "d": 2,
+  "q": "Jools Holland and Paula Yates presented which Channel 4 music show from 1982?",
+  "a": [
+   "The Chart Show",
+   "The White Room",
+   "The Word",
+   "The Tube"
+  ],
+  "k": 3
+ },
+ {
+  "c": "music",
+  "d": 2,
+  "q": "Who presented the first Radio 1 breakfast show in 1967?",
+  "a": [
+   "Jimmy Young",
+   "Kenny Everett",
+   "Tony Blackburn",
+   "Johnnie Walker"
+  ],
+  "k": 2
+ },
+ {
+  "c": "music",
+  "d": 2,
+  "q": "Which Irish dance show began as the interval act at Eurovision 1994?",
+  "a": [
+   "Gaelforce Dance",
+   "Spirit of the Dance",
+   "Riverdance",
+   "Lord of the Dance"
+  ],
+  "k": 2
+ },
+ {
+  "c": "music",
+  "d": 2,
+  "q": "The first Glastonbury Festival was held in 1970 at which farm?",
+  "a": [
+   "Manor Farm",
+   "Yasgur's Farm",
+   "Home Farm",
+   "Worthy Farm"
+  ],
+  "k": 3
+ },
+ {
+  "c": "music",
+  "d": 2,
+  "q": "Who wrote the lyrics for most of Elton John's biggest hits?",
+  "a": [
+   "Tim Rice",
+   "Bernie Taupin",
+   "Leslie Bricusse",
+   "Don Black"
+  ],
+  "k": 1
+ },
+ {
+  "c": "music",
+  "d": 2,
+  "q": "Which England footballer rapped on the 1990 World Cup single 'World in Motion'?",
+  "a": [
+   "Gary Lineker",
+   "Chris Waddle",
+   "John Barnes",
+   "Paul Gascoigne"
+  ],
+  "k": 2
+ },
+ {
+  "c": "music",
+  "d": 2,
+  "q": "Which TV puppet show had a 1986 number one with 'The Chicken Song'?",
+  "a": [
+   "The Muppet Show",
+   "Spitting Image",
+   "Roland Rat: The Series",
+   "Fraggle Rock"
+  ],
+  "k": 1
+ },
+ {
+  "c": "music",
+  "d": 2,
+  "q": "Ronan O'Rahilly launched which offshore pirate radio station in 1964?",
+  "a": [
+   "Radio Caroline",
+   "Radio Luxembourg",
+   "Radio Veronica",
+   "Radio Scotland"
+  ],
+  "k": 0
+ },
+ {
+  "c": "music",
+  "d": 3,
+  "q": "What was Take That's first UK number one single, in 1993?",
+  "a": [
+   "Back for Good",
+   "Relight My Fire",
+   "Babe",
+   "Pray"
+  ],
+  "k": 3
+ },
+ {
+  "c": "music",
+  "d": 3,
+  "q": "Gary Numan's 1979 number one 'Are \"Friends\" Electric?' was credited to which band?",
+  "a": [
+   "Visage",
+   "Tubeway Army",
+   "Spandau Ballet",
+   "Japan"
+  ],
+  "k": 1
+ },
+ {
+  "c": "music",
+  "d": 3,
+  "q": "Jerry Dammers founded which record label in 1979?",
+  "a": [
+   "Stiff",
+   "Factory",
+   "Rough Trade",
+   "2 Tone"
+  ],
+  "k": 3
+ },
+ {
+  "c": "music",
+  "d": 3,
+  "q": "Which Yorkshire town hosted the Eurovision Song Contest in 1982?",
+  "a": [
+   "Doncaster",
+   "Scarborough",
+   "Harrogate",
+   "Halifax"
+  ],
+  "k": 2
+ },
+ {
+  "c": "music",
+  "d": 3,
+  "q": "Who had a 1969 number one with 'Where Do You Go To (My Lovely)?'",
+  "a": [
+   "Scott Walker",
+   "Cat Stevens",
+   "Peter Sarstedt",
+   "Roger Whittaker"
+  ],
+  "k": 2
+ },
+ {
+  "c": "music",
+  "d": 3,
+  "q": "Which pop artist co-designed the 'Sgt. Pepper' album sleeve in 1967?",
+  "a": [
+   "Peter Blake",
+   "David Hockney",
+   "Richard Hamilton",
+   "Andy Warhol"
+  ],
+  "k": 0
+ },
+ {
+  "c": "music",
+  "d": 3,
+  "q": "Engelbert Humperdinck was born with which name?",
+  "a": [
+   "Arnold Dorsey",
+   "Ronald Wycherley",
+   "Thomas Hicks",
+   "Terence Nelhams"
+  ],
+  "k": 0
+ },
+ {
+  "c": "music",
+  "d": 3,
+  "q": "Which band won the first Mercury Music Prize in 1992?",
+  "a": [
+   "M People",
+   "Massive Attack",
+   "Portishead",
+   "Primal Scream"
+  ],
+  "k": 3
+ },
+ {
+  "c": "music",
+  "d": 3,
+  "q": "Chris Difford and Glenn Tilbrook were the songwriters in which band?",
+  "a": [
+   "Aztec Camera",
+   "Squeeze",
+   "The Rumour",
+   "Split Enz"
+  ],
+  "k": 1
+ },
+ {
+  "c": "music",
+  "d": 3,
+  "q": "Who wrote the songs on Meat Loaf's 1977 album 'Bat Out of Hell'?",
+  "a": [
+   "Desmond Child",
+   "Jim Steinman",
+   "Todd Rundgren",
+   "Mutt Lange"
+  ],
+  "k": 1
+ },
+ {
+  "c": "music",
+  "d": 3,
+  "q": "Steve Marriott co-founded which 1960s mod band?",
+  "a": [
+   "The Creation",
+   "Small Faces",
+   "The Spencer Davis Group",
+   "The Action"
+  ],
+  "k": 1
+ },
+ {
+  "c": "music",
+  "d": 3,
+  "q": "The Corrs come from which Irish town?",
+  "a": [
+   "Dundalk",
+   "Sligo",
+   "Drogheda",
+   "Mullingar"
+  ],
+  "k": 0
  }
 ]

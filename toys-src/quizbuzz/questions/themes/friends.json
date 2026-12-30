@@ -1201,6 +1201,726 @@
         "Cameron Diaz"
       ],
       "d": 2
+    },
+    {
+      "id": "fr-101",
+      "subcategory": "The Six Friends",
+      "question": "What does Joey love to eat above almost anything else?",
+      "answer": "Sandwiches",
+      "wrong": [
+        "Vegetable soup",
+        "Sushi",
+        "Porridge"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fr-102",
+      "subcategory": "The Six Friends",
+      "question": "How did Monica and Rachel first know each other?",
+      "answer": "They were school friends",
+      "wrong": [
+        "They were work colleagues",
+        "They were pen pals",
+        "They were cousins"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fr-103",
+      "subcategory": "The Six Friends",
+      "question": "Which lifeguard drama do Joey and Chandler love to watch?",
+      "answer": "Baywatch",
+      "wrong": [
+        "Home and Away",
+        "Sunset Beach",
+        "Miami Vice"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fr-104",
+      "subcategory": "The Six Friends",
+      "question": "What is the running joke about Chandler’s office job?",
+      "answer": "Nobody knows what it is",
+      "wrong": [
+        "He is never actually paid",
+        "He keeps arriving late",
+        "His boss is his father"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fr-105",
+      "subcategory": "The Six Friends",
+      "question": "Which unhealthy habit does Chandler struggle to give up?",
+      "answer": "Smoking",
+      "wrong": [
+        "Biting his nails",
+        "Gambling",
+        "Eating sweets"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fr-106",
+      "subcategory": "The Six Friends",
+      "question": "Roughly how old are most of the friends when the series begins?",
+      "answer": "In their twenties",
+      "wrong": [
+        "In their early teens",
+        "In their forties",
+        "In their fifties"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fr-107",
+      "subcategory": "Family, Flames & Neighbours",
+      "question": "What relation does Chandler become to Ross by marrying Monica?",
+      "answer": "Brother-in-law",
+      "wrong": [
+        "Stepbrother",
+        "Cousin by marriage",
+        "Son-in-law"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fr-108",
+      "subcategory": "Family, Flames & Neighbours",
+      "question": "What do Monica and Chandler try to keep secret from the others at first?",
+      "answer": "Their romance",
+      "wrong": [
+        "Their lottery win",
+        "Their new jobs",
+        "Their holiday plans"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fr-109",
+      "subcategory": "Famous Moments",
+      "question": "How do things end for Ross and Rachel in the final episode?",
+      "answer": "They get back together",
+      "wrong": [
+        "They part for good",
+        "They marry again in secret",
+        "They fall out again"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fr-110",
+      "subcategory": "Famous Moments",
+      "question": "In the final episode, what does Rachel get off at the last minute?",
+      "answer": "A plane",
+      "wrong": [
+        "A train",
+        "A ferry",
+        "A coach"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fr-111",
+      "subcategory": "Famous Moments",
+      "question": "In the opening titles, what do the friends carry as they dance?",
+      "answer": "Umbrellas",
+      "wrong": [
+        "Balloons",
+        "Suitcases",
+        "Flags"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fr-112",
+      "subcategory": "Famous Moments",
+      "question": "Which milestone birthday do the friends each dread in turn?",
+      "answer": "Thirtieth",
+      "wrong": [
+        "Twenty-first",
+        "Fortieth",
+        "Fiftieth"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fr-113",
+      "subcategory": "Behind the Scenes",
+      "question": "What sound follows the first line of the theme song?",
+      "answer": "Hand claps",
+      "wrong": [
+        "A whistle",
+        "A drum roll",
+        "A car horn"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fr-114",
+      "subcategory": "Behind the Scenes",
+      "question": "Complete the theme song lyric: “When the … starts to pour”.",
+      "answer": "Rain",
+      "wrong": [
+        "Wine",
+        "Tea",
+        "Coffee"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fr-115",
+      "subcategory": "Behind the Scenes",
+      "question": "Complete the theme song lyric: “Your day, your week, your month, or even your …”.",
+      "answer": "Year",
+      "wrong": [
+        "Life",
+        "Decade",
+        "Century"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fr-116",
+      "subcategory": "Behind the Scenes",
+      "question": "In the 1990s, what was “the Rachel” that was copied around the world?",
+      "answer": "A hairstyle",
+      "wrong": [
+        "A leather handbag",
+        "A cocktail",
+        "A dance"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fr-117",
+      "subcategory": "Behind the Scenes",
+      "question": "How was Friends usually filmed?",
+      "answer": "Before a studio audience",
+      "wrong": [
+        "On location around America",
+        "Live on air",
+        "In an empty studio"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fr-118",
+      "subcategory": "Behind the Scenes",
+      "question": "What separates the letters in the Friends logo?",
+      "answer": "Coloured dots",
+      "wrong": [
+        "Tiny red hearts",
+        "Stars",
+        "Dashes"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fr-119",
+      "subcategory": "Behind the Scenes",
+      "question": "Which Friends star went on to appear in the films Marley & Me and Horrible Bosses?",
+      "answer": "Jennifer Aniston",
+      "wrong": [
+        "Courteney Cox",
+        "Lisa Kudrow",
+        "Christina Applegate"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fr-120",
+      "subcategory": "Behind the Scenes",
+      "question": "Which American television award did Friends win for best comedy series in 2002?",
+      "answer": "An Emmy",
+      "wrong": [
+        "An Oscar",
+        "A Grammy",
+        "A Tony"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fr-121",
+      "subcategory": "Behind the Scenes",
+      "question": "Adverts included, roughly how long was a Friends episode on television?",
+      "answer": "Half an hour",
+      "wrong": [
+        "An hour",
+        "Ten minutes",
+        "Ninety minutes"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fr-122",
+      "subcategory": "The Six Friends",
+      "question": "How did Ross and Chandler first become friends?",
+      "answer": "As college room-mates",
+      "wrong": [
+        "As next-door neighbours",
+        "As work colleagues",
+        "At primary school"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-123",
+      "subcategory": "The Six Friends",
+      "question": "Which industry does Chandler move into late in the series?",
+      "answer": "Advertising",
+      "wrong": [
+        "Publishing",
+        "Estate agency",
+        "Catering"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-124",
+      "subcategory": "The Six Friends",
+      "question": "What does the famously tidy Monica keep hidden behind a locked door?",
+      "answer": "A messy cupboard",
+      "wrong": [
+        "Her teenage diaries",
+        "A drum kit",
+        "A wine cellar"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-125",
+      "subcategory": "The Six Friends",
+      "question": "With which relative does Phoebe live in the early series?",
+      "answer": "Her grandmother",
+      "wrong": [
+        "Her aunt",
+        "Her older brother",
+        "Her cousin"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-126",
+      "subcategory": "The Six Friends",
+      "question": "What does Ross accidentally put on when giving his first university lecture?",
+      "answer": "An English accent",
+      "wrong": [
+        "An Australian accent",
+        "A Texan drawl",
+        "A squeaky voice"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-127",
+      "subcategory": "The Six Friends",
+      "question": "What hangs round the peephole on Monica’s front door?",
+      "answer": "A picture frame",
+      "wrong": [
+        "A lucky horseshoe",
+        "A dartboard",
+        "A cuckoo clock"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-128",
+      "subcategory": "Family, Flames & Neighbours",
+      "question": "What is the profession of Rachel’s father?",
+      "answer": "Surgeon",
+      "wrong": [
+        "Lawyer",
+        "Bank manager",
+        "Judge"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-129",
+      "subcategory": "Family, Flames & Neighbours",
+      "question": "To which city does Phoebe’s scientist boyfriend David move for his research?",
+      "answer": "Minsk",
+      "wrong": [
+        "Moscow",
+        "Prague",
+        "Warsaw"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-130",
+      "subcategory": "Family, Flames & Neighbours",
+      "question": "What do the friends call the unclothed neighbour they can see from Monica’s window?",
+      "answer": "Ugly Naked Guy",
+      "wrong": [
+        "Big Bare Bob",
+        "Mr Birthday Suit",
+        "Nude Norman"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-131",
+      "subcategory": "Family, Flames & Neighbours",
+      "question": "Which dessert, meant for a neighbour, do Rachel and Chandler keep stealing?",
+      "answer": "Cheesecake",
+      "wrong": [
+        "Tiramisu",
+        "Apple pie",
+        "Chocolate brownies"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-132",
+      "subcategory": "Family, Flames & Neighbours",
+      "question": "How many children does Ross have by the end of the series?",
+      "answer": "Two children",
+      "wrong": [
+        "No children",
+        "Three children",
+        "Four children"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-133",
+      "subcategory": "Famous Moments",
+      "question": "Which instrument does Ross learn, badly, hoping to play at Monica’s wedding?",
+      "answer": "Bagpipes",
+      "wrong": [
+        "Trumpet",
+        "Accordion",
+        "Violin"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-134",
+      "subcategory": "Famous Moments",
+      "question": "What does Monica fill the flat with before she and Chandler get engaged?",
+      "answer": "Candles",
+      "wrong": [
+        "Balloons",
+        "Sunflowers",
+        "Fairy lights"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-135",
+      "subcategory": "Famous Moments",
+      "question": "Where are Monica and Chandler about to move as the series ends?",
+      "answer": "The suburbs",
+      "wrong": [
+        "Northern California",
+        "Canada",
+        "Florida"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-136",
+      "subcategory": "Famous Moments",
+      "question": "What do the six friends each leave on the kitchen counter in the final scene?",
+      "answer": "Their keys",
+      "wrong": [
+        "Their mugs",
+        "A photograph",
+        "A farewell note"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-137",
+      "subcategory": "Famous Moments",
+      "question": "Which occasion is being filmed in the old home video that wins Rachel over?",
+      "answer": "The school prom",
+      "wrong": [
+        "A family wedding",
+        "A graduation day",
+        "Monica’s birthday party"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-138",
+      "subcategory": "Famous Moments",
+      "question": "According to Joey, a point that does not matter is what kind of point?",
+      "answer": "A moo point",
+      "wrong": [
+        "A boo point",
+        "A zoo point",
+        "A goo point"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-139",
+      "subcategory": "Famous Moments",
+      "question": "What can Chandler not manage to do naturally for his engagement photographs?",
+      "answer": "Smile",
+      "wrong": [
+        "Stand still",
+        "Keep his eyes open",
+        "Look at the camera"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-140",
+      "subcategory": "Famous Moments",
+      "question": "What does Rachel cut up in the first episode to prove her independence?",
+      "answer": "Credit cards",
+      "wrong": [
+        "Her passport",
+        "Her driving licence",
+        "Her address book"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-141",
+      "subcategory": "Behind the Scenes",
+      "question": "Which American network first broadcast Friends?",
+      "answer": "NBC",
+      "wrong": [
+        "ABC",
+        "CBS",
+        "Fox"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-142",
+      "subcategory": "Behind the Scenes",
+      "question": "How much was each of the six stars paid per episode for the final series?",
+      "answer": "$1 million",
+      "wrong": [
+        "$100,000",
+        "$250,000",
+        "$5 million"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-143",
+      "subcategory": "Behind the Scenes",
+      "question": "Which ER star guest-starred as a doctor alongside Noah Wyle?",
+      "answer": "George Clooney",
+      "wrong": [
+        "Anthony Edwards",
+        "Eriq La Salle",
+        "Goran Višnjić"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-144",
+      "subcategory": "Behind the Scenes",
+      "question": "Which British comedy star played the wife of the bride’s father at Ross’s English wedding?",
+      "answer": "Jennifer Saunders",
+      "wrong": [
+        "Dawn French",
+        "Patricia Routledge",
+        "Joanna Lumley"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-145",
+      "subcategory": "Behind the Scenes",
+      "question": "Which duchess made a cameo as herself in a 1998 episode?",
+      "answer": "The Duchess of York",
+      "wrong": [
+        "The Duchess of Kent",
+        "The Duchess of Devonshire",
+        "The Duchess of Gloucester"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-146",
+      "subcategory": "Behind the Scenes",
+      "question": "Which future Friends star danced on stage in Bruce Springsteen’s Dancing in the Dark video?",
+      "answer": "Courteney Cox",
+      "wrong": [
+        "Jennifer Aniston",
+        "Lisa Kudrow",
+        "Maggie Wheeler"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-147",
+      "subcategory": "Behind the Scenes",
+      "question": "Which Friends star voiced Melman the giraffe in the Madagascar films?",
+      "answer": "David Schwimmer",
+      "wrong": [
+        "Matt LeBlanc",
+        "Matthew Perry",
+        "Paul Rudd"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-148",
+      "subcategory": "Behind the Scenes",
+      "question": "In which American state was Friends actually filmed?",
+      "answer": "California",
+      "wrong": [
+        "Florida",
+        "Illinois",
+        "New Jersey"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-149",
+      "subcategory": "The Six Friends",
+      "question": "How many sisters does Joey have?",
+      "answer": "Seven",
+      "wrong": [
+        "Four",
+        "Five",
+        "Eleven"
+      ],
+      "d": 3
+    },
+    {
+      "id": "fr-150",
+      "subcategory": "The Six Friends",
+      "question": "Which notorious name does Chandler trick Joey into trying as a stage name?",
+      "answer": "Joseph Stalin",
+      "wrong": [
+        "Benito Mussolini",
+        "Al Capone",
+        "Genghis Khan"
+      ],
+      "d": 3
+    },
+    {
+      "id": "fr-151",
+      "subcategory": "The Six Friends",
+      "question": "After her wedding, what does Phoebe briefly change her name to?",
+      "answer": "Princess Consuela Banana-Hammock",
+      "wrong": [
+        "Duchess Carmelita Coconut-Macaroon",
+        "Countess Ramona Mango-Chutney",
+        "Lady Esmerelda Pineapple-Ring"
+      ],
+      "d": 3
+    },
+    {
+      "id": "fr-152",
+      "subcategory": "Family, Flames & Neighbours",
+      "question": "Which song does Ross’s pet monkey love to play over and over?",
+      "answer": "The Lion Sleeps Tonight",
+      "wrong": [
+        "Hakuna Matata",
+        "I’m a Believer",
+        "Girls Just Want to Have Fun"
+      ],
+      "d": 3
+    },
+    {
+      "id": "fr-153",
+      "subcategory": "Family, Flames & Neighbours",
+      "question": "Which girlfriend does Ross bring back from a dig in China?",
+      "answer": "Julie",
+      "wrong": [
+        "Mona",
+        "Bonnie",
+        "Charlie"
+      ],
+      "d": 3
+    },
+    {
+      "id": "fr-154",
+      "subcategory": "Family, Flames & Neighbours",
+      "question": "What is the job of Monica’s older boyfriend Richard?",
+      "answer": "Eye doctor",
+      "wrong": [
+        "Dentist",
+        "Vet",
+        "Heart surgeon"
+      ],
+      "d": 3
+    },
+    {
+      "id": "fr-155",
+      "subcategory": "Family, Flames & Neighbours",
+      "question": "What does Chandler’s mother do for a living?",
+      "answer": "Novelist",
+      "wrong": [
+        "Newsreader",
+        "Estate agent",
+        "Dress designer"
+      ],
+      "d": 3
+    },
+    {
+      "id": "fr-156",
+      "subcategory": "Family, Flames & Neighbours",
+      "question": "Phoebe’s “secret family” cookie recipe turns out to come from where?",
+      "answer": "A chocolate-chip packet",
+      "wrong": [
+        "An old French cookery book",
+        "A magazine",
+        "A television chef"
+      ],
+      "d": 3
+    },
+    {
+      "id": "fr-157",
+      "subcategory": "Famous Moments",
+      "question": "To whom is the TV Guide delivered to Chandler and Joey’s flat addressed?",
+      "answer": "Miss Chanandler Bong",
+      "wrong": [
+        "Madame Chandelier Bang",
+        "Mrs Chandra Byng",
+        "Ms Chantal Bung"
+      ],
+      "d": 3
+    },
+    {
+      "id": "fr-158",
+      "subcategory": "Famous Moments",
+      "question": "After being burgled, which boat do Joey and Chandler use as furniture?",
+      "answer": "A canoe",
+      "wrong": [
+        "A rowing boat",
+        "A rubber dinghy",
+        "A pedalo"
+      ],
+      "d": 3
+    },
+    {
+      "id": "fr-159",
+      "subcategory": "Famous Moments",
+      "question": "What does a tipsy Ross cook while insisting he is “fine” about Rachel and Joey?",
+      "answer": "Fajitas",
+      "wrong": [
+        "Lasagne",
+        "Paella",
+        "Chilli"
+      ],
+      "d": 3
+    },
+    {
+      "id": "fr-160",
+      "subcategory": "Behind the Scenes",
+      "question": "Phoebe’s twin sister also appears as a character in which other American sitcom?",
+      "answer": "Mad About You",
+      "wrong": [
+        "Seinfeld",
+        "Frasier",
+        "Caroline in the City"
+      ],
+      "d": 3
     }
   ]
 }

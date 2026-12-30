@@ -1606,5 +1606,725 @@
    "Wiltshire"
   ],
   "k": 1
+ },
+ {
+  "c": "geo",
+  "d": 1,
+  "q": "Which motorway forms an orbital ring around London?",
+  "a": [
+   "M25",
+   "M20",
+   "M11",
+   "M40"
+  ],
+  "k": 0
+ },
+ {
+  "c": "geo",
+  "d": 1,
+  "q": "Which Buckinghamshire new town became famous for its concrete cows?",
+  "a": [
+   "Stevenage",
+   "Milton Keynes",
+   "Harlow",
+   "Welwyn Garden City"
+  ],
+  "k": 1
+ },
+ {
+  "c": "geo",
+  "d": 1,
+  "q": "Sherwood Forest is in which county?",
+  "a": [
+   "Leicestershire",
+   "Warwickshire",
+   "Nottinghamshire",
+   "Northamptonshire"
+  ],
+  "k": 2
+ },
+ {
+  "c": "geo",
+  "d": 1,
+  "q": "The seaside resort of Skegness is in which county?",
+  "a": [
+   "Lincolnshire",
+   "Norfolk",
+   "Cambridgeshire",
+   "Lancashire"
+  ],
+  "k": 0
+ },
+ {
+  "c": "geo",
+  "d": 1,
+  "q": "The Humber Bridge stands close to which city?",
+  "a": [
+   "Lincoln",
+   "York",
+   "Hull",
+   "Wakefield"
+  ],
+  "k": 2
+ },
+ {
+  "c": "geo",
+  "d": 1,
+  "q": "Which city was linked to the Irish Sea by a ship canal in 1894?",
+  "a": [
+   "Leeds",
+   "Manchester",
+   "Bradford",
+   "Wolverhampton"
+  ],
+  "k": 1
+ },
+ {
+  "c": "geo",
+  "d": 1,
+  "q": "Which Channel port is famous for its White Cliffs?",
+  "a": [
+   "Folkestone",
+   "Newhaven",
+   "Dover",
+   "Ramsgate"
+  ],
+  "k": 2
+ },
+ {
+  "c": "geo",
+  "d": 1,
+  "q": "Which city's Millennium Stadium was built for the 1999 Rugby World Cup?",
+  "a": [
+   "Cardiff",
+   "Swansea",
+   "Newport",
+   "Wrexham"
+  ],
+  "k": 0
+ },
+ {
+  "c": "geo",
+  "d": 1,
+  "q": "Which Scottish border village is famous for runaway weddings?",
+  "a": [
+   "Gretna Green",
+   "Pitlochry",
+   "Aviemore",
+   "Kirkcudbright"
+  ],
+  "k": 0
+ },
+ {
+  "c": "geo",
+  "d": 1,
+  "q": "The Prime Meridian passes through which part of London?",
+  "a": [
+   "Richmond",
+   "Hampstead",
+   "Wimbledon",
+   "Greenwich"
+  ],
+  "k": 3
+ },
+ {
+  "c": "geo",
+  "d": 1,
+  "q": "Which loch has 'bonnie, bonnie banks' in the traditional song?",
+  "a": [
+   "Loch Lomond",
+   "Loch Katrine",
+   "Loch Fyne",
+   "Loch Leven"
+  ],
+  "k": 0
+ },
+ {
+  "c": "geo",
+  "d": 1,
+  "q": "The Royal Liver Building stands on which city's waterfront?",
+  "a": [
+   "Liverpool",
+   "Belfast",
+   "Glasgow",
+   "Southampton"
+  ],
+  "k": 0
+ },
+ {
+  "c": "geo",
+  "d": 1,
+  "q": "What is the longest river in Africa?",
+  "a": [
+   "Nile",
+   "Congo",
+   "Niger",
+   "Limpopo"
+  ],
+  "k": 0
+ },
+ {
+  "c": "geo",
+  "d": 1,
+  "q": "What is the world's largest hot desert?",
+  "a": [
+   "Gobi",
+   "Sahara",
+   "Kalahari",
+   "Atacama"
+  ],
+  "k": 1
+ },
+ {
+  "c": "geo",
+  "d": 1,
+  "q": "What is the world's highest mountain?",
+  "a": [
+   "K2",
+   "Kangchenjunga",
+   "Annapurna",
+   "Everest"
+  ],
+  "k": 3
+ },
+ {
+  "c": "geo",
+  "d": 1,
+  "q": "In which country is the Great Pyramid of Giza?",
+  "a": [
+   "Sudan",
+   "Iraq",
+   "Libya",
+   "Egypt"
+  ],
+  "k": 3
+ },
+ {
+  "c": "geo",
+  "d": 1,
+  "q": "Which city is famous for its gondolas and Grand Canal?",
+  "a": [
+   "Amsterdam",
+   "Venice",
+   "Bruges",
+   "Naples"
+  ],
+  "k": 1
+ },
+ {
+  "c": "geo",
+  "d": 1,
+  "q": "Which city is home to the Acropolis and the Parthenon?",
+  "a": [
+   "Naples",
+   "Cairo",
+   "Thessaloniki",
+   "Athens"
+  ],
+  "k": 3
+ },
+ {
+  "c": "geo",
+  "d": 1,
+  "q": "Which Australian city has an opera house with a sail-shaped roof?",
+  "a": [
+   "Melbourne",
+   "Brisbane",
+   "Sydney",
+   "Adelaide"
+  ],
+  "k": 2
+ },
+ {
+  "c": "geo",
+  "d": 1,
+  "q": "Mount Etna is on which island?",
+  "a": [
+   "Sardinia",
+   "Corsica",
+   "Capri",
+   "Sicily"
+  ],
+  "k": 3
+ },
+ {
+  "c": "geo",
+  "d": 1,
+  "q": "Which city was formerly called Constantinople?",
+  "a": [
+   "Damascus",
+   "Baghdad",
+   "Istanbul",
+   "Beirut"
+  ],
+  "k": 2
+ },
+ {
+  "c": "geo",
+  "d": 2,
+  "q": "Which river flows through Dublin?",
+  "a": [
+   "Lee",
+   "Boyne",
+   "Barrow",
+   "Liffey"
+  ],
+  "k": 3
+ },
+ {
+  "c": "geo",
+  "d": 2,
+  "q": "Which river flows through Londonderry?",
+  "a": [
+   "Foyle",
+   "Bann",
+   "Erne",
+   "Blackwater"
+  ],
+  "k": 0
+ },
+ {
+  "c": "geo",
+  "d": 2,
+  "q": "What is the county town of Essex?",
+  "a": [
+   "Colchester",
+   "Southend",
+   "Chelmsford",
+   "Basildon"
+  ],
+  "k": 2
+ },
+ {
+  "c": "geo",
+  "d": 2,
+  "q": "Which city is home to the medieval street called the Shambles?",
+  "a": [
+   "Chester",
+   "York",
+   "Canterbury",
+   "Durham"
+  ],
+  "k": 1
+ },
+ {
+  "c": "geo",
+  "d": 2,
+  "q": "In which county is the Cerne Abbas Giant?",
+  "a": [
+   "Wiltshire",
+   "Sussex",
+   "Dorset",
+   "Devon"
+  ],
+  "k": 2
+ },
+ {
+  "c": "geo",
+  "d": 2,
+  "q": "Kinder Scout is the highest point in which national park?",
+  "a": [
+   "Peak District",
+   "Yorkshire Dales",
+   "North York Moors",
+   "Lake District"
+  ],
+  "k": 0
+ },
+ {
+  "c": "geo",
+  "d": 2,
+  "q": "By area, which is the UK's largest national park?",
+  "a": [
+   "Lake District",
+   "Cairngorms",
+   "Snowdonia",
+   "Yorkshire Dales"
+  ],
+  "k": 1
+ },
+ {
+  "c": "geo",
+  "d": 2,
+  "q": "Cheddar Gorge cuts into which range of hills?",
+  "a": [
+   "Quantocks",
+   "Mendips",
+   "Cotswolds",
+   "Blackdowns"
+  ],
+  "k": 1
+ },
+ {
+  "c": "geo",
+  "d": 2,
+  "q": "Which hills straddle the border between Northumberland and Scotland?",
+  "a": [
+   "Lammermuirs",
+   "Cheviots",
+   "Pentlands",
+   "Ochils"
+  ],
+  "k": 1
+ },
+ {
+  "c": "geo",
+  "d": 2,
+  "q": "On which Hebridean island is Tobermory?",
+  "a": [
+   "Islay",
+   "Jura",
+   "Mull",
+   "Tiree"
+  ],
+  "k": 2
+ },
+ {
+  "c": "geo",
+  "d": 2,
+  "q": "St Columba founded a monastery on which Scottish island in 563?",
+  "a": [
+   "Bute",
+   "Iona",
+   "Barra",
+   "Coll"
+  ],
+  "k": 1
+ },
+ {
+  "c": "geo",
+  "d": 2,
+  "q": "Which is the largest of the Isles of Scilly?",
+  "a": [
+   "Tresco",
+   "St Mary's",
+   "St Martin's",
+   "Bryher"
+  ],
+  "k": 1
+ },
+ {
+  "c": "geo",
+  "d": 2,
+  "q": "Which Derbyshire town is known for its church's crooked spire?",
+  "a": [
+   "Buxton",
+   "Chapel-en-le-Frith",
+   "Chesterfield",
+   "Matlock"
+  ],
+  "k": 2
+ },
+ {
+  "c": "geo",
+  "d": 2,
+  "q": "The Great Orme headland overlooks which seaside resort?",
+  "a": [
+   "Rhyl",
+   "Colwyn Bay",
+   "Llandudno",
+   "Barmouth"
+  ],
+  "k": 2
+ },
+ {
+  "c": "geo",
+  "d": 2,
+  "q": "The Mumbles is a headland near which city?",
+  "a": [
+   "Newport",
+   "Bangor",
+   "St Davids",
+   "Swansea"
+  ],
+  "k": 3
+ },
+ {
+  "c": "geo",
+  "d": 2,
+  "q": "Which is the most easterly town in the UK?",
+  "a": [
+   "Lowestoft",
+   "Great Yarmouth",
+   "Cromer",
+   "Felixstowe"
+  ],
+  "k": 0
+ },
+ {
+  "c": "geo",
+  "d": 2,
+  "q": "Which motorway runs from the West Midlands to Exeter?",
+  "a": [
+   "M3",
+   "M50",
+   "M42",
+   "M5"
+  ],
+  "k": 3
+ },
+ {
+  "c": "geo",
+  "d": 2,
+  "q": "The old Great North Road was largely replaced by which modern road?",
+  "a": [
+   "A5",
+   "A6",
+   "A30",
+   "A1"
+  ],
+  "k": 3
+ },
+ {
+  "c": "geo",
+  "d": 2,
+  "q": "People from which city are known as Mackems?",
+  "a": [
+   "Sunderland",
+   "Southampton",
+   "Carlisle",
+   "Bradford"
+  ],
+  "k": 0
+ },
+ {
+  "c": "geo",
+  "d": 2,
+  "q": "Chesil Beach runs out to which 'isle', famous for its stone?",
+  "a": [
+   "Thanet",
+   "Sheppey",
+   "Athelney",
+   "Portland"
+  ],
+  "k": 3
+ },
+ {
+  "c": "geo",
+  "d": 2,
+  "q": "Nicosia is the capital of which island?",
+  "a": [
+   "Crete",
+   "Rhodes",
+   "Cyprus",
+   "Corfu"
+  ],
+  "k": 2
+ },
+ {
+  "c": "geo",
+  "d": 2,
+  "q": "Split and Dubrovnik stand on which sea?",
+  "a": [
+   "Aegean",
+   "Ionian",
+   "Adriatic",
+   "Black Sea"
+  ],
+  "k": 2
+ },
+ {
+  "c": "geo",
+  "d": 2,
+  "q": "Which capital has sent London a Trafalgar Square Christmas tree every year since 1947?",
+  "a": [
+   "Stockholm",
+   "Copenhagen",
+   "Helsinki",
+   "Oslo"
+  ],
+  "k": 3
+ },
+ {
+  "c": "geo",
+  "d": 2,
+  "q": "Andorra lies in which mountain range?",
+  "a": [
+   "Apennines",
+   "Pyrenees",
+   "Dolomites",
+   "Carpathians"
+  ],
+  "k": 1
+ },
+ {
+  "c": "geo",
+  "d": 2,
+  "q": "Which is the largest of North America's Great Lakes?",
+  "a": [
+   "Michigan",
+   "Huron",
+   "Superior",
+   "Erie"
+  ],
+  "k": 2
+ },
+ {
+  "c": "geo",
+  "d": 2,
+  "q": "Which country was known as Siam until 1939?",
+  "a": [
+   "Vietnam",
+   "Thailand",
+   "Cambodia",
+   "Laos"
+  ],
+  "k": 1
+ },
+ {
+  "c": "geo",
+  "d": 2,
+  "q": "Machu Picchu is in which country?",
+  "a": [
+   "Peru",
+   "Bolivia",
+   "Chile",
+   "Ecuador"
+  ],
+  "k": 0
+ },
+ {
+  "c": "geo",
+  "d": 3,
+  "q": "What is the deepest lake in England?",
+  "a": [
+   "Ullswater",
+   "Coniston Water",
+   "Haweswater",
+   "Wastwater"
+  ],
+  "k": 3
+ },
+ {
+  "c": "geo",
+  "d": 3,
+  "q": "Which is the only Lake District water with 'Lake' in its name?",
+  "a": [
+   "Buttermere",
+   "Bassenthwaite",
+   "Thirlmere",
+   "Ennerdale Water"
+  ],
+  "k": 1
+ },
+ {
+  "c": "geo",
+  "d": 3,
+  "q": "The Pontcysyllte Aqueduct carries which canal?",
+  "a": [
+   "Montgomery",
+   "Trent and Mersey",
+   "Kennet and Avon",
+   "Llangollen"
+  ],
+  "k": 3
+ },
+ {
+  "c": "geo",
+  "d": 3,
+  "q": "Ferries from Scrabster to Stromness cross which firth?",
+  "a": [
+   "Moray Firth",
+   "Dornoch Firth",
+   "Pentland Firth",
+   "Cromarty Firth"
+  ],
+  "k": 2
+ },
+ {
+  "c": "geo",
+  "d": 3,
+  "q": "Which island is often called 'Scotland in miniature'?",
+  "a": [
+   "Bute",
+   "Islay",
+   "Arran",
+   "Jura"
+  ],
+  "k": 2
+ },
+ {
+  "c": "geo",
+  "d": 3,
+  "q": "Which Welsh peninsula became Britain's first Area of Outstanding Natural Beauty in 1956?",
+  "a": [
+   "Gower",
+   "Llŷn",
+   "Pembroke",
+   "Creuddyn"
+  ],
+  "k": 0
+ },
+ {
+  "c": "geo",
+  "d": 3,
+  "q": "Which sea area is read out first in the Shipping Forecast?",
+  "a": [
+   "Viking",
+   "Forties",
+   "Dogger",
+   "North Utsire"
+  ],
+  "k": 0
+ },
+ {
+  "c": "geo",
+  "d": 3,
+  "q": "The Roman Fosse Way ran from Exeter to which city?",
+  "a": [
+   "York",
+   "Chester",
+   "Colchester",
+   "Lincoln"
+  ],
+  "k": 3
+ },
+ {
+  "c": "geo",
+  "d": 3,
+  "q": "What is the county town of East Sussex?",
+  "a": [
+   "Hastings",
+   "Lewes",
+   "Uckfield",
+   "Crowborough"
+  ],
+  "k": 1
+ },
+ {
+  "c": "geo",
+  "d": 3,
+  "q": "John o' Groats is in which historic county?",
+  "a": [
+   "Sutherland",
+   "Caithness",
+   "Ross-shire",
+   "Moray"
+  ],
+  "k": 1
+ },
+ {
+  "c": "geo",
+  "d": 3,
+  "q": "What is the UK's second-highest mountain?",
+  "a": [
+   "Braeriach",
+   "Ben Macdui",
+   "Cairn Gorm",
+   "Ben Lawers"
+  ],
+  "k": 1
+ },
+ {
+  "c": "geo",
+  "d": 3,
+  "q": "The Cliffs of Moher are in which Irish county?",
+  "a": [
+   "Clare",
+   "Kerry",
+   "Galway",
+   "Mayo"
+  ],
+  "k": 0
  }
 ]

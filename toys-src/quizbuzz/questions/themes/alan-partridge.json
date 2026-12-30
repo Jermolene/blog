@@ -1331,6 +1331,642 @@
         "Gave them prizes"
       ],
       "d": 1
+    },
+    {
+      "id": "ap-108",
+      "subcategory": "Travel Tavern",
+      "question": "Alan pretends to be friends with Bono, the singer of which band?",
+      "answer": "U2",
+      "wrong": [
+        "Queen",
+        "Genesis",
+        "Dire Straits"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-109",
+      "subcategory": "On Air",
+      "question": "The actor behind Alan starred in Philomena (2013) opposite which Dame?",
+      "answer": "Judi Dench",
+      "wrong": [
+        "Maggie Smith",
+        "Helen Mirren",
+        "Julie Walters"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-110",
+      "subcategory": "On Air",
+      "question": "In 1996, Alan interviewed the Labour leader at the party conference. Who was it?",
+      "answer": "Tony Blair",
+      "wrong": [
+        "Neil Kinnock",
+        "John Prescott",
+        "Michael Foot"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-111",
+      "subcategory": "The Comeback",
+      "question": "In 2022, Alan joined Chris Martin's band on stage at Wembley. Which band?",
+      "answer": "Coldplay",
+      "wrong": [
+        "Keane",
+        "Travis",
+        "Snow Patrol"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-112",
+      "subcategory": "Travel Tavern",
+      "question": "I'm Alan Partridge won which awards for best comedy and comedy performance in 1998?",
+      "answer": "BAFTAs",
+      "wrong": [
+        "Emmys",
+        "Golden Globes",
+        "Oscars"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-113",
+      "subcategory": "The Comeback",
+      "question": "In Alpha Papa, what does the sacked DJ demand during the siege?",
+      "answer": "His job back",
+      "wrong": [
+        "A helicopter",
+        "A pay rise",
+        "His own TV show"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-114",
+      "subcategory": "Travel Tavern",
+      "question": "The episode title \"A Room with an Alan\" borrows from which film?",
+      "answer": "A Room with a View",
+      "wrong": [
+        "Room at the Top",
+        "Panic Room",
+        "A Room for Romeo Brass"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-115",
+      "subcategory": "Travel Tavern",
+      "question": "The episode title \"Brave Alan\" borrows from which Mel Gibson film?",
+      "answer": "Braveheart",
+      "wrong": [
+        "Mad Max",
+        "Lethal Weapon",
+        "The Patriot"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-116",
+      "subcategory": "Travel Tavern",
+      "question": "The episode title \"Alan Wide Shut\" borrows from which Stanley Kubrick film?",
+      "answer": "Eyes Wide Shut",
+      "wrong": [
+        "The Shining",
+        "Barry Lyndon",
+        "Full Metal Jacket"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-117",
+      "subcategory": "Travel Tavern",
+      "question": "Alan hosts bravery awards sponsored by Colman's, famous for which condiment?",
+      "answer": "Mustard",
+      "wrong": [
+        "Ketchup",
+        "Mayonnaise",
+        "Brown sauce"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-118",
+      "subcategory": "Travel Tavern",
+      "question": "Alan's car safety video was \"Crash, Bang, …: What a Video!\" Which word is missing?",
+      "answer": "Wallop",
+      "wrong": [
+        "Clatter",
+        "Smash",
+        "Kapow"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-119",
+      "subcategory": "The Comeback",
+      "question": "From 2010, Mid Morning Matters episodes could be watched on which video site?",
+      "answer": "YouTube",
+      "wrong": [
+        "Vimeo",
+        "Dailymotion",
+        "Twitch"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-120",
+      "subcategory": "The Comeback",
+      "question": "Alpha Papa's director also made which comedy about three priests?",
+      "answer": "Father Ted",
+      "wrong": [
+        "Ballykissangel",
+        "Hamish Macbeth",
+        "Mrs Brown's Boys"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-121",
+      "subcategory": "Chat Show",
+      "question": "Mick Hucknall, a guest on Alan's 1995 Christmas special, sang with which band?",
+      "answer": "Simply Red",
+      "wrong": [
+        "Wet Wet Wet",
+        "Simple Minds",
+        "Level 42"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-122",
+      "subcategory": "On Air",
+      "question": "Which gloves were part of Alan's early wardrobe?",
+      "answer": "Driving gloves",
+      "wrong": [
+        "Boxing gloves",
+        "Gardening gloves",
+        "Oven gloves"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-123",
+      "subcategory": "Travel Tavern",
+      "question": "At the end of \"Basic Alan\", what do Alan and his friends try to steal?",
+      "answer": "A traffic cone",
+      "wrong": [
+        "A road sign",
+        "A shopping trolley",
+        "A garden gnome"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ap-124",
+      "subcategory": "The Comeback",
+      "question": "In Alpha Papa, in which vehicle does the sacked DJ flee, taking Alan with him?",
+      "answer": "A tour bus",
+      "wrong": [
+        "A police van",
+        "An ice cream van",
+        "A milk float"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ap-125",
+      "subcategory": "The Comeback",
+      "question": "Mid Morning Matters is shown from the viewpoint of what in the studio?",
+      "answer": "A webcam",
+      "wrong": [
+        "A security camera",
+        "A listener's phone",
+        "A hidden camera"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ap-126",
+      "subcategory": "Travel Tavern",
+      "question": "How many series of I'm Alan Partridge were made?",
+      "answer": "Two",
+      "wrong": [
+        "One",
+        "Three",
+        "Four"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ap-127",
+      "subcategory": "The Comeback",
+      "question": "Which channel showed Mid Morning Matters and Scissored Isle on television?",
+      "answer": "Sky Atlantic",
+      "wrong": [
+        "Dave",
+        "Comedy Central",
+        "Sky One"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ap-128",
+      "subcategory": "The Comeback",
+      "question": "On This Time, Alan meets his lookalike, a singing farmer from which country?",
+      "answer": "Ireland",
+      "wrong": [
+        "Wales",
+        "France",
+        "Australia"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ap-129",
+      "subcategory": "The Comeback",
+      "question": "What subject did Alan explore in his 2025 series How Are You? It's Alan (Partridge)?",
+      "answer": "Mental health",
+      "wrong": [
+        "Climate change",
+        "Immigration",
+        "Artificial intelligence"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ap-130",
+      "subcategory": "Travel Tavern",
+      "question": "Where is Michael working when Alan visits him in series 2?",
+      "answer": "A petrol station",
+      "wrong": [
+        "A motorway services",
+        "A bowling alley",
+        "A chip shop"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ap-131",
+      "subcategory": "Travel Tavern",
+      "question": "Climbing a fence in series 2, Alan spikes which part of himself?",
+      "answer": "His foot",
+      "wrong": [
+        "His hand",
+        "His thigh",
+        "His shoulder"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ap-132",
+      "subcategory": "Travel Tavern",
+      "question": "Alan acts out the opening of which Bond film after his tape is recorded over?",
+      "answer": "The Spy Who Loved Me",
+      "wrong": [
+        "Goldfinger",
+        "Moonraker",
+        "The Man with the Golden Gun"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ap-133",
+      "subcategory": "Travel Tavern",
+      "question": "After a long spell out of work, Alan says he was \"clinically…\" what?",
+      "answer": "Fed up",
+      "wrong": [
+        "Bored",
+        "Skint",
+        "Furious"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ap-134",
+      "subcategory": "Travel Tavern",
+      "question": "What happens to the 14,000 unsold copies of Alan's autobiography?",
+      "answer": "Pulped",
+      "wrong": [
+        "Burned",
+        "Buried",
+        "Donated to libraries"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ap-135",
+      "subcategory": "On Air",
+      "question": "Which satirist was the newsreader on The Day Today, alongside Alan?",
+      "answer": "Chris Morris",
+      "wrong": [
+        "Rory Bremner",
+        "Ian Hislop",
+        "Angus Deayton"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ap-136",
+      "subcategory": "The Comeback",
+      "question": "An oast house, as in Alan's From the Oasthouse, was built for drying what?",
+      "answer": "Hops",
+      "wrong": [
+        "Tobacco",
+        "Herring",
+        "Hay"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ap-137",
+      "subcategory": "Travel Tavern",
+      "question": "Alan's girlfriend Sonja keeps giving him souvenirs of which city?",
+      "answer": "London",
+      "wrong": [
+        "Kyiv",
+        "Paris",
+        "Blackpool"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ap-138",
+      "subcategory": "The Comeback",
+      "question": "In Alpha Papa, an undercover police officer poses as a delivery man bringing what?",
+      "answer": "Pizza",
+      "wrong": [
+        "Flowers",
+        "Curry",
+        "Parcels"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ap-139",
+      "subcategory": "The Comeback",
+      "question": "In Alpha Papa, what does Alan lose while climbing back in through a window?",
+      "answer": "His trousers",
+      "wrong": [
+        "His shoes",
+        "His phone",
+        "His wristwatch"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ap-140",
+      "subcategory": "On Air",
+      "question": "The actor behind Alan played a tiny Roman general in which film series?",
+      "answer": "Night at the Museum",
+      "wrong": [
+        "Paddington",
+        "Pirates of the Caribbean",
+        "Asterix"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ap-141",
+      "subcategory": "On Air",
+      "question": "The actor behind Alan began his TV career doing voices for which puppet show?",
+      "answer": "Spitting Image",
+      "wrong": [
+        "The Muppet Show",
+        "Thunderbirds",
+        "Rainbow"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ap-142",
+      "subcategory": "On Air",
+      "question": "Which other character played by the actor behind Alan is a Mancunian layabout who hates students?",
+      "answer": "Paul Calf",
+      "wrong": [
+        "Tony Ferrino",
+        "Duncan Thicket",
+        "Wayne Slob"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ap-143",
+      "subcategory": "The Comeback",
+      "question": "On whose ITV talk show did Alan promote his memoir in 2011?",
+      "answer": "Jonathan Ross",
+      "wrong": [
+        "Graham Norton",
+        "Alan Carr",
+        "Michael Parkinson"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ap-144",
+      "subcategory": "Travel Tavern",
+      "question": "In \"Watership Alan\", what kind of holiday firm hires Alan for its advert?",
+      "answer": "Boating holidays",
+      "wrong": [
+        "Caravan park breaks",
+        "Coach tours",
+        "Ski trips"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ap-145",
+      "subcategory": "Travel Tavern",
+      "question": "Which rock song does Alan say \"really encapsulates the frustration of a Sunday\"?",
+      "answer": "Sunday Bloody Sunday",
+      "wrong": [
+        "Sunday Girl",
+        "Lazy Sunday",
+        "Every Day Is Like Sunday"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ap-146",
+      "subcategory": "On Air",
+      "question": "Which Twitter account collected Partridge-like quotes from real media figures?",
+      "answer": "Accidental Partridge",
+      "wrong": [
+        "Partridge of the Week",
+        "Alan Alert",
+        "Partridge Bingo"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ap-147",
+      "subcategory": "On Air",
+      "question": "The actor behind Alan played music mogul Tony Wilson in which 2002 film?",
+      "answer": "24 Hour Party People",
+      "wrong": [
+        "Control",
+        "Human Traffic",
+        "Sex & Drugs & Rock & Roll"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ap-148",
+      "subcategory": "Travel Tavern",
+      "question": "In series 2, Alan threatens an old school enemy with which hot snack?",
+      "answer": "An apple pie",
+      "wrong": [
+        "A sausage roll",
+        "A Cornish pasty",
+        "A cup of soup"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ap-149",
+      "subcategory": "On Air",
+      "question": "Alan's surname was inspired by Frank Partridge, who presented which radio programme?",
+      "answer": "Newsbeat",
+      "wrong": [
+        "Today",
+        "PM",
+        "The World at One"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ap-150",
+      "subcategory": "On Air",
+      "question": "In a 2017 Big Issue, Alan debated Brexit with which fictional spin doctor?",
+      "answer": "Malcolm Tucker",
+      "wrong": [
+        "Sir Humphrey Appleby",
+        "Alan B'Stard",
+        "Jim Hacker"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ap-151",
+      "subcategory": "Chat Show",
+      "question": "On Knowing Me Knowing You, what was guest Forbes McAllister's job?",
+      "answer": "Restaurant critic",
+      "wrong": [
+        "Racing driver",
+        "Hypnotist",
+        "Celebrity dermatologist"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ap-152",
+      "subcategory": "Chat Show",
+      "question": "Which future film star played a guest on Knowing Me Knowing You in 1994?",
+      "answer": "Minnie Driver",
+      "wrong": [
+        "Kate Winslet",
+        "Rachel Weisz",
+        "Helena Bonham Carter"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ap-153",
+      "subcategory": "Travel Tavern",
+      "question": "Which stately home does Alan pass off as a rock star's house?",
+      "answer": "Blickling Hall",
+      "wrong": [
+        "Holkham Hall",
+        "Sandringham House",
+        "Houghton Hall"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ap-154",
+      "subcategory": "Travel Tavern",
+      "question": "Which actor played Alan's new friend who owned a kitchen superstore?",
+      "answer": "Stephen Mangan",
+      "wrong": [
+        "Julian Rhind-Tutt",
+        "Mark Heap",
+        "Ben Miller"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ap-155",
+      "subcategory": "Travel Tavern",
+      "question": "Which TV birdwatcher gave Alan the dressing gown he wrongly claimed against tax?",
+      "answer": "Bill Oddie",
+      "wrong": [
+        "Chris Packham",
+        "David Bellamy",
+        "Johnny Morris"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ap-156",
+      "subcategory": "Travel Tavern",
+      "question": "What was Alan's bathtime segment on Radio Norwich called?",
+      "answer": "Deep Bath",
+      "wrong": [
+        "Bubble Time",
+        "Soak It Up",
+        "Hot Water"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ap-157",
+      "subcategory": "Travel Tavern",
+      "question": "In \"Basic Alan\", which screws does Alan buy with no plan to use them?",
+      "answer": "Tungsten-tipped",
+      "wrong": [
+        "Brass-plated",
+        "Self-tapping",
+        "Stainless steel"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ap-158",
+      "subcategory": "The Comeback",
+      "question": "Which comedian played on-location reporter Ruth Duggan on This Time?",
+      "answer": "Lolly Adefope",
+      "wrong": [
+        "Natasia Demetriou",
+        "Ellie White",
+        "Cariad Lloyd"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ap-159",
+      "subcategory": "The Comeback",
+      "question": "Which TV gardener did Alan film without his knowledge for This Time?",
+      "answer": "Monty Don",
+      "wrong": [
+        "Alan Titchmarsh",
+        "Joe Swift",
+        "Chris Beardshaw"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ap-160",
+      "subcategory": "The Comeback",
+      "question": "In Welcome to the Places of My Life, Alan calls his home county \"the … of the East\"?",
+      "answer": "Wales",
+      "wrong": [
+        "Cornwall",
+        "Riviera",
+        "Venice"
+      ],
+      "d": 3
     }
   ]
 }

@@ -131,3 +131,75 @@ Dropped or left:
 - 'The Holly and the Ivy' (running of the deer): lyric not confirmed from a source.
 - Split is now 35/45/20 (35 easy, 45 medium, 20 hard). Lint flags on older ids (cm-03, cm-04, cm-05, cm-09, cm-28) left alone; no new id is flagged.
 - Not changed, but worth knowing: Wikipedia's list now shows 'Last Christmas' as Christmas No.1 again in 2026, so cm-24 ('in both 2023 and 2024') is still true but no longer the whole story.
+
+## 2026-12-30: 60 more questions
+- cm-101: 'Let It Snow!' opens 'Oh, the weather outside is frightful' (Sammy Cahn's own account) — https://www.songfacts.com/facts/dean-martin/let-it-snow-let-it-snow-let-it-snow
+- cm-102: 'But the very next day you gave it away' — https://www.songfacts.com/lyrics/wham/last-christmas
+- cm-103: Refrain 'pa-rum pum pum pum' — https://www.songfacts.com/lyrics/harry-simeone-chorale/the-little-drummer-boy
+- cm-104: 'Wombling Merry Christmas' by the Wombles, 1974, UK No.2 — https://en.wikipedia.org/wiki/Wombling_Merry_Christmas
+- cm-105: 'children listen to hear sleigh bells in the snow' — https://www.songfacts.com/lyrics/bing-crosby/white-christmas
+- cm-106: 'They never let poor Rudolph join in any reindeer games' — https://www.smoothradio.com/news/christmas/rudolph-the-red-nosed-reindeer-lyrics-film/
+- cm-107: 'All I Want for Christmas Is My Two Front Teeth', written 1944, recorded by Spike Jones 1947 — https://en.wikipedia.org/wiki/All_I_Want_for_Christmas_Is_My_Two_Front_Teeth
+- cm-108: The chorus is the repeated 'Feed the world' refrain ('Feed the World' is also the B-side title) — https://en.wikipedia.org/wiki/Do_They_Know_It%27s_Christmas%3F
+- cm-109: Girls Aloud (with Cheryl), 'Sound of the Underground', Christmas No.1 2002; Sugababes, Atomic Kitten and the Saturdays are not on the list — https://en.wikipedia.org/wiki/List_of_UK_singles_chart_Christmas_number_ones, https://en.wikipedia.org/wiki/Girls_Aloud
+- cm-110: Kylie Minogue's 'XMAS' was the 2025 Christmas No.1, her first — https://en.wikipedia.org/wiki/XMAS_(song)
+- cm-111: 'Teletubbies say "Eh-oh!"' was No.1 in December 1997 and Christmas No.2 behind the Spice Girls — https://en.wikipedia.org/wiki/Teletubbies_say_%22Eh-oh!%22
+- cm-112: 'O come, all ye faithful, joyful and triumphant' — https://en.wikipedia.org/wiki/O_Come,_All_Ye_Faithful
+- cm-113: First verse ends 'Following yonder star' — https://en.wikipedia.org/wiki/We_Three_Kings
+- cm-114: 'Little Donkey' (Eric Boswell, 1959) describes Mary's journey on the donkey; first line 'on the dusty road' — https://en.wikipedia.org/wiki/Little_Donkey, https://hymnary.org/text/little_donkey_little_donkey_on_the_dusty
+- cm-115: Day 8 is eight maids a-milking — https://en.wikipedia.org/wiki/The_Twelve_Days_of_Christmas_(song)
+- cm-116: ''Tis the season to be jolly' — https://en.wikipedia.org/wiki/Deck_the_Halls
+- cm-117: 'When a poor man came in sight, gath'ring winter fuel' — https://en.wikipedia.org/wiki/Good_King_Wenceslas
+- cm-118: Salvation Army bands; a Salvation Army brass band also plays on 'Stop the Cavalry' — https://en.wikipedia.org/wiki/Stop_the_Cavalry
+- cm-119: The King's service is broadcast live on BBC Radio 4 on Christmas Eve; the Christmas Day broadcast on Radio 3 is a recording — https://en.wikipedia.org/wiki/Nine_Lessons_and_Carols
+- cm-120: John Lewis Christmas adverts' songs are frequently cover versions — https://en.wikipedia.org/wiki/John_Lewis_Christmas_advert
+- cm-121: Coca-Cola's 'Holidays are Coming' Christmas trucks advert, first shown 1995 — https://www.coca-cola.com/gb/en/media-center/holidays-are-coming-iconic-advert-returns
+- cm-122: First recorded by Andy Williams, 1963 — https://en.wikipedia.org/wiki/It%27s_the_Most_Wonderful_Time_of_the_Year
+- cm-123: Mike Oldfield's 'In Dulci Jubilo' (released 1975) peaked at No.4 in January 1976 — https://en.wikipedia.org/wiki/In_Dulci_Jubilo
+- cm-124: Written and recorded by Chris de Burgh, 1975 — https://en.wikipedia.org/wiki/A_Spaceman_Came_Travelling
+- cm-125: Coldplay, 1 December 2010 — https://en.wikipedia.org/wiki/Christmas_Lights_(song)
+- cm-126: Kelly Clarkson, 2013 — https://en.wikipedia.org/wiki/Underneath_the_Tree
+- cm-127: 'A Salvation Army brass band was then recruited to play the main melody' — https://en.wikipedia.org/wiki/Stop_the_Cavalry
+- cm-128: Shane MacGowan born 25 December 1957 — https://en.wikipedia.org/wiki/Shane_MacGowan
+- cm-129: The Beach Boys, December 1963 — https://en.wikipedia.org/wiki/Little_Saint_Nick
+- cm-130: Paul Young sings the first line; Hadley, Michael and Weller sang elsewhere on it — https://en.wikipedia.org/wiki/Do_They_Know_It%27s_Christmas%3F
+- cm-131: Written and first recorded by Dolly Parton, 1973 — https://en.wikipedia.org/wiki/I_Will_Always_Love_You
+- cm-132: First recorded by ABBA, 1979; Westlife's version Christmas No.1 1999 — https://en.wikipedia.org/wiki/I_Have_a_Dream_(song)
+- cm-133: Michael Andrews featuring Gary Jules — https://en.wikipedia.org/wiki/Mad_World
+- cm-134: Band Aid II produced by Stock Aitken Waterman, Christmas No.1 1989 — https://en.wikipedia.org/wiki/Do_They_Know_It%27s_Christmas%3F
+- cm-135: LadBaby were Christmas No.1 every year from 2018 to 2022; Wham! in 2023 — https://en.wikipedia.org/wiki/LadBaby
+- cm-136: Harry Belafonte, 'Mary's Boy Child', Christmas No.1 1957 — https://en.wikipedia.org/wiki/List_of_UK_singles_chart_Christmas_number_ones
+- cm-137: Text from the 1847 French poem 'Minuit, chrétiens' (Cappeau), music by Adolphe Adam — https://en.wikipedia.org/wiki/O_Holy_Night
+- cm-138: 'Earth stood hard as iron, water like a stone' — https://en.wikipedia.org/wiki/In_the_Bleak_Midwinter
+- cm-139: 'a Christian hymn for Advent' — https://en.wikipedia.org/wiki/O_Come,_O_Come,_Emmanuel
+- cm-140: 'Stood a lowly cattle shed' — https://en.wikipedia.org/wiki/Once_in_Royal_David%27s_City
+- cm-141: 'Myrrh is mine; its bitter perfume' — https://en.wikipedia.org/wiki/We_Three_Kings
+- cm-142: Fantasia (1940) includes the Nutcracker Suite — https://en.wikipedia.org/wiki/Fantasia_(1940_film)
+- cm-143: Humperdinck's Hansel and Gretel, first performed Weimar, 23 December 1893, associated with Christmas since — https://en.wikipedia.org/wiki/Hansel_and_Gretel_(opera)
+- cm-144: The townspeople sing 'Auld Lang Syne' at the end ('Hark! The Herald' comes just before, so it is not an option) — https://www.npr.org/2015/12/31/461525958/go-ahead-sing-auld-lang-syne-badly-tonight, https://filmsite.org/itsawonderfullife.html
+- cm-145: Soundtrack credits 'One More Sleep 'Til Christmas' to Kermit — https://en.wikipedia.org/wiki/The_Muppet_Christmas_Carol
+- cm-146: Music by Danny Elfman — https://en.wikipedia.org/wiki/The_Nightmare_Before_Christmas
+- cm-147: Premiere 18 December 1892, Mariinsky Theatre, St Petersburg — https://en.wikipedia.org/wiki/The_Nutcracker
+- cm-148: 'Baby, It's Cold Outside' by Zooey Deschanel and Leon Redbone on the Elf soundtrack — https://en.wikipedia.org/wiki/Elf_(film)
+- cm-149: Bobby Helms, recorded and released 1957 — https://en.wikipedia.org/wiki/Jingle_Bell_Rock
+- cm-150: First UK No.1 on 11 December 2020; peaked at No.2 in 1994 — https://en.wikipedia.org/wiki/All_I_Want_for_Christmas_Is_You
+- cm-151: He 'needed to get home to Middlesbrough from Abbey Road Studios in London' — https://en.wikipedia.org/wiki/Driving_Home_for_Christmas
+- cm-152: The Scaffold, a comedy, poetry and music trio from Liverpool; 'Lily the Pink' Christmas No.1 1968 — https://en.wikipedia.org/wiki/The_Scaffold, https://en.wikipedia.org/wiki/Lily_the_Pink_(song)
+- cm-153: Welsh singer Dave Edmunds, No.1 for six weeks in 1970 including Christmas — https://en.wikipedia.org/wiki/I_Hear_You_Knocking
+- cm-154: Winifred Atwell, pianist, 'Let's Have Another Party', Christmas No.1 1954 — https://en.wikipedia.org/wiki/Winifred_Atwell
+- cm-155: Text by Isaac Watts, 1719 — https://en.wikipedia.org/wiki/Joy_to_the_World
+- cm-156: Words attributed to Nahum Tate, Poet Laureate — https://en.wikipedia.org/wiki/While_shepherds_watched_their_flocks
+- cm-157: 'long claimed to be the work of German religious reformer Martin Luther', now thought wholly American — https://en.wikipedia.org/wiki/Away_in_a_Manger
+- cm-158: Scored for treble chorus, solo voices and harp — https://en.wikipedia.org/wiki/A_Ceremony_of_Carols
+- cm-159: Title music is 'The First Nowell' from the third movement of Hely-Hutchinson's Carol Symphony — https://en.wikipedia.org/wiki/The_Box_of_Delights_(TV_series)
+- cm-160: First performed in Leipzig from 25 December 1734 — https://en.wikipedia.org/wiki/Christmas_Oratorio
+
+Dropped or left:
+- Shakin' Stevens, East 17, Benny Hill, St Winifred's, Pink Floyd, Queen's 'Bohemian Rhapsody', Grieg with Morecambe and Wise, the King's opening carol, 'cattle are lowing', 'the holly bears', 'boughs of holly', 'I Saw Three Ships', Michael Caine: already asked in verified/xmas.json or verified/music.json.
+- Brenda Lee, 'Santa Claus Is Comin' to Town' (checking the list twice), Slade, Cliff Richard, Bing Crosby, the Nutcracker's Waltz of the Flowers, Handel's Messiah sung in English, Vaughan Williams's tune for 'O Little Town', the film White Christmas: the wording or the answer would have collided with an existing question's answer or wording.
+- 'Winter Wonderland' snowman, 'Fairytale of New York' opening on Christmas Eve, eleven pipers, 'bells on bobtail', the merry organ in 'The Holly and the Ivy', Albert Finney in Scrooge (1970): confirmed, dropped for balance or to avoid a clash between new questions.
+- Band Aid raising money for Ethiopia, the Justice Collective (2012), Rolf Harris (1969): too grim, or sport.
+- Corelli's Christmas Concerto: other composers wrote Christmas concertos too, so the wrong options were not safe.
+- Queen's 'Thank God It's Christmas', the Waitresses, Chuck Berry's 'Run Rudolph Run', the Harlem Community Choir, Josh Groban in The Polar Express: confirmed, kept back as spare hard questions.
+- Split stays 35/45/20 (56 easy, 72 medium, 32 hard). Lint flags only the older ids it flagged before (cm-03, cm-04, cm-05, cm-09, cm-28); no new id is flagged.
+- cm-111 is a Christmas No.2, so it sits under Christmas Pop, not Christmas Number Ones.

@@ -1201,6 +1201,726 @@
         "A high kick"
       ],
       "d": 2
+    },
+    {
+      "id": "rh-101",
+      "subcategory": "The Franchise",
+      "question": "The Real Housewives of Athens, shown in 2011, was set in which country?",
+      "answer": "Greece",
+      "wrong": [
+        "Cyprus",
+        "Turkey",
+        "Malta"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-102",
+      "subcategory": "The Franchise",
+      "question": "The Real Housewives of Lagos, first shown in 2022, was set in which country?",
+      "answer": "Nigeria",
+      "wrong": [
+        "Ghana",
+        "Egypt",
+        "Senegal"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-103",
+      "subcategory": "The Franchise",
+      "question": "Which city got Australia’s second Real Housewives series in 2017?",
+      "answer": "Sydney",
+      "wrong": [
+        "Perth",
+        "Adelaide",
+        "Brisbane"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-104",
+      "subcategory": "The Franchise",
+      "question": "The Real Housewives of Antwerp, first shown in 2025, was set in which country?",
+      "answer": "Belgium",
+      "wrong": [
+        "Denmark",
+        "Austria",
+        "Luxembourg"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-105",
+      "subcategory": "The Franchise",
+      "question": "Complete the title of Salt Lake City housewife Heather Gay’s 2023 memoir: Bad…",
+      "answer": "Mormon",
+      "wrong": [
+        "Sister",
+        "Influence",
+        "Neighbour"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-106",
+      "subcategory": "Beverly Hills",
+      "question": "Beverly Hills is a small city almost entirely surrounded by which much larger one?",
+      "answer": "Los Angeles",
+      "wrong": [
+        "San Francisco",
+        "San Diego",
+        "Las Vegas"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-107",
+      "subcategory": "Beverly Hills",
+      "question": "Rob Minkoff, who married Beverly Hills housewife Crystal in 2007, co-directed which 1994 Disney film?",
+      "answer": "The Lion King",
+      "wrong": [
+        "Beauty and the Beast",
+        "Pocahontas",
+        "Aladdin"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-108",
+      "subcategory": "Beverly Hills",
+      "question": "Garcelle Beauvais had an early role as a rose bearer in which 1988 Eddie Murphy comedy?",
+      "answer": "Coming to America",
+      "wrong": [
+        "Trading Places",
+        "Beverly Hills Cop II",
+        "The Golden Child"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-109",
+      "subcategory": "Beverly Hills",
+      "question": "Former Beverly Hills housewife Brandi Glanville entered which British reality show’s house in 2017?",
+      "answer": "Celebrity Big Brother",
+      "wrong": [
+        "Celebrity Love Island",
+        "I’m a Celebrity",
+        "Celebrity MasterChef"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-110",
+      "subcategory": "Beverly Hills",
+      "question": "Sheree Zampino, a part-time Beverly Hills cast member in 2022, was the first wife of which Fresh Prince star?",
+      "answer": "Will Smith",
+      "wrong": [
+        "Jamie Foxx",
+        "Martin Lawrence",
+        "Denzel Washington"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-111",
+      "subcategory": "Beverly Hills",
+      "question": "Camille Grammer’s former husband Kelsey voiced Sideshow Bob in which cartoon series?",
+      "answer": "The Simpsons",
+      "wrong": [
+        "Family Guy",
+        "South Park",
+        "King of the Hill"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-112",
+      "subcategory": "Beverly Hills",
+      "question": "Denise Richards had a small part as an American girl called Carla in which 2003 British romcom?",
+      "answer": "Love Actually",
+      "wrong": [
+        "Notting Hill",
+        "Calendar Girls",
+        "Bridget Jones’s Diary"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-113",
+      "subcategory": "New York & New Jersey",
+      "question": "In a famous 2010 scene, Bethenny Frankel and Ramona Singer argued while walking across which New York bridge?",
+      "answer": "Brooklyn Bridge",
+      "wrong": [
+        "Golden Gate Bridge",
+        "Tower Bridge",
+        "Sydney Harbour Bridge"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-114",
+      "subcategory": "New York & New Jersey",
+      "question": "Dorinda Medley’s Berkshires home was known for its lavish decorations and nutcracker statues at which festival?",
+      "answer": "Christmas",
+      "wrong": [
+        "Easter",
+        "Midsummer",
+        "Bonfire Night"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-115",
+      "subcategory": "Atlanta & Orange County",
+      "question": "Atlanta, home of a Real Housewives series, is the headquarters of which soft drink company?",
+      "answer": "Coca-Cola",
+      "wrong": [
+        "Pepsi",
+        "Dr Pepper",
+        "Schweppes"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-116",
+      "subcategory": "Atlanta & Orange County",
+      "question": "Kandi Burruss won a Grammy Award in 2000 for which skill?",
+      "answer": "Writing songs",
+      "wrong": [
+        "Singing opera",
+        "Playing jazz piano",
+        "Conducting an orchestra"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-117",
+      "subcategory": "Atlanta & Orange County",
+      "question": "NeNe Leakes made her Broadway debut in 2014 as the stepmother in which fairy-tale musical?",
+      "answer": "Cinderella",
+      "wrong": [
+        "Beauty and the Beast",
+        "Aladdin",
+        "The Little Mermaid"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-118",
+      "subcategory": "Atlanta & Orange County",
+      "question": "Heather Dubrow, who called it ‘champs’, was known for her love of which drink?",
+      "answer": "Champagne",
+      "wrong": [
+        "Chardonnay",
+        "Camomile tea",
+        "Cherry brandy"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-119",
+      "subcategory": "Atlanta & Orange County",
+      "question": "Original housewife Jeana Keough appeared in 1980s videos, including Legs, for which bearded rock band?",
+      "answer": "ZZ Top",
+      "wrong": [
+        "Status Quo",
+        "Aerosmith",
+        "Van Halen"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-120",
+      "subcategory": "Atlanta & Orange County",
+      "question": "Kenya Moore was born in which Michigan city, the home of Motown?",
+      "answer": "Detroit",
+      "wrong": [
+        "Memphis",
+        "Cleveland",
+        "Nashville"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-121",
+      "subcategory": "Atlanta & Orange County",
+      "question": "Kenya Moore’s daughter, born in 2018, shares her name with which New York borough?",
+      "answer": "Brooklyn",
+      "wrong": [
+        "Queens",
+        "The Bronx",
+        "Staten Island"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-122",
+      "subcategory": "The Franchise",
+      "question": "Which streaming service, named after a bird, launched the franchise’s all-star holiday series in 2021?",
+      "answer": "Peacock",
+      "wrong": [
+        "Kestrel",
+        "Flamingo",
+        "Magpie"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-123",
+      "subcategory": "The Franchise",
+      "question": "Which fan convention for the franchise’s channel was first held in New York in November 2019?",
+      "answer": "BravoCon",
+      "wrong": [
+        "WifeFest",
+        "RealityCon",
+        "HouseParty Live"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-124",
+      "subcategory": "The Franchise",
+      "question": "Salt Lake City housewife Meredith Marks opened her boutique in which mountain town, long home of the Sundance Film Festival?",
+      "answer": "Park City",
+      "wrong": [
+        "Aspen",
+        "Telluride",
+        "Jackson Hole"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-125",
+      "subcategory": "The Franchise",
+      "question": "Britain’s first Real Housewives series was filmed around wealthy villages nicknamed the Golden what?",
+      "answer": "Triangle",
+      "wrong": [
+        "Mile",
+        "Circle",
+        "Horseshoe"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-126",
+      "subcategory": "The Franchise",
+      "question": "Potomac, home of a Real Housewives series from 2016, is a suburb of which American city?",
+      "answer": "Washington, D.C.",
+      "wrong": [
+        "Charlotte, North Carolina",
+        "Philadelphia, Pennsylvania",
+        "Richmond, Virginia"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-127",
+      "subcategory": "Beverly Hills",
+      "question": "The actor Lisa Rinna married in 1997 played attorney Michael Kuzak in which legal drama?",
+      "answer": "L.A. Law",
+      "wrong": [
+        "Perry Mason",
+        "Law & Order",
+        "The Practice"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-128",
+      "subcategory": "Beverly Hills",
+      "question": "The actor Lisa Rinna married in 1997 played Perseus in which 1981 fantasy film?",
+      "answer": "Clash of the Titans",
+      "wrong": [
+        "Excalibur",
+        "Time Bandits",
+        "Conan the Barbarian"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-129",
+      "subcategory": "Beverly Hills",
+      "question": "Estate agent Mauricio Umansky, who married Kyle Richards in 1996, fronted which Netflix series from 2022?",
+      "answer": "Buying Beverly Hills",
+      "wrong": [
+        "Selling Sunset",
+        "Million Dollar Beach House",
+        "Selling Tampa"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-130",
+      "subcategory": "Beverly Hills",
+      "question": "Complete the title of Erika Girardi’s 2018 memoir: Pretty…",
+      "answer": "Mess",
+      "wrong": [
+        "Wild",
+        "Pricey",
+        "Reckless"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-131",
+      "subcategory": "Beverly Hills",
+      "question": "Teddi Mellencamp, a Beverly Hills housewife from 2017, is the daughter of the singer of which 1982 hit?",
+      "answer": "Jack & Diane",
+      "wrong": [
+        "Jessie’s Girl",
+        "Centerfold",
+        "Eye of the Tiger"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-132",
+      "subcategory": "Beverly Hills",
+      "question": "In 2017 the British restaurateur among the original Beverly Hills housewives launched her own label of which wine?",
+      "answer": "Rosé",
+      "wrong": [
+        "Prosecco",
+        "Rioja",
+        "Port"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-133",
+      "subcategory": "Beverly Hills",
+      "question": "Kyle Richards had a recurring part as Nurse Dori in which long-running hospital drama?",
+      "answer": "ER",
+      "wrong": [
+        "Chicago Hope",
+        "Grey’s Anatomy",
+        "St. Elsewhere"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-134",
+      "subcategory": "Beverly Hills",
+      "question": "Crystal Kung Minkoff co-founded Real Coco, a company selling products made from what?",
+      "answer": "Coconut",
+      "wrong": [
+        "Cocoa beans",
+        "Coffee",
+        "Almonds"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-135",
+      "subcategory": "New York & New Jersey",
+      "question": "Jenna Lyons, who joined the New York City series in 2023, had been president of which clothing retailer?",
+      "answer": "J.Crew",
+      "wrong": [
+        "Gap",
+        "Banana Republic",
+        "Abercrombie & Fitch"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-136",
+      "subcategory": "New York & New Jersey",
+      "question": "Carole Radziwill, a New York City housewife from 2012, married a nephew of which First Lady?",
+      "answer": "Jackie Kennedy",
+      "wrong": [
+        "Nancy Reagan",
+        "Barbara Bush",
+        "Lady Bird Johnson"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-137",
+      "subcategory": "New York & New Jersey",
+      "question": "Luann de Lesseps married a descendant of the man who built which waterway, opened in 1869?",
+      "answer": "The Suez Canal",
+      "wrong": [
+        "The Corinth Canal",
+        "The Kiel Canal",
+        "The Manchester Ship Canal"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-138",
+      "subcategory": "New York & New Jersey",
+      "question": "Bethenny Frankel began her career in 2001 as a natural-food what?",
+      "answer": "Chef",
+      "wrong": [
+        "Critic",
+        "Farmer",
+        "Photographer"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-139",
+      "subcategory": "New York & New Jersey",
+      "question": "Complete the title of Caroline Manzo’s 2014 spin-off from the New Jersey series: Manzo’d with…",
+      "answer": "Children",
+      "wrong": [
+        "Love",
+        "Benefits",
+        "Meatballs"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-140",
+      "subcategory": "New York & New Jersey",
+      "question": "Great Barrington, the town of Dorinda Medley’s Berkshires home, is in which state?",
+      "answer": "Massachusetts",
+      "wrong": [
+        "Vermont",
+        "New Hampshire",
+        "Pennsylvania"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-141",
+      "subcategory": "New York & New Jersey",
+      "question": "In 2017 Bethenny Frankel was a guest investor on which American equivalent of Dragons’ Den?",
+      "answer": "Shark Tank",
+      "wrong": [
+        "The Profit",
+        "Undercover Boss",
+        "Storage Wars"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-142",
+      "subcategory": "New York & New Jersey",
+      "question": "Complete the title of Luann de Lesseps’s 2011 single: Chic, C’est la…",
+      "answer": "Vie",
+      "wrong": [
+        "Mode",
+        "Nuit",
+        "Fête"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-143",
+      "subcategory": "New York & New Jersey",
+      "question": "Complete the title of Bethenny Frankel’s 2009 diet book: Naturally…",
+      "answer": "Thin",
+      "wrong": [
+        "Rich",
+        "Blonde",
+        "Hungry"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-144",
+      "subcategory": "New York & New Jersey",
+      "question": "How many daughters did Teresa Giudice raise on the New Jersey series?",
+      "answer": "Four",
+      "wrong": [
+        "Two",
+        "Three",
+        "Five"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-145",
+      "subcategory": "New York & New Jersey",
+      "question": "New Jersey, home of a Real Housewives series from 2009, is known by which nickname?",
+      "answer": "The Garden State",
+      "wrong": [
+        "The Empire State",
+        "The Keystone State",
+        "The Sunshine State"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-146",
+      "subcategory": "Atlanta & Orange County",
+      "question": "Early in her time on the Atlanta series, Kim Zolciak began work on an album in which style?",
+      "answer": "Country music",
+      "wrong": [
+        "Gospel music",
+        "Musical theatre",
+        "Reggae"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-147",
+      "subcategory": "Atlanta & Orange County",
+      "question": "In 2023 Phaedra Parks joined which reality series about women doctors and doctors’ wives?",
+      "answer": "Married to Medicine",
+      "wrong": [
+        "Dr. 90210",
+        "Scrubbing In",
+        "Untold Stories of the ER"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-148",
+      "subcategory": "Atlanta & Orange County",
+      "question": "Kandi Burruss co-wrote There You Go, the 2000 debut single of which singer?",
+      "answer": "Pink",
+      "wrong": [
+        "Anastacia",
+        "Kelis",
+        "Mýa"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-149",
+      "subcategory": "The Franchise",
+      "question": "Which Potomac housewife styled herself ‘the Grande Dame’?",
+      "answer": "Karen Huger",
+      "wrong": [
+        "Gizelle Bryant",
+        "Ashley Darby",
+        "Robyn Dixon"
+      ],
+      "d": 3
+    },
+    {
+      "id": "rh-150",
+      "subcategory": "The Franchise",
+      "question": "The franchise’s first all-star holiday series, in 2021, was filmed in which island territory?",
+      "answer": "Turks and Caicos",
+      "wrong": [
+        "The Cayman Islands",
+        "Bermuda",
+        "The Bahamas"
+      ],
+      "d": 3
+    },
+    {
+      "id": "rh-151",
+      "subcategory": "The Franchise",
+      "question": "Which sitcom spoofed the franchise in 2011 with a fictional reality show called Queen of Jordan?",
+      "answer": "30 Rock",
+      "wrong": [
+        "Parks and Recreation",
+        "Modern Family",
+        "Community"
+      ],
+      "d": 3
+    },
+    {
+      "id": "rh-152",
+      "subcategory": "The Franchise",
+      "question": "Under which working title did filming of the very first Real Housewives series begin in 2005?",
+      "answer": "Behind the Gates",
+      "wrong": [
+        "Beyond the Hedges",
+        "Inside the Bubble",
+        "Ladies of the Canyon"
+      ],
+      "d": 3
+    },
+    {
+      "id": "rh-153",
+      "subcategory": "Beverly Hills",
+      "question": "Yolanda Hadid was married from 2011 to 2017 to which Canadian record producer?",
+      "answer": "David Foster",
+      "wrong": [
+        "Daniel Lanois",
+        "Bob Ezrin",
+        "Bruce Fairbairn"
+      ],
+      "d": 3
+    },
+    {
+      "id": "rh-154",
+      "subcategory": "Beverly Hills",
+      "question": "Lisa Rinna played Billie Reed in which American daytime soap?",
+      "answer": "Days of Our Lives",
+      "wrong": [
+        "General Hospital",
+        "The Young and the Restless",
+        "All My Children"
+      ],
+      "d": 3
+    },
+    {
+      "id": "rh-155",
+      "subcategory": "New York & New Jersey",
+      "question": "What did Ramona Singer call her moments of letting loose with a glass of wine?",
+      "answer": "Turtle Time",
+      "wrong": [
+        "Tiger Hour",
+        "Flamingo Time",
+        "Butterfly Hour"
+      ],
+      "d": 3
+    },
+    {
+      "id": "rh-156",
+      "subcategory": "New York & New Jersey",
+      "question": "Which kitchen appliance did Sonja Morgan long promise to bring to market?",
+      "answer": "Toaster oven",
+      "wrong": [
+        "Pressure cooker",
+        "Waffle iron",
+        "Bread maker"
+      ],
+      "d": 3
+    },
+    {
+      "id": "rh-157",
+      "subcategory": "New York & New Jersey",
+      "question": "Complete the title of Luann de Lesseps’s 2019 song, named after a dress label: Feelin’…",
+      "answer": "Jovani",
+      "wrong": [
+        "Halston",
+        "Versace",
+        "Chanel"
+      ],
+      "d": 3
+    },
+    {
+      "id": "rh-158",
+      "subcategory": "Atlanta & Orange County",
+      "question": "What is NeNe Leakes’s given first name?",
+      "answer": "Linnethia",
+      "wrong": [
+        "Bernadette",
+        "Shanelle",
+        "Cornelia"
+      ],
+      "d": 3
+    },
+    {
+      "id": "rh-159",
+      "subcategory": "Atlanta & Orange County",
+      "question": "Which 1993 single was the first chart hit for Kandi Burruss’s girl group?",
+      "answer": "Just Kickin’ It",
+      "wrong": [
+        "Don’t Walk Away",
+        "Weak",
+        "Hold On"
+      ],
+      "d": 3
+    },
+    {
+      "id": "rh-160",
+      "subcategory": "Atlanta & Orange County",
+      "question": "Kim Fields, an Atlanta housewife in 2015, played Tootie in which American sitcom?",
+      "answer": "The Facts of Life",
+      "wrong": [
+        "Saved by the Bell",
+        "Punky Brewster",
+        "Growing Pains"
+      ],
+      "d": 3
     }
   ]
 }

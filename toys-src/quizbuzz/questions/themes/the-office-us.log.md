@@ -146,3 +146,84 @@ Notes:
 - of-64 and of-65 are close in subject (documentary, camera) but neither wording contains the other’s answer.
 - of-76 is labelled easy on the strength of a British audience and the options; it is the most borderline of the easy ones.
 - of-98: the answer says “rest stop”, as the source does; the scene is at a petrol station there.
+
+## 2026-12-30: 60 more questions
+
+58 added (19 easy, 27 medium, 12 hard), of-101 to of-158. W = https://en.wikipedia.org/wiki/
+
+- of-101: Series five, “Casual Friday”: “It is Casual Friday and most people dress too loosely at the office.” https://en.wikipedia.org/wiki/Casual_Friday_(The_Office)
+- of-102: Won five Primetime Emmys, “including one for Outstanding Comedy Series, in 2006”. https://en.wikipedia.org/wiki/The_Office_(American_TV_series)
+- of-103: Angela is “head of the Party Planning Committee”; the other three names are invented. https://en.wikipedia.org/wiki/Angela_Martin
+- of-104: Catherine Tate played Donna Noble in Doctor Who. https://en.wikipedia.org/wiki/Catherine_Tate
+- of-105: Idris Elba played DCI John Luther in the BBC One series Luther (2010–2019). https://en.wikipedia.org/wiki/Idris_Elba
+- of-106: Mackenzie Crook played Gareth Keenan; Ineson and MacIntosh played Finch and Keith, Merchant co-created it. https://en.wikipedia.org/wiki/The_Office_(British_TV_series)
+- of-107: “The show’s theme song is ‘Handbags and Gladrags’, performed by Big George.” https://en.wikipedia.org/wiki/The_Office_(British_TV_series)
+- of-108: Series seven finale: Jim Carrey as “Finger Lakes Guy”, an applicant for the manager’s job. https://en.wikipedia.org/wiki/Search_Committee and https://www.tvguide.com/galleries/the-40-best-guest-stars-on-the-office-ranked/6/
+- of-109: Ray Romano as applicant Merv Bronte, “a bumbling nervous applicant”. https://en.wikipedia.org/wiki/Search_Committee and https://blogcritics.org/tv-review-the-office-search-committee/
+- of-110: “Work Bus”, fourth episode of the ninth series, directed by Bryan Cranston. https://en.wikipedia.org/wiki/Work_Bus
+- of-111: “Schrute Farms is a beet-related agritourism destination”; the other names are invented. https://en.wikipedia.org/wiki/Dwight_Schrute
+- of-112: Shot “without a studio audience or a laugh track”. https://en.wikipedia.org/wiki/The_Office_(American_TV_series)
+- of-113: Elf (2003) “stars Will Ferrell as Buddy”. https://en.wikipedia.org/wiki/Elf_(film)
+- of-114: Series eight: “The six warehouse workers win $950,000 in a lottery pool, and quit.” https://en.wikipedia.org/wiki/Lotto_(The_Office)
+- of-115: Series seven: a snowball fight begins “after Jim throws a snowball at Dwight indoors”. https://en.wikipedia.org/wiki/Classy_Christmas
+- of-116: Series two: the day “results in four children spending the day at the office” (two daughters, a fiancée’s daughter and Meredith’s son, hence “children”). https://en.wikipedia.org/wiki/Take_Your_Daughter_to_Work_Day_(The_Office)
+- of-117: Series five: “a company-wide weight loss competition, with the prize of extra vacation days for the winning branch”. https://en.wikipedia.org/wiki/Weight_Loss_(The_Office)
+- of-118: Series two, “Booze Cruise”: “He puts all of Dwight’s stuff in a vending machine.” https://www.theringer.com/2025/09/03/tv/the-office-show-best-cold-opens-ranked-the-paper-spinoff
+- of-119: Series eight: “Andy Bernard thinks that a field trip to Gettysburg will boost the office morale.” https://en.wikipedia.org/wiki/Gettysburg_(The_Office)
+- of-120: Series three: “Having quit Dunder Mifflin, Dwight Schrute settles for a job at Staples.” https://en.wikipedia.org/wiki/The_Return_(The_Office)
+- of-121: Series five: Michael is sent “to Winnipeg, Manitoba for business”. https://en.wikipedia.org/wiki/Business_Trip_(The_Office)
+- of-122: Pam, Oscar and Toby start the Finer Things Club to discuss “literature, music, and the arts”. https://en.wikipedia.org/wiki/Branch_Wars
+- of-123: Series five: “Oscar and Jim want a new photocopier, Pam, Stanley, and others want new chairs.” https://en.wikipedia.org/wiki/The_Surplus
+- of-124: Jim, imitating Dwight, says “Bears, beets, Battlestar Galactica”. https://en.wikipedia.org/wiki/Product_Recall
+- of-125: Toby “moves to Costa Rica but returns after Holly is transferred”. https://en.wikipedia.org/wiki/Toby_Flenderson
+- of-126: At Sbarro Michael calls it his “favorite New York pizza joint”. https://en.wikipedia.org/wiki/Valentine%27s_Day_(The_Office)
+- of-127: Jo Bennett “owns two harlequin Great Danes”. https://en.wikipedia.org/wiki/List_of_The_Office_(American_TV_series)_characters
+- of-128: “Jim and Pam also finalize their plan to move to Austin.” https://en.wikipedia.org/wiki/Jim_Halpert and https://en.wikipedia.org/wiki/Pam_Beesly
+- of-129: Michael “misinterprets his rental car’s GPS directions and drives into Lake Scranton”. https://en.wikipedia.org/wiki/Dunder_Mifflin_Infinity
+- of-130: Michael had promised to “pay their full college tuition, provided they graduate from high school”. https://en.wikipedia.org/wiki/Scott%27s_Tots
+- of-131: Series two finale: after the charity casino night Jim tells Pam “that he is in love with her”. https://en.wikipedia.org/wiki/Casino_Night
+- of-132: Series three: “Andy Bernard takes Michael to Benihana to help him forget his recent troubles” after Carol ends things. https://en.wikipedia.org/wiki/A_Benihana_Christmas
+- of-133: Jim “orders an educational Benjamin Franklin impersonator as a joke” for Phyllis’s bridal shower. https://en.wikipedia.org/wiki/Ben_Franklin_(The_Office)
+- of-134: Series six: Michael “falls in a koi pond” during a sales meeting. https://en.wikipedia.org/wiki/Koi_Pond_(The_Office)
+- of-135: “Pam accidentally tears her veil”; she “is uplifted when Jim cuts his tie in half”. https://en.wikipedia.org/wiki/Niagara_(The_Office)
+- of-136: Series three: Dwight finds a bat in the ceiling; “It flies through the office.” https://en.wikipedia.org/wiki/Business_School_(The_Office)
+- of-137: Series seven: “a cross-portal messaging system housed at WUPHF.com”; Michael, Darryl, Stanley, Andy and Pam invest. The other three sites are invented. https://en.wikipedia.org/wiki/WUPHF.com
+- of-138: Craig Robinson played Darryl Philbin and appeared in Hot Tub Time Machine (2010). https://en.wikipedia.org/wiki/Craig_Robinson_(actor)
+- of-139: B. J. Novak, one of the original writers, plays Ryan Howard, the temp. https://en.wikipedia.org/wiki/List_of_The_Office_(American_TV_series)_characters and https://en.wikipedia.org/wiki/The_Office_(American_TV_series)
+- of-140: Phyllis Smith played Phyllis Vance and voiced Sadness in Inside Out (2015). https://en.wikipedia.org/wiki/Phyllis_Smith
+- of-141: Ellie Kemper “starred in the Netflix original comedy series Unbreakable Kimmy Schmidt”. https://en.wikipedia.org/wiki/Ellie_Kemper
+- of-142: Evan Almighty (2007): Steve Carell’s Evan Baxter “starts building the ark”. Get Smart, Dan in Real Life and Year One have no ark-building Carell. https://en.wikipedia.org/wiki/Evan_Almighty
+- of-143: Jack Ryan “stars John Krasinski as CIA analyst Jack Ryan”; premiered 31 August 2018 on Amazon Prime Video. https://en.wikipedia.org/wiki/Jack_Ryan_(TV_series)
+- of-144: James Spader plays Raymond “Red” Reddington in The Blacklist (2013–2023). https://en.wikipedia.org/wiki/The_Blacklist
+- of-145: “Office Ladies is a rewatch podcast” hosted by Jenna Fischer and Angela Kinsey, from 16 October 2019. The other names are invented. https://en.wikipedia.org/wiki/Office_Ladies
+- of-146: “‘Finale’ is the series finale.” https://en.wikipedia.org/wiki/Finale_(The_Office)
+- of-147: Dwight’s “fictional Earth Day super hero ‘Recyclops’”. https://en.wikipedia.org/wiki/Shareholder_Meeting
+- of-148: Series nine: “He dresses up as the traditional winter Christmas gift-bringer figure Belsnickel” for a Pennsylvania Dutch Christmas. https://en.wikipedia.org/wiki/Dwight_Christmas
+- of-149: Angela’s favourite cats include Sprinkles. https://en.wikipedia.org/wiki/Angela_Martin
+- of-150: Karen is later “the regional manager of the Utica branch”. https://en.wikipedia.org/wiki/List_of_The_Office_(American_TV_series)_characters
+- of-151: Series eight: “Sabre’s Pyramid tablet”. https://en.wikipedia.org/wiki/Test_the_Store
+- of-152: Ed Truck was “the former Regional Manager of the Dunder Mifflin Scranton branch”, Michael’s boss until he retired. Porter ran Stamford, Packer is a salesman, Lipton a state senator. https://en.wikipedia.org/wiki/List_of_The_Office_(American_TV_series)_characters
+- of-153: Darryl Philbin. https://en.wikipedia.org/wiki/List_of_The_Office_(American_TV_series)_characters
+- of-154: Zach Woods plays Gabe Lewis of Sabre’s corporate headquarters; Lacy played Pete, Coleman the Senator, Groban Andy’s brother. https://en.wikipedia.org/wiki/List_of_The_Office_(American_TV_series)_characters and https://en.wikipedia.org/wiki/Andy_Bernard
+- of-155: “The episode guest starred Stephen Colbert, who played Broccoli Rob.” https://en.wikipedia.org/wiki/Here_Comes_Treble
+- of-156: They had “already been married on board the Maid of the Mist IV ferry boat by the ship’s captain”. https://en.wikipedia.org/wiki/Niagara_(The_Office)
+- of-157: “The final song that the office sings to Michael is a parody of ‘Seasons of Love’ from the Broadway musical Rent.” https://en.wikipedia.org/wiki/Michael%27s_Last_Dundies
+- of-158: Greg Daniels co-created King of the Hill with Mike Judge (1997) before The Office; he wrote for The Simpsons, so it is not an option. https://en.wikipedia.org/wiki/Greg_Daniels
+
+Dropped, and why:
+
+- Kathy Bates as Molly Brown in Titanic (written as easy): lint flagged it as a near-duplicate of ti-19 and ti-45 in the Titanic set. Not replaced, so the batch is 58.
+- A 21st easy question: the honestly easy facts ran out. Jim’s job (“Salesman” is in of-37’s wording), head office in New York (“New York” is in of-33’s wording) and filming in California (“Robert California”) would each have been a giveaway.
+- Not confirmed in the pages read, so not written: Schrute bucks, the Nard Dog nickname, Nellie’s home town, Michael’s book, the three-hole-punch costume, “black bear”, Plop, index cards on foreheads, Michael’s women’s suit.
+- Left out as sport or sport-adjacent: karate, the fun run, parkour, basketball, the Office Olympics.
+- Left out as unsuitable or grim: the fate of Sprinkles (of-149 asks only the name), “Safety Training”, the Chris Brown wedding song.
+
+Notes:
+
+- Lint prints no giveaway, near-duplicate or may-date line. Split is now 54/72/32 of 158 (34/46/20%).
+- Names that are answers elsewhere (Toby, Kevin, Roy, Erin, Holly, Ryan, Angela, Mose) are kept out of the new wording: of-125 says “the office’s HR man”, of-139 “its first-episode temp”, of-149 “senior accountant”.
+- of-108 to of-110 and of-113 are easy because the clue in the question (The Mask, Everybody Loves Raymond, Breaking Bad, Buddy) does most of the work.
+- of-103: the committee’s remit is taken from its name and Angela’s role; no page spells out “birthdays and Christmas”.
+- of-133: the Wikipedia page says Jim was told to hire entertainment for the women’s party and ordered the impersonator instead; the bridal shower is the women’s party.
+- of-156 does not name the falls, but a player who knows the boat will know of-26.
+- Invented wrong options (club, site, podcast, superhero, boat and cat-name lists) were not searched for one by one.

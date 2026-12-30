@@ -1141,6 +1141,510 @@
         "House of Cards"
       ],
       "d": 2
+    },
+    {
+      "id": "ps-96",
+      "subcategory": "Mark & Jeremy",
+      "question": "Jez lives in the spare room of Mark’s flat. What does that make him?",
+      "answer": "His lodger",
+      "wrong": [
+        "His landlord",
+        "His stepbrother",
+        "His business partner"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ps-97",
+      "subcategory": "Mark & Jeremy",
+      "question": "Roughly how old are Mark and Jez when the series begins?",
+      "answer": "Late twenties",
+      "wrong": [
+        "Late teens",
+        "Early forties",
+        "Late fifties"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ps-98",
+      "subcategory": "Behind the Scenes",
+      "question": "In 2010, Peep Show became its channel’s longest-running what?",
+      "answer": "Comedy series",
+      "wrong": [
+        "Game show",
+        "Drama series",
+        "Panel game show"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ps-99",
+      "subcategory": "Behind the Scenes",
+      "question": "How many episodes are there in each series of Peep Show?",
+      "answer": "Six",
+      "wrong": [
+        "Four",
+        "Eight",
+        "Ten"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-100",
+      "subcategory": "Friends & Foes",
+      "question": "Why is Jez’s ex-girlfriend known as “Big” Suze?",
+      "answer": "She is tall",
+      "wrong": [
+        "She is loud",
+        "She is the eldest",
+        "She is very rich"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-101",
+      "subcategory": "Mark & Jeremy",
+      "question": "In series 6, Mark briefly lands his dream job as what?",
+      "answer": "A walking-tour guide",
+      "wrong": [
+        "A museum curator",
+        "A history teacher",
+        "A battlefield historian"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-102",
+      "subcategory": "Famous Moments",
+      "question": "In series 2, Mark backs out of which charity stunt with Sophie at the last moment?",
+      "answer": "A bungee jump",
+      "wrong": [
+        "A parachute jump",
+        "A sponsored abseil",
+        "A fire walk"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-103",
+      "subcategory": "Mark & Jeremy",
+      "question": "In series 6, what does Mark give up learning after one bad lesson?",
+      "answer": "Driving",
+      "wrong": [
+        "Swimming",
+        "Salsa dancing",
+        "German"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-104",
+      "subcategory": "Mark & Jeremy",
+      "question": "In the final series, what kind of business does Mark work for?",
+      "answer": "A bank",
+      "wrong": [
+        "A bookshop",
+        "A travel agency",
+        "An estate agency"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-105",
+      "subcategory": "Famous Moments",
+      "question": "In series 5, Jez and Super Hans’s band plays at what kind of festival?",
+      "answer": "Christian rock",
+      "wrong": [
+        "Traditional folk",
+        "Heavy metal",
+        "Modern jazz"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-106",
+      "subcategory": "Friends & Foes",
+      "question": "Jez’s series 6 girlfriend Elena comes from which part of the world?",
+      "answer": "Eastern Europe",
+      "wrong": [
+        "Central America",
+        "Scandinavia",
+        "Australia"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-107",
+      "subcategory": "Friends & Foes",
+      "question": "What kind of animals does Super Hans keep in later series?",
+      "answer": "Snakes",
+      "wrong": [
+        "Ferrets",
+        "Parrots",
+        "Tarantulas"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-108",
+      "subcategory": "Famous Moments",
+      "question": "In “Nether Zone”, where do Mark and Jez get trapped?",
+      "answer": "Between two locked doors",
+      "wrong": [
+        "In a broken lift",
+        "On a fourth-floor balcony",
+        "In a multi-storey car park"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-109",
+      "subcategory": "Mark & Jeremy",
+      "question": "At the start of series 8, what does Mark pay for Jez to have?",
+      "answer": "Therapy",
+      "wrong": [
+        "Singing lessons",
+        "A haircut",
+        "Dental work"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-110",
+      "subcategory": "Famous Moments",
+      "question": "Complete Super Hans’s phone call to Jez: “I’ve accidentally run to ___.”",
+      "answer": "Windsor",
+      "wrong": [
+        "Brighton",
+        "Watford",
+        "Reading"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-111",
+      "subcategory": "Famous Moments",
+      "question": "In the Christmas episode, Mark’s father shouts that which vegetable “is traditional”?",
+      "answer": "Cauliflower",
+      "wrong": [
+        "Red cabbage",
+        "Sweetcorn",
+        "Broccoli"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-112",
+      "subcategory": "Famous Moments",
+      "question": "Complete Mark’s line: “Doing things you hate is just the price you pay to avoid ___.”",
+      "answer": "Loneliness",
+      "wrong": [
+        "Poverty",
+        "Boredom",
+        "Unemployment"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-113",
+      "subcategory": "Famous Moments",
+      "question": "What do local youths shout at Mark as an insult?",
+      "answer": "Clean shirt",
+      "wrong": [
+        "Posh trousers",
+        "Briefcase boy",
+        "Tie man"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-114",
+      "subcategory": "Friends & Foes",
+      "question": "To impress Zahra, Jez offers to host what at the flat?",
+      "answer": "Her book group",
+      "wrong": [
+        "Her yoga class",
+        "Her birthday party",
+        "Her choir practice"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-115",
+      "subcategory": "Famous Moments",
+      "question": "Complete a band name suggested by Super Hans: “The Hair ___ Bunch”.",
+      "answer": "Blair",
+      "wrong": [
+        "Brown",
+        "Major",
+        "Thatcher"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-116",
+      "subcategory": "Famous Moments",
+      "question": "In the Christmas episode, what does Mark put his father’s dinner through?",
+      "answer": "A paper shredder",
+      "wrong": [
+        "A food blender",
+        "The washing machine",
+        "A meat mincer"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-117",
+      "subcategory": "Mark & Jeremy",
+      "question": "In series 4, what does Mark join to get time away from Sophie?",
+      "answer": "A gym",
+      "wrong": [
+        "A choir",
+        "A chess club",
+        "A rambling group"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-118",
+      "subcategory": "Mark & Jeremy",
+      "question": "In series 2, what of Sophie’s does Mark get into by guessing her password?",
+      "answer": "Her email account",
+      "wrong": [
+        "Her savings account",
+        "Her mobile phone",
+        "Her office computer"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-119",
+      "subcategory": "Friends & Foes",
+      "question": "In the first series, Sophie beats Mark to what at work?",
+      "answer": "A promotion",
+      "wrong": [
+        "A parking space",
+        "A company car",
+        "A corner office"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-120",
+      "subcategory": "Friends & Foes",
+      "question": "In series 7, Zahra’s boyfriend Ben gives Jez a job in what line of business?",
+      "answer": "Music merchandise",
+      "wrong": [
+        "Wedding catering",
+        "Mobile phone insurance",
+        "Garden furniture"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-121",
+      "subcategory": "Friends & Foes",
+      "question": "Before their wedding, Sophie books herself and Mark in for what?",
+      "answer": "Couples counselling",
+      "wrong": [
+        "Ballroom dancing lessons",
+        "A spa weekend",
+        "Cookery classes"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-122",
+      "subcategory": "Friends & Foes",
+      "question": "At the start of series 9, who has taken Jez’s old room in the flat?",
+      "answer": "Mark’s colleague Jerry",
+      "wrong": [
+        "Mark’s sister and nephew",
+        "Sophie and the baby",
+        "Super Hans and Molly"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-123",
+      "subcategory": "Mark & Jeremy",
+      "question": "In the first series, what does Jez deliberately mess up at JLB to avoid working there?",
+      "answer": "A job interview",
+      "wrong": [
+        "A fire drill",
+        "A typing test",
+        "A first-aid course"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-124",
+      "subcategory": "Mark & Jeremy",
+      "question": "At the start of series 9, where in Super Hans’s home is Jez sleeping?",
+      "answer": "In the bath",
+      "wrong": [
+        "In a wardrobe",
+        "Under the stairs",
+        "On the balcony"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-125",
+      "subcategory": "Famous Moments",
+      "question": "In what kind of building do Mark and Sophie get married?",
+      "answer": "A church",
+      "wrong": [
+        "A register office",
+        "A castle",
+        "A converted barn"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-126",
+      "subcategory": "Mark & Jeremy",
+      "question": "JLB’s head office is in which German city?",
+      "answer": "Frankfurt",
+      "wrong": [
+        "Munich",
+        "Hamburg",
+        "Stuttgart"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ps-127",
+      "subcategory": "Mark & Jeremy",
+      "question": "What did Mark study at university?",
+      "answer": "Business studies",
+      "wrong": [
+        "Ancient history",
+        "Economics",
+        "Computer science"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ps-128",
+      "subcategory": "Mark & Jeremy",
+      "question": "Before the series begins, Jez trained and briefly worked as what?",
+      "answer": "A nurse",
+      "wrong": [
+        "A teacher",
+        "A chef",
+        "A paramedic"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ps-129",
+      "subcategory": "Famous Moments",
+      "question": "What do Mark and Jez call their remote controls taped together?",
+      "answer": "The Megatron",
+      "wrong": [
+        "The Zapper",
+        "The Command Stick",
+        "Big Clicker"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ps-130",
+      "subcategory": "Famous Moments",
+      "question": "In series 1, Mark crashes Johnson’s car into what?",
+      "answer": "A skip",
+      "wrong": [
+        "A lamp post",
+        "A bollard",
+        "A hedge"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ps-131",
+      "subcategory": "Famous Moments",
+      "question": "Mark pays for the hotel break where he plans to propose with vouchers from which newspaper?",
+      "answer": "The Sunday Times",
+      "wrong": [
+        "The Daily Telegraph",
+        "The Observer",
+        "The Mail on Sunday"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ps-132",
+      "subcategory": "Friends & Foes",
+      "question": "In series 3, Big Suze’s boyfriend Stu is a former what?",
+      "answer": "A monk",
+      "wrong": [
+        "A soldier",
+        "A lifeguard",
+        "A stuntman"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ps-133",
+      "subcategory": "Famous Moments",
+      "question": "To please Elena, Jez travels to which seaside town to buy her a loaf?",
+      "answer": "Hastings",
+      "wrong": [
+        "Whitby",
+        "Margate",
+        "Southend"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ps-134",
+      "subcategory": "Friends & Foes",
+      "question": "In the final episode, Super Hans plans to open a moped hire shop in which country?",
+      "answer": "Macedonia",
+      "wrong": [
+        "Thailand",
+        "Montenegro",
+        "Morocco"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ps-135",
+      "subcategory": "Friends & Foes",
+      "question": "In which county do Super Hans and Molly get married?",
+      "answer": "Norfolk",
+      "wrong": [
+        "Cornwall",
+        "Kent",
+        "Cumbria"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ps-136",
+      "subcategory": "Behind the Scenes",
+      "question": "Ricky Gervais called Peep Show the best sitcom since which show?",
+      "answer": "Father Ted",
+      "wrong": [
+        "Fawlty Towers",
+        "Blackadder",
+        "Only Fools and Horses"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ps-137",
+      "subcategory": "Behind the Scenes",
+      "question": "Who played Jeff, Mark’s rival at JLB?",
+      "answer": "Neil Fitzmaurice",
+      "wrong": [
+        "Jim Howick",
+        "Mathew Baynton",
+        "Tristram Shapeero"
+      ],
+      "d": 3
     }
   ]
 }

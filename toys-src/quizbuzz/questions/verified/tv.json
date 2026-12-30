@@ -1474,5 +1474,725 @@
    "Twickenham"
   ],
   "k": 1
+ },
+ {
+  "c": "tv",
+  "d": 1,
+  "q": "Who played the accident-prone Frank Spencer in Some Mothers Do 'Ave 'Em?",
+  "a": [
+   "Michael Crawford",
+   "Richard O'Sullivan",
+   "Robin Askwith",
+   "Brian Murphy"
+  ],
+  "k": 0
+ },
+ {
+  "c": "tv",
+  "d": 1,
+  "q": "Who played the title role in Mr Bean?",
+  "a": [
+   "Rik Mayall",
+   "Rowan Atkinson",
+   "Griff Rhys Jones",
+   "Harry Enfield"
+  ],
+  "k": 1
+ },
+ {
+  "c": "tv",
+  "d": 1,
+  "q": "Who hosted Blind Date from 1985 to 2003?",
+  "a": [
+   "Davina McCall",
+   "Sandie Shaw",
+   "Cilla Black",
+   "Lulu"
+  ],
+  "k": 2
+ },
+ {
+  "c": "tv",
+  "d": 1,
+  "q": "Which Generation Game host's catchphrase was \"Shut that door!\"?",
+  "a": [
+   "Larry Grayson",
+   "Jim Davidson",
+   "Bruce Forsyth",
+   "Roy Castle"
+  ],
+  "k": 0
+ },
+ {
+  "c": "tv",
+  "d": 1,
+  "q": "What kind of animal was Basil Brush?",
+  "a": [
+   "Weasel",
+   "Squirrel",
+   "Fox",
+   "Badger"
+  ],
+  "k": 2
+ },
+ {
+  "c": "tv",
+  "d": 1,
+  "q": "Which chat show host was knocked off his chair by Rod Hull's Emu in 1976?",
+  "a": [
+   "Russell Harty",
+   "Michael Parkinson",
+   "Clive James",
+   "Michael Barrymore"
+  ],
+  "k": 1
+ },
+ {
+  "c": "tv",
+  "d": 1,
+  "q": "Which sitcom starred Dawn French as the Reverend Geraldine Granger?",
+  "a": [
+   "All Gas and Gaiters",
+   "Rev.",
+   "The Vicar of Dibley",
+   "Oh, Brother!"
+  ],
+  "k": 2
+ },
+ {
+  "c": "tv",
+  "d": 1,
+  "q": "Who played Inspector Morse on television?",
+  "a": [
+   "John Thaw",
+   "Martin Shaw",
+   "Kevin Whately",
+   "John Nettles"
+  ],
+  "k": 0
+ },
+ {
+  "c": "tv",
+  "d": 1,
+  "q": "Which detective did David Suchet play from 1989 to 2013?",
+  "a": [
+   "Hercule Poirot",
+   "Father Brown",
+   "Lord Peter Wimsey",
+   "Sherlock Holmes"
+  ],
+  "k": 0
+ },
+ {
+  "c": "tv",
+  "d": 1,
+  "q": "Which game show sent teams through four zones to the Crystal Dome?",
+  "a": [
+   "Gladiators",
+   "The Adventure Game",
+   "Fort Boyard",
+   "The Crystal Maze"
+  ],
+  "k": 3
+ },
+ {
+  "c": "tv",
+  "d": 1,
+  "q": "Who was the original host of Who Wants to Be a Millionaire? in 1998?",
+  "a": [
+   "Chris Tarrant",
+   "Les Dennis",
+   "Dale Winton",
+   "Jeremy Clarkson"
+  ],
+  "k": 0
+ },
+ {
+  "c": "tv",
+  "d": 1,
+  "q": "In Fawlty Towers, which city does the waiter Manuel come from?",
+  "a": [
+   "San Sebastián",
+   "Madrid",
+   "Seville",
+   "Barcelona"
+  ],
+  "k": 3
+ },
+ {
+  "c": "tv",
+  "d": 1,
+  "q": "In Dad's Army, what was Captain Mainwaring's day job?",
+  "a": [
+   "Bank manager",
+   "Undertaker",
+   "Butcher",
+   "Station master"
+  ],
+  "k": 0
+ },
+ {
+  "c": "tv",
+  "d": 1,
+  "q": "What colour was Del Boy's three-wheeled van?",
+  "a": [
+   "Orange",
+   "Yellow",
+   "Green",
+   "White"
+  ],
+  "k": 1
+ },
+ {
+  "c": "tv",
+  "d": 1,
+  "q": "Which Australian soap is set in Summer Bay?",
+  "a": [
+   "Sons and Daughters",
+   "The Sullivans",
+   "The Young Doctors",
+   "Home and Away"
+  ],
+  "k": 3
+ },
+ {
+  "c": "tv",
+  "d": 1,
+  "q": "What is the name of the pub in Coronation Street?",
+  "a": [
+   "The Coach and Horses",
+   "The Red Lion",
+   "The Royal Oak",
+   "The Rovers Return"
+  ],
+  "k": 3
+ },
+ {
+  "c": "tv",
+  "d": 1,
+  "q": "Which children's show looked through the round, square or arched window?",
+  "a": [
+   "Play Away",
+   "Play School",
+   "Jackanory",
+   "Watch with Mother"
+  ],
+  "k": 1
+ },
+ {
+  "c": "tv",
+  "d": 1,
+  "q": "What was the name of the talking scarecrow played by Jon Pertwee?",
+  "a": [
+   "Mr Pastry",
+   "Professor Branestawm",
+   "Catweazle",
+   "Worzel Gummidge"
+  ],
+  "k": 3
+ },
+ {
+  "c": "tv",
+  "d": 1,
+  "q": "Which motoring show featured a mystery racing driver called The Stig?",
+  "a": [
+   "Fifth Gear",
+   "Wheeler Dealers",
+   "Top Gear",
+   "Driven"
+  ],
+  "k": 2
+ },
+ {
+  "c": "tv",
+  "d": 1,
+  "q": "In Dallas, what was the Ewing family's ranch called?",
+  "a": [
+   "Shiloh",
+   "Ponderosa",
+   "High Chaparral",
+   "Southfork"
+  ],
+  "k": 3
+ },
+ {
+  "c": "tv",
+  "d": 1,
+  "q": "Who played Mr Darcy in the BBC's 1995 Pride and Prejudice?",
+  "a": [
+   "Jeremy Northam",
+   "Alan Rickman",
+   "Colin Firth",
+   "Hugh Grant"
+  ],
+  "k": 2
+ },
+ {
+  "c": "tv",
+  "d": 2,
+  "q": "Who played Alf Garnett in Till Death Us Do Part?",
+  "a": [
+   "Arthur Lowe",
+   "Wilfrid Brambell",
+   "Sid James",
+   "Warren Mitchell"
+  ],
+  "k": 3
+ },
+ {
+  "c": "tv",
+  "d": 2,
+  "q": "Which newsreader danced on the Morecambe and Wise Christmas Show in 1976?",
+  "a": [
+   "Angela Rippon",
+   "Anna Ford",
+   "Julia Somerville",
+   "Moira Stuart"
+  ],
+  "k": 0
+ },
+ {
+  "c": "tv",
+  "d": 2,
+  "q": "Ant and Dec met as child actors on which children's drama?",
+  "a": [
+   "Grange Hill",
+   "Press Gang",
+   "Byker Grove",
+   "Children's Ward"
+  ],
+  "k": 2
+ },
+ {
+  "c": "tv",
+  "d": 2,
+  "q": "In which Welsh village was The Prisoner filmed?",
+  "a": [
+   "Llandudno",
+   "Aberystwyth",
+   "Portmeirion",
+   "Aberaeron"
+  ],
+  "k": 2
+ },
+ {
+  "c": "tv",
+  "d": 2,
+  "q": "Who played Emma Peel in The Avengers?",
+  "a": [
+   "Joanna Lumley",
+   "Honor Blackman",
+   "Diana Rigg",
+   "Linda Thorson"
+  ],
+  "k": 2
+ },
+ {
+  "c": "tv",
+  "d": 2,
+  "q": "Which Scottish detective was played by Mark McManus?",
+  "a": [
+   "Taggart",
+   "Hamish Macbeth",
+   "Rebus",
+   "Jimmy Perez"
+  ],
+  "k": 0
+ },
+ {
+  "c": "tv",
+  "d": 2,
+  "q": "Who played Jim Hacker in Yes Minister?",
+  "a": [
+   "Geoffrey Palmer",
+   "Paul Eddington",
+   "Derek Fowlds",
+   "Richard Vernon"
+  ],
+  "k": 1
+ },
+ {
+  "c": "tv",
+  "d": 2,
+  "q": "In Blackadder II, who played Queen Elizabeth I?",
+  "a": [
+   "Helen Atkinson-Wood",
+   "Miranda Richardson",
+   "Patsy Byrne",
+   "Miriam Margolyes"
+  ],
+  "k": 1
+ },
+ {
+  "c": "tv",
+  "d": 2,
+  "q": "In Porridge, Fletcher serves his sentence in which fictional prison?",
+  "a": [
+   "Stone Park",
+   "Slade",
+   "Blackmoor",
+   "Larkhall"
+  ],
+  "k": 1
+ },
+ {
+  "c": "tv",
+  "d": 2,
+  "q": "In Birds of a Feather, Tracey's house is in which Essex town?",
+  "a": [
+   "Romford",
+   "Brentwood",
+   "Chigwell",
+   "Basildon"
+  ],
+  "k": 2
+ },
+ {
+  "c": "tv",
+  "d": 2,
+  "q": "The Suit You tailors were characters in which 1990s sketch show?",
+  "a": [
+   "Harry Enfield and Chums",
+   "The Fast Show",
+   "Big Train",
+   "Absolutely"
+  ],
+  "k": 1
+ },
+ {
+  "c": "tv",
+  "d": 2,
+  "q": "Which comedian signed off with \"May your God go with you\"?",
+  "a": [
+   "Val Doonican",
+   "Dave Allen",
+   "Jimmy Cricket",
+   "Frank Carson"
+  ],
+  "k": 1
+ },
+ {
+  "c": "tv",
+  "d": 2,
+  "q": "Which 1981 drama featured Sebastian Flyte and his teddy bear Aloysius?",
+  "a": [
+   "Brideshead Revisited",
+   "The Jewel in the Crown",
+   "The Forsyte Saga",
+   "Upstairs, Downstairs"
+  ],
+  "k": 0
+ },
+ {
+  "c": "tv",
+  "d": 2,
+  "q": "The hospital drama Casualty is set in which fictional city?",
+  "a": [
+   "Denton",
+   "Elmhurst",
+   "Holby",
+   "Letherbridge"
+  ],
+  "k": 2
+ },
+ {
+  "c": "tv",
+  "d": 2,
+  "q": "Who was the first narrator of Thomas the Tank Engine on television?",
+  "a": [
+   "Bernard Cribbins",
+   "Johnny Morris",
+   "Brian Cant",
+   "Ringo Starr"
+  ],
+  "k": 3
+ },
+ {
+  "c": "tv",
+  "d": 2,
+  "q": "Who provided the voice of Danger Mouse in the 1980s cartoon?",
+  "a": [
+   "David Jason",
+   "Terry Scott",
+   "Kenneth Williams",
+   "Brian Trueman"
+  ],
+  "k": 0
+ },
+ {
+  "c": "tv",
+  "d": 2,
+  "q": "In Thunderbirds, what is the surname of the family behind International Rescue?",
+  "a": [
+   "Tempest",
+   "Shore",
+   "Carter",
+   "Tracy"
+  ],
+  "k": 3
+ },
+ {
+  "c": "tv",
+  "d": 2,
+  "q": "In 2005, Christopher Eccleston played which Doctor in Doctor Who?",
+  "a": [
+   "Tenth",
+   "Eleventh",
+   "Eighth",
+   "Ninth"
+  ],
+  "k": 3
+ },
+ {
+  "c": "tv",
+  "d": 2,
+  "q": "Who was the original host of Catchphrase in 1986?",
+  "a": [
+   "Roy Walker",
+   "Jim Bowen",
+   "Tom O'Connor",
+   "Nick Weir"
+  ],
+  "k": 0
+ },
+ {
+  "c": "tv",
+  "d": 2,
+  "q": "On Test Card F, a girl and a clown doll are playing which game?",
+  "a": [
+   "Snakes and ladders",
+   "Rock, paper, scissors",
+   "Draughts",
+   "Noughts and crosses"
+  ],
+  "k": 3
+ },
+ {
+  "c": "tv",
+  "d": 2,
+  "q": "In 1967, the BBC Light Programme became which station?",
+  "a": [
+   "Radio 4",
+   "Radio 3",
+   "Radio 2",
+   "World Service"
+  ],
+  "k": 2
+ },
+ {
+  "c": "tv",
+  "d": 2,
+  "q": "Which Radio 1 DJ presented the long-running Our Tune feature?",
+  "a": [
+   "Dave Lee Travis",
+   "Simon Bates",
+   "Steve Wright",
+   "Mike Read"
+  ],
+  "k": 1
+ },
+ {
+  "c": "tv",
+  "d": 2,
+  "q": "Who chaired I'm Sorry I Haven't a Clue from 1972 until 2008?",
+  "a": [
+   "Clement Freud",
+   "Jack Dee",
+   "Tim Brooke-Taylor",
+   "Humphrey Lyttelton"
+  ],
+  "k": 3
+ },
+ {
+  "c": "tv",
+  "d": 2,
+  "q": "Which comedian's Half Hour was set at 23 Railway Cuttings, East Cheam?",
+  "a": [
+   "Jimmy Edwards",
+   "Tony Hancock",
+   "Eric Sykes",
+   "Arthur Askey"
+  ],
+  "k": 1
+ },
+ {
+  "c": "tv",
+  "d": 2,
+  "q": "In The Hitchhiker's Guide to the Galaxy, what is the Paranoid Android called?",
+  "a": [
+   "Zaphod",
+   "Colin",
+   "Marvin",
+   "Eddie"
+  ],
+  "k": 2
+ },
+ {
+  "c": "tv",
+  "d": 2,
+  "q": "Which puppet was hailed as the saviour of TV-am in 1983?",
+  "a": [
+   "Gordon the Gopher",
+   "Roland Rat",
+   "Nookie Bear",
+   "Edd the Duck"
+  ],
+  "k": 1
+ },
+ {
+  "c": "tv",
+  "d": 2,
+  "q": "Jonathan Creek originally lived in what kind of building?",
+  "a": [
+   "Windmill",
+   "Lighthouse",
+   "Houseboat",
+   "Railway carriage"
+  ],
+  "k": 0
+ },
+ {
+  "c": "tv",
+  "d": 3,
+  "q": "What product was in the first advert shown on British television, in 1955?",
+  "a": [
+   "Tea",
+   "Chocolate",
+   "Washing powder",
+   "Toothpaste"
+  ],
+  "k": 3
+ },
+ {
+  "c": "tv",
+  "d": 3,
+  "q": "In which year did Channel 5 launch?",
+  "a": [
+   "1993",
+   "1997",
+   "1999",
+   "1995"
+  ],
+  "k": 1
+ },
+ {
+  "c": "tv",
+  "d": 3,
+  "q": "What was the name of Captain Pugwash's ship?",
+  "a": [
+   "The Flying Dustman",
+   "The Saucy Sue",
+   "The Jolly Roger",
+   "The Black Pig"
+  ],
+  "k": 3
+ },
+ {
+  "c": "tv",
+  "d": 3,
+  "q": "Who hosted Call My Bluff from 1967 to 1988?",
+  "a": [
+   "Cliff Michelmore",
+   "Robin Ray",
+   "Robert Robinson",
+   "Frank Muir"
+  ],
+  "k": 2
+ },
+ {
+  "c": "tv",
+  "d": 3,
+  "q": "What was the name of the frigate in radio's The Navy Lark?",
+  "a": [
+   "HMS Makepeace",
+   "HMS Hero",
+   "HMS Troutbridge",
+   "HMS Compass Rose"
+  ],
+  "k": 2
+ },
+ {
+  "c": "tv",
+  "d": 3,
+  "q": "Who presented radio's Sounds of the 60s from 1990 to 2017?",
+  "a": [
+   "Brian Matthew",
+   "David Jacobs",
+   "Johnnie Walker",
+   "Alan Freeman"
+  ],
+  "k": 0
+ },
+ {
+  "c": "tv",
+  "d": 3,
+  "q": "In Fawlty Towers, what is the surname of the Major?",
+  "a": [
+   "Gowen",
+   "Fortescue",
+   "Carruthers",
+   "Bloodnok"
+  ],
+  "k": 0
+ },
+ {
+  "c": "tv",
+  "d": 3,
+  "q": "Which sitcom starred Wendy Craig as the frustrated housewife Ria Parkinson?",
+  "a": [
+   "Ever Decreasing Circles",
+   "Solo",
+   "The Liver Birds",
+   "Butterflies"
+  ],
+  "k": 3
+ },
+ {
+  "c": "tv",
+  "d": 3,
+  "q": "In the 1970s sitcom, Reginald Perrin was a manager at which firm?",
+  "a": [
+   "Amalgamated Puddings",
+   "Sunshine Desserts",
+   "Jolly Jellies",
+   "Wernham Hogg"
+  ],
+  "k": 1
+ },
+ {
+  "c": "tv",
+  "d": 3,
+  "q": "Who was the original presenter of One Man and His Dog?",
+  "a": [
+   "Ted Moult",
+   "Phil Drabble",
+   "Jack Hargreaves",
+   "Fred Dibnah"
+  ],
+  "k": 1
+ },
+ {
+  "c": "tv",
+  "d": 3,
+  "q": "Who played Francis Urquhart in the 1990 serial House of Cards?",
+  "a": [
+   "Nigel Hawthorne",
+   "Ian Richardson",
+   "Charles Dance",
+   "Ian McKellen"
+  ],
+  "k": 1
+ },
+ {
+  "c": "tv",
+  "d": 3,
+  "q": "Who was the first presenter of Ready Steady Go! in 1963?",
+  "a": [
+   "Keith Fordyce",
+   "Jimmy Young",
+   "Simon Dee",
+   "Kenny Everett"
+  ],
+  "k": 0
  }
 ]

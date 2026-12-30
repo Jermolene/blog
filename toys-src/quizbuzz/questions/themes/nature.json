@@ -1201,6 +1201,726 @@
         "Sandstone"
       ],
       "d": 2
+    },
+    {
+      "id": "na-101",
+      "subcategory": "British Wildlife",
+      "question": "Which striped insect chews wood into a papery pulp to build its nest?",
+      "answer": "Wasp",
+      "wrong": [
+        "Bumblebee",
+        "Horsefly",
+        "Greenbottle"
+      ],
+      "d": 1
+    },
+    {
+      "id": "na-102",
+      "subcategory": "British Wildlife",
+      "question": "Which rock-pool animal can regrow an arm it loses?",
+      "answer": "Starfish",
+      "wrong": [
+        "Sea urchin",
+        "Sea anemone",
+        "Shore crab"
+      ],
+      "d": 1
+    },
+    {
+      "id": "na-103",
+      "subcategory": "British Wildlife",
+      "question": "Which seashore animal protects its soft body by moving into an empty sea-snail shell?",
+      "answer": "Hermit crab",
+      "wrong": [
+        "Limpet",
+        "Barnacle",
+        "Common prawn"
+      ],
+      "d": 1
+    },
+    {
+      "id": "na-104",
+      "subcategory": "British Wildlife",
+      "question": "What word describes animals, such as bats and moths, that are active at night?",
+      "answer": "Nocturnal",
+      "wrong": [
+        "Dormant",
+        "Migratory",
+        "Aquatic"
+      ],
+      "d": 1
+    },
+    {
+      "id": "na-105",
+      "subcategory": "British Wildlife",
+      "question": "Which wriggly creature improves garden soil by tunnelling through it and mixing it up?",
+      "answer": "Earthworm",
+      "wrong": [
+        "Slug",
+        "Woodlouse",
+        "Centipede"
+      ],
+      "d": 1
+    },
+    {
+      "id": "na-106",
+      "subcategory": "Birds",
+      "question": "Which small garden bird has a blue cap, a yellow breast and a taste for peanuts?",
+      "answer": "Blue tit",
+      "wrong": [
+        "Great tit",
+        "Greenfinch",
+        "Nuthatch"
+      ],
+      "d": 1
+    },
+    {
+      "id": "na-107",
+      "subcategory": "Birds",
+      "question": "The male of which common garden songbird is all black with an orange-yellow beak?",
+      "answer": "Blackbird",
+      "wrong": [
+        "Jackdaw",
+        "Carrion crow",
+        "Moorhen"
+      ],
+      "d": 1
+    },
+    {
+      "id": "na-108",
+      "subcategory": "Birds",
+      "question": "According to the proverb, one of which bird does not make a summer?",
+      "answer": "Swallow",
+      "wrong": [
+        "Swift",
+        "Skylark",
+        "Turtle dove"
+      ],
+      "d": 1
+    },
+    {
+      "id": "na-109",
+      "subcategory": "Birds",
+      "question": "Which common duck’s drake has a glossy green head and a white collar?",
+      "answer": "Mallard",
+      "wrong": [
+        "Teal",
+        "Tufted duck",
+        "Wigeon"
+      ],
+      "d": 1
+    },
+    {
+      "id": "na-110",
+      "subcategory": "Birds",
+      "question": "Which tall grey bird stands stock-still in the shallows waiting to catch a fish?",
+      "answer": "Heron",
+      "wrong": [
+        "Crane",
+        "Stork",
+        "Egret"
+      ],
+      "d": 1
+    },
+    {
+      "id": "na-111",
+      "subcategory": "Trees & Plants",
+      "question": "Which tree has a well-known ‘weeping’ variety with long, trailing branches?",
+      "answer": "Willow",
+      "wrong": [
+        "Alder",
+        "Poplar",
+        "Aspen"
+      ],
+      "d": 1
+    },
+    {
+      "id": "na-112",
+      "subcategory": "Trees & Plants",
+      "question": "Which small white flower is among the very first bulbs to bloom each year?",
+      "answer": "Snowdrop",
+      "wrong": [
+        "Wood anemone",
+        "Lily of the valley",
+        "Cow parsley"
+      ],
+      "d": 1
+    },
+    {
+      "id": "na-113",
+      "subcategory": "Trees & Plants",
+      "question": "Which prickly, purple-flowered plant is the national emblem of Scotland?",
+      "answer": "Thistle",
+      "wrong": [
+        "Teasel",
+        "Heather",
+        "Burdock"
+      ],
+      "d": 1
+    },
+    {
+      "id": "na-114",
+      "subcategory": "Trees & Plants",
+      "question": "Finding a four-leaved one of which plant is said to bring good luck?",
+      "answer": "Clover",
+      "wrong": [
+        "Wood sorrel",
+        "Ivy",
+        "Plantain"
+      ],
+      "d": 1
+    },
+    {
+      "id": "na-115",
+      "subcategory": "Trees & Plants",
+      "question": "Counting the rings in a tree stump tells you what about the tree?",
+      "answer": "Its age",
+      "wrong": [
+        "How tall it grew",
+        "Its species",
+        "How deep its roots ran"
+      ],
+      "d": 1
+    },
+    {
+      "id": "na-116",
+      "subcategory": "Trees & Plants",
+      "question": "Which tree’s nuts are traditionally roasted and eaten hot in winter?",
+      "answer": "Sweet chestnut",
+      "wrong": [
+        "Horse chestnut",
+        "Walnut",
+        "Beech"
+      ],
+      "d": 1
+    },
+    {
+      "id": "na-117",
+      "subcategory": "Weather & Landscape",
+      "question": "What is the white coating of ice crystals found on grass after a cold, clear night?",
+      "answer": "Frost",
+      "wrong": [
+        "Dew",
+        "Mist",
+        "Drizzle"
+      ],
+      "d": 1
+    },
+    {
+      "id": "na-118",
+      "subcategory": "Weather & Landscape",
+      "question": "What is a long spell with little or no rain called?",
+      "answer": "Drought",
+      "wrong": [
+        "Monsoon",
+        "Thaw",
+        "Squall"
+      ],
+      "d": 1
+    },
+    {
+      "id": "na-119",
+      "subcategory": "Weather & Landscape",
+      "question": "The tides are caused mainly by the pull of what?",
+      "answer": "The Moon",
+      "wrong": [
+        "The Sun",
+        "The wind",
+        "The Gulf Stream"
+      ],
+      "d": 1
+    },
+    {
+      "id": "na-120",
+      "subcategory": "Weather & Landscape",
+      "question": "By what name is the aurora borealis better known?",
+      "answer": "Northern Lights",
+      "wrong": [
+        "Will-o’-the-wisp",
+        "St Elmo’s fire",
+        "Midnight sun"
+      ],
+      "d": 1
+    },
+    {
+      "id": "na-121",
+      "subcategory": "Weather & Landscape",
+      "question": "What is a severe snowstorm with strong winds called?",
+      "answer": "Blizzard",
+      "wrong": [
+        "Cloudburst",
+        "Gale",
+        "Thaw"
+      ],
+      "d": 1
+    },
+    {
+      "id": "na-122",
+      "subcategory": "British Wildlife",
+      "question": "Which small deer, introduced from China, is known for its dog-like bark?",
+      "answer": "Muntjac",
+      "wrong": [
+        "Fallow deer",
+        "Reindeer",
+        "Roe deer"
+      ],
+      "d": 2
+    },
+    {
+      "id": "na-123",
+      "subcategory": "British Wildlife",
+      "question": "Which black, red and white butterfly shares its name with a naval rank?",
+      "answer": "Red admiral",
+      "wrong": [
+        "Purple emperor",
+        "Monarch",
+        "Duke of Burgundy"
+      ],
+      "d": 2
+    },
+    {
+      "id": "na-124",
+      "subcategory": "British Wildlife",
+      "question": "Which huge, harmless shark cruises British coasts in summer, filtering plankton with its mouth wide open?",
+      "answer": "Basking shark",
+      "wrong": [
+        "Porbeagle",
+        "Blue shark",
+        "Thresher shark"
+      ],
+      "d": 2
+    },
+    {
+      "id": "na-125",
+      "subcategory": "British Wildlife",
+      "question": "Hawkers, darters and chasers are all British kinds of which insect?",
+      "answer": "Dragonfly",
+      "wrong": [
+        "Butterfly",
+        "Bumblebee",
+        "Grasshopper"
+      ],
+      "d": 2
+    },
+    {
+      "id": "na-126",
+      "subcategory": "British Wildlife",
+      "question": "Which island in Poole Harbour is a well-known refuge for red squirrels?",
+      "answer": "Brownsea Island",
+      "wrong": [
+        "Lundy",
+        "Skomer",
+        "Isle of Sheppey"
+      ],
+      "d": 2
+    },
+    {
+      "id": "na-127",
+      "subcategory": "British Wildlife",
+      "question": "What is a female red deer called?",
+      "answer": "Hind",
+      "wrong": [
+        "Doe",
+        "Vixen",
+        "Sow"
+      ],
+      "d": 2
+    },
+    {
+      "id": "na-128",
+      "subcategory": "British Wildlife",
+      "question": "Which is the smallest member of the whale family found in British waters?",
+      "answer": "Harbour porpoise",
+      "wrong": [
+        "Minke whale",
+        "Bottlenose dolphin",
+        "Risso’s dolphin"
+      ],
+      "d": 2
+    },
+    {
+      "id": "na-129",
+      "subcategory": "Birds",
+      "question": "Which is Europe’s largest wader, with a long down-curved bill?",
+      "answer": "Curlew",
+      "wrong": [
+        "Redshank",
+        "Dunlin",
+        "Woodcock"
+      ],
+      "d": 2
+    },
+    {
+      "id": "na-130",
+      "subcategory": "Birds",
+      "question": "Which owl has a white, heart-shaped face?",
+      "answer": "Barn owl",
+      "wrong": [
+        "Tawny owl",
+        "Little owl",
+        "Long-eared owl"
+      ],
+      "d": 2
+    },
+    {
+      "id": "na-131",
+      "subcategory": "Birds",
+      "question": "Which black waterbird is often seen perched with its wings held out to dry?",
+      "answer": "Cormorant",
+      "wrong": [
+        "Guillemot",
+        "Razorbill",
+        "Fulmar"
+      ],
+      "d": 2
+    },
+    {
+      "id": "na-132",
+      "subcategory": "Birds",
+      "question": "Which black water bird’s white forehead gave us the phrase ‘bald as a …’?",
+      "answer": "Coot",
+      "wrong": [
+        "Moorhen",
+        "Little grebe",
+        "Goosander"
+      ],
+      "d": 2
+    },
+    {
+      "id": "na-133",
+      "subcategory": "Birds",
+      "question": "What is an eagle’s nest called?",
+      "answer": "Eyrie",
+      "wrong": [
+        "Roost",
+        "Scrape",
+        "Lodge"
+      ],
+      "d": 2
+    },
+    {
+      "id": "na-134",
+      "subcategory": "Birds",
+      "question": "The soft down of which sea duck gave its name to a bed quilt?",
+      "answer": "Eider",
+      "wrong": [
+        "Pintail",
+        "Shelduck",
+        "Scoter"
+      ],
+      "d": 2
+    },
+    {
+      "id": "na-135",
+      "subcategory": "Birds",
+      "question": "Which summer visitor builds a cup of mud under the eaves of houses?",
+      "answer": "House martin",
+      "wrong": [
+        "Swift",
+        "Sand martin",
+        "Pied wagtail"
+      ],
+      "d": 2
+    },
+    {
+      "id": "na-136",
+      "subcategory": "Trees & Plants",
+      "question": "Which hedgerow shrub gives a summer cordial from its flowers and a wine from its berries?",
+      "answer": "Elder",
+      "wrong": [
+        "Dog rose",
+        "Guelder rose",
+        "Spindle"
+      ],
+      "d": 2
+    },
+    {
+      "id": "na-137",
+      "subcategory": "Trees & Plants",
+      "question": "What are the red fruits of the wild rose called?",
+      "answer": "Hips",
+      "wrong": [
+        "Haws",
+        "Sloes",
+        "Hops"
+      ],
+      "d": 2
+    },
+    {
+      "id": "na-138",
+      "subcategory": "Trees & Plants",
+      "question": "Which tall fern covers many British hillsides and turns brown in autumn?",
+      "answer": "Bracken",
+      "wrong": [
+        "Hart’s-tongue",
+        "Horsetail",
+        "Maidenhair"
+      ],
+      "d": 2
+    },
+    {
+      "id": "na-139",
+      "subcategory": "Trees & Plants",
+      "question": "Which tree, planted along many London streets, sheds its bark in large flakes?",
+      "answer": "Plane",
+      "wrong": [
+        "Lime",
+        "Hornbeam",
+        "Whitebeam"
+      ],
+      "d": 2
+    },
+    {
+      "id": "na-140",
+      "subcategory": "Trees & Plants",
+      "question": "Which invasive plant, brought from the Far East as a Victorian garden ornamental, became a dread of homeowners?",
+      "answer": "Japanese knotweed",
+      "wrong": [
+        "Himalayan balsam",
+        "New Zealand pigmyweed",
+        "Rhododendron"
+      ],
+      "d": 2
+    },
+    {
+      "id": "na-141",
+      "subcategory": "Trees & Plants",
+      "question": "The monkey puzzle tree is native to which continent?",
+      "answer": "South America",
+      "wrong": [
+        "Africa",
+        "North America",
+        "Australasia"
+      ],
+      "d": 2
+    },
+    {
+      "id": "na-142",
+      "subcategory": "Weather & Landscape",
+      "question": "Which high, wispy clouds are nicknamed ‘mares’ tails’?",
+      "answer": "Cirrus",
+      "wrong": [
+        "Stratus",
+        "Cumulus",
+        "Nimbostratus"
+      ],
+      "d": 2
+    },
+    {
+      "id": "na-143",
+      "subcategory": "Weather & Landscape",
+      "question": "In a cave, which formations hang down from the roof?",
+      "answer": "Stalactites",
+      "wrong": [
+        "Stalagmites",
+        "Geodes",
+        "Moraines"
+      ],
+      "d": 2
+    },
+    {
+      "id": "na-144",
+      "subcategory": "Weather & Landscape",
+      "question": "In the Lake District, what is a tarn?",
+      "answer": "A mountain pool",
+      "wrong": [
+        "A steep hillside",
+        "A rushing stream",
+        "A waterfall"
+      ],
+      "d": 2
+    },
+    {
+      "id": "na-145",
+      "subcategory": "Weather & Landscape",
+      "question": "What carved out the U-shaped valleys of the Lake District and Snowdonia?",
+      "answer": "Glaciers",
+      "wrong": [
+        "Rivers",
+        "Earthquakes",
+        "Volcanoes"
+      ],
+      "d": 2
+    },
+    {
+      "id": "na-146",
+      "subcategory": "Weather & Landscape",
+      "question": "What kind of lake is left when a river cuts off one of its own loops?",
+      "answer": "Oxbow lake",
+      "wrong": [
+        "Ribbon lake",
+        "Kettle lake",
+        "Crater lake"
+      ],
+      "d": 2
+    },
+    {
+      "id": "na-147",
+      "subcategory": "Weather & Landscape",
+      "question": "Which year’s long, hot British summer brought standpipes to some streets?",
+      "answer": "1976",
+      "wrong": [
+        "1968",
+        "1971",
+        "1983"
+      ],
+      "d": 2
+    },
+    {
+      "id": "na-148",
+      "subcategory": "Weather & Landscape",
+      "question": "The bore, a tidal wave that surges upstream towards Gloucester, is on which river?",
+      "answer": "Severn",
+      "wrong": [
+        "Thames",
+        "Tyne",
+        "Clyde"
+      ],
+      "d": 2
+    },
+    {
+      "id": "na-149",
+      "subcategory": "British Wildlife",
+      "question": "Which is Britain’s largest bat?",
+      "answer": "Noctule",
+      "wrong": [
+        "Serotine",
+        "Daubenton’s bat",
+        "Greater horseshoe bat"
+      ],
+      "d": 3
+    },
+    {
+      "id": "na-150",
+      "subcategory": "British Wildlife",
+      "question": "Which is Britain’s rarest native snake, found on southern heathland?",
+      "answer": "Smooth snake",
+      "wrong": [
+        "Grass snake",
+        "Adder",
+        "Aesculapian snake"
+      ],
+      "d": 3
+    },
+    {
+      "id": "na-151",
+      "subcategory": "British Wildlife",
+      "question": "What word describes animals that are most active at dawn and dusk?",
+      "answer": "Crepuscular",
+      "wrong": [
+        "Nocturnal",
+        "Diurnal",
+        "Insectivorous"
+      ],
+      "d": 3
+    },
+    {
+      "id": "na-152",
+      "subcategory": "Birds",
+      "question": "Which is the UK’s smallest bird of prey?",
+      "answer": "Merlin",
+      "wrong": [
+        "Hobby",
+        "Kestrel",
+        "Sparrowhawk"
+      ],
+      "d": 3
+    },
+    {
+      "id": "na-153",
+      "subcategory": "Birds",
+      "question": "Which crow with a red bill and red legs appears on Cornwall’s coat of arms?",
+      "answer": "Chough",
+      "wrong": [
+        "Jackdaw",
+        "Raven",
+        "Hooded crow"
+      ],
+      "d": 3
+    },
+    {
+      "id": "na-154",
+      "subcategory": "Birds",
+      "question": "Which garden bird is also known as the hedge sparrow?",
+      "answer": "Dunnock",
+      "wrong": [
+        "Tree sparrow",
+        "Reed bunting",
+        "Chiffchaff"
+      ],
+      "d": 3
+    },
+    {
+      "id": "na-155",
+      "subcategory": "Trees & Plants",
+      "question": "Which conifer, unusually, drops all its needles each autumn?",
+      "answer": "Larch",
+      "wrong": [
+        "Norway spruce",
+        "Douglas fir",
+        "Juniper"
+      ],
+      "d": 3
+    },
+    {
+      "id": "na-156",
+      "subcategory": "Trees & Plants",
+      "question": "Which strong-smelling woodland plant is also known as ramsons?",
+      "answer": "Wild garlic",
+      "wrong": [
+        "Dog’s mercury",
+        "Wood sorrel",
+        "Lords-and-ladies"
+      ],
+      "d": 3
+    },
+    {
+      "id": "na-157",
+      "subcategory": "Trees & Plants",
+      "question": "Which kind of moss builds up most of Britain’s peat bogs?",
+      "answer": "Sphagnum",
+      "wrong": [
+        "Haircap moss",
+        "Reindeer moss",
+        "Feather moss"
+      ],
+      "d": 3
+    },
+    {
+      "id": "na-158",
+      "subcategory": "Weather & Landscape",
+      "question": "The Helm Wind, Britain’s only named wind, blows down the slopes of which hills?",
+      "answer": "Pennines",
+      "wrong": [
+        "Cheviots",
+        "Malverns",
+        "Mendips"
+      ],
+      "d": 3
+    },
+    {
+      "id": "na-159",
+      "subcategory": "Weather & Landscape",
+      "question": "On Scotland’s east coast, what is a ‘haar’?",
+      "answer": "A sea fog",
+      "wrong": [
+        "A sudden squall",
+        "A spring tide",
+        "A sand bar"
+      ],
+      "d": 3
+    },
+    {
+      "id": "na-160",
+      "subcategory": "Weather & Landscape",
+      "question": "What does the word ‘petrichor’ describe?",
+      "answer": "The smell of rain",
+      "wrong": [
+        "Distant thunder",
+        "A halo round the moon",
+        "Frost patterns on glass"
+      ],
+      "d": 3
     }
   ]
 }

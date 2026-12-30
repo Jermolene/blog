@@ -1201,6 +1201,702 @@
         "A games console"
       ],
       "d": 2
+    },
+    {
+      "id": "of-101",
+      "subcategory": "Dunder Mifflin",
+      "question": "On which day of the week are Dunder Mifflin staff allowed to dress casually?",
+      "answer": "Friday",
+      "wrong": [
+        "Monday",
+        "Wednesday",
+        "Thursday"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-102",
+      "subcategory": "Cast & Crew",
+      "question": "In 2006 the show won which award for Outstanding Comedy Series?",
+      "answer": "An Emmy",
+      "wrong": [
+        "A Bafta",
+        "A Grammy",
+        "An Oscar"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-103",
+      "subcategory": "Dunder Mifflin",
+      "question": "Which office committee is in charge of birthday and Christmas celebrations?",
+      "answer": "The Party Planning Committee",
+      "wrong": [
+        "The Office Social Committee",
+        "The Fun Squad",
+        "The Events Board"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-104",
+      "subcategory": "Cast & Crew",
+      "question": "The actress who played Nellie Bertram was which companion in Doctor Who?",
+      "answer": "Donna Noble",
+      "wrong": [
+        "Rose Tyler",
+        "Martha Jones",
+        "Amy Pond"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-105",
+      "subcategory": "Cast & Crew",
+      "question": "The actor who played Charles Miner starred as which London television detective from 2010?",
+      "answer": "Luther",
+      "wrong": [
+        "Sherlock",
+        "Lewis",
+        "Morse"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-106",
+      "subcategory": "Cast & Crew",
+      "question": "Which actor played Gareth in the British original of The Office?",
+      "answer": "Mackenzie Crook",
+      "wrong": [
+        "Ralph Ineson",
+        "Ewen MacIntosh",
+        "Stephen Merchant"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-107",
+      "subcategory": "Cast & Crew",
+      "question": "Which song was the theme tune of the British original of The Office?",
+      "answer": "Handbags and Gladrags",
+      "wrong": [
+        "Stuck in the Middle with You",
+        "Baker Street",
+        "Maggie May"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-108",
+      "subcategory": "Cast & Crew",
+      "question": "Which star of The Mask briefly appears as a job candidate in series seven?",
+      "answer": "Jim Carrey",
+      "wrong": [
+        "Robin Williams",
+        "Mike Myers",
+        "Adam Sandler"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-109",
+      "subcategory": "Cast & Crew",
+      "question": "Which Everybody Loves Raymond star plays a nervous candidate for the manager’s job in series seven?",
+      "answer": "Ray Romano",
+      "wrong": [
+        "Brad Garrett",
+        "Kelsey Grammer",
+        "Tim Allen"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-110",
+      "subcategory": "Cast & Crew",
+      "question": "Which Breaking Bad star directed the final-series episode “Work Bus”?",
+      "answer": "Bryan Cranston",
+      "wrong": [
+        "Aaron Paul",
+        "Bob Odenkirk",
+        "Giancarlo Esposito"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-111",
+      "subcategory": "The Staff",
+      "question": "What is Dwight’s family farm called?",
+      "answer": "Schrute Farms",
+      "wrong": [
+        "Beet Hollow Farm",
+        "Lackawanna Acres",
+        "Honesdale Farm"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-112",
+      "subcategory": "Cast & Crew",
+      "question": "Unlike most American sitcoms of its day, the show was made without what?",
+      "answer": "Canned laughter",
+      "wrong": [
+        "A theme tune",
+        "Guest stars",
+        "Christmas episodes"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-113",
+      "subcategory": "Cast & Crew",
+      "question": "The actor who played Deangelo Vickers was Buddy in which 2003 Christmas film?",
+      "answer": "Elf",
+      "wrong": [
+        "The Santa Clause",
+        "Fred Claus",
+        "The Polar Express"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-114",
+      "subcategory": "Dunder Mifflin",
+      "question": "In series eight, six of Darryl’s workmates quit their jobs after winning what?",
+      "answer": "The lottery",
+      "wrong": [
+        "A court case",
+        "A talent contest",
+        "A television quiz"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-115",
+      "subcategory": "Pranks & Plots",
+      "question": "In series seven, what does Jim throw at Dwight indoors, starting a wintry feud?",
+      "answer": "A snowball",
+      "wrong": [
+        "A custard pie",
+        "A water balloon",
+        "A stapler"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-116",
+      "subcategory": "Pranks & Plots",
+      "question": "On a special day in series two, whom do several of the staff bring to work?",
+      "answer": "Their children",
+      "wrong": [
+        "Their pets",
+        "Their mothers",
+        "Their neighbours"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-117",
+      "subcategory": "Dunder Mifflin",
+      "question": "In series five, the company’s branches compete to see which can lose the most what?",
+      "answer": "Weight",
+      "wrong": [
+        "Office clutter",
+        "Unused stock",
+        "Overtime"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-118",
+      "subcategory": "Pranks & Plots",
+      "question": "In an early prank, where does Jim put everything from Dwight’s desk?",
+      "answer": "In the vending machine",
+      "wrong": [
+        "In the fridge",
+        "In the lift",
+        "In the stationery cupboard"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-119",
+      "subcategory": "Pranks & Plots",
+      "question": "Andy takes the staff on a morale-boosting trip to which Civil War battlefield?",
+      "answer": "Gettysburg",
+      "wrong": [
+        "Antietam",
+        "Fredericksburg",
+        "Shiloh"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-120",
+      "subcategory": "Dunder Mifflin",
+      "question": "At which office-supplies chain does Dwight take a job after quitting in series three?",
+      "answer": "Staples",
+      "wrong": [
+        "Office Depot",
+        "OfficeMax",
+        "Kinko’s"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-121",
+      "subcategory": "Dunder Mifflin",
+      "question": "In series five, Michael is sent on business to which Canadian city?",
+      "answer": "Winnipeg",
+      "wrong": [
+        "Toronto",
+        "Vancouver",
+        "Montreal"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-122",
+      "subcategory": "Dunder Mifflin",
+      "question": "Which genteel lunchtime club do Pam and Oscar help found to discuss literature and the arts?",
+      "answer": "The Finer Things Club",
+      "wrong": [
+        "The Literary Lunch Circle",
+        "The Quiet Corner",
+        "The Bookworms"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-123",
+      "subcategory": "Dunder Mifflin",
+      "question": "In “The Surplus”, the staff must choose between new chairs and a new what?",
+      "answer": "Photocopier",
+      "wrong": [
+        "Coffee machine",
+        "Water cooler",
+        "Microwave"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-124",
+      "subcategory": "The Staff",
+      "question": "Complete Jim’s impression of Dwight: “Bears. Beets. …”",
+      "answer": "Battlestar Galactica",
+      "wrong": [
+        "Babylon 5",
+        "Buck Rogers in the 25th Century",
+        "Blake’s 7"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-125",
+      "subcategory": "The Staff",
+      "question": "To which Central American country does the office’s HR man briefly move?",
+      "answer": "Costa Rica",
+      "wrong": [
+        "Panama",
+        "El Salvador",
+        "Honduras"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-126",
+      "subcategory": "The Staff",
+      "question": "Which chain does Michael call his favourite New York pizza place?",
+      "answer": "Sbarro",
+      "wrong": [
+        "Domino’s",
+        "Pizza Hut",
+        "Papa John’s"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-127",
+      "subcategory": "The Staff",
+      "question": "Which giant breed are company boss Jo Bennett’s two dogs?",
+      "answer": "Great Danes",
+      "wrong": [
+        "Irish wolfhounds",
+        "St Bernards",
+        "Newfoundlands"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-128",
+      "subcategory": "The Staff",
+      "question": "At the end of the series, Jim and Pam plan to move to which Texan city?",
+      "answer": "Austin",
+      "wrong": [
+        "Dallas",
+        "Houston",
+        "San Antonio"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-129",
+      "subcategory": "Pranks & Plots",
+      "question": "Obeying his sat-nav too literally, Michael drives a hire car into what?",
+      "answer": "A lake",
+      "wrong": [
+        "A hedge",
+        "A shop window",
+        "A snowdrift"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-130",
+      "subcategory": "Pranks & Plots",
+      "question": "Michael once promised a class of schoolchildren he would pay for what?",
+      "answer": "Their university fees",
+      "wrong": [
+        "Their school uniforms",
+        "A trip to Disneyland",
+        "A new playground"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-131",
+      "subcategory": "Pranks & Plots",
+      "question": "After which staff event in series two does Jim tell Pam he loves her?",
+      "answer": "Casino night",
+      "wrong": [
+        "The booze cruise",
+        "The Christmas party",
+        "The summer barbecue"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-132",
+      "subcategory": "Pranks & Plots",
+      "question": "In a series three Christmas episode, Andy takes a heartbroken Michael to which restaurant chain?",
+      "answer": "Benihana",
+      "wrong": [
+        "Red Lobster",
+        "Outback Steakhouse",
+        "P. F. Chang’s"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-133",
+      "subcategory": "Pranks & Plots",
+      "question": "Jim hires an impersonator of which Founding Father for Phyllis’s bridal shower?",
+      "answer": "Benjamin Franklin",
+      "wrong": [
+        "George Washington",
+        "Thomas Jefferson",
+        "John Adams"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-134",
+      "subcategory": "Pranks & Plots",
+      "question": "On a sales call in series six, Michael falls into what?",
+      "answer": "A koi pond",
+      "wrong": [
+        "A fountain",
+        "A swimming pool",
+        "A skip"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-135",
+      "subcategory": "Pranks & Plots",
+      "question": "When Pam’s veil tears on their wedding day, what does Jim cut in half?",
+      "answer": "His tie",
+      "wrong": [
+        "His belt",
+        "His shoelaces",
+        "His pocket square"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-136",
+      "subcategory": "Pranks & Plots",
+      "question": "Which creature flies loose around the office in series three?",
+      "answer": "A bat",
+      "wrong": [
+        "A pigeon",
+        "An owl",
+        "A sparrow"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-137",
+      "subcategory": "Pranks & Plots",
+      "question": "What is the messaging website that Michael and several colleagues invest in during series seven?",
+      "answer": "WUPHF.com",
+      "wrong": [
+        "Yappr.com",
+        "Pingme.com",
+        "Blabber.com"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-138",
+      "subcategory": "Cast & Crew",
+      "question": "Which actor, also seen in Hot Tub Time Machine, played Darryl?",
+      "answer": "Craig Robinson",
+      "wrong": [
+        "Anthony Anderson",
+        "Kenan Thompson",
+        "Hannibal Buress"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-139",
+      "subcategory": "Cast & Crew",
+      "question": "Which writer on the show also played its first-episode temp?",
+      "answer": "B. J. Novak",
+      "wrong": [
+        "Adam Scott",
+        "Aziz Ansari",
+        "Chris Pratt"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-140",
+      "subcategory": "Cast & Crew",
+      "question": "The actress who played Phyllis voiced which emotion in Pixar’s Inside Out (2015)?",
+      "answer": "Sadness",
+      "wrong": [
+        "Joy",
+        "Disgust",
+        "Fear"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-141",
+      "subcategory": "Cast & Crew",
+      "question": "Ellie Kemper later starred as which “Unbreakable” Netflix heroine?",
+      "answer": "Kimmy Schmidt",
+      "wrong": [
+        "Leslie Knope",
+        "Liz Lemon",
+        "Rebecca Bunch"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-142",
+      "subcategory": "Cast & Crew",
+      "question": "The actor who played Michael built an ark in which 2007 comedy?",
+      "answer": "Evan Almighty",
+      "wrong": [
+        "Get Smart",
+        "Dan in Real Life",
+        "Year One"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-143",
+      "subcategory": "Cast & Crew",
+      "question": "The actor who played Jim took which title role in an Amazon spy series from 2018?",
+      "answer": "Jack Ryan",
+      "wrong": [
+        "Jack Reacher",
+        "Jason Bourne",
+        "Ethan Hunt"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-144",
+      "subcategory": "Cast & Crew",
+      "question": "The actor who played Robert California later starred as Raymond Reddington in which thriller series?",
+      "answer": "The Blacklist",
+      "wrong": [
+        "Homeland",
+        "Person of Interest",
+        "The Following"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-145",
+      "subcategory": "Cast & Crew",
+      "question": "Which rewatch podcast, begun in 2019, is hosted by two of the show’s actresses?",
+      "answer": "Office Ladies",
+      "wrong": [
+        "Desk Mates",
+        "Break Room Chat",
+        "The Party Planners"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-146",
+      "subcategory": "Cast & Crew",
+      "question": "What is the one-word title of the last episode?",
+      "answer": "Finale",
+      "wrong": [
+        "Goodbye",
+        "Farewell",
+        "Closing"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-147",
+      "subcategory": "The Staff",
+      "question": "Which Earth Day superhero does Dwight invent?",
+      "answer": "Recyclops",
+      "wrong": [
+        "Captain Compost",
+        "The Litterator",
+        "Green Avenger"
+      ],
+      "d": 3
+    },
+    {
+      "id": "of-148",
+      "subcategory": "Pranks & Plots",
+      "question": "In the final series, Dwight dresses as which Pennsylvania Dutch Christmas gift-bringer?",
+      "answer": "Belsnickel",
+      "wrong": [
+        "Krampus",
+        "Knecht Ruprecht",
+        "Père Fouettard"
+      ],
+      "d": 3
+    },
+    {
+      "id": "of-149",
+      "subcategory": "The Staff",
+      "question": "The office’s prim senior accountant names a favourite pet after which cake decoration?",
+      "answer": "Sprinkles",
+      "wrong": [
+        "Frosting",
+        "Marzipan",
+        "Sugarplum"
+      ],
+      "d": 3
+    },
+    {
+      "id": "of-150",
+      "subcategory": "Dunder Mifflin",
+      "question": "Karen later becomes manager of which Dunder Mifflin branch?",
+      "answer": "Utica",
+      "wrong": [
+        "Albany",
+        "Nashua",
+        "Buffalo"
+      ],
+      "d": 3
+    },
+    {
+      "id": "of-151",
+      "subcategory": "Dunder Mifflin",
+      "question": "What is the triangular tablet computer sold by the company in series eight called?",
+      "answer": "The Pyramid",
+      "wrong": [
+        "The Prism",
+        "The Triangle",
+        "The Delta"
+      ],
+      "d": 3
+    },
+    {
+      "id": "of-152",
+      "subcategory": "Dunder Mifflin",
+      "question": "Who ran the branch before Michael took over?",
+      "answer": "Ed Truck",
+      "wrong": [
+        "Josh Porter",
+        "Todd Packer",
+        "Robert Lipton"
+      ],
+      "d": 3
+    },
+    {
+      "id": "of-153",
+      "subcategory": "The Staff",
+      "question": "What is Darryl’s surname?",
+      "answer": "Philbin",
+      "wrong": [
+        "Jackson",
+        "Carter",
+        "Washington"
+      ],
+      "d": 3
+    },
+    {
+      "id": "of-154",
+      "subcategory": "Cast & Crew",
+      "question": "Which actor played Gabe, the lanky go-between from head office?",
+      "answer": "Zach Woods",
+      "wrong": [
+        "Jake Lacy",
+        "Jack Coleman",
+        "Josh Groban"
+      ],
+      "d": 3
+    },
+    {
+      "id": "of-155",
+      "subcategory": "Cast & Crew",
+      "question": "Which American chat show host played Andy’s old singing rival Broccoli Rob?",
+      "answer": "Stephen Colbert",
+      "wrong": [
+        "Jon Stewart",
+        "Conan O’Brien",
+        "David Letterman"
+      ],
+      "d": 3
+    },
+    {
+      "id": "of-156",
+      "subcategory": "Pranks & Plots",
+      "question": "On which tour boat do Jim and Pam quietly marry ahead of their church service?",
+      "answer": "Maid of the Mist",
+      "wrong": [
+        "Lady of the Lake",
+        "Spirit of the Rapids",
+        "Queen of the Rainbow"
+      ],
+      "d": 3
+    },
+    {
+      "id": "of-157",
+      "subcategory": "Pranks & Plots",
+      "question": "The staff’s farewell song to Michael reworks a number from which Broadway musical?",
+      "answer": "Rent",
+      "wrong": [
+        "Grease",
+        "Wicked",
+        "Chicago"
+      ],
+      "d": 3
+    },
+    {
+      "id": "of-158",
+      "subcategory": "Cast & Crew",
+      "question": "The man who adapted The Office for America had earlier co-created which animated sitcom?",
+      "answer": "King of the Hill",
+      "wrong": [
+        "Family Guy",
+        "Futurama",
+        "Beavis and Butt-Head"
+      ],
+      "d": 3
     }
   ]
 }
