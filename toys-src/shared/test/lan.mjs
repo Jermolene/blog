@@ -1,5 +1,5 @@
-// LAN play in all four games, through toys-src/shared/lan.js: a host and two phones in separate Chromium processes.
-//   node shared/test/lan.mjs [quizbuzz|frustraitors|bowling-bear|trackaholic ...]      (from toys-src, after node build.mjs)
+// LAN play in all five games, through toys-src/shared/lan.js: a host and two phones in separate Chromium processes.
+//   node shared/test/lan.mjs [quizbuzz|frustraitors|bowling-bear|trackaholic|hit-or-miss ...]      (from toys-src, after node build.mjs)
 // Serves static-assets/games on port 8770. The host's camera is bypassed: each reply code is handed to the host as
 // the camera (or a paste) would. Checks joining by link and by a code put into an open page, the QR sizes, a phone
 // coming back over a spare after its link is killed or goes silent, a reloaded phone rejoining into its old place,
@@ -28,6 +28,11 @@ const GAMES={
     async join(pg,name){await pg.fill('#name2',name);await pg.click('#bJoinLink')},
     async named(){},
     roster:"__n.S.players.filter(p=>p.id!=='h').map(p=>p.name)"},
+  'hit-or-miss':{id:'HM',hostSize:[390,800],
+    async host(pg){await pg.goto(BASE+'hit-or-miss/');await pg.fill('#name','Hal');await pg.click('#bHost');await pg.click('#bInvite')},
+    async join(pg,name){await pg.fill('#name2',name);await pg.click('#bJoinLink')},
+    async named(){},
+    roster:"net.G.players.filter(p=>p.id!=='h').map(p=>p.name)"},
   trackaholic:{id:'TA',hostSize:[1180,820],
     async host(pg){await pg.addInitScript(()=>{localStorage.setItem('trackaholic.hostbots','0');localStorage.setItem('trackaholic.laps','1')});await pg.goto(BASE+'trackaholic/#host')},
     async join(pg,name){await pg.fill('#nameIn',name);await pg.click('#bJoin')},

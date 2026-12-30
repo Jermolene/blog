@@ -185,7 +185,7 @@
 	{
 		"title": "Toys/hit-or-miss",
 		"caption": "Hit or Miss",
-		"description": "A geography game for one to four players round one tablet or phone. Everyone pins the same city or town on a blank map of Great Britain, with only the coast, rivers and lochs to go by, and the map turns to face whoever's go it is. The closest pin takes the round",
+		"description": "A geography game for one to four players round one tablet or phone, or for a phone each. Everyone pins the same city or town on a blank map of Great Britain, with only the coast, rivers and lochs to go by, and the map turns to face whoever's go it is. The closest pin takes the round. Or play on phones on the same Wi-Fi, with no server: they join by scanning each other's QR codes, and everyone pins at once",
 		"route": "games/hit-or-miss",
 		"section": "games",
 		"url": "/games/hit-or-miss/",

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Hit or Miss</title>
-<meta name="description" content="A geography game for one to four players round one tablet or phone. Everyone pins the same city or town on a blank map of Great Britain, with only the coast, rivers and lochs to go by, and the map turns to face whoever's go it is. The closest pin takes the round">
+<meta name="description" content="A geography game for one to four players round one tablet or phone, or for a phone each. Everyone pins the same city or town on a blank map of Great Britain, with only the coast, rivers and lochs to go by, and the map turns to face whoever's go it is. The closest pin takes the round. Or play on phones on the same Wi-Fi, with no server: they join by scanning each other's QR codes, and everyone pins at once">
 <meta name="toy-tagline" content="Pin the town on a blank map of Britain: closest wins">
 <meta name="toy-category" content="games">
 <meta name="theme-color" content="#9fc6cc">
@@ -72,7 +72,7 @@ button,input{font:inherit;color:inherit}
   background:rgba(21,48,58,.34);overflow:hidden}
 .card{width:min(420px,100%,88vmin);max-height:min(100%,92vmin);overflow:auto;background:var(--paper);border:2px solid var(--ink);border-radius:6px;
   padding:16px 18px 18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 6px 0 rgba(21,48,58,.3);animation:cardIn .3s ease-out both}
-#setup{width:min(420px,100%);max-height:100%} /* only the final card turns, so only that one has to fit either way round */
+.card:not(#final),#final.up{width:min(420px,100%);max-height:100%} /* only the final card turns, so only that one has to fit either way round */
 @keyframes cardIn{from{opacity:0;scale:.96}}
 .card h2{font:700 38px/.95 var(--display);text-transform:uppercase;margin:0;text-wrap:balance}
 .card p{margin:0;color:var(--ink-soft)}
@@ -96,10 +96,114 @@ th{font:500 12px/1.2 var(--body);letter-spacing:.08em;text-transform:uppercase;c
 td.n,th.n{text-align:right}
 td i{display:inline-block;width:14px;height:14px;border-radius:50%;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:6px}
 tr.first td{font-weight:600}
+.stack{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;gap:8px}
+.txt{width:100%;min-width:0;border:1.5px solid var(--ink);border-radius:4px;background:#fffdf4;padding:8px 10px;-webkit-user-select:text;user-select:text}
+textarea.txt{height:64px;font:12px/1.3 ui-monospace,Menlo,monospace;resize:vertical}
+.btn.small{width:auto;font-size:16px;padding:9px 12px 8px;flex:none}
+.btn.link{background:none;border-color:transparent;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.btn:disabled{opacity:.4;cursor:default}
+.step{display:flex;gap:9px;align-items:baseline}
+.step b{flex:none;width:21px;height:21px;border-radius:50%;background:var(--ink);color:var(--paper);font:700 14px/22px var(--display);text-align:center}
+.qr{align-self:center;background:#fff;padding:6px;line-height:0;border:1.5px solid var(--ink)}
+.qr canvas{width:min(260px,62vw,38vh);height:auto;image-rendering:pixelated}
+.cam{display:flex;align-items:center;gap:10px}
+.cam video{width:120px;height:90px;object-fit:cover;background:var(--ink);flex:none}
+.card details summary{cursor:pointer;font-weight:600;font-size:14px}
+.card details[open]{display:flex;flex-direction:column;gap:8px}
+.card .status{min-height:1.4em;font-weight:600;color:var(--ink)}
+.card .status.err{color:#b3340f}
+.status:empty{display:none}
+.roster{list-style:none;margin:0;padding:0;font:600 20px/1.45 var(--display)}
+.roster i{display:inline-block;width:14px;height:14px;border-radius:50%;border:1.5px solid var(--ink);vertical-align:-1px;margin-right:8px}
+.roster small{font:500 12px/1 var(--body);color:var(--ink-soft);margin-left:7px}
+.res{display:grid;grid-template-columns:auto 1fr auto;gap:1px 6px;align-items:center;color:var(--ink)}
+.res i{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ink)}
+.res span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.res em{font-style:normal;font-variant-numeric:tabular-nums}
+.res .w{font-weight:600;color:#b3340f}
+.plate .btn.ghost{background:var(--paper);color:var(--ink)}
+#bPhones{position:fixed;right:max(10px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top))}
+#note{position:fixed;left:50%;top:max(10px,env(safe-area-inset-top));translate:-50% 0;z-index:5;max-width:70vw;background:var(--ink);color:var(--paper);border-radius:4px;padding:7px 12px;font-size:14px;text-align:center}
 </style>
+<button class="btn ghost small" id="bPhones" type="button" hidden>Invite</button>
+<div id="note" role="status" hidden></div>
 <div id="veil">
-  <section class="card" id="setup">
+  <section class="card" id="home">
     <h2>Hit or Miss</h2>
+    <p>Everyone pins the same place on a blank map of Britain. Closest pin takes the round. Play round one device, or on phones on the same Wi-Fi: there is no server, they connect by scanning each other’s QR codes.</p>
+    <label class="field"><span class="eyebrow">Your name</span><input class="txt" id="name" maxlength="14" autocomplete="off" spellcheck="false"></label>
+    <div class="stack">
+      <button class="btn" id="bTable" type="button">Play round this device</button>
+      <button class="btn ghost" id="bHost" type="button">Host a game</button>
+      <button class="btn ghost" id="bJoin" type="button">Join a game</button>
+      <button class="btn link" id="bSolo" type="button">Practise alone</button>
+    </div>
+  </section>
+
+  <section class="card" id="host" hidden>
+    <h2>Players</h2>
+    <ul class="roster" id="roster"></ul>
+    <button class="btn ghost" id="bInvite" type="button">Invite phones</button>
+    <div class="row"><input class="txt" id="localName" maxlength="14" autocomplete="off" placeholder="Name" aria-label="Name of a player sharing this device"><button class="btn ghost small" id="bAddLocal" type="button">Add on this device</button></div>
+    <div class="field"><div class="eyebrow">Places</div>
+      <div class="seg" id="segT2">
+        <button type="button" data-v="1">Cities</button><button type="button" data-v="3">Mixed</button><button type="button" data-v="2">Towns</button>
+      </div>
+    </div>
+    <div class="field"><div class="eyebrow">Rounds</div>
+      <div class="seg" id="segR2">
+        <button type="button" data-v="5">5</button><button type="button" data-v="10">10</button><button type="button" data-v="15">15</button>
+      </div>
+    </div>
+    <button class="btn" id="bStart" type="button">Start</button>
+  </section>
+
+  <section class="card" id="invite" hidden>
+    <h2>Invite phones</h2>
+    <p class="step"><b>1</b><span>They scan this code with their phone’s camera, or with Join a game on this page.</span></p>
+    <div class="qr"><canvas id="qrOffer"></canvas></div>
+    <button class="btn link small" id="bCopyOffer" type="button">Copy code as text</button>
+    <p class="step"><b>2</b><span>Their phone then shows a reply code. They hold it up to this camera. Then the next phone can scan.</span></p>
+    <div class="cam"><video id="camVideo" playsinline muted></video><button class="btn ghost small" id="bFlip" type="button">Use back camera</button></div>
+    <details><summary>Paste the reply instead</summary><textarea class="txt" id="answerText" aria-label="Reply code"></textarea><button class="btn ghost small" id="bUseAnswer" type="button">Connect</button></details>
+    <p class="status" id="inviteStatus" role="status"></p>
+    <button class="btn" id="bInviteDone" type="button">Done</button>
+  </section>
+
+  <section class="card" id="invited" hidden>
+    <h2>Join the game</h2>
+    <label class="field"><span class="eyebrow">Your name</span><input class="txt" id="name2" maxlength="14" autocomplete="off" spellcheck="false"></label>
+    <button class="btn" id="bJoinLink" type="button">Join</button>
+    <p class="status" id="invitedStatus" role="status"></p>
+    <button class="btn link" id="bInvitedBack" type="button">Other ways to play</button>
+  </section>
+
+  <section class="card" id="join" hidden>
+    <h2>Join a game</h2>
+    <p class="step"><b>1</b><span>Scan the code on the host’s screen.</span></p>
+    <button class="btn" id="bScan" type="button">Scan host’s code</button>
+    <details><summary>Paste the host’s code instead</summary><textarea class="txt" id="offerText" aria-label="Host’s code"></textarea><button class="btn ghost small" id="bUseOffer" type="button">Use code</button></details>
+    <p class="status" id="joinStatus" role="status"></p>
+    <button class="btn link" id="bJoinBack" type="button">Back</button>
+  </section>
+
+  <section class="card" id="reply" hidden>
+    <h2>Show this to the host</h2>
+    <p class="step"><b>2</b><span>Hold this up to the host’s camera.</span></p>
+    <div class="qr"><canvas id="qrAnswer"></canvas></div>
+    <button class="btn link small" id="bCopyAnswer" type="button">Copy code as text</button>
+    <p class="status" id="replyStatus" role="status"></p>
+  </section>
+
+  <section class="card" id="wait" hidden>
+    <h2>You’re in</h2>
+    <p>Waiting for the host to start the game.</p>
+    <ul class="roster" id="roster2"></ul>
+  </section>
+
+  <section class="card" id="setup" hidden>
+    <h2>Round this device</h2>
     <p>Everyone pins the same place on a blank map. The map turns to face whoever's go it is. Closest pin takes the round.</p>
     <div class="field"><div class="eyebrow">Players</div>
       <div class="seg" id="segN"></div>
@@ -117,6 +221,7 @@ tr.first td{font-weight:600}
       </div>
     </div>
     <button class="btn" id="start" type="button">Start</button>
+    <button class="btn link" id="bSetupBack" type="button">Other ways to play</button>
   </section>
 
   <section class="card" id="final" hidden>
@@ -125,9 +230,13 @@ tr.first td{font-weight:600}
     <table><thead><tr><th>Player</th><th class="n" id="thWins">Rounds won</th><th class="n">Average miss</th></tr></thead><tbody id="finalRows"></tbody></table>
     <button class="btn" id="again" type="button">Play again</button>
     <button class="btn ghost" id="change" type="button">Change players</button>
+    <p class="status" id="overWait"></p>
   </section>
 </div>
 
+<script data-inline src="../../shared/vendor/qrcode.min.js"></script>
+<script data-inline src="../../shared/vendor/jsQR.min.js"></script>
+<script data-inline src="../../shared/lan.js"></script>
 <script data-inline src="map-data.js"></script>
 <script>
 'use strict';
@@ -160,20 +269,24 @@ const PLACES=[
 ['Skegness',53.144,0.337,2],['Barrow-in-Furness',54.111,-3.227,2],['Whitehaven',54.549,-3.589,2],['Hexham',54.972,-2.101,2],
 ['Elgin',57.649,-3.318,2],['Weymouth',50.614,-2.457,2],['Newquay',50.413,-5.076,2],['Bude',50.830,-4.545,2],
 ['Margate',51.389,1.386,2],['Aviemore',57.195,-3.826,2]];
-const COLORS=['#c8321f','#1c63c4','#1f8a4c','#7a45b8'];
+const COLORS=['#c8321f','#1c63c4','#1f8a4c','#7a45b8','#b86a00','#0d7f86','#b02a72','#59616b'];
+const color=i=>COLORS[i%COLORS.length];
 const SOLO_HIT_KM=30;
 
 // ---------- state ----------
-let S={phase:'setup',n:2,names:['','','',''],tier:1,rounds:10,
+// T is the game round this device, and its set-up is remembered. S is the game being played: T itself, a solo practice,
+// or, with a phone each, this device's picture of the host's game (see the end of the script)
+const T={phase:'setup',n:2,names:['','','',''],tier:1,rounds:10,
   list:[],r:0,order:[],turn:0,pins:{},wins:[],km:[],scored:false};
+let S=T,mode='table'; // mode: table | solo | lan
 try{const o=JSON.parse(localStorage.getItem('hit-or-miss.setup')||'null');
-  if(o){S.n=Math.min(4,Math.max(1,o.n||2));S.names=(o.names||S.names).slice(0,4);while(S.names.length<4)S.names.push('');S.tier=o.tier||1;S.rounds=o.rounds||10}}catch(e){}
-const saveSetup=()=>{try{localStorage.setItem('hit-or-miss.setup',JSON.stringify({n:S.n,names:S.names,tier:S.tier,rounds:S.rounds}))}catch(e){}};
+  if(o){T.n=Math.min(4,Math.max(1,o.n||2));T.names=(o.names||T.names).slice(0,4);while(T.names.length<4)T.names.push('');T.tier=o.tier||1;T.rounds=o.rounds||10}}catch(e){}
+const saveSetup=()=>{try{localStorage.setItem('hit-or-miss.setup',JSON.stringify({n:T.n,names:T.names,tier:T.tier,rounds:T.rounds}))}catch(e){}};
 const $=id=>document.getElementById(id);
 const pname=i=>(S.names[i]||'').trim()||('Player '+(i+1));
 const pmark=i=>((S.names[i]||'').trim()[0]||String(i+1)).toUpperCase(); // on the pin: an initial, or the player's number
 const place=()=>PLACES[S.list[S.r]];
-const cur=()=>S.order[S.turn];
+const cur=()=>mode==='lan'?lanCur():S.order[S.turn]; // whose pin it is; -1 with a phone each once it is locked in
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
@@ -185,6 +298,7 @@ function seats(n){
   if(n===2)return W>=H?[{x:0,y:H/2,a:Math.PI/2},{x:W,y:H/2,a:-Math.PI/2}]:[{x:W/2,y:H,a:0},{x:W/2,y:0,a:Math.PI}];
   return[{x:0,y:H,a:q,c:1},{x:0,y:0,a:3*q,c:1},{x:W,y:0,a:-3*q,c:1},{x:W,y:H,a:-q,c:1}].slice(0,n);
 }
+const seat=i=>SEATS[i]||SEATS[0]; // with a phone each there is only the one
 const plateW=()=>Math.min(204,Math.min(W,H)*.46);
 const plateGap=s=>s.c?plateW()/2+8:10;
 
@@ -195,11 +309,11 @@ const unproj=(x,y)=>[x/K-3.4,55.3-y];
 const HB=(()=>{const a=proj(-8.9,61.0),b=proj(2.2,49.7);return{x0:a[0],y0:a[1],x1:b[0],y1:b[1]}})();
 const cv=$('map'),ctx=cv.getContext('2d');
 let view={s:50,cx:0,cy:0,a:0},vFrom=null,vTo=null,vT0=0,vDur=800,homeS=50;
-function fitPts(pts,a,m,minExt){
+function fitPts(pts,a,m,minExt,below=0){
   const c=Math.cos(a),s=Math.sin(a);let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
   for(const [x,y] of pts){const rx=x*c-y*s,ry=x*s+y*c;x0=Math.min(x0,rx);x1=Math.max(x1,rx);y0=Math.min(y0,ry);y1=Math.max(y1,ry)}
   const ex=Math.max(x1-x0,minExt||0),ey=Math.max(y1-y0,minExt||0),mx=(x0+x1)/2,my=(y0+y1)/2;
-  return{s:Math.min((W-2*m)/ex,(H-2*m)/ey),cx:mx*c+my*s,cy:-mx*s+my*c,a};
+  return{s:Math.min((W-2*m)/ex,(H-below-2*m)/ey),cx:mx*c+my*s,cy:-mx*s+my*c,a};
 }
 function home(seat){
   if(seat.c)return fitPts([[HB.x0,HB.y0],[HB.x1,HB.y0],[HB.x1,HB.y1],[HB.x0,HB.y1]],seat.a,44);
@@ -223,7 +337,7 @@ function km(lon1,lat1,lon2,lat2){
 function measure(){
   DPR=Math.min(window.devicePixelRatio||1,3);W=innerWidth;H=innerHeight;
   cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
-  SEATS=seats(S.n);dirty=true;
+  SEATS=seats(mode==='lan'?1:S.n);dirty=true;
 }
 
 // ---------- map drawing ----------
@@ -297,7 +411,7 @@ function up(e){
   if(!ptrs.has(e.pointerId))return;const p=ptrs.get(e.pointerId);ptrs.delete(e.pointerId);
   if(ptrs.size===1){pinch=null;const q=[...ptrs.values()][0];tap={x:q.x,y:q.y,t:0,m:toMap(q.x,q.y),ok:false}}
   if(ptrs.size===0){
-    if(tap&&tap.ok&&e.type==='pointerup'&&performance.now()-tap.t<600&&S.phase==='aim'){
+    if(tap&&tap.ok&&e.type==='pointerup'&&performance.now()-tap.t<600&&S.phase==='aim'&&cur()>=0){
       const ll=unproj(tap.m[0],tap.m[1]),first=!aim;aim={lon:ll[0],lat:ll[1]};aimT0=performance.now();animate(300);if(first)plates()}
     tap=null;pinch=null}
 }
@@ -318,8 +432,11 @@ function startReveal(){
   rev={t0:performance.now(),items,best:best.i,end:best.at+(reduced?0:500),done:false,out:0};
   S.phase='reveal';aim=null;
   // turn to face the closest player and frame the answer with every pin
-  const a=SEATS[best.i].a,pts=[proj(p[2],p[1]),...items.map(it=>proj(it.lon,it.lat))];
-  const v=fitPts(pts,a,Math.min(190,Math.min(W,H)*.3),1.2);v.s=Math.min(v.s,homeS*6);
+  const a=seat(best.i).a,pts=[proj(p[2],p[1]),...items.map(it=>proj(it.lon,it.lat))];
+  let v;
+  if(mode==='lan'){ // clear of the plate, which lists everyone
+    const P=Math.min(H*.5,170+21*items.length);v=fitPts(pts,0,Math.min(110,W*.2),1.2,P);v.s=Math.min(v.s,homeS*6);v.cy+=P/(2*v.s);
+  }else{v=fitPts(pts,a,Math.min(190,Math.min(W,H)*.3),1.2);v.s=Math.min(v.s,homeS*6)}
   flyTo(v,900);plates();animate(rev.end+400);
 }
 function drawReveal(now){
@@ -329,7 +446,7 @@ function drawReveal(now){
   for(const it of rev.items){ // dashed line from each pin to the answer
     if(e<it.at)continue;
     const [x,y]=llScr(it.lon,it.lat),u=reduced?1:Math.min(1,(e-it.at)/350);
-    ctx.setLineDash([5,5]);ctx.lineWidth=2;ctx.strokeStyle=COLORS[it.i];
+    ctx.setLineDash([5,5]);ctx.lineWidth=2;ctx.strokeStyle=color(it.i);
     ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+(tx-x)*u,y+(ty-y)*u);ctx.stroke();
   }
   ctx.setLineDash([]);
@@ -348,7 +465,7 @@ function drawReveal(now){
     if(e<it.at)continue;
     if(!it.shown){it.shown=true;changed=true}
     const [x,y]=llScr(it.lon,it.lat),u=reduced?1:Math.min(1,(e-it.at)/260);
-    pinGlyph(x,y,COLORS[it.i],pmark(it.i),.5+.5*back(u),fade*Math.min(1,u*2),rev.done&&it.win);
+    pinGlyph(x,y,color(it.i),pmark(it.i),.5+.5*back(u),fade*Math.min(1,u*2),rev.done&&it.win);
   }
   if(e>=rev.end&&!rev.done){rev.done=true;changed=true}
   if(changed)plates();
@@ -367,7 +484,8 @@ function frame(now){
     ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle='#9fc6cc';ctx.fillRect(0,0,W,H);
     drawMap();wedges();
     if(S.phase==='aim'&&aim){const [x,y]=llScr(aim.lon,aim.lat),i=cur(),u=reduced?1:Math.min(1,(now-aimT0)/240);
-      pinGlyph(x,y,COLORS[i],pmark(i),.4+.6*back(u),Math.min(1,u*2.5))}
+      pinGlyph(x,y,color(i),pmark(i),.4+.6*back(u),Math.min(1,u*2.5))}
+    if(mode==='lan'&&S.phase==='aim'&&cur()<0)for(const id in net.pins){const i=S.ids.indexOf(id),q=net.pins[id],[x,y]=llScr(q.lon,q.lat);pinGlyph(x,y,color(i),pmark(i),1,.75)}
     if(pinOut){const u=Math.min(1,(now-pinOut.t0)/200);if(u<1){const [x,y]=llScr(pinOut.lon,pinOut.lat);pinGlyph(x,y,pinOut.c,pinOut.l,1-.5*u,1-u)}else pinOut=null}
     if(S.phase==='reveal'&&rev)drawReveal(now);
     scaleBar();
@@ -384,6 +502,7 @@ function scaleBar(){ // a scale bar on the active plate, kept in step with the z
 function plates(){
   barKey='';
   if(S.phase==='setup'||S.phase==='final'){$('plates').innerHTML='';return}
+  if(mode==='lan')return lanPlate();
   const p=place(),act=active(),solo=S.n===1;
   const html=SEATS.map((t,i)=>{
     let f='';
@@ -396,16 +515,18 @@ function plates(){
       if(rev.done&&i===act)f+=`<button class="btn" data-act="next" type="button">${S.r+1>=S.list.length?'Final standings':'Next place'}</button>`+scale();
     }
     return `<div class="plate${i===act?' on':''}" style="--c:${COLORS[i]};left:${t.x}px;top:${t.y}px;transform:rotate(${t.a}rad) translate(-50%,calc(-100% - ${plateGap(t)}px))">
-      <div class="ph"><span class="pn">${esc(pname(i))}</span><span class="ps">${S.wins[i]}</span></div>
+      <div class="ph"><span class="pn">${esc(pname(i))}</span><span class="ps">${wins(i)}</span></div>
       <div class="pb"><div class="pr"><span>Where is</span><span>Round ${S.r+1} of ${S.list.length}</span></div><div class="pc">${esc(p[0])}</div><div class="pf">${f}</div></div></div>`;
   }).join('');
   const box=$('plates'),had=box.children.length===SEATS.length;
   box.innerHTML=html;if(had)for(const el of box.children)el.style.animation='none';
   dirty=true;
 }
+const wins=i=>S.wins[i]-(S.phase==='reveal'&&rev&&!rev.done&&rev.items.some(q=>q.i===i&&q.win)?1:0); // no giving it away early
 const scale=()=>`<div><div class="barL" id="barL"></div><div class="bar" id="bar"></div></div>`;
 $('plates').addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b||vTo)return;
+  if(mode==='lan')return lanAct(b.dataset.act);
   if(b.dataset.act==='lock'&&aim&&S.phase==='aim'){
     const i=cur();S.pins[i]={lon:aim.lon,lat:aim.lat};
     pinOut={lon:aim.lon,lat:aim.lat,c:COLORS[i],l:pmark(i),t0:performance.now()};aim=null;animate(260);
@@ -416,11 +537,12 @@ $('plates').addEventListener('click',e=>{
     setTimeout(()=>{if(S.r+1<S.list.length){S.r++;startRound()}else finish()},reduced?0:220);
   }
 });
-function show(id){for(const c of ['setup','final'])$(c).hidden=c!==id;$('veil').hidden=!id}
+const cards=[...document.querySelectorAll('#veil>.card')],shown=()=>(cards.find(c=>!c.hidden&&!$('veil').hidden)||{}).id;
+function show(id){for(const c of cards)c.hidden=c.id!==id;$('veil').hidden=!id}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const draw=(tier,rounds)=>shuffle(PLACES.map((p,i)=>i).filter(i=>tier===3||PLACES[i][3]===tier)).slice(0,rounds);
 function newGame(){
-  const pool=PLACES.map((p,i)=>i).filter(i=>S.tier===3||PLACES[i][3]===S.tier);
-  S.list=shuffle(pool).slice(0,S.rounds);S.r=0;S.wins=Array(S.n).fill(0);S.km=Array(S.n).fill(0);
+  S.list=draw(S.tier,S.rounds);S.r=0;S.wins=Array(S.n).fill(0);S.km=Array(S.n).fill(0);
   measure();show(null);startRound();
 }
 function startRound(){
@@ -433,48 +555,219 @@ function startTurn(){ // the map resets and turns to face the next player
 function finish(){
   S.phase='final';rev=null;plates();
   const solo=S.n===1,R=S.list.length;
-  const rank=Array.from({length:S.n},(_,i)=>i).sort((a,b)=>S.wins[b]-S.wins[a]||S.km[a]-S.km[b]);
+  const miss=i=>S.km[i]/(S.shots?S.shots[i]:R); // S.shots: with a phone each, somebody may have missed a round
+  const rank=Array.from({length:S.n},(_,i)=>i).sort((a,b)=>S.wins[b]-S.wins[a]||(miss(a)||1e9)-(miss(b)||1e9));
   const top=rank[0],tie=S.n>1&&S.wins[rank[1]]===S.wins[top];
-  const v=home(SEATS[top]);homeS=v.s;flyTo(v);
+  const v=home(seat(top));homeS=v.s;flyTo(v);
   $('finalHead').textContent=solo?`${S.wins[0]} of ${R} within ${SOLO_HIT_KM} km`:`${pname(top)} wins`+(tie?' on distance':'');
   $('thWins').textContent=solo?'Hits':'Rounds won';
-  $('finalRows').innerHTML=rank.map((i,k)=>`<tr class="${k?'':'first'}"><td><i style="background:${COLORS[i]}"></i>${esc(pname(i))}</td><td class="n">${S.wins[i]}</td><td class="n">${Math.round(S.km[i]/R)} km</td></tr>`).join('');
-  $('final').style.rotate=SEATS[top].a+'rad';show('final');
+  $('finalRows').innerHTML=rank.map((i,k)=>`<tr class="${k?'':'first'}"><td><i style="background:${color(i)}"></i>${esc(pname(i))}</td><td class="n">${S.wins[i]}</td><td class="n">${isNaN(miss(i))?'–':Math.round(miss(i))+' km'}</td></tr>`).join('');
+  $('final').style.rotate=seat(top).a+'rad';$('final').classList.toggle('up',!seat(top).a);
+  const guest=mode==='lan'&&!net.G;$('again').hidden=$('change').hidden=guest;$('overWait').textContent=guest?'Waiting for the host to start another game.':'';
+  $('change').textContent=mode==='solo'?'Other ways to play':'Change players';show('final');
 }
-$('again').onclick=()=>newGame();
-$('change').onclick=()=>{S.phase='setup';plates();show('setup');const v=home({a:0});homeS=v.s;flyTo(v)};
+$('again').onclick=()=>mode==='lan'?hostStart():newGame();
+$('change').onclick=()=>mode==='lan'?hostLobby():toCard(mode==='solo'?'home':'setup');
+function toCard(id){ // out of any game, with a card over the whole map
+  S=T;mode='table';S.phase='setup';rev=null;aim=null;measure();plates();show(id);const v=home({a:0});homeS=v.s;flyTo(v);
+}
 
 // ---------- set-up card ----------
 function seg(id,get,set){
   const el=$(id);const paint=()=>{for(const b of el.children)b.setAttribute('aria-pressed',String(+b.dataset.v===get()))};
-  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;set(+b.dataset.v);paint();saveSetup()};paint();
+  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;set(+b.dataset.v);paint();saveSetup()};paint();return paint;
 }
 $('segN').innerHTML=[1,2,3,4].map(n=>`<button type="button" data-v="${n}">${n}</button>`).join('');
 function who(){
-  $('names').innerHTML=Array.from({length:S.n},(_,i)=>`<label class="nm"><i style="background:${COLORS[i]}">${i+1}</i><input id="name${i}" maxlength="14" autocomplete="off" placeholder="Player ${i+1}" value="${esc(S.names[i]||'')}" aria-label="Name of player ${i+1}"></label>`).join('');
+  $('names').innerHTML=Array.from({length:T.n},(_,i)=>`<label class="nm"><i style="background:${COLORS[i]}">${i+1}</i><input id="name${i}" maxlength="14" autocomplete="off" placeholder="Player ${i+1}" value="${esc(T.names[i]||'')}" aria-label="Name of player ${i+1}"></label>`).join('');
   // a little plan of the device showing where each player sits
-  const w=100,h=Math.max(45,Math.min(180,100*H/W)),pad=14,st=seats(S.n);
+  const w=100,h=Math.max(45,Math.min(180,100*H/W)),pad=14,st=seats(T.n);
   $('seatmap').setAttribute('viewBox',`${-pad} ${-pad} ${w+2*pad} ${h+2*pad}`);
   $('seatmap').innerHTML=`<rect x="0" y="0" width="${w}" height="${h}" rx="6" fill="#9fc6cc" stroke="#15303a" stroke-width="2.5"/>`+
     st.map((t,i)=>{const x=t.x/W*w,y=t.y/H*h;return `<circle cx="${x}" cy="${y}" r="11" fill="${COLORS[i]}" stroke="#15303a" stroke-width="2"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="13" fill="#fff">${i+1}</text>`}).join('');
-  $('seatNote').textContent=S.n===1?'Hold it the usual way up':S.n===2?'Sit at the two short ends':'Sit at the corners';
+  $('seatNote').textContent=T.n===1?'Hold it the usual way up':T.n===2?'Sit at the two short ends':'Sit at the corners';
 }
-$('names').addEventListener('input',e=>{const i=+e.target.id.slice(4);S.names[i]=e.target.value;saveSetup()});
-seg('segN',()=>S.n,v=>{S.n=v;measure();who()});seg('segT',()=>S.tier,v=>S.tier=v);seg('segR',()=>S.rounds,v=>S.rounds=v);
-$('start').onclick=()=>newGame();
+$('names').addEventListener('input',e=>{const i=+e.target.id.slice(4);T.names[i]=e.target.value;saveSetup()});
+seg('segN',()=>T.n,v=>{T.n=v;measure();who()});const paintT=seg('segT',()=>T.tier,v=>T.tier=v);const paintR=seg('segR',()=>T.rounds,v=>T.rounds=v);
+$('start').onclick=()=>{S=T;mode='table';newGame()};
+
+// ---------- a phone each: LAN play over WebRTC and QR codes (toys-src/shared/lan.js) ----------
+// The host keeps the game, net.G, and sends everybody its public state whenever it changes; each device, the host's
+// included, turns that into its own S and draws it. Everyone pins at once. Pins go to the host alone, and are only
+// sent round at the reveal.
+const HM=LAN.game({id:'HM',name:'Hit or Miss',channel:'hit-or-miss',store:'hit-or-miss'});
+const net={G:null,lan:null,guest:null,mine:new Set(),pins:{},v:null,inviting:false,localN:0}; // mine: the ids of the players on this device; pins: theirs this round; v: the last state
+const myName=()=>$('name').value.trim().slice(0,14);
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+function setStatus(id,t,err){$(id).textContent=t||'';$(id).classList.toggle('err',!!err)}
+function note(t){$('note').textContent=t||'';$('note').hidden=!t}
+
+// the host's side
+const newPlayer=(id,name)=>({id,name:String(name||'').trim().slice(0,14),wins:0,km:0,shots:0,gone:false});
+function becomeHost(){
+  LAN.keepAwake();mode='lan';net.mine=new Set(['h']);net.v=null;
+  net.G={seq:0,phase:'lobby',r:0,list:[],players:[newPlayer('h',myName())],pins:{}};paintT2();paintR2();push();
+}
+function push(){
+  const G=net.G,open=G.phase==='reveal';
+  const v={seq:G.seq,phase:G.phase,r:G.r,rounds:G.list.length,place:G.list[G.r],players:G.players,locked:Object.keys(G.pins),pins:open?G.pins:{}};
+  if(net.lan)net.lan.broadcast({t:'state',v});
+  apply(JSON.parse(JSON.stringify(v)));
+}
+function hostStart(){
+  const G=net.G;G.players=G.players.filter(p=>!p.gone);for(const p of G.players)Object.assign(p,{wins:0,km:0,shots:0});
+  G.list=draw(T.tier,T.rounds);G.r=0;hostRound();
+}
+function hostRound(){const G=net.G;G.phase='aim';G.pins={};G.seq++;push()}
+function hostLobby(){const G=net.G;G.phase='lobby';G.players=G.players.filter(p=>!p.gone);G.pins={};G.seq++;push()}
+function hostLock(id,m){
+  const G=net.G,p=G.players.find(q=>q.id===id);
+  if(!p||G.phase!=='aim'||m.q!==G.seq||G.pins[id]||!(Math.abs(m.lat)<=90&&Math.abs(m.lon)<=180))return;
+  G.pins[id]={lon:+m.lon,lat:+m.lat};if(!revealIfReady())push();
+}
+function revealIfReady(){const G=net.G;if(G.phase!=='aim'||!G.players.every(p=>p.gone||G.pins[p.id])||!Object.keys(G.pins).length)return false;hostReveal();return true}
+function hostReveal(){
+  const G=net.G,p=PLACES[G.list[G.r]],d=G.players.filter(q=>G.pins[q.id]).map(q=>({q,d:km(G.pins[q.id].lon,G.pins[q.id].lat,p[2],p[1])})).sort((a,b)=>a.d-b.d);
+  for(const x of d){x.q.km+=x.d;x.q.shots++}
+  if(G.players.length>1||d[0].d<=SOLO_HIT_KM)d[0].q.wins++;
+  G.phase='reveal';G.seq++;push();
+}
+function hostNext(){const G=net.G;if(G.r+1<G.list.length){G.r++;hostRound()}else{G.phase='final';G.seq++;push()}}
+function hostJoin(id,info){ // a new phone comes straight in, even part way through a game; one that was here before keeps its score
+  const G=net.G;let p=G.players.find(q=>q.id===id);
+  if(!p)G.players.push(p=newPlayer(id,info.name));
+  p.gone=false;hostNote();push();
+  setStatus('inviteStatus',nameOf(p)+' is in. The next phone can scan now.');
+}
+function hostGone(id){ // not back within the shared code's grace time
+  const G=net.G,p=G.players.find(q=>q.id===id);hostNote();if(!p)return;
+  if(G.phase==='lobby')G.players=G.players.filter(q=>q!==p);else p.gone=true;
+  if(!revealIfReady())push();
+}
+const nameOf=p=>p.name||'Player '+(net.G.players.indexOf(p)+1);
+function hostNote(){const n=net.lan.away().map(id=>net.G.players.find(p=>p.id===id)).filter(Boolean).map(nameOf);
+  note(n.length?list(n)+(n.length>1?' have':' has')+' lost the connection. Keeping '+(n.length>1?'their places':'their place')+'…':'')}
+function openInvite(){
+  net.inviting=true;show('invite');
+  if(!net.lan){
+    net.lan=HM.host({
+      onInvite:url=>{const c=$('qrOffer');if(url){LAN.drawQR(c,url);if($('inviteStatus').textContent==='Preparing a code…')setStatus('inviteStatus','')}else c.getContext('2d').clearRect(0,0,c.width,c.height)},
+      onStatus:(t,err)=>setStatus('inviteStatus',t,err),
+      onJoin:hostJoin,onMessage:(id,m)=>{if(m&&m.t==='lock')hostLock(id,m)},onLost:hostNote,onGone:hostGone});
+    setStatus('inviteStatus','Preparing a code…');net.lan.start();
+  }
+  net.lan.watch($('camVideo'));flipText();
+}
+const flipText=()=>{$('bFlip').textContent=net.lan&&net.lan.facing==='environment'?'Use front camera':'Use back camera'};
+$('bInviteDone').onclick=()=>{net.inviting=false;net.lan.unwatch();lanCard()};
+
+// a phone's side
+async function joinWith(code){
+  try{
+    HM.check(code,'O');setStatus('joinStatus','Making a reply…');
+    const g=net.guest=HM.guest({
+      hello:()=>({name:myName()}),
+      onReply:reply=>{LAN.drawQR($('qrAnswer'),reply);show('reply');setStatus('replyStatus','Waiting for the host to read it…')},
+      onOpen:({back})=>{if(back)note('')},
+      onMessage:m=>{if(m&&m.t==='state')apply(m.v)},
+      onReconnecting:()=>note('Lost the host. Reconnecting…'),
+      onLost:()=>{note('');toCard('join');net.v=null;setStatus('joinStatus','Lost the connection to the host. Ask them to press Invite and show their code again: you’ll get your place back.',true)},
+      onStatus:(t,err)=>setStatus('replyStatus',t,err)});
+    net.mine=new Set([g.pid]);net.v=null;await g.join(code);return true;
+  }catch(err){setStatus('joinStatus',err.message,true);return false}
+}
+
+// every device: the host's state becomes this device's S
+function apply(v){
+  const old=net.v,fresh=!old||old.seq!==v.seq,ps=v.players;net.v=v;mode='lan';
+  if(fresh)S={phase:'setup'};
+  const at=id=>ps.findIndex(p=>p.id===id),places=Array(v.rounds);places[v.r]=v.place;
+  Object.assign(S,{phase:v.phase==='lobby'?'setup':v.phase,n:ps.length,ids:ps.map(p=>p.id),names:ps.map(p=>p.name),wins:ps.map(p=>p.wins),km:ps.map(p=>p.km),shots:ps.map(p=>p.shots),
+    list:places,r:v.r,order:Object.keys(v.pins).map(at),pins:Object.fromEntries(Object.entries(v.pins).map(([id,q])=>[at(id),q])),scored:true,turn:0});
+  if(fresh){
+    aim=null;pinOut=null;net.pins={};if(v.phase!=='reveal')rev=null;measure();
+    if(v.phase==='reveal')startReveal();
+    else if(v.phase==='final')finish();
+    else{const h=home(SEATS[0]);homeS=h.s;flyTo(h)}
+  }else if(v.phase==='aim')for(const id in net.pins)if(!v.locked.includes(id))sendLock(id); // lost with a dropped link
+  lanCard();plates();
+}
+function lanCard(){ // the card that goes with the state, unless the host is inviting phones
+  const p=net.v.phase,host=!!net.G;
+  const li=net.v.players.map((q,i)=>`<li><i style="background:${color(i)}"></i>${esc(pname(i))}${net.mine.has(q.id)?'<small>this device</small>':''}</li>`).join('');
+  $('roster').innerHTML=$('roster2').innerHTML=li;
+  show(net.inviting?'invite':p==='lobby'?(host?'host':'wait'):p==='final'?'final':null);
+  $('bPhones').hidden=!host||net.inviting||p==='lobby'||p==='final';
+}
+const lanCur=()=>net.v&&net.v.phase==='aim'?net.v.players.findIndex(p=>net.mine.has(p.id)&&!net.pins[p.id]&&!net.v.locked.includes(p.id)):-1;
+function sendLock(id){const m={t:'lock',q:net.v.seq,...net.pins[id]};if(net.G)hostLock(id,m);else net.guest.send(m)}
+function lanAct(act){
+  if(act==='lock'&&aim&&cur()>=0){
+    const i=cur();net.pins[S.ids[i]]=aim;aim=null;dirty=true;
+    if(cur()>=0){const v=home(SEATS[0]);homeS=v.s;flyTo(v)} // someone else shares this device
+    plates();sendLock(S.ids[i]);
+  }else if(net.G&&act==='force'&&S.phase==='aim'&&Object.keys(net.G.pins).length)hostReveal();
+  else if(net.G&&act==='next'&&S.phase==='reveal'&&rev&&rev.done)hostNext();
+}
+function lanPlate(){
+  const c=cur(),me=c>=0?c:Math.max(0,S.ids.findIndex(id=>net.mine.has(id))),v=net.v,host=!!net.G;let f='';
+  if(S.phase==='aim'){
+    if(c>=0)f=(aim?'<button class="btn" data-act="lock" type="button">Lock in pin</button>':'<span>Tap the map to drop your pin. Drag to pan, pinch to zoom.</span>')+scale();
+    else{const w=S.ids.map((id,i)=>i).filter(i=>!v.players[i].gone&&!v.locked.includes(S.ids[i])&&!net.pins[S.ids[i]]);
+      f=`<span>Pin locked in.${w.length?` Waiting for ${esc(list(w.map(pname)))}.`:''}</span>`+(host&&w.length?'<button class="btn ghost" data-act="force" type="button">Don’t wait</button>':'')}
+  }else if(rev){
+    const it=rev.items.filter(q=>q.shown).reverse(),solo=S.n===1;
+    f=`<div class="res">${it.map(q=>`<i style="background:${color(q.i)}"></i><span${rev.done&&q.win?' class="w"':''}>${esc(pname(q.i))}</span><em${rev.done&&q.win?' class="w"':''}>${fmtKm(q.d)}${rev.done?q.win?(solo?' · hit':' +1'):solo?' · miss':'':''}</em>`).join('')}</div>`;
+    if(rev.done)f+=host?`<button class="btn" data-act="next" type="button">${S.r+1>=S.list.length?'Final standings':'Next place'}</button>`:`<span>Waiting for the host to go on.</span>`;
+  }
+  const t=SEATS[0],box=$('plates'),had=box.children.length===1;
+  box.innerHTML=`<div class="plate on" style="--c:${color(me)};left:${t.x}px;top:${t.y}px;transform:translate(-50%,calc(-100% - ${plateGap(t)}px))">
+    <div class="ph"><span class="pn">${esc(pname(me))}</span><span class="ps">${wins(me)}</span></div>
+    <div class="pb"><div class="pr"><span>Where is</span><span>Round ${S.r+1} of ${S.list.length}</span></div><div class="pc">${esc(place()[0])}</div><div class="pf">${f}</div></div></div>`;
+  if(had)box.firstElementChild.style.animation='none';
+  dirty=true;
+}
+
+// the cards' buttons
+try{$('name').value=localStorage.getItem('hit-or-miss.name')||''}catch(e){}
+const saveName=()=>{try{localStorage.setItem('hit-or-miss.name',myName())}catch(e){}};
+$('name').onchange=saveName;
+const paintT2=seg('segT2',()=>T.tier,v=>T.tier=v),paintR2=seg('segR2',()=>T.rounds,v=>T.rounds=v);
+$('bTable').onclick=()=>{paintT();paintR();show('setup')};
+$('bSetupBack').onclick=$('bJoinBack').onclick=$('bInvitedBack').onclick=()=>show('home');
+$('bSolo').onclick=()=>{S={...T,n:1,names:[myName()]};mode='solo';newGame()};
+$('bHost').onclick=becomeHost;
+$('bJoin').onclick=()=>{setStatus('joinStatus','');show('join')};
+$('bInvite').onclick=$('bPhones').onclick=()=>{$('bPhones').hidden=true;openInvite()};
+$('bStart').onclick=hostStart;
+$('bAddLocal').onclick=()=>{const n=$('localName').value.trim();if(!n)return $('localName').focus();
+  const id='l'+(++net.localN);net.mine.add(id);net.G.players.push(newPlayer(id,n));$('localName').value='';push()};
+$('bFlip').onclick=()=>{net.lan.flip();flipText()};
+const copy=async(text,b)=>{const old=b.textContent;try{await navigator.clipboard.writeText(text);b.textContent='Copied'}catch(e){b.textContent='Copy failed'}setTimeout(()=>b.textContent=old,1600)};
+$('bCopyOffer').onclick=e=>net.lan&&net.lan.url&&copy(net.lan.url,e.currentTarget);
+$('bCopyAnswer').onclick=e=>net.guest&&net.guest.reply&&copy(net.guest.reply,e.currentTarget);
+$('bUseAnswer').onclick=()=>{net.lan.accept($('answerText').value);$('answerText').value=''};
+$('bScan').onclick=()=>HM.scan('O').then(joinWith).catch(err=>{if(err.message!=='cancelled')setStatus('joinStatus',err.message,true)});
+$('bUseOffer').onclick=()=>joinWith($('offerText').value);
+if(!HM.ok)$('bHost').disabled=$('bJoin').disabled=true;
+{const code=LAN.takeHash();if(code){ // opened from the host's QR code with the phone's own camera
+  $('name2').value=$('name').value;show('invited');
+  $('bJoinLink').onclick=async()=>{$('name').value=$('name2').value;saveName();setStatus('invitedStatus','Making a reply…');
+    if(!await joinWith(code))setStatus('invitedStatus',$('joinStatus').textContent,true)};
+}}
 
 // ---------- boot ----------
 function relayout(){
   measure();
   if(S.phase==='setup'){const v=home({a:0});homeS=v.s;view=v;who()}
   else if(S.phase==='final')view=home(SEATS[0]);
-  else{const t=SEATS[S.phase==='reveal'&&rev?rev.best:cur()]||SEATS[0],v=home(t);homeS=v.s;if(S.phase!=='reveal'||!rev)view=v;else view.a=t.a}
+  else{const t=seat(S.phase==='reveal'&&rev?rev.best:cur()),v=home(t);homeS=v.s;if(S.phase!=='reveal'||!rev)view=v;else view.a=t.a}
   vTo=null;plates();dirty=true;
 }
 addEventListener('resize',relayout);
 {const d=window.HIT_OR_MISS_MAP;MAP={gb:mkPath(d.gb,true),other:mkPath(d.other,true),rivers:mkPath(d.rivers,false),lakes:mkPath(d.lakes,true)}}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{dirty=true});
-relayout();show('setup');requestAnimationFrame(frame);
+relayout();requestAnimationFrame(frame);
 </script>
 </body>
 </html>

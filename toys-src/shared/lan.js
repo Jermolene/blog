@@ -1,4 +1,4 @@
-/* LAN play for the toys (Quizbuzz, Frustraitors, Bowling Bear, Trackaholic): devices on the same Wi-Fi talk directly over WebRTC,
+/* LAN play for the toys (Quizbuzz, Frustraitors, Bowling Bear, Trackaholic, Hit or Miss): devices on the same Wi-Fi talk directly over WebRTC,
    introduced to each other by QR codes, with no server. toys-src/build.mjs inlines this file into each game, after
    qrcode-generator and jsQR.
 
@@ -27,7 +27,7 @@
    joins again gets its own place back. */
 const LAN=(()=>{
 'use strict';
-const V=4,GAMES={QB:'Quizbuzz',BB:'Bowling Bear',TA:'Trackaholic',FR:'Frustraitors'};
+const V=4,GAMES={QB:'Quizbuzz',BB:'Bowling Bear',TA:'Trackaholic',FR:'Frustraitors',HM:'Hit or Miss'};
 const SPARES=4,TRY_MS=20000,GRACE=120000;
 const FAIL='Couldn’t connect. Both devices need to be on the same Wi-Fi, and some guest or office networks block devices from talking to each other.';
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};

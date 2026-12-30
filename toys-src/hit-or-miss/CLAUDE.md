@@ -1,6 +1,6 @@
 # Hit or Miss
 
-Round-the-table geography game for 1-4 players sharing one iPad or phone. Everyone pins the
+Geography game for 1-4 players sharing one iPad or phone, or for a phone each on the same Wi-Fi. Everyone pins the
 same named city or town on a blank map of Great Britain (coast, rivers and lochs only); the
 closest pin takes the round. Formerly titled "Pinpoint Britain".
 
@@ -15,10 +15,33 @@ It came as a handover from a claude.ai artifact on 2026-12-30 and is now publish
 - `tools/build_map.py` — regenerates `src/map-data.js` from Natural Earth 1:10m (needs `shapely`).
 - `tools/fetch_natural_earth.sh` — downloads the source layers into `tools/ne/` (about 50 MB; gitignored).
 - `tests/table.mjs` — whole games for 1 to 4 players round one device, opened from disk.
+- `tests/lan.mjs` — a whole game over real WebRTC: a host sharing its device, two phones and a latecomer.
+  `shared/test/lan.mjs hit-or-miss` covers joining, reconnecting and wrong codes.
 
 Fonts (Barlow, Barlow Condensed) come from Google Fonts with system fallbacks. Natural Earth is public domain.
 
-## How it works
+## Ways to play
+
+The home card offers the same choices as Bowling Bear: round this device, host, join, or practise alone. `mode` is
+`table`, `solo` or `lan`. `T` is the table game and its remembered set-up; `S` is the game being played, which is `T`
+itself, a one-player copy, or (`lan`) this device's picture of the host's game.
+
+**A phone each** (the section before "boot"), over `toys-src/shared/lan.js`, game id `HM`:
+
+- Everyone pins at once, each on an upright map with one plate. The host plays too, and can add players who share its
+  device; they pin one after another.
+- The host keeps the game in `net.G` and sends its public state to everyone after every change (`push`):
+  `{seq, phase: lobby|aim|reveal|final, r, rounds, place, players, locked, pins}`. `pins` is empty until the reveal, so
+  no phone holds anyone else's pin before then. `seq` goes up with each new phase, and `apply(v)` starts a phase afresh
+  only when it changes. Phones send one message, `{t:'lock', q:seq, lon, lat}`.
+- The round is revealed when every player still here has locked in, or when the host presses Don't wait. Only the host
+  scores and goes on to the next place.
+- A pin locked in while the link is down is sent again when the next state shows the host hasn't had it.
+- A new phone can join at any time (the host's Invite button) and comes straight in. Someone who missed a round has no
+  distance for it, so ties are broken by average miss rather than total.
+- `COLORS` has eight; a ninth player shares the first one's.
+
+## How it works (round one device)
 
 - **State** `S` is plain JSON: `phase` (`setup | aim | hold | reveal | final`), `n`, `names`, `tier`, `rounds`,
   `list` (indices into `PLACES`), `r` (round), `order`, `turn`, `pins`, `wins`, `km`, `scored`.
@@ -41,7 +64,8 @@ Fonts (Barlow, Barlow Condensed) come from Google Fonts with system fallbacks. N
 
 ## Known gaps
 
-- Tested headlessly, including pans and synthetic pinches, but not yet on a real iPad or phone.
+- Tested headlessly, including pans, synthetic pinches and real WebRTC between browsers, but not yet on a real iPad
+  or phone, nor with real cameras reading the codes.
 - `PLACES` coordinates (32 cities, 74 towns) were written from memory, then checked against GeoNames on 2026-12-30:
   every one is within 1.6 km (Northampton is the furthest out).
 - Seven rivers (Tyne, Clyde, Mersey, Tees, Spey, Dee, Forth) are hand-sketched from a few waypoints in

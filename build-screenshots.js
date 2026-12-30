@@ -173,8 +173,8 @@ const recipes = {
 	"games/hit-or-miss": async page => {
 		// Four named players part way through a round, their pins closing in on Birmingham
 		await page.evaluate(`(() => {
-			if(document.getElementById("bTable")) { document.getElementById("bTable").click(); }
-			S.n = 4; S.names = ["Ada","Bert","Cleo","Dot"]; S.rounds = 10; Math.random = () => 0.5; newGame();
+			document.getElementById("bTable").click();
+			T.n = 4; T.names = ["Ada","Bert","Cleo","Dot"]; T.rounds = 10; Math.random = () => 0.5; newGame();
 			S.list[0] = PLACES.findIndex(p => p[0] === "Birmingham");
 			S.pins = {0: {lon: -1.2, lat: 52.9}, 1: {lon: -2.9, lat: 52.0}, 2: {lon: -0.9, lat: 51.7}, 3: {lon: -2.6, lat: 53.3}};
 			startReveal();
