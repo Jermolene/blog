@@ -4,7 +4,7 @@ This is the source code for my blog which you will find at http://jermolene.com.
 
 It is created using TiddlyWiki running under Node.js, generating static HTML files that are hosted on GitHub Pages (for a while the site was generated via Xememex and hosted on Amazon S3).
 
-Pushing to `master` triggers a GitHub Actions workflow (`.github/workflows/build.yml`) that runs `bld.sh` and publishes the resulting `site` folder to the [jermolene-blog.github.io](https://github.com/Jermolene-blog/jermolene-blog.github.io) repository.
+Pushing to `master` triggers a GitHub Actions workflow (`.github/workflows/build.yml`) that runs `bld.sh` and publishes the resulting `site` folder to this repository's own GitHub Pages site. The custom domain, jermolene.com, is set in the repository's Pages settings. (Until 2026-12-30 the site was published through the [jermolene-blog.github.io](https://github.com/Jermolene-blog/jermolene-blog.github.io) repository.)
 
 The main wiki uses the `tiddlywiki/static` plugin (vendored in `main-wiki/plugins/static`) to render tiddlers as slugified, extensionless HTML files, plus a "tiddler river" of all posts at `/index.html`.
 
