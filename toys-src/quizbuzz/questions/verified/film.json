@@ -1910,14 +1910,14 @@
  {
   "c": "film",
   "d": 2,
-  "q": "Who sang the Bond theme 'Nobody Does It Better'?",
+  "q": "Who composed the music for Chariots of Fire (1981)?",
   "a": [
-   "Nancy Sinatra",
-   "Carly Simon",
-   "Lulu",
-   "Sheena Easton"
+   "John Barry",
+   "Jean-Michel Jarre",
+   "Mike Oldfield",
+   "Vangelis"
   ],
-  "k": 1
+  "k": 3
  },
  {
   "c": "film",

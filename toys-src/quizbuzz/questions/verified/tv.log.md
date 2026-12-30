@@ -124,3 +124,6 @@ Dropped or reworded:
 - Radio Caroline: took out "off Essex"; the ship first anchored off Felixstowe, Suffolk.
 - The Archers' pub (The Bull): dropped, the wording would name the answer to an existing question.
 - Wrong options were chosen to avoid later or alternative holders of the same role (Thomas narrators after series 2, Call My Bluff's revival host, Radio London for the 1964 pirate ship); the wrong options themselves were not each looked up.
+
+## 2026-12-30: replacements after review
+- "Which pirate radio station began broadcasting from a ship in 1964?" → "Which Radio 1 DJ presented the long-running Our Tune feature?" (Simon Bates): Our Tune was presented by Simon Bates on his Radio 1 mid-morning show through the 1980s and early 1990s. https://en.wikipedia.org/wiki/Our_Tune

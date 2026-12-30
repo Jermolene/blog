@@ -103,3 +103,6 @@ Added 21 easy, 27 medium, 12 hard. Each line: question start, fact checked, sour
 - Turkey native to North America: true, but "turkey" in the wording points at the existing Scrooge "prize turkey" answer.
 - Terry's Chocolate Orange made in York: true, but its wording would give away the Christingle answer.
 - Stollen as a Dresden speciality: Dresden not confirmed on the page read, so the question asks for the loaf by description instead.
+
+## 2026-12-30: replacements after review
+- "In 'It's a Wonderful Life', what is the guardian angel's first name?" → "In 'It's a Wonderful Life', in which town does George Bailey live?" (Bedford Falls): George Bailey's home town in the film is Bedford Falls. https://en.wikipedia.org/wiki/It%27s_a_Wonderful_Life

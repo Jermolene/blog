@@ -112,3 +112,6 @@ Dropped before writing, all to avoid giveaways or near-duplicates with this file
 Wrong options were chosen to be plainly wrong but were not each searched separately.
 
 Dropped after the set check: "Which TV cook was known as 'The Galloping Gourmet'?" (duplicates a question already in tv.json).
+
+## 2026-12-30: replacements after review
+- "Which lager was advertised as 'reassuringly expensive'?" → "Which brand's 1970s adverts starred a 'secret lemonade drinker'?" (R White's): R. White's 'Secret Lemonade Drinker' campaign was launched in 1973. https://en.wikipedia.org/wiki/R._White%27s

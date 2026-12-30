@@ -88,3 +88,8 @@ All 9 treated as RISKY and verified.
 - Dead Sea/Jordan: the western shore is split between Israel and the West Bank, so the wording was open to argument.
 - Silverstone/Northamptonshire: the circuit straddles the Buckinghamshire border.
 - River Taff, Canterbury in Kent, Bristol, York and similar: would have given away or repeated answers already in the file.
+
+## 2026-12-30: replacements after review
+- "At which Welsh castle was Prince Charles's 1969 investiture held?" → "Which Derbyshire town is known for its church's crooked spire?" (Chesterfield): Chesterfield Parish Church (St Mary and All Saints), Chesterfield, Derbyshire, is best known for its twisted and leaning spire. https://en.wikipedia.org/wiki/Church_of_St_Mary_and_All_Saints,_Chesterfield
+- "Jodrell Bank Observatory is in which county?" → "Which city is home to the medieval street called the Shambles?" (York): The Shambles is a historic street in York with preserved medieval buildings. https://en.wikipedia.org/wiki/The_Shambles
+- "Which cathedral city was the destination of Chaucer's pilgrims?" → "The Royal Liver Building stands on which city's waterfront?" (Liverpool): The Royal Liver Building is at the Pier Head, Liverpool, one of the Three Graces on the city's waterfront. https://en.wikipedia.org/wiki/Royal_Liver_Building

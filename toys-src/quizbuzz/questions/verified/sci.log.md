@@ -97,3 +97,8 @@
 Dropped: none after checking. Sources are the Wikipedia pages listed, read as raw page text.
 
 Replaced after the set check: "How many legs does an insect have?" duplicated a themed question, so it became "An insect's body is divided into how many main sections?" (three: head, thorax, abdomen): https://en.wikipedia.org/wiki/Insect
+
+## 2026-12-30: replacements after review
+- "Which is the tallest animal in the world?" → "Which fabric is made from the cocoons of moth caterpillars?" (Silk): Silk is most commonly produced from the cocoons of insect larvae, chiefly the mulberry silkworm, the caterpillar of the moth Bombyx mori. https://en.wikipedia.org/wiki/Silk
+- "Which is the fastest land animal?" → "What do we call an animal that eats only plants?" (Herbivore): A herbivore is an animal that eats mostly or exclusively plant material. https://en.wikipedia.org/wiki/Herbivore
+- "What do giant pandas mainly eat?" → "How many sides does a hexagon have?" (Six): A hexagon is a six-sided polygon. https://en.wikipedia.org/wiki/Hexagon

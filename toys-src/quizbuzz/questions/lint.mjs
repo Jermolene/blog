@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Set-level checks that a fact-check of each question on its own cannot make:
-//   node questions/lint.mjs                      every themed set
+//   node questions/lint.mjs                      every themed set, then same-fact pairs involving the general categories
 //   node questions/lint.mjs questions/themes/titanic.json   just the ones named
 // Everything is printed for a person to judge. With --strict, giveaways and near-duplicates also fail the run.
 import {readFile, readdir} from 'node:fs/promises';
@@ -32,6 +32,25 @@ export function mirrors(set, bank) {
     const theirAnswerWords = words(other.answer).filter(w => w.length >= 4 && !SMALL_WORDS.has(w));
     const sameWording = norm(mine.question) === norm(other.question);
     if (sameWording || (hasPhrase(other.question, withoutArticle(mine.answer)) && theirAnswerWords.some(w => hasPhrase(mine.question, w)))) found.push({id: mine.id, other: other.id});
+  }
+  return found;
+}
+
+// the same fact in different words: the same answer and at least two telling words shared by the questions. It also
+// reports honest coincidences (two unrelated questions about one person), so a person has to read the list.
+const QUESTION_WORDS = new Set(['many', 'does', 'have', 'were', 'name', 'named', 'called', 'known', 'first', 'famous']);
+const KEY_WORD = w => (w.length >= 4 || /^\d+$/.test(w)) && !SMALL_WORDS.has(w) && !QUESTION_WORDS.has(w);
+export function sameFact(bank) {
+  const byAnswer = new Map();
+  for (const q of bank) {
+    const answer = withoutArticle(q.answer);
+    if (!byAnswer.has(answer)) byAnswer.set(answer, []);
+    byAnswer.get(answer).push({...q, keys: new Set(words(q.question).filter(KEY_WORD))});
+  }
+  const found = [];
+  for (const group of byAnswer.values()) for (let i = 0; i < group.length; i++) for (let j = i + 1; j < group.length; j++) {
+    const a = group[i], b = group[j];
+    if ([...a.keys].filter(w => b.keys.has(w)).length >= 2) found.push({a: a.id, b: b.id, answer: a.answer});
   }
   return found;
 }
@@ -69,6 +88,13 @@ async function main(named) {
     m.forEach(x => console.log(`  near-duplicate: ${x.id} mirrors ${x.other}`));
     if (d.length) console.log(`  may date: ${d.join(', ')}`);
     if (g.length || m.length) failed = true;
+  }
+  if (!named.length) {
+    // themed sets are checked against each other above; this adds the general categories, which are all played together
+    const themed = new Set(themes.flatMap(t => t.questions.map(q => q.id)));
+    const pairs = sameFact([...general, ...themes.flatMap(t => t.questions)]).filter(x => !(themed.has(x.a) && themed.has(x.b)));
+    console.log(`General knowledge: ${general.length} questions, ${pairs.length} pairs to read`);
+    pairs.forEach(x => console.log(`  same fact? ${x.a} and ${x.b} both answer "${x.answer}"`));
   }
   if (failed && strict) process.exitCode = 1;
 }

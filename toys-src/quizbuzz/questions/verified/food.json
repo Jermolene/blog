@@ -2078,14 +2078,14 @@
  {
   "c": "food",
   "d": 2,
-  "q": "Which lager was advertised as 'reassuringly expensive'?",
+  "q": "Which brand's 1970s adverts starred a 'secret lemonade drinker'?",
   "a": [
-   "Kronenbourg 1664",
-   "Grolsch",
-   "Stella Artois",
-   "Beck's"
+   "Corona",
+   "Schweppes",
+   "Canada Dry",
+   "R White's"
   ],
-  "k": 2
+  "k": 3
  },
  {
   "c": "food",

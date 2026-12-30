@@ -107,3 +107,6 @@ Added 21 easy, 27 medium, 12 hard. Each fact read in the Wikipedia article sourc
 - Harry Lime / Orson Welles and the Great Escape tunnel 'Harry': each would have put the other's answer in a question's wording.
 - The Remains of the Day butler: clashed with 'Rhett Butler' in another new question.
 - Dirty Harry, Gladiator, Skyfall theme and other drafts: cut for balance, not for accuracy.
+
+## 2026-12-30: replacements after review
+- "Who sang the Bond theme 'Nobody Does It Better'?" → "Who composed the music for Chariots of Fire (1981)?" (Vangelis): Chariots of Fire (1981) won the Oscar for Best Original Score for Vangelis. https://en.wikipedia.org/wiki/Chariots_of_Fire

@@ -1718,26 +1718,26 @@
  {
   "c": "sci",
   "d": 1,
-  "q": "Which is the tallest animal in the world?",
+  "q": "Which fabric is made from the cocoons of moth caterpillars?",
   "a": [
-   "African elephant",
-   "Ostrich",
-   "Moose",
-   "Giraffe"
+   "Wool",
+   "Cotton",
+   "Linen",
+   "Silk"
   ],
   "k": 3
  },
  {
   "c": "sci",
   "d": 1,
-  "q": "Which is the fastest land animal?",
+  "q": "What do we call an animal that eats only plants?",
   "a": [
-   "Lion",
-   "Greyhound",
-   "Cheetah",
-   "Pronghorn"
+   "Carnivore",
+   "Herbivore",
+   "Insectivore",
+   "Omnivore"
   ],
-  "k": 2
+  "k": 1
  },
  {
   "c": "sci",
@@ -1838,12 +1838,12 @@
  {
   "c": "sci",
   "d": 1,
-  "q": "What do giant pandas mainly eat?",
+  "q": "How many sides does a hexagon have?",
   "a": [
-   "Bamboo",
-   "Eucalyptus",
-   "Sugar cane",
-   "Rice"
+   "Six",
+   "Five",
+   "Seven",
+   "Eight"
   ],
   "k": 0
  },

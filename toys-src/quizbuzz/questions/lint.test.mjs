@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { dated, giveaways, mirrors, split } from './lint.mjs'
+import { dated, giveaways, mirrors, sameFact, split } from './lint.mjs'
 
 const q = (id, question, answer, d = 2) => ({ id, question, answer, wrong: ['x', 'y', 'z'], d })
 
@@ -33,4 +33,16 @@ test('a question worded exactly like one elsewhere in the bank is a near-duplica
   const set = [q('na-50', 'Conkers are the seeds of which tree?', 'Horse chestnut')]
   const bank = [{ id: 'sci#20', question: 'conkers are the seeds of which tree? ', answer: 'Horse chestnut' }]
   assert.deepEqual(mirrors(set, bank), [{ id: 'na-50', other: 'sci#20' }])
+})
+
+test('two questions with the same answer and shared wording are reported as the same fact', () => {
+  const bank = [
+    { id: 'geo#168', question: 'At which Welsh castle was Prince Charles\'s 1969 investiture held?', answer: 'Caernarfon' },
+    { id: 'hist#152', question: 'At which Welsh castle was Prince Charles invested as Prince of Wales in 1969?', answer: 'Caernarfon' },
+    { id: 'sci#144', question: 'Which is the tallest animal in the world?', answer: 'Giraffe' },
+    { id: 'an-11', question: 'Which animal is the tallest?', answer: 'A giraffe' },
+    { id: 'geo#2', question: 'Which city is the capital of England?', answer: 'London' },
+    { id: 'hist#9', question: 'The Great Fire of 1666 struck which city?', answer: 'London' },
+  ]
+  assert.deepEqual(sameFact(bank), [{ a: 'geo#168', b: 'hist#152', answer: 'Caernarfon' }, { a: 'sci#144', b: 'an-11', answer: 'Giraffe' }])
 })

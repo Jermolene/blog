@@ -1742,14 +1742,14 @@
  {
   "c": "geo",
   "d": 1,
-  "q": "Which cathedral city was the destination of Chaucer's pilgrims?",
+  "q": "The Royal Liver Building stands on which city's waterfront?",
   "a": [
-   "Winchester",
-   "Salisbury",
-   "Wells",
-   "Canterbury"
+   "Liverpool",
+   "Belfast",
+   "Glasgow",
+   "Southampton"
   ],
-  "k": 3
+  "k": 0
  },
  {
   "c": "geo",
@@ -1898,14 +1898,14 @@
  {
   "c": "geo",
   "d": 2,
-  "q": "Jodrell Bank Observatory is in which county?",
+  "q": "Which city is home to the medieval street called the Shambles?",
   "a": [
-   "Lancashire",
-   "Derbyshire",
-   "Cheshire",
-   "Staffordshire"
+   "Chester",
+   "York",
+   "Canterbury",
+   "Durham"
   ],
-  "k": 2
+  "k": 1
  },
  {
   "c": "geo",
@@ -2006,14 +2006,14 @@
  {
   "c": "geo",
   "d": 2,
-  "q": "At which Welsh castle was Prince Charles's 1969 investiture held?",
+  "q": "Which Derbyshire town is known for its church's crooked spire?",
   "a": [
-   "Caernarfon",
-   "Beaumaris",
-   "Caerphilly",
-   "Pembroke"
+   "Buxton",
+   "Chapel-en-le-Frith",
+   "Chesterfield",
+   "Matlock"
   ],
-  "k": 0
+  "k": 2
  },
  {
   "c": "geo",

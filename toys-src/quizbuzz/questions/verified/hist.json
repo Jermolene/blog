@@ -1622,14 +1622,14 @@
  {
   "c": "hist",
   "d": 1,
-  "q": "Which Stephenson locomotive won the Rainhill Trials in 1829?",
+  "q": "In 1954, who ran the first mile in under four minutes?",
   "a": [
-   "Iron Duke",
-   "Flying Scotsman",
-   "Rocket",
-   "Puffing Billy"
+   "Chris Brasher",
+   "Roger Bannister",
+   "Christopher Chataway",
+   "Gordon Pirie"
   ],
-  "k": 2
+  "k": 1
  },
  {
   "c": "hist",
@@ -1694,14 +1694,14 @@
  {
   "c": "hist",
   "d": 1,
-  "q": "Which Scottish hero did Mel Gibson play in the film 'Braveheart'?",
+  "q": "Which ship carried the Pilgrim Fathers to America in 1620?",
   "a": [
-   "William Wallace",
-   "Bonnie Prince Charlie",
-   "Macbeth",
-   "Rob Roy MacGregor"
+   "Golden Hind",
+   "Santa Maria",
+   "Endeavour",
+   "Mayflower"
   ],
-  "k": 0
+  "k": 3
  },
  {
   "c": "hist",
@@ -1718,14 +1718,14 @@
  {
   "c": "hist",
   "d": 1,
-  "q": "Which Anglo-French supersonic airliner first flew in 1969?",
+  "q": "According to legend, Lady Godiva rode on horseback through which city?",
   "a": [
-   "Concorde",
-   "Britannia",
-   "Comet",
-   "Trident"
+   "Leicester",
+   "Worcester",
+   "Coventry",
+   "Lichfield"
   ],
-  "k": 0
+  "k": 2
  },
  {
   "c": "hist",
@@ -2102,14 +2102,14 @@
  {
   "c": "hist",
   "d": 2,
-  "q": "The world's first major iron bridge, opened in 1781, crosses which river?",
+  "q": "Which tea clipper, launched in 1869, is on display at Greenwich?",
   "a": [
-   "Mersey",
-   "Trent",
-   "Wye",
-   "Severn"
+   "Cutty Sark",
+   "Mary Rose",
+   "Golden Hind",
+   "SS Great Britain"
   ],
-  "k": 3
+  "k": 0
  },
  {
   "c": "hist",

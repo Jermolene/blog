@@ -2078,14 +2078,14 @@
  {
   "c": "xmas",
   "d": 3,
-  "q": "In 'It's a Wonderful Life', what is the guardian angel's first name?",
+  "q": "In 'It's a Wonderful Life', in which town does George Bailey live?",
   "a": [
-   "Clarence",
-   "Gabriel",
-   "Harvey",
-   "Cornelius"
+   "Walnut Grove",
+   "Grover's Corners",
+   "Bedford Falls",
+   "Hill Valley"
   ],
-  "k": 0
+  "k": 2
  },
  {
   "c": "xmas",

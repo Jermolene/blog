@@ -1982,14 +1982,14 @@
  {
   "c": "tv",
   "d": 2,
-  "q": "Which pirate radio station began broadcasting from a ship in 1964?",
+  "q": "Which Radio 1 DJ presented the long-running Our Tune feature?",
   "a": [
-   "Radio Normandy",
-   "Capital Radio",
-   "Radio Caroline",
-   "Radio Luxembourg"
+   "Dave Lee Travis",
+   "Simon Bates",
+   "Steve Wright",
+   "Mike Read"
   ],
-  "k": 2
+  "k": 1
  },
  {
   "c": "tv",

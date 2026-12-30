@@ -83,3 +83,9 @@ Dropped or changed before writing
 - Distractors (which wrong options are wrong) were checked from the same pages where they bear on the answer; the rest are standard facts not separately searched.
 - Stamford Bridge is the longest option in its question; no natural longer battle name fitted.
 - Web search and Britannica were unavailable for part of the session, so every source is a Wikipedia page read directly, plus one Bank of England page.
+
+## 2026-12-30: replacements after review
+- "Which Scottish hero did Mel Gibson play in the film 'Braveheart'?" → "Which ship carried the Pilgrim Fathers to America in 1620?" (Mayflower): Mayflower carried the English families known as the Pilgrims to the New World in 1620. https://en.wikipedia.org/wiki/Mayflower
+- "Which Stephenson locomotive won the Rainhill Trials in 1829?" → "In 1954, who ran the first mile in under four minutes?" (Roger Bannister): Roger Bannister ran the first sub-four-minute mile on 6 May 1954 at Iffley Road, Oxford; Chataway and Brasher were his pacemakers. https://en.wikipedia.org/wiki/Roger_Bannister
+- "Which Anglo-French supersonic airliner first flew in 1969?" → "According to legend, Lady Godiva rode on horseback through which city?" (Coventry): The legend, dating to at least the 13th century, has Lady Godiva riding through the streets of Coventry. https://en.wikipedia.org/wiki/Lady_Godiva
+- "The world's first major iron bridge, opened in 1781, crosses which river?" → "Which tea clipper, launched in 1869, is on display at Greenwich?" (Cutty Sark): Cutty Sark, a tea clipper built at Dumbarton in 1869, has been in permanent dry dock at Greenwich since 1954. https://en.wikipedia.org/wiki/Cutty_Sark
