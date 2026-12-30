@@ -185,3 +185,91 @@ Dropped or changed while writing:
 - Questions naming Cheshire, Miami, Orange County, Bravo or Andy Cohen: all are answers elsewhere in the set.
 - rh-64 and rh-87: the answer ties with one distractor for length, so it is not uniquely the longest.
 - Lint after the top-up: 100 questions, 35/45/20%; only the older rh-05 giveaway remains flagged.
+
+## 2026-12-30: 60 more questions
+
+rh-101 to rh-160: 21 easy, 27 medium, 12 hard. Checked against the Wikipedia article for each person or show (read as page source), with Bravo and press where Wikipedia was silent. W = https://en.wikipedia.org/wiki/
+
+Easy (`d` 1):
+
+- rh-101: The Real Housewives of Athens ran on ANT1 in Greece from 4 March 2011, the first international version. https://en.wikipedia.org/wiki/The_Real_Housewives
+- rh-102: The Real Housewives of Lagos premiered on Showmax in Nigeria on 8 April 2022. https://en.wikipedia.org/wiki/The_Real_Housewives
+- rh-103: The Real Housewives of Sydney premiered 26 February 2017, the second Australian version after Melbourne (2014); no Perth, Adelaide or Brisbane series. https://en.wikipedia.org/wiki/The_Real_Housewives
+- rh-104: The Real Housewives of Antwerp premiered in Belgium on 17 March 2025. https://en.wikipedia.org/wiki/The_Real_Housewives
+- rh-105: Heather Gay published Bad Mormon: A Memoir in February 2023. https://en.wikipedia.org/wiki/Heather_Gay
+- rh-106: "Beverly Hills and the neighboring city of West Hollywood are together entirely surrounded by the city of Los Angeles." https://en.wikipedia.org/wiki/Beverly_Hills,_California
+- rh-107: Crystal Kung Minkoff married Rob Minkoff in 2007; he co-directed The Lion King (1994). https://en.wikipedia.org/wiki/Crystal_Kung_Minkoff and https://en.wikipedia.org/wiki/Rob_Minkoff
+- rh-108: Garcelle Beauvais "portrayed a rose-bearer in the romantic comedy film Coming to America (1988)". https://en.wikipedia.org/wiki/Garcelle_Beauvais
+- rh-109: Brandi Glanville was in the British Celebrity Big Brother 20, which began 1 August 2017; none of the three distractors is in her credits. https://en.wikipedia.org/wiki/Brandi_Glanville and https://en.wikipedia.org/wiki/Celebrity_Big_Brother_(British_TV_series)_series_20
+- rh-110: Sheree Zampino joined Beverly Hills series 12 (2022) as a "friend of the housewives"; she was married to Will Smith from 1992 to 1995. https://en.wikipedia.org/wiki/The_Real_Housewives_of_Beverly_Hills_season_12 and https://en.wikipedia.org/wiki/Will_Smith
+- rh-111: Kelsey Grammer has voiced Sideshow Bob in The Simpsons since 1990. https://en.wikipedia.org/wiki/Kelsey_Grammer
+- rh-112: Love Actually (2003) cast: "Denise Richards as Carla – the real friendly one". https://en.wikipedia.org/wiki/Love_Actually
+- rh-113: In New York City series 3 (March–June 2010), episode "The Ambush", Bethenny and Ramona argued while walking across the Brooklyn Bridge. https://en.wikipedia.org/wiki/The_Real_Housewives_of_New_York_City_season_3 and https://www.bravotv.com/the-real-housewives-of-new-york-city/season-3/the-ambush
+- rh-114: Bravo's yearly coverage of Dorinda Medley's Christmas decorations at her Berkshires house, including nutcracker statues. https://www.bravotv.com/the-real-housewives-of-new-york-city/style-living/dorinda-medley-2020-holiday-decor-blue-stone-manor and https://www.homesandgardens.com/celebrity-homes/dorinda-medley-bluestone-manor-christmas-interview
+- rh-115: The Coca-Cola Company's world headquarters is in Atlanta. https://en.wikipedia.org/wiki/Atlanta
+- rh-116: Kandi Burruss's one Grammy is Best R&B Song (a songwriters' award) at the 2000 ceremony. https://en.wikipedia.org/wiki/Kandi_Burruss
+- rh-117: NeNe Leakes "made her Broadway debut as Madame in Rodgers & Hammerstein's Cinderella in 2014"; Madame is the stepmother. https://en.wikipedia.org/wiki/NeNe_Leakes
+- rh-118: Heather Dubrow "long known for her love of Champs"; champagne wall at her house. https://www.bravotv.com/the-real-housewives-of-orange-county/the-feast/heather-dubrow-home-pictures-champagne and https://www.bravotv.com/the-daily-dish/heather-dubrow-birthday-celebration-2017-photos
+- rh-119: Jeana Keough was "one of the three muses in the ZZ Top music videos Legs, Sharp Dressed Man, Gimme All Your Lovin' and Sleeping Bag". https://en.wikipedia.org/wiki/Jeana_Keough
+- rh-120: Kenya Moore was born in Detroit, Michigan. https://en.wikipedia.org/wiki/Kenya_Moore
+- rh-121: Kenya Moore's daughter Brooklyn Doris Daly was born on 4 November 2018. https://www.bravotv.com/the-daily-dish/kenya-moore-gives-birth-daughter-brooklyn-doris-daly and https://www.ajc.com/blog/radiotvtalk/kenya-moore-welcomes-first-child-brooklyn/bz5g2P5FiAHqwvxFtlj0rN
+
+Medium (`d` 2):
+
+- rh-122: Ultimate Girls Trip premiered on Peacock on 16 November 2021. https://en.wikipedia.org/wiki/The_Real_Housewives_Ultimate_Girls_Trip
+- rh-123: The first BravoCon ran 15–17 November 2019 in New York City. https://en.wikipedia.org/wiki/BravoCon
+- rh-124: Meredith Marks founded her jewellery brand in 2009 "and later opened a boutique in Park City, Utah"; Park City held the Sundance Film Festival for 45 years. https://en.wikipedia.org/wiki/Meredith_Marks and https://en.wikipedia.org/wiki/Park_City,_Utah
+- rh-125: The Golden Triangle is Alderley Edge, Prestbury and Wilmslow; it lists a star of the Cheshire series among its residents, and Bravo's guide to the show's setting describes it. https://en.wikipedia.org/wiki/Golden_Triangle_(Cheshire) and https://www.bravotv.com/the-daily-dish/real-housewives-of-cheshire-england-where-is-it
+- rh-126: Potomac, Maryland is part of the Washington metropolitan area, north-west of Washington, D.C. https://en.wikipedia.org/wiki/Potomac,_Maryland
+- rh-127: Harry Hamlin played attorney Michael Kuzak in L.A. Law, 1986–91. https://en.wikipedia.org/wiki/Harry_Hamlin
+- rh-128: Harry Hamlin played Perseus in Clash of the Titans (1981). https://en.wikipedia.org/wiki/Harry_Hamlin
+- rh-129: Mauricio Umansky married Kyle Richards on 20 January 1996 and has starred in Netflix's Buying Beverly Hills since 4 November 2022. https://en.wikipedia.org/wiki/Mauricio_Umansky and https://en.wikipedia.org/wiki/Buying_Beverly_Hills
+- rh-130: Erika Jayne's memoir Pretty Mess was published by Gallery Books on 20 March 2018. https://www.simonandschuster.com/books/Pretty-Mess/Erika-Jayne/9781501181900 and https://en.wikipedia.org/wiki/Erika_Jayne
+- rh-131: Teddi Mellencamp Arroyave, main cast 2017–2020, is John Mellencamp's daughter; Jack & Diane was his 1982 single. https://en.wikipedia.org/wiki/Teddi_Mellencamp_Arroyave and https://en.wikipedia.org/wiki/Jack_%26_Diane
+- rh-132: Vanderpump Rosé, from Côtes de Provence, was launched in 2017; chardonnay and cabernet followed later, so neither is a distractor. https://www.bevindustry.com/articles/93125-vanderpump-wines-adds-chardonnay-cabernet-sauvignon-to-portfolio and https://www.wine.com/product/vanderpump-rose-2017/403145
+- rh-133: Kyle Richards played Nurse Dori Kerns in ER, 1998–2006, 21 episodes. https://en.wikipedia.org/wiki/Kyle_Richards
+- rh-134: Crystal Kung Minkoff "co-founded Real Coco with her brother, a company that sells coconut products". https://en.wikipedia.org/wiki/Crystal_Kung_Minkoff
+- rh-135: Jenna Lyons was president of J.Crew from 2010 to 2017 and joined the recast New York City series 14 (2023). https://en.wikipedia.org/wiki/Jenna_Lyons and https://en.wikipedia.org/wiki/The_Real_Housewives_of_New_York_City
+- rh-136: Carole Radziwill joined in series 5 (2012); her husband Anthony Radziwiłł was "a nephew of former First Lady Jacqueline Kennedy Onassis". https://en.wikipedia.org/wiki/Anthony_Radziwi%C5%82%C5%82 and https://en.wikipedia.org/wiki/The_Real_Housewives_of_New_York_City
+- rh-137: Alexandre de Lesseps, Luann's husband 1993–2009, "is a descendant of Ferdinand de Lesseps, the French diplomat and entrepreneur who built the Suez Canal". The Panama Canal, which Ferdinand began, was kept out of the options. https://en.wikipedia.org/wiki/Alexandre_de_Lesseps
+- rh-138: "Frankel began her career as a natural food chef in 2001." https://en.wikipedia.org/wiki/Bethenny_Frankel
+- rh-139: Manzo'd with Children premiered on 5 October 2014. https://en.wikipedia.org/wiki/Manzo%27d_with_Children
+- rh-140: Dorinda Medley's Blue Stone Manor is in Great Barrington, Massachusetts. https://en.wikipedia.org/wiki/The_Real_Housewives_Ultimate_Girls_Trip and https://en.wikipedia.org/wiki/Dorinda_Medley
+- rh-141: Bethenny Frankel invested alongside Kevin O'Leary on Shark Tank in 2017. https://en.wikipedia.org/wiki/Bethenny_Frankel
+- rh-142: Luann de Lesseps released her second single, Chic C'est la Vie, in June 2011. https://en.wikipedia.org/wiki/Luann_de_Lesseps
+- rh-143: Bethenny Frankel's Naturally Thin was published in March 2009. https://en.wikipedia.org/wiki/Bethenny_Frankel
+- rh-144: Teresa Giudice has four daughters: Gia, Gabriella, Milania and Audriana. https://en.wikipedia.org/wiki/Teresa_Giudice
+- rh-145: New Jersey's nickname is the Garden State; the Empire, Keystone and Sunshine States are New York, Pennsylvania and Florida. https://en.wikipedia.org/wiki/New_Jersey
+- rh-146: "In 2008, Zolciak began work on a country music album." The year is left out of the question because 2008 is the answer to rh-36. https://en.wikipedia.org/wiki/Kim_Zolciak
+- rh-147: Phaedra Parks was in Married to Medicine, 2023–2024; it "follows a group of successful and educated women, including doctors and wives of doctors". https://en.wikipedia.org/wiki/Phaedra_Parks and https://en.wikipedia.org/wiki/Married_to_Medicine
+- rh-148: There You Go, co-written by Kandi Burruss, was released on 18 January 2000 as Pink's debut single. https://en.wikipedia.org/wiki/There_You_Go
+
+Hard (`d` 3):
+
+- rh-149: Karen Huger's spin-off was Karen's Grande Dame Reunion (2022); Bryant, Darby and Dixon are other Potomac housewives. https://en.wikipedia.org/wiki/Karen_Huger and https://en.wikipedia.org/wiki/The_Real_Housewives_of_Potomac
+- rh-150: "The first season was filmed at the Triton Luxury Villa in Turks and Caicos Islands"; later ones in Massachusetts, Thailand, Morocco and St Barts. https://en.wikipedia.org/wiki/The_Real_Housewives_Ultimate_Girls_Trip
+- rh-151: The 30 Rock episode Queen of Jordan (2011) was "structured as an episode of a fictional reality show" parodying The Real Housewives. https://en.wikipedia.org/wiki/The_Real_Housewives and https://en.wikipedia.org/wiki/Queen_of_Jordan_(30_Rock)
+- rh-152: "Filming began in 2005 under the title Behind the Gates." The distractors are invented. https://en.wikipedia.org/wiki/The_Real_Housewives
+- rh-153: Yolanda Hadid was married to David Foster, 2011–2017. https://en.wikipedia.org/wiki/Yolanda_Hadid
+- rh-154: Lisa Rinna played Billie Reed in Days of Our Lives from 1992. https://en.wikipedia.org/wiki/Lisa_Rinna
+- rh-155: Ramona Singer defined Turtle Time as cutting loose with some wine and dancing. https://www.bravotv.com/the-daily-dish/what-is-turtle-time and https://monstersandcritics.com/tv/reality-tv/ramona-singer-tells-rhony-fans-what-turtle-time-really-means-and-how-it-got-started
+- rh-156: Sonja Morgan's long-promised toaster oven never reached the shops. https://www.bravotv.com/the-daily-dish/sonja-morgan-reacts-to-bethenny-frankel-developing-toaster-oven
+- rh-157: Feelin' Jovani was released in June 2019; Jovani is a New York evening-wear house. https://www.bravotv.com/the-daily-dish/luann-de-lesseps-feelin-jovani-video-lyrics and https://en.wikipedia.org/wiki/Jovani_Fashion
+- rh-158: "Linnethia Monique 'NeNe' Leakes". https://en.wikipedia.org/wiki/NeNe_Leakes
+- rh-159: "Xscape first charted in August 1993 with Just Kickin' It." The distractors are hits by Jade, SWV and En Vogue. https://en.wikipedia.org/wiki/Xscape_(group)
+- rh-160: Kim Fields played Tootie Ramsey in The Facts of Life, 1979–88, and joined Atlanta for series 8 (2015). Diff'rent Strokes, where Tootie also appeared, was kept out of the options. https://en.wikipedia.org/wiki/Kim_Fields
+
+Dropped or changed while writing:
+
+- St Helier as the capital of Jersey: lint read it as a mirror of a question in verified/geography.json. Replaced by rh-104.
+- rh-116: the answer "Songwriting" became "Writing songs"; rh-95 has "songwriting credit" in its wording.
+- rh-114: "blue tree" taken out of the wording; lint matched "tree" against a Christmas Music answer.
+- Kyle Richards's all-white summer do: "white" is in rh-56's wording and "party" is the answer to rh-39.
+- Caroline and Dina Manzo as sisters: "sisters" is in rh-18's wording.
+- A Beverly Hills housewife's swans: not confirmed by a source.
+- Questions on Christine McGuinness, Teddi Mellencamp's father by name and Kathy Hilton: the shared surname gives the answer away.
+- Year-of-first-broadcast questions for New Jersey, Potomac, Salt Lake City and Beverly Hills: each year is already in another question's wording.
+- Questions naming Orange County, Miami, Dallas, Dubai, Cheshire, London or Lisa Vanderpump: all are answers elsewhere, so those casts are asked about by name or description only.
+- rh-126 has the same answer as rh-62 (Washington, D.C.) for a different fact.
+- The easy questions lean on clues in the wording (a year, a co-star, a place) and on a few geography facts, as the earlier easy top-ups did; the subject has few facts a casual British viewer knows outright.
+- Lint after the additions: 160 questions, 35/45/20%; only the older rh-05 giveaway remains flagged.

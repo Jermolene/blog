@@ -148,3 +148,62 @@ Dropped:
 - Head-mounted cameras: gives away ps-46.
 - Four Lions, Webb's Let's Dance for Comic Relief win, Tim Key as Jerry, April's shoe shop, the 2017 sitcom Back: confirmed or likely, but honestly hard, not medium.
 - Crude or drug-related famous lines and the canal-boat dog: not for a family room.
+
+## 2026-12-30: 60 more questions
+
+Sources: WP-eps, WP-chars and WP-show as above (read again 30 Dec 2026); WQ2 = https://en.wikiquote.org/wiki/Peep_Show
+
+- ps-96: Jez is Mark's "lodger" and lives in the spare room of Mark's flat. WP-chars
+- ps-97: "Late twenties Croydon flatmates Mark and Jeremy are introduced" (S1E1). WP-eps
+- ps-98: "In 2010, it became the longest-running comedy in Channel 4 history." WP-show
+- ps-99: nine series of six episodes each, 54 in all. WP-eps
+- ps-100: Big Suze: "Her nickname comes from her being tall." WP-chars
+- ps-101: "Jeremy in Love" (S6E3): Mark becomes "a history walk tour guide"; "almost landing his dream job as a guide for historic walks". WP-eps; WP-show
+- ps-102: "The Man Show" (S2E5): Mark joins Sophie for a charity tandem bungee jump "but pulls out of it at the last minute". WP-eps
+- ps-103: "Das Boot" (S6E6): Mark "gives up trying to learn [to drive] during his first lesson, because the instructor is terrible". WP-eps
+- ps-104: series 9: "Mark has a new job at a bank"; Met City Bank. WP-eps; WP-chars
+- ps-105: "Jeremy's Manager" (S5E5): the band "will play at a Christian rock festival instead". WP-eps; WQ2
+- ps-106: Elena is "an Eastern European immigrant" in the same block of flats. WP-chars; WP-show
+- ps-107: Hans brings a snake to the party (S6E5); his room "has snakes in it" (S8E6); "one of Hans' snakes" (S9E5). WP-eps
+- ps-108: "Nether Zone" (S7E4): they get "locked between the flat and the front door of the building". WP-eps
+- ps-109: "Jeremy Therapised" (S8E1): "Jez begins therapy, paid for by Mark". WP-eps
+- ps-110: Super Hans, "A Beautiful Mind" (S7E3): "I've accidentally run to Windsor." WQ2; https://www.comedy.co.uk/forums/post/701756/
+- ps-111: Dan, "Seasonal Beatings" (S7E5): "CAULIFLOWER IS TRADITIONAL!" WQ2
+- ps-112: Mark, "Sectioning" (S3E2): "I suppose doing things you hate is just the price you pay to avoid loneliness." WQ2; WP-chars
+- ps-113: "Warring Factions" (S1E1): "Hey look, it's clean shirt." WQ2 (distractors invented)
+- ps-114: "A Beautiful Mind" (S7E3): "Jez offers to hold her book group in his flat". WP-eps
+- ps-115: "The Interview" (S1E2): Super Hans's name for the band is The Hair Blair Bunch; Jez: "We are NOT the Hair Blair Bunch!" WQ2; https://www.tvmaze.com/episodes/35098/peep-show-1x02-the-interview
+- ps-116: "Seasonal Beatings": Mark uses the second-hand paper shredder his father gave him "to shred his father's dinner". WP-eps; WP-show
+- ps-117: "Gym" (S4E3): "In order to avoid spending time with Sophie, Mark joins a gym." WP-eps; WQ2
+- ps-118: "Dance Class" (S2E1): "Mark gets into Sophie's email account by guessing her password." WP-eps
+- ps-119: "Dream Job" (S1E5): Mark is passed over for a promotion, which goes to Sophie; "Sophie beats Mark to a promotion". WP-eps; WP-show
+- ps-120: "Man Jam" (S7E2): Ben "gives Jez a job in his music merchandising business". WP-eps
+- ps-121: "Holiday" (S4E5): "Sophie has arranged for her and Mark to attend couples counselling". WP-eps
+- ps-122: "The William Morris Years" (S9E1): "Mark's colleague Jerry has moved in with Mark"; Jerry "moves in to Jeremy's old room". WP-eps; WP-chars
+- ps-123: "The Interview" (S1E2): Jez "deliberately gives a bad impression of himself at his interview" at JLB. WP-eps
+- ps-124: S9E1: "Jez is sleeping in Hans' bath". WP-eps
+- ps-125: "Wedding" (S4E6): Mark and Jez hide in the church; Mark: "that was the Church of England marriage service". WQ2; WP-chars
+- ps-126: JLB is "a Frankfurt-based loan and credit company"; its "Frankfurt boss Steffan Strauss". WP-chars; WP-eps
+- ps-127: Mark is a Business Studies graduate; "I did business studies Jeremy. For three years." (S2E4). WP-chars; WQ2
+- ps-128: Jez "graduated with a degree in nursing" and "was a nurse for a while". WP-chars; https://comedy.co.uk/tv/peep_show/characters
+- ps-129: "Burgling" (S5E1): the taped-together "DVD and video and TV and Sky remotes" are "the Megatron". WQ2 (distractors invented)
+- ps-130: "Mark Makes a Friend" (S1E4): Mark "drives Johnson's BMW without his permission or a licence ... and drives into a skip". WP-eps
+- ps-131: "Quantocking" (S3E6): Mark uses "his Sunday Times mega deal vouchers". WP-eps; WP-chars
+- ps-132: "Mugging" (S3E1): Big Suze's "new boyfriend, muscular former monk Stu". WP-eps; WQ2
+- ps-133: "Jeremy in Love" (S6E3): Jez "goes to Hastings to buy her favourite loaf of bread". WP-eps
+- ps-134: Super Hans "decides to go to Macedonia and open a moped rental shop". WP-chars; https://www.chortle.co.uk/review/2015/12/17/23817
+- ps-135: "Gregory's Beard" (S9E2): they "travel to rural Norfolk for the wedding"; "Hans marries Molly in Norfolk". WP-eps; WP-show
+- ps-136: Ricky Gervais: "the best sitcom since Father Ted". WP-show
+- ps-137: Neil Fitzmaurice played Jeff Heaney; the distractors played Gerard (Jim Howick) and Simon (Mathew Baynton), and Tristram Shapeero directed series 2 and 3. WP-show; WP-chars
+
+Lint: 137 questions, split 26/51/23 (35 easy, 70 medium, 32 hard). None of ps-96 to ps-137 is flagged; older flags left as before (ps-17/18/27, ps-48).
+
+Short of the ask: 42 written of 60 (3 easy of 21, 27 medium, 12 hard). The show has very few honestly easy facts left that are fit for a family room and not already given away by another question's wording; cast-career questions were left out on purpose.
+
+Dropped:
+- Who owns the flat, Mark's best man, Jez's band partner, Mark's love of history, who Big Suze leaves Jez for, who replaces Mark at the bank, Isy Suttie's role, Dobby's real name: the answer is a name or word already in other questions' wording.
+- Canal name, the hoax fire alarm, the godfather, the Mark Ronson taps, Jez claiming to be 39: would give away ps-77, ps-76, ps-82, ps-54, ps-09.
+- Second questions on the same scene (Wuthering Heights, the committee election, Sophie driving herself to hospital): too close to ps-114 and ps-103.
+- Honda advert, Corfu, Merry from Canada, the hoodie, the new sofa, Kid Kave, Tim Key, Jim Howick, Russell Brand's audition, Withnail and I, the 2008 BAFTA, the working title "POV": confirmed or likely, but hard, and the hard quota was full.
+- The Orgazoid, the mushroom party, webcams, the Jack the Ripper walk, Gerard's death, the airgun and pepper spray: not for a family room.
+- Tennis and five-a-side scenes: sport.

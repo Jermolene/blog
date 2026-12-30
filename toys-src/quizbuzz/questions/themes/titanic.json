@@ -1201,6 +1201,726 @@
         "A spare key"
       ],
       "d": 2
+    },
+    {
+      "id": "ti-101",
+      "subcategory": "The Ship",
+      "question": "What type of ship was the Titanic?",
+      "answer": "Ocean liner",
+      "wrong": [
+        "Battleship",
+        "Paddle steamer",
+        "Oil tanker"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ti-102",
+      "subcategory": "The Ship",
+      "question": "What drove the Titanic’s engines?",
+      "answer": "Steam",
+      "wrong": [
+        "Petrol",
+        "Gas",
+        "Electricity"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ti-103",
+      "subcategory": "The Ship",
+      "question": "What was the Titanic’s hull made of?",
+      "answer": "Steel",
+      "wrong": [
+        "Oak",
+        "Aluminium",
+        "Copper"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ti-104",
+      "subcategory": "The Ship",
+      "question": "What was the Titanic’s top deck, where the lifeboats were kept, called?",
+      "answer": "Boat Deck",
+      "wrong": [
+        "Poop Deck",
+        "Orlop Deck",
+        "Bridge Deck"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ti-105",
+      "subcategory": "The Ship",
+      "question": "At which end of the Titanic were her rudder and propellers?",
+      "answer": "The stern",
+      "wrong": [
+        "The bow",
+        "Amidships",
+        "The forecastle"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ti-106",
+      "subcategory": "The Ship",
+      "question": "On which deck, also known as A Deck, could the Titanic’s passengers take a stroll?",
+      "answer": "Promenade Deck",
+      "wrong": [
+        "Sun Deck",
+        "Forecastle Deck",
+        "Gun Deck"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ti-107",
+      "subcategory": "The Voyage",
+      "question": "What was the cheapest class of travel on liners such as the Titanic commonly called?",
+      "answer": "Steerage",
+      "wrong": [
+        "Below stairs",
+        "Bilge",
+        "Ballast"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ti-108",
+      "subcategory": "The Voyage",
+      "question": "Many of the Titanic’s poorer passengers were emigrating to start a new life in which country?",
+      "answer": "America",
+      "wrong": [
+        "Australia",
+        "South Africa",
+        "New Zealand"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ti-109",
+      "subcategory": "The Sinking",
+      "question": "About how much of a floating iceberg, like the Titanic’s, lies below the waterline?",
+      "answer": "About 90%",
+      "wrong": [
+        "About 10%",
+        "About 30%",
+        "About 50%"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ti-110",
+      "subcategory": "The Sinking",
+      "question": "What warning did the Titanic’s lookout famously telephone to the bridge?",
+      "answer": "Iceberg, right ahead!",
+      "wrong": [
+        "Rocks, dead ahead!",
+        "Ship off the port side!",
+        "Fire in the hold!"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ti-111",
+      "subcategory": "The Sinking",
+      "question": "A saying for pointless tinkering is ‘rearranging the’ what ‘on the Titanic’?",
+      "answer": "Deckchairs",
+      "wrong": [
+        "Lifeboats",
+        "Dinner plates",
+        "Furniture"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ti-112",
+      "subcategory": "The Sinking",
+      "question": "What kind of craft carried explorers down to the Titanic’s wreck?",
+      "answer": "Submersible",
+      "wrong": [
+        "Diving bell",
+        "Nuclear submarine",
+        "Hovercraft"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ti-113",
+      "subcategory": "The 1997 Film",
+      "question": "In the film Titanic, what does Rose exclaim as she stands with her arms outstretched?",
+      "answer": "I’m flying!",
+      "wrong": [
+        "I’m floating!",
+        "I’m free!",
+        "I’m dreaming!"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ti-114",
+      "subcategory": "The 1997 Film",
+      "question": "In the film Titanic, Rose boards the ship dreading her forthcoming what?",
+      "answer": "Wedding",
+      "wrong": [
+        "Stage debut",
+        "Finishing school",
+        "Court hearing"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ti-115",
+      "subcategory": "The 1997 Film",
+      "question": "The 1997 film Titanic weaves which kind of fictional story into the real voyage?",
+      "answer": "Love story",
+      "wrong": [
+        "Murder mystery",
+        "Ghost story",
+        "Spy thriller"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ti-116",
+      "subcategory": "The 1997 Film",
+      "question": "In the film Titanic, Jack borrows a dinner suit to dine with passengers of which class?",
+      "answer": "First class",
+      "wrong": [
+        "Second class",
+        "The officers’ mess",
+        "The crew’s quarters"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ti-117",
+      "subcategory": "The 1997 Film",
+      "question": "Complete Rose’s line from the film Titanic: ‘I’ll never …’",
+      "answer": "Let go",
+      "wrong": [
+        "Forget",
+        "Look back",
+        "Tell"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ti-118",
+      "subcategory": "The 1997 Film",
+      "question": "In 1998, My Heart Will Go On reached which position in the UK singles chart?",
+      "answer": "Number 1",
+      "wrong": [
+        "Number 3",
+        "Number 7",
+        "Number 12"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ti-119",
+      "subcategory": "The 1997 Film",
+      "question": "The actress who played Rose in the 1997 film Titanic was born in which country?",
+      "answer": "England",
+      "wrong": [
+        "Australia",
+        "Canada",
+        "Ireland"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ti-120",
+      "subcategory": "The 1997 Film",
+      "question": "In the film Titanic, about how old is Rose when she tells her story?",
+      "answer": "About 100",
+      "wrong": [
+        "About 70",
+        "About 80",
+        "About 120"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ti-121",
+      "subcategory": "The 1997 Film",
+      "question": "In the film Titanic, what do Jack and Rose do together at a lively party below decks?",
+      "answer": "Dance",
+      "wrong": [
+        "Play chess",
+        "Sing a duet",
+        "Recite poetry"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ti-122",
+      "subcategory": "The Ship",
+      "question": "What colour were the Titanic’s funnels below their black tops?",
+      "answer": "Buff yellow",
+      "wrong": [
+        "Pillar-box red",
+        "White",
+        "Navy blue"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-123",
+      "subcategory": "The Ship",
+      "question": "The Titanic’s ornate heated bath suite was known as what kind of bath?",
+      "answer": "Turkish",
+      "wrong": [
+        "Roman",
+        "Swedish",
+        "Russian"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-124",
+      "subcategory": "The Ship",
+      "question": "How many masts did the Titanic have?",
+      "answer": "Two",
+      "wrong": [
+        "One",
+        "Three",
+        "Four"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-125",
+      "subcategory": "The Ship",
+      "question": "Which of these did the Titanic have on board?",
+      "answer": "Gymnasium",
+      "wrong": [
+        "Casino",
+        "Ballroom",
+        "Concert hall"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-126",
+      "subcategory": "The Ship",
+      "question": "What name was given to the men who fed the Titanic’s boilers?",
+      "answer": "Stokers",
+      "wrong": [
+        "Riggers",
+        "Coopers",
+        "Wheelwrights"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-127",
+      "subcategory": "The Ship",
+      "question": "How many propellers drove the Titanic?",
+      "answer": "Three",
+      "wrong": [
+        "Two",
+        "Four",
+        "Six"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-128",
+      "subcategory": "The Ship",
+      "question": "Which traditional launch-day drink was never smashed against the Titanic’s hull?",
+      "answer": "Champagne",
+      "wrong": [
+        "Irish whiskey",
+        "Rum",
+        "Sherry"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-129",
+      "subcategory": "The Voyage",
+      "question": "On which day of the week did the Titanic strike the iceberg?",
+      "answer": "Sunday",
+      "wrong": [
+        "Friday",
+        "Saturday",
+        "Monday"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-130",
+      "subcategory": "The Voyage",
+      "question": "Who was prime minister in Downing Street when the Titanic sailed?",
+      "answer": "H. H. Asquith",
+      "wrong": [
+        "David Lloyd George",
+        "Arthur Balfour",
+        "Winston Churchill"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-131",
+      "subcategory": "The Voyage",
+      "question": "Which of these was carried in the Titanic’s cargo hold?",
+      "answer": "A motor car",
+      "wrong": [
+        "A steam locomotive",
+        "An aeroplane",
+        "A circus elephant"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-132",
+      "subcategory": "The Sinking",
+      "question": "What was the sea like on the night the Titanic struck the iceberg?",
+      "answer": "Flat calm",
+      "wrong": [
+        "Rough and stormy",
+        "A heavy swell",
+        "Choppy"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-133",
+      "subcategory": "The Sinking",
+      "question": "The iceberg that sank the Titanic most likely came from which land?",
+      "answer": "Greenland",
+      "wrong": [
+        "Iceland",
+        "Antarctica",
+        "Siberia"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-134",
+      "subcategory": "The Sinking",
+      "question": "Which organisation secretly backed the search that found the Titanic’s wreck?",
+      "answer": "The US Navy",
+      "wrong": [
+        "NASA",
+        "The Royal Navy",
+        "The BBC"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-135",
+      "subcategory": "The Sinking",
+      "question": "Halomonas titanicae, found on the Titanic’s wreck and named in 2010, is a species of what?",
+      "answer": "Bacterium",
+      "wrong": [
+        "Shipworm",
+        "Sea anemone",
+        "Crab"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-136",
+      "subcategory": "The Sinking",
+      "question": "Who wrote the 1976 adventure novel Raise the Titanic!?",
+      "answer": "Clive Cussler",
+      "wrong": [
+        "Alistair MacLean",
+        "Hammond Innes",
+        "Frederick Forsyth"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-137",
+      "subcategory": "The Sinking",
+      "question": "What name was given to the Titanic’s canvas-sided lifeboats?",
+      "answer": "Collapsibles",
+      "wrong": [
+        "Inflatables",
+        "Coracles",
+        "Fold-away boats"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-138",
+      "subcategory": "The 1997 Film",
+      "question": "In the film Titanic, how old is Rose during the voyage?",
+      "answer": "17",
+      "wrong": [
+        "15",
+        "19",
+        "21"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-139",
+      "subcategory": "The 1997 Film",
+      "question": "Who played the treasure hunter Brock Lovett in the 1997 film Titanic?",
+      "answer": "Bill Paxton",
+      "wrong": [
+        "Danny Nucci",
+        "David Warner",
+        "Bernard Hill"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-140",
+      "subcategory": "The 1997 Film",
+      "question": "The 1997 film Titanic cost about how much to make?",
+      "answer": "$200 million",
+      "wrong": [
+        "$20 million",
+        "$75 million",
+        "$600 million"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-141",
+      "subcategory": "The 1997 Film",
+      "question": "In the film Titanic, Cal sneers that which painter’s work will never amount to anything?",
+      "answer": "Picasso",
+      "wrong": [
+        "Van Gogh",
+        "Rembrandt",
+        "Turner"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-142",
+      "subcategory": "The 1997 Film",
+      "question": "Which 1993 blockbuster did Titanic overtake as the highest-grossing film ever?",
+      "answer": "Jurassic Park",
+      "wrong": [
+        "Mrs Doubtfire",
+        "The Fugitive",
+        "Schindler’s List"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-143",
+      "subcategory": "The 1997 Film",
+      "question": "In which month of 1997 was the film Titanic released in American cinemas?",
+      "answer": "December",
+      "wrong": [
+        "May",
+        "July",
+        "September"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-144",
+      "subcategory": "The 1997 Film",
+      "question": "Which folk instrument features prominently in My Heart Will Go On?",
+      "answer": "Tin whistle",
+      "wrong": [
+        "Harp",
+        "Panpipes",
+        "Hurdy-gurdy"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-145",
+      "subcategory": "The 1997 Film",
+      "question": "Titanic’s lead actors were reunited as a married couple in which 2008 film?",
+      "answer": "Revolutionary Road",
+      "wrong": [
+        "The Reader",
+        "Body of Lies",
+        "The Curious Case of Benjamin Button"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-146",
+      "subcategory": "The 1997 Film",
+      "question": "In the film Titanic, the elderly Rose recalls that the liner was called the ship of what?",
+      "answer": "Dreams",
+      "wrong": [
+        "Kings",
+        "Gold",
+        "Wonders"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-147",
+      "subcategory": "The 1997 Film",
+      "question": "In the film Titanic, the elderly Rose says how many years have passed since the voyage?",
+      "answer": "84",
+      "wrong": [
+        "64",
+        "74",
+        "94"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-148",
+      "subcategory": "The 1997 Film",
+      "question": "In the film Titanic, what kind of folk music is played at the party below decks?",
+      "answer": "Irish",
+      "wrong": [
+        "Scottish",
+        "Italian",
+        "Swedish"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-149",
+      "subcategory": "The Ship",
+      "question": "Which peer chaired the shipyard that built the Titanic?",
+      "answer": "Lord Pirrie",
+      "wrong": [
+        "Lord Mersey",
+        "Lord Leverhulme",
+        "Lord Kelvin"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ti-150",
+      "subcategory": "The Ship",
+      "question": "Which American financier’s shipping trust ultimately controlled the Titanic’s owners?",
+      "answer": "J. P. Morgan",
+      "wrong": [
+        "John D. Rockefeller",
+        "Andrew Carnegie",
+        "Cornelius Vanderbilt"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ti-151",
+      "subcategory": "The Ship",
+      "question": "What was the name of the Titanic’s French-style pavement café?",
+      "answer": "Café Parisien",
+      "wrong": [
+        "Café Royal",
+        "Café Riviera",
+        "Café Continental"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ti-152",
+      "subcategory": "The Voyage",
+      "question": "Which tender ferried passengers out to the Titanic at her French port of call?",
+      "answer": "Nomadic",
+      "wrong": [
+        "Laurentic",
+        "Cedric",
+        "Celtic"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ti-153",
+      "subcategory": "The Voyage",
+      "question": "A statue of the Titanic’s captain stands in which Staffordshire city?",
+      "answer": "Lichfield",
+      "wrong": [
+        "Stoke-on-Trent",
+        "Derby",
+        "Chester"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ti-154",
+      "subcategory": "The Voyage",
+      "question": "Francis Browne, who photographed the Titanic before leaving at Queenstown, was training for which vocation?",
+      "answer": "Priest",
+      "wrong": [
+        "Doctor",
+        "Barrister",
+        "Architect"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ti-155",
+      "subcategory": "The Voyage",
+      "question": "Who was US president when the Titanic sailed?",
+      "answer": "William Howard Taft",
+      "wrong": [
+        "Theodore Roosevelt",
+        "Woodrow Wilson",
+        "William Jennings Bryan"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ti-156",
+      "subcategory": "The Voyage",
+      "question": "How many musicians sailed aboard the Titanic?",
+      "answer": "Eight",
+      "wrong": [
+        "Four",
+        "Twelve",
+        "Twenty"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ti-157",
+      "subcategory": "The Sinking",
+      "question": "The expedition that found the Titanic’s wreck was a joint venture between the USA and which country?",
+      "answer": "France",
+      "wrong": [
+        "Canada",
+        "Japan",
+        "Norway"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ti-158",
+      "subcategory": "The Sinking",
+      "question": "Who wrote a celebrated 1955 book about the Titanic’s last night?",
+      "answer": "Walter Lord",
+      "wrong": [
+        "Nevil Shute",
+        "Nicholas Monsarrat",
+        "C. S. Forester"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ti-159",
+      "subcategory": "The 1997 Film",
+      "question": "Who played the ship’s designer in the 1997 film Titanic?",
+      "answer": "Victor Garber",
+      "wrong": [
+        "Jonathan Hyde",
+        "David Warner",
+        "Ioan Gruffudd"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ti-160",
+      "subcategory": "The 1997 Film",
+      "question": "The full-size ship set for the 1997 film Titanic was built in which country?",
+      "answer": "Mexico",
+      "wrong": [
+        "Malta",
+        "Spain",
+        "Australia"
+      ],
+      "d": 3
     }
   ]
 }

@@ -1201,6 +1201,726 @@
         "A cockerel"
       ],
       "d": 2
+    },
+    {
+      "id": "cm-101",
+      "subcategory": "Christmas Pop",
+      "question": "In a famous Christmas song, 'the weather outside is' what?",
+      "answer": "Frightful",
+      "wrong": [
+        "Freezing",
+        "Dreadful",
+        "Delightful"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-102",
+      "subcategory": "Christmas Pop",
+      "question": "In 'Last Christmas', how soon was the singer's gift given away?",
+      "answer": "The very next day",
+      "wrong": [
+        "On Christmas night",
+        "On Boxing Day",
+        "By New Year"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-103",
+      "subcategory": "Christmas Pop",
+      "question": "In 'The Little Drummer Boy', which sound does the drum make?",
+      "answer": "Pa rum pum pum pum",
+      "wrong": [
+        "Rat-a-tat tat-a-tat",
+        "Boom diddy boom boom",
+        "Tap tappity tap tap"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-104",
+      "subcategory": "Christmas Pop",
+      "question": "Which furry TV litter-pickers had a 1974 hit wishing everyone a 'Merry Christmas'?",
+      "answer": "The Wombles",
+      "wrong": [
+        "The Clangers",
+        "The Flumps",
+        "The Banana Splits"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-105",
+      "subcategory": "Christmas Pop",
+      "question": "In 'White Christmas', what do children listen to hear?",
+      "answer": "Sleigh bells",
+      "wrong": [
+        "Church bells",
+        "Carol singers",
+        "Reindeer hooves"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-106",
+      "subcategory": "Christmas Pop",
+      "question": "In 'Rudolph the Red-Nosed Reindeer', what did the others never let poor Rudolph join in?",
+      "answer": "Reindeer games",
+      "wrong": [
+        "Sleigh rides",
+        "Carol singing",
+        "Snowball fights"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-107",
+      "subcategory": "Christmas Pop",
+      "question": "In a 1940s novelty song, what is all the singer wants for Christmas?",
+      "answer": "Two front teeth",
+      "wrong": [
+        "A hippopotamus",
+        "A brand new bike",
+        "A puppy"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-108",
+      "subcategory": "Christmas Pop",
+      "question": "Which three words are sung over and over in the chorus of 'Do They Know It's Christmas?'?",
+      "answer": "Feed the world",
+      "wrong": [
+        "Heal the world",
+        "Save the children",
+        "Share the love"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-109",
+      "subcategory": "Christmas Number Ones",
+      "question": "Cheryl Tweedy was in which girl group, who had the 2002 Christmas No.1?",
+      "answer": "Girls Aloud",
+      "wrong": [
+        "Sugababes",
+        "Atomic Kitten",
+        "The Saturdays"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-110",
+      "subcategory": "Christmas Number Ones",
+      "question": "Which Australian singer had the 2025 Christmas No.1 with 'XMAS'?",
+      "answer": "Kylie Minogue",
+      "wrong": [
+        "Dannii Minogue",
+        "Natalie Imbruglia",
+        "Delta Goodrem"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-111",
+      "subcategory": "Christmas Pop",
+      "question": "Which toddlers' TV characters were Christmas No.2 in 1997 with their 'Eh-oh!' single?",
+      "answer": "Teletubbies",
+      "wrong": [
+        "Tweenies",
+        "The Smurfs",
+        "Rosie and Jim"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-112",
+      "subcategory": "Carols",
+      "question": "In 'O Come, All Ye Faithful', the faithful are 'joyful and' what?",
+      "answer": "Triumphant",
+      "wrong": [
+        "Victorious",
+        "Glorious",
+        "Jubilant"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-113",
+      "subcategory": "Carols",
+      "question": "In the first verse of 'We Three Kings', what are the kings following?",
+      "answer": "Yonder star",
+      "wrong": [
+        "Shepherds' footsteps",
+        "Angel voices",
+        "Desert winds"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-114",
+      "subcategory": "Carols",
+      "question": "In a 1959 children's carol, which 'little' animal carries Mary along the dusty road?",
+      "answer": "Donkey",
+      "wrong": [
+        "Lamb",
+        "Camel",
+        "Reindeer"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-115",
+      "subcategory": "Carols",
+      "question": "In 'The Twelve Days of Christmas', what are the eight maids doing?",
+      "answer": "A-milking",
+      "wrong": [
+        "A-dancing",
+        "A-leaping",
+        "A-singing"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-116",
+      "subcategory": "Carols",
+      "question": "According to 'Deck the Halls', ''tis the season to be' what?",
+      "answer": "Jolly",
+      "wrong": [
+        "Merry",
+        "Happy",
+        "Thankful"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-117",
+      "subcategory": "Carols",
+      "question": "In 'Good King Wenceslas', what is the poor man gathering?",
+      "answer": "Winter fuel",
+      "wrong": [
+        "Holly berries",
+        "Fallen apples",
+        "Stray sheep"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-118",
+      "subcategory": "Carols",
+      "question": "Which Christian charity's uniformed bands have long played carols in British high streets?",
+      "answer": "The Salvation Army",
+      "wrong": [
+        "Christian Aid",
+        "Barnardo's",
+        "The Children's Society"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-119",
+      "subcategory": "Carols",
+      "question": "The Nine Lessons and Carols from King's College has traditionally gone out live on BBC radio on which day?",
+      "answer": "Christmas Eve",
+      "wrong": [
+        "Christmas Day",
+        "Boxing Day",
+        "New Year's Eve"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-120",
+      "subcategory": "Classical & Screen",
+      "question": "Which department store's Christmas TV adverts became known for gentle cover versions of pop songs?",
+      "answer": "John Lewis",
+      "wrong": [
+        "Debenhams",
+        "Harrods",
+        "Selfridges"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-121",
+      "subcategory": "Classical & Screen",
+      "question": "'Holidays are coming' was the jingle of which drink's Christmas lorry adverts?",
+      "answer": "Coca-Cola",
+      "wrong": [
+        "Pepsi",
+        "Irn-Bru",
+        "Schweppes"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-122",
+      "subcategory": "Christmas Pop",
+      "question": "Who first recorded 'It's the Most Wonderful Time of the Year' in 1963?",
+      "answer": "Andy Williams",
+      "wrong": [
+        "Perry Como",
+        "Johnny Mathis",
+        "Tony Bennett"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-123",
+      "subcategory": "Christmas Pop",
+      "question": "Which 'Tubular Bells' musician had a hit with the carol tune 'In Dulci Jubilo' in 1975–76?",
+      "answer": "Mike Oldfield",
+      "wrong": [
+        "Rick Wakeman",
+        "Jean-Michel Jarre",
+        "Vangelis"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-124",
+      "subcategory": "Christmas Pop",
+      "question": "Who wrote and sang 'A Spaceman Came Travelling', first released in 1975?",
+      "answer": "Chris de Burgh",
+      "wrong": [
+        "David Essex",
+        "Barry Manilow",
+        "Gilbert O'Sullivan"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-125",
+      "subcategory": "Christmas Pop",
+      "question": "Which band released the single 'Christmas Lights' in 2010?",
+      "answer": "Coldplay",
+      "wrong": [
+        "Keane",
+        "Snow Patrol",
+        "Travis"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-126",
+      "subcategory": "Christmas Pop",
+      "question": "Which American singer released 'Underneath the Tree' in 2013?",
+      "answer": "Kelly Clarkson",
+      "wrong": [
+        "Katy Perry",
+        "Taylor Swift",
+        "Christina Aguilera"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-127",
+      "subcategory": "Christmas Pop",
+      "question": "Which kind of band plays the main tune on 'Stop the Cavalry'?",
+      "answer": "Brass band",
+      "wrong": [
+        "Pipe band",
+        "Steel band",
+        "Skiffle band"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-128",
+      "subcategory": "Christmas Pop",
+      "question": "The Pogues' singer Shane MacGowan was born on which date in 1957?",
+      "answer": "25 December",
+      "wrong": [
+        "24 December",
+        "31 December",
+        "1 January"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-129",
+      "subcategory": "Christmas Pop",
+      "question": "Which American band released 'Little Saint Nick' in 1963?",
+      "answer": "The Beach Boys",
+      "wrong": [
+        "The Four Seasons",
+        "Jan and Dean",
+        "The Drifters"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-130",
+      "subcategory": "Christmas Pop",
+      "question": "Who sang the opening line of Band Aid's 1984 single?",
+      "answer": "Paul Young",
+      "wrong": [
+        "Tony Hadley",
+        "George Michael",
+        "Paul Weller"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-131",
+      "subcategory": "Christmas Number Ones",
+      "question": "Who wrote 'I Will Always Love You', the 1992 Christmas No.1?",
+      "answer": "Dolly Parton",
+      "wrong": [
+        "Linda Ronstadt",
+        "Carole King",
+        "Diane Warren"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-132",
+      "subcategory": "Christmas Number Ones",
+      "question": "'I Have a Dream', the 1999 Christmas No.1, was first recorded by which group?",
+      "answer": "ABBA",
+      "wrong": [
+        "Bee Gees",
+        "The Carpenters",
+        "The Seekers"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-133",
+      "subcategory": "Christmas Number Ones",
+      "question": "Which singer joined Michael Andrews on 'Mad World', the 2003 Christmas No.1?",
+      "answer": "Gary Jules",
+      "wrong": [
+        "Damien Rice",
+        "David Gray",
+        "James Blunt"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-134",
+      "subcategory": "Christmas Number Ones",
+      "question": "Which production team was behind Band Aid II, the 1989 Christmas No.1?",
+      "answer": "Stock Aitken Waterman",
+      "wrong": [
+        "Trevor Horn",
+        "Jimmy Jam and Terry Lewis",
+        "Nigel Godrich"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-135",
+      "subcategory": "Christmas Number Ones",
+      "question": "LadBaby's run of Christmas No.1s began in 2018. In which year was the last of the run?",
+      "answer": "2022",
+      "wrong": [
+        "2020",
+        "2021",
+        "2023"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-136",
+      "subcategory": "Christmas Number Ones",
+      "question": "Which calypso singer took 'Mary's Boy Child' to Christmas No.1 in 1957?",
+      "answer": "Harry Belafonte",
+      "wrong": [
+        "Nat King Cole",
+        "Sam Cooke",
+        "Louis Armstrong"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-137",
+      "subcategory": "Carols",
+      "question": "The carol 'O Holy Night' was first written in which language?",
+      "answer": "French",
+      "wrong": [
+        "German",
+        "Italian",
+        "Latin"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-138",
+      "subcategory": "Carols",
+      "question": "In 'In the Bleak Midwinter', earth stood hard as iron and water was like what?",
+      "answer": "Stone",
+      "wrong": [
+        "Glass",
+        "Steel",
+        "Marble"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-139",
+      "subcategory": "Carols",
+      "question": "'O Come, O Come, Emmanuel' is a hymn for which season of the church year?",
+      "answer": "Advent",
+      "wrong": [
+        "Lent",
+        "Epiphany",
+        "Whitsun"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-140",
+      "subcategory": "Carols",
+      "question": "In 'Once in Royal David's City', what kind of building 'stood' in the city?",
+      "answer": "A cattle shed",
+      "wrong": [
+        "An inn",
+        "A temple",
+        "A shepherd's hut"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-141",
+      "subcategory": "Carols",
+      "question": "In 'We Three Kings', which gift is called a 'bitter perfume'?",
+      "answer": "Myrrh",
+      "wrong": [
+        "Frankincense",
+        "Gold",
+        "Spikenard"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-142",
+      "subcategory": "Classical & Screen",
+      "question": "Which 1940 Disney film set dancing mushrooms and fairies to music from The Nutcracker?",
+      "answer": "Fantasia",
+      "wrong": [
+        "Dumbo",
+        "Pinocchio",
+        "Bambi"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-143",
+      "subcategory": "Classical & Screen",
+      "question": "Which fairy-tale opera by Engelbert Humperdinck, first staged in December 1893, became a Christmas favourite?",
+      "answer": "Hansel and Gretel",
+      "wrong": [
+        "Cinderella",
+        "Sleeping Beauty",
+        "Little Red Riding Hood"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-144",
+      "subcategory": "Classical & Screen",
+      "question": "The film It's a Wonderful Life (1946) ends with everyone singing which song?",
+      "answer": "Auld Lang Syne",
+      "wrong": [
+        "Jingle Bells",
+        "Joy to the World",
+        "We Wish You a Merry Christmas"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-145",
+      "subcategory": "Classical & Screen",
+      "question": "In The Muppet Christmas Carol (1992), who sings 'One More Sleep 'til Christmas'?",
+      "answer": "Kermit",
+      "wrong": [
+        "Gonzo",
+        "Fozzie Bear",
+        "Rizzo the Rat"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-146",
+      "subcategory": "Classical & Screen",
+      "question": "Who wrote the songs and score for The Nightmare Before Christmas (1993)?",
+      "answer": "Danny Elfman",
+      "wrong": [
+        "Alan Menken",
+        "Randy Newman",
+        "Howard Shore"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-147",
+      "subcategory": "Classical & Screen",
+      "question": "In which city did the ballet The Nutcracker have its first performance in 1892?",
+      "answer": "St Petersburg",
+      "wrong": [
+        "Moscow",
+        "Kiev",
+        "Nizhny Novgorod"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-148",
+      "subcategory": "Classical & Screen",
+      "question": "Zooey Deschanel sings which winter duet on the soundtrack of Elf (2003)?",
+      "answer": "Baby, It's Cold Outside",
+      "wrong": [
+        "Winter Wonderland",
+        "Sleigh Ride",
+        "Let It Snow! Let It Snow! Let It Snow!"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-149",
+      "subcategory": "Christmas Pop",
+      "question": "Who first recorded 'Jingle Bell Rock' in 1957?",
+      "answer": "Bobby Helms",
+      "wrong": [
+        "Bill Haley",
+        "Buddy Holly",
+        "Eddie Cochran"
+      ],
+      "d": 3
+    },
+    {
+      "id": "cm-150",
+      "subcategory": "Christmas Pop",
+      "question": "'All I Want for Christmas Is You' first reached No.1 in the UK in which year?",
+      "answer": "2020",
+      "wrong": [
+        "1994",
+        "2015",
+        "2018"
+      ],
+      "d": 3
+    },
+    {
+      "id": "cm-151",
+      "subcategory": "Christmas Pop",
+      "question": "The writer of 'Driving Home for Christmas' was being driven home from London to which town?",
+      "answer": "Middlesbrough",
+      "wrong": [
+        "Sunderland",
+        "Hartlepool",
+        "Stockton-on-Tees"
+      ],
+      "d": 3
+    },
+    {
+      "id": "cm-152",
+      "subcategory": "Christmas Number Ones",
+      "question": "Which Liverpool comedy trio had the 1968 Christmas No.1 with 'Lily the Pink'?",
+      "answer": "The Scaffold",
+      "wrong": [
+        "The Barron Knights",
+        "The Bonzo Dog Doo-Dah Band",
+        "The Grumbleweeds"
+      ],
+      "d": 3
+    },
+    {
+      "id": "cm-153",
+      "subcategory": "Christmas Number Ones",
+      "question": "Which Welsh rocker had the 1970 Christmas No.1 with 'I Hear You Knocking'?",
+      "answer": "Dave Edmunds",
+      "wrong": [
+        "Shakin' Stevens",
+        "Andy Fairweather Low",
+        "John Cale"
+      ],
+      "d": 3
+    },
+    {
+      "id": "cm-154",
+      "subcategory": "Christmas Number Ones",
+      "question": "Which pianist had the 1954 Christmas No.1 with 'Let's Have Another Party'?",
+      "answer": "Winifred Atwell",
+      "wrong": [
+        "Russ Conway",
+        "Mrs Mills",
+        "Joe 'Mr Piano' Henderson"
+      ],
+      "d": 3
+    },
+    {
+      "id": "cm-155",
+      "subcategory": "Carols",
+      "question": "Who wrote the words of 'Joy to the World' in 1719?",
+      "answer": "Isaac Watts",
+      "wrong": [
+        "Charles Wesley",
+        "John Bunyan",
+        "William Cowper"
+      ],
+      "d": 3
+    },
+    {
+      "id": "cm-156",
+      "subcategory": "Carols",
+      "question": "Which Poet Laureate is credited with the words of 'While Shepherds Watched'?",
+      "answer": "Nahum Tate",
+      "wrong": [
+        "John Dryden",
+        "Robert Southey",
+        "Alfred Tennyson"
+      ],
+      "d": 3
+    },
+    {
+      "id": "cm-157",
+      "subcategory": "Carols",
+      "question": "'Away in a Manger' was long wrongly credited to which religious reformer?",
+      "answer": "Martin Luther",
+      "wrong": [
+        "John Calvin",
+        "John Wesley",
+        "Philip Melanchthon"
+      ],
+      "d": 3
+    },
+    {
+      "id": "cm-158",
+      "subcategory": "Classical & Screen",
+      "question": "Benjamin Britten's 'A Ceremony of Carols' is accompanied by which single instrument?",
+      "answer": "Harp",
+      "wrong": [
+        "Organ",
+        "Piano",
+        "Lute"
+      ],
+      "d": 3
+    },
+    {
+      "id": "cm-159",
+      "subcategory": "Classical & Screen",
+      "question": "The BBC's The Box of Delights (1984) used which carol, from Hely-Hutchinson's Carol Symphony, as its theme?",
+      "answer": "The First Nowell",
+      "wrong": [
+        "The Holly and the Ivy",
+        "I Saw Three Ships",
+        "Ding Dong Merrily on High"
+      ],
+      "d": 3
+    },
+    {
+      "id": "cm-160",
+      "subcategory": "Classical & Screen",
+      "question": "In which German city was the Christmas Oratorio of 1734 first performed?",
+      "answer": "Leipzig",
+      "wrong": [
+        "Dresden",
+        "Hamburg",
+        "Vienna"
+      ],
+      "d": 3
     }
   ]
 }

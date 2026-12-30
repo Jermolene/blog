@@ -1534,5 +1534,725 @@
    "Henry Purcell"
   ],
   "k": 0
+ },
+ {
+  "c": "hist",
+  "d": 1,
+  "q": "In which year did the First World War begin?",
+  "a": [
+   "1912",
+   "1914",
+   "1916",
+   "1918"
+  ],
+  "k": 1
+ },
+ {
+  "c": "hist",
+  "d": 1,
+  "q": "Guy Fawkes and his fellow plotters planned to blow up which building?",
+  "a": [
+   "Tower of London",
+   "Houses of Parliament",
+   "Westminster Abbey",
+   "Hampton Court Palace"
+  ],
+  "k": 1
+ },
+ {
+  "c": "hist",
+  "d": 1,
+  "q": "Which prehistoric stone circle stands on Salisbury Plain?",
+  "a": [
+   "Stonehenge",
+   "Avebury",
+   "Ring of Brodgar",
+   "Castlerigg"
+  ],
+  "k": 0
+ },
+ {
+  "c": "hist",
+  "d": 1,
+  "q": "Which wartime leader told the Commons 'We shall fight on the beaches'?",
+  "a": [
+   "Neville Chamberlain",
+   "Winston Churchill",
+   "Clement Attlee",
+   "Lord Halifax"
+  ],
+  "k": 1
+ },
+ {
+  "c": "hist",
+  "d": 1,
+  "q": "Which English city did the Vikings call Jorvik?",
+  "a": [
+   "Chester",
+   "Durham",
+   "Lincoln",
+   "York"
+  ],
+  "k": 3
+ },
+ {
+  "c": "hist",
+  "d": 1,
+  "q": "What did the Romans call London?",
+  "a": [
+   "Londinium",
+   "Verulamium",
+   "Camulodunum",
+   "Eboracum"
+  ],
+  "k": 0
+ },
+ {
+  "c": "hist",
+  "d": 1,
+  "q": "Which British explorer reached the South Pole in 1912, weeks after Amundsen?",
+  "a": [
+   "Captain Scott",
+   "John Franklin",
+   "Ernest Shackleton",
+   "David Livingstone"
+  ],
+  "k": 0
+ },
+ {
+  "c": "hist",
+  "d": 1,
+  "q": "Which Stephenson locomotive won the Rainhill Trials in 1829?",
+  "a": [
+   "Iron Duke",
+   "Flying Scotsman",
+   "Rocket",
+   "Puffing Billy"
+  ],
+  "k": 2
+ },
+ {
+  "c": "hist",
+  "d": 1,
+  "q": "Which French port gave its name to the 1940 evacuation by the 'little ships'?",
+  "a": [
+   "Dunkirk",
+   "Calais",
+   "Dieppe",
+   "Boulogne"
+  ],
+  "k": 0
+ },
+ {
+  "c": "hist",
+  "d": 1,
+  "q": "Which building housed the Great Exhibition of 1851?",
+  "a": [
+   "Alexandra Palace",
+   "Crystal Palace",
+   "Olympia",
+   "Royal Albert Hall"
+  ],
+  "k": 1
+ },
+ {
+  "c": "hist",
+  "d": 1,
+  "q": "Which country did Britain fight in the Falklands War of 1982?",
+  "a": [
+   "Uruguay",
+   "Chile",
+   "Argentina",
+   "Venezuela"
+  ],
+  "k": 2
+ },
+ {
+  "c": "hist",
+  "d": 1,
+  "q": "Who is said to have finished a game of bowls as the Armada approached?",
+  "a": [
+   "Martin Frobisher",
+   "John Hawkins",
+   "Walter Raleigh",
+   "Francis Drake"
+  ],
+  "k": 3
+ },
+ {
+  "c": "hist",
+  "d": 1,
+  "q": "Who is said to have laid his cloak over a puddle for Elizabeth I?",
+  "a": [
+   "Christopher Hatton",
+   "Robert Dudley",
+   "Walter Raleigh",
+   "Francis Drake"
+  ],
+  "k": 2
+ },
+ {
+  "c": "hist",
+  "d": 1,
+  "q": "Which Scottish hero did Mel Gibson play in the film 'Braveheart'?",
+  "a": [
+   "William Wallace",
+   "Bonnie Prince Charlie",
+   "Macbeth",
+   "Rob Roy MacGregor"
+  ],
+  "k": 0
+ },
+ {
+  "c": "hist",
+  "d": 1,
+  "q": "From which fortress did Colonel Blood try to steal the Crown Jewels in 1671?",
+  "a": [
+   "Tower of London",
+   "Edinburgh Castle",
+   "Windsor Castle",
+   "Dover Castle"
+  ],
+  "k": 0
+ },
+ {
+  "c": "hist",
+  "d": 1,
+  "q": "Which Anglo-French supersonic airliner first flew in 1969?",
+  "a": [
+   "Concorde",
+   "Britannia",
+   "Comet",
+   "Trident"
+  ],
+  "k": 0
+ },
+ {
+  "c": "hist",
+  "d": 1,
+  "q": "Roundheads and Cavaliers were the two sides in which conflict?",
+  "a": [
+   "Wars of the Roses",
+   "English Civil War",
+   "Hundred Years' War",
+   "Jacobite rising"
+  ],
+  "k": 1
+ },
+ {
+  "c": "hist",
+  "d": 1,
+  "q": "Which old coin was worth a quarter of a penny?",
+  "a": [
+   "Groat",
+   "Farthing",
+   "Threepenny bit",
+   "Ha'penny"
+  ],
+  "k": 1
+ },
+ {
+  "c": "hist",
+  "d": 1,
+  "q": "Which force, formed in 1940, was first called the Local Defence Volunteers?",
+  "a": [
+   "Land Army",
+   "Territorial Army",
+   "Royal Observer Corps",
+   "Home Guard"
+  ],
+  "k": 3
+ },
+ {
+  "c": "hist",
+  "d": 1,
+  "q": "Which French leader was defeated at Waterloo?",
+  "a": [
+   "Louis XIV",
+   "Napoleon",
+   "Robespierre",
+   "Richelieu"
+  ],
+  "k": 1
+ },
+ {
+  "c": "hist",
+  "d": 1,
+  "q": "Which raiders attacked the monastery on Lindisfarne in 793?",
+  "a": [
+   "Picts",
+   "Saxons",
+   "Normans",
+   "Vikings"
+  ],
+  "k": 3
+ },
+ {
+  "c": "hist",
+  "d": 2,
+  "q": "Which city did the Romans call Aquae Sulis?",
+  "a": [
+   "Wells",
+   "Buxton",
+   "Bath",
+   "Exeter"
+  ],
+  "k": 2
+ },
+ {
+  "c": "hist",
+  "d": 2,
+  "q": "Which locomotive set a world speed record for steam in 1938?",
+  "a": [
+   "City of Truro",
+   "Flying Scotsman",
+   "Mallard",
+   "Evening Star"
+  ],
+  "k": 2
+ },
+ {
+  "c": "hist",
+  "d": 2,
+  "q": "At which Welsh castle was Prince Charles invested as Prince of Wales in 1969?",
+  "a": [
+   "Caerphilly",
+   "Harlech",
+   "Conwy",
+   "Caernarfon"
+  ],
+  "k": 3
+ },
+ {
+  "c": "hist",
+  "d": 2,
+  "q": "Which of Henry VIII's wives was the mother of Edward VI?",
+  "a": [
+   "Jane Seymour",
+   "Anne of Cleves",
+   "Catherine Howard",
+   "Catherine Parr"
+  ],
+  "k": 0
+ },
+ {
+  "c": "hist",
+  "d": 2,
+  "q": "Who was the last Stuart monarch?",
+  "a": [
+   "Queen Anne",
+   "Mary II",
+   "William III",
+   "James II"
+  ],
+  "k": 0
+ },
+ {
+  "c": "hist",
+  "d": 2,
+  "q": "Which Dutch prince took the throne in the Glorious Revolution of 1688?",
+  "a": [
+   "George of Hanover",
+   "Rupert of the Rhine",
+   "Maurice of Nassau",
+   "William of Orange"
+  ],
+  "k": 3
+ },
+ {
+  "c": "hist",
+  "d": 2,
+  "q": "Which Home Secretary founded the Metropolitan Police in 1829?",
+  "a": [
+   "George Canning",
+   "Lord John Russell",
+   "Robert Peel",
+   "Lord Palmerston"
+  ],
+  "k": 2
+ },
+ {
+  "c": "hist",
+  "d": 2,
+  "q": "Which Scottish engineer improved the steam engine with a separate condenser?",
+  "a": [
+   "George Stephenson",
+   "James Watt",
+   "Thomas Newcomen",
+   "Richard Trevithick"
+  ],
+  "k": 1
+ },
+ {
+  "c": "hist",
+  "d": 2,
+  "q": "Who is said to have greeted a missing explorer with 'Dr Livingstone, I presume?'",
+  "a": [
+   "Henry Morton Stanley",
+   "John Hanning Speke",
+   "Richard Francis Burton",
+   "Mungo Park"
+  ],
+  "k": 0
+ },
+ {
+  "c": "hist",
+  "d": 2,
+  "q": "Which king was nicknamed 'the Merry Monarch'?",
+  "a": [
+   "Edward VII",
+   "George IV",
+   "Charles II",
+   "Henry VIII"
+  ],
+  "k": 2
+ },
+ {
+  "c": "hist",
+  "d": 2,
+  "q": "Who was the first Hanoverian king of Great Britain?",
+  "a": [
+   "William IV",
+   "George III",
+   "George I",
+   "George II"
+  ],
+  "k": 2
+ },
+ {
+  "c": "hist",
+  "d": 2,
+  "q": "Which Quaker prison reformer appeared on the £5 note issued in 2002?",
+  "a": [
+   "Elizabeth Fry",
+   "Josephine Butler",
+   "Hannah More",
+   "Octavia Hill"
+  ],
+  "k": 0
+ },
+ {
+  "c": "hist",
+  "d": 2,
+  "q": "Which MP led the campaign that ended the British slave trade in 1807?",
+  "a": [
+   "Richard Cobden",
+   "Thomas Fowell Buxton",
+   "John Bright",
+   "William Wilberforce"
+  ],
+  "k": 3
+ },
+ {
+  "c": "hist",
+  "d": 2,
+  "q": "Which lighthouse keeper's daughter became a heroine after an 1838 sea rescue?",
+  "a": [
+   "Edith Cavell",
+   "Gertrude Bell",
+   "Mary Anning",
+   "Grace Darling"
+  ],
+  "k": 3
+ },
+ {
+  "c": "hist",
+  "d": 2,
+  "q": "Who in 1930 became the first woman to fly solo from England to Australia?",
+  "a": [
+   "Beryl Markham",
+   "Jean Batten",
+   "Amelia Earhart",
+   "Amy Johnson"
+  ],
+  "k": 3
+ },
+ {
+  "c": "hist",
+  "d": 2,
+  "q": "In which year was Elizabeth II's Silver Jubilee?",
+  "a": [
+   "1972",
+   "1975",
+   "1977",
+   "1979"
+  ],
+  "k": 2
+ },
+ {
+  "c": "hist",
+  "d": 2,
+  "q": "The pioneering steam railway of 1825 linked Stockton with which town?",
+  "a": [
+   "Sunderland",
+   "Darlington",
+   "Hartlepool",
+   "Durham"
+  ],
+  "k": 1
+ },
+ {
+  "c": "hist",
+  "d": 2,
+  "q": "Who was Prime Minister when the First World War ended in 1918?",
+  "a": [
+   "Stanley Baldwin",
+   "Andrew Bonar Law",
+   "David Lloyd George",
+   "Herbert Henry Asquith"
+  ],
+  "k": 2
+ },
+ {
+  "c": "hist",
+  "d": 2,
+  "q": "Which field marshal pointed out from a famous 1914 recruiting poster?",
+  "a": [
+   "Douglas Haig",
+   "John French",
+   "Lord Baden-Powell",
+   "Lord Kitchener"
+  ],
+  "k": 3
+ },
+ {
+  "c": "hist",
+  "d": 2,
+  "q": "Which general led the Eighth Army to victory at El Alamein in 1942?",
+  "a": [
+   "Alexander",
+   "Auchinleck",
+   "Wavell",
+   "Montgomery"
+  ],
+  "k": 3
+ },
+ {
+  "c": "hist",
+  "d": 2,
+  "q": "Which codename was given to the Allied invasion of Normandy?",
+  "a": [
+   "Operation Market Garden",
+   "Operation Overlord",
+   "Operation Torch",
+   "Operation Dynamo"
+  ],
+  "k": 1
+ },
+ {
+  "c": "hist",
+  "d": 2,
+  "q": "Who, as Henry VIII's chief minister, oversaw the dissolution of the monasteries?",
+  "a": [
+   "Thomas Howard",
+   "Richard Rich",
+   "Thomas Cromwell",
+   "Stephen Gardiner"
+  ],
+  "k": 2
+ },
+ {
+  "c": "hist",
+  "d": 2,
+  "q": "At which battle did King Harold defeat a Norwegian invasion in September 1066?",
+  "a": [
+   "Maldon",
+   "Edington",
+   "Fulford",
+   "Stamford Bridge"
+  ],
+  "k": 3
+ },
+ {
+  "c": "hist",
+  "d": 2,
+  "q": "Alfred the Great became king of which Anglo-Saxon kingdom in 871?",
+  "a": [
+   "Northumbria",
+   "Wessex",
+   "East Anglia",
+   "Mercia"
+  ],
+  "k": 1
+ },
+ {
+  "c": "hist",
+  "d": 2,
+  "q": "Which wall did the Romans build across central Scotland in the 140s?",
+  "a": [
+   "Antonine Wall",
+   "Offa's Dyke",
+   "Aurelian Wall",
+   "Wat's Dyke"
+  ],
+  "k": 0
+ },
+ {
+  "c": "hist",
+  "d": 2,
+  "q": "Which Essex town was the first capital of Roman Britain?",
+  "a": [
+   "Colchester",
+   "Saffron Walden",
+   "Braintree",
+   "Chelmsford"
+  ],
+  "k": 0
+ },
+ {
+  "c": "hist",
+  "d": 2,
+  "q": "The world's first major iron bridge, opened in 1781, crosses which river?",
+  "a": [
+   "Mersey",
+   "Trent",
+   "Wye",
+   "Severn"
+  ],
+  "k": 3
+ },
+ {
+  "c": "hist",
+  "d": 3,
+  "q": "Who was Prime Minister when Victoria came to the throne in 1837?",
+  "a": [
+   "Robert Peel",
+   "Lord Melbourne",
+   "Earl Grey",
+   "Lord Palmerston"
+  ],
+  "k": 1
+ },
+ {
+  "c": "hist",
+  "d": 3,
+  "q": "Which archbishop compiled the 1549 Book of Common Prayer?",
+  "a": [
+   "Matthew Parker",
+   "Reginald Pole",
+   "William Laud",
+   "Thomas Cranmer"
+  ],
+  "k": 3
+ },
+ {
+  "c": "hist",
+  "d": 3,
+  "q": "At which battle of 1513 did the English defeat James IV of Scotland?",
+  "a": [
+   "Pinkie",
+   "Halidon Hill",
+   "Flodden",
+   "Solway Moss"
+  ],
+  "k": 2
+ },
+ {
+  "c": "hist",
+  "d": 3,
+  "q": "Which grandson of Alfred the Great is regarded as the first king of England?",
+  "a": [
+   "Athelstan",
+   "Edgar",
+   "Edmund I",
+   "Edward the Elder"
+  ],
+  "k": 0
+ },
+ {
+  "c": "hist",
+  "d": 3,
+  "q": "Who invented the spinning jenny in the 1760s?",
+  "a": [
+   "Samuel Crompton",
+   "John Kay",
+   "James Hargreaves",
+   "Richard Arkwright"
+  ],
+  "k": 2
+ },
+ {
+  "c": "hist",
+  "d": 3,
+  "q": "Nicholas Breakspear, the only English pope, took which papal name?",
+  "a": [
+   "Innocent III",
+   "Gregory VII",
+   "Urban II",
+   "Adrian IV"
+  ],
+  "k": 3
+ },
+ {
+  "c": "hist",
+  "d": 3,
+  "q": "Who was Charles II's Portuguese queen?",
+  "a": [
+   "Henrietta Maria of France",
+   "Catherine of Braganza",
+   "Mary of Modena",
+   "Anne of Denmark"
+  ],
+  "k": 1
+ },
+ {
+  "c": "hist",
+  "d": 3,
+  "q": "Queen Victoria's father held which royal dukedom?",
+  "a": [
+   "Kent",
+   "Sussex",
+   "Clarence",
+   "Cumberland"
+  ],
+  "k": 0
+ },
+ {
+  "c": "hist",
+  "d": 3,
+  "q": "Under which treaty of 1713 did Spain cede Gibraltar to Britain?",
+  "a": [
+   "Treaty of Paris",
+   "Treaty of Utrecht",
+   "Treaty of Vienna",
+   "Treaty of Versailles"
+  ],
+  "k": 1
+ },
+ {
+  "c": "hist",
+  "d": 3,
+  "q": "In which year was the Great Reform Act passed?",
+  "a": [
+   "1819",
+   "1832",
+   "1848",
+   "1867"
+  ],
+  "k": 1
+ },
+ {
+  "c": "hist",
+  "d": 3,
+  "q": "Which earl summoned the pioneering English parliament of 1265?",
+  "a": [
+   "Richard of Cornwall",
+   "John of Gaunt",
+   "Simon de Montfort",
+   "William Marshal"
+  ],
+  "k": 2
+ },
+ {
+  "c": "hist",
+  "d": 3,
+  "q": "How many demands were set out in the People's Charter of 1838?",
+  "a": [
+   "Four",
+   "Five",
+   "Six",
+   "Ten"
+  ],
+  "k": 2
  }
 ]

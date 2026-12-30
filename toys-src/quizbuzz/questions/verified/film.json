@@ -1582,5 +1582,725 @@
    "Slytherin"
   ],
   "k": 1
+ },
+ {
+  "c": "film",
+  "d": 1,
+  "q": "What kind of animal is Babe in the 1995 film Babe?",
+  "a": [
+   "Pig",
+   "Lamb",
+   "Goat",
+   "Calf"
+  ],
+  "k": 0
+ },
+ {
+  "c": "film",
+  "d": 1,
+  "q": "In Finding Nemo, what kind of fish is Nemo?",
+  "a": [
+   "Goldfish",
+   "Clownfish",
+   "Swordfish",
+   "Angelfish"
+  ],
+  "k": 1
+ },
+ {
+  "c": "film",
+  "d": 1,
+  "q": "In Toy Story, what kind of toy is Woody?",
+  "a": [
+   "Soldier",
+   "Dinosaur",
+   "Cowboy",
+   "Astronaut"
+  ],
+  "k": 2
+ },
+ {
+  "c": "film",
+  "d": 1,
+  "q": "Who played the title role in Forrest Gump (1994)?",
+  "a": [
+   "Tom Hanks",
+   "Tom Cruise",
+   "Kevin Costner",
+   "Bill Murray"
+  ],
+  "k": 0
+ },
+ {
+  "c": "film",
+  "d": 1,
+  "q": "Who wrote and starred in Rocky (1976)?",
+  "a": [
+   "Robert De Niro",
+   "Al Pacino",
+   "Sylvester Stallone",
+   "Kris Kristofferson"
+  ],
+  "k": 2
+ },
+ {
+  "c": "film",
+  "d": 1,
+  "q": "Which actor played Indiana Jones?",
+  "a": [
+   "Mel Gibson",
+   "Harrison Ford",
+   "Michael Douglas",
+   "Kurt Russell"
+  ],
+  "k": 1
+ },
+ {
+  "c": "film",
+  "d": 1,
+  "q": "In Home Alone (1990), what is the name of the boy left behind?",
+  "a": [
+   "Buzz",
+   "Fuller",
+   "Kevin",
+   "Marv"
+  ],
+  "k": 2
+ },
+ {
+  "c": "film",
+  "d": 1,
+  "q": "Arnold Schwarzenegger says \"I'll be back\" in which 1984 film?",
+  "a": [
+   "The Terminator",
+   "Blade Runner",
+   "Beverly Hills Cop",
+   "RoboCop"
+  ],
+  "k": 0
+ },
+ {
+  "c": "film",
+  "d": 1,
+  "q": "Who starred opposite Richard Gere in Pretty Woman (1990)?",
+  "a": [
+   "Julia Roberts",
+   "Michelle Pfeiffer",
+   "Demi Moore",
+   "Meg Ryan"
+  ],
+  "k": 0
+ },
+ {
+  "c": "film",
+  "d": 1,
+  "q": "In Billy Elliot (2000), what does Billy take up instead of boxing?",
+  "a": [
+   "Tap dancing",
+   "Gymnastics",
+   "Ice skating",
+   "Ballet"
+  ],
+  "k": 3
+ },
+ {
+  "c": "film",
+  "d": 1,
+  "q": "Which New York landmark does King Kong climb in the 1933 film?",
+  "a": [
+   "Empire State Building",
+   "Statue of Liberty",
+   "Grand Central Terminal",
+   "Chrysler Building"
+  ],
+  "k": 0
+ },
+ {
+  "c": "film",
+  "d": 1,
+  "q": "Which medieval hero did Mel Gibson play in Braveheart (1995)?",
+  "a": [
+   "Bonnie Prince Charlie",
+   "Rob Roy",
+   "Robert the Bruce",
+   "William Wallace"
+  ],
+  "k": 3
+ },
+ {
+  "c": "film",
+  "d": 1,
+  "q": "Who directed The Birds (1963)?",
+  "a": [
+   "Alfred Hitchcock",
+   "Billy Wilder",
+   "Stanley Kubrick",
+   "Francis Ford Coppola"
+  ],
+  "k": 0
+ },
+ {
+  "c": "film",
+  "d": 1,
+  "q": "Who played the Man of Steel in Superman (1978)?",
+  "a": [
+   "Christopher Walken",
+   "Christopher Reeve",
+   "Gene Hackman",
+   "Michael Keaton"
+  ],
+  "k": 1
+ },
+ {
+  "c": "film",
+  "d": 1,
+  "q": "What is the name of the snowman in Frozen (2013)?",
+  "a": [
+   "Sven",
+   "Hans",
+   "Kristoff",
+   "Olaf"
+  ],
+  "k": 3
+ },
+ {
+  "c": "film",
+  "d": 1,
+  "q": "Who played Tony Manero in Saturday Night Fever?",
+  "a": [
+   "Andy Gibb",
+   "David Cassidy",
+   "Henry Winkler",
+   "John Travolta"
+  ],
+  "k": 3
+ },
+ {
+  "c": "film",
+  "d": 1,
+  "q": "Which band starred in the 1964 film A Hard Day's Night?",
+  "a": [
+   "The Rolling Stones",
+   "The Beatles",
+   "The Kinks",
+   "The Monkees"
+  ],
+  "k": 1
+ },
+ {
+  "c": "film",
+  "d": 1,
+  "q": "Who played Captain Jack Sparrow in Pirates of the Caribbean?",
+  "a": [
+   "Brad Pitt",
+   "Keanu Reeves",
+   "Orlando Bloom",
+   "Johnny Depp"
+  ],
+  "k": 3
+ },
+ {
+  "c": "film",
+  "d": 1,
+  "q": "In Disney's The Jungle Book, which bear sings 'The Bare Necessities'?",
+  "a": [
+   "Bagheera",
+   "Shere Khan",
+   "Baloo",
+   "King Louie"
+  ],
+  "k": 2
+ },
+ {
+  "c": "film",
+  "d": 1,
+  "q": "Who played Bridget Jones in the 2001 film?",
+  "a": [
+   "Helena Bonham Carter",
+   "Kate Winslet",
+   "Minnie Driver",
+   "Renée Zellweger"
+  ],
+  "k": 3
+ },
+ {
+  "c": "film",
+  "d": 1,
+  "q": "What make of car is James Bond's famous DB5?",
+  "a": [
+   "Bentley",
+   "Jaguar",
+   "Aston Martin",
+   "Austin-Healey"
+  ],
+  "k": 2
+ },
+ {
+  "c": "film",
+  "d": 2,
+  "q": "Who played the title role in the 1996 film Evita?",
+  "a": [
+   "Cher",
+   "Glenn Close",
+   "Meryl Streep",
+   "Madonna"
+  ],
+  "k": 3
+ },
+ {
+  "c": "film",
+  "d": 2,
+  "q": "Who directed Gandhi (1982)?",
+  "a": [
+   "Richard Attenborough",
+   "Bernardo Bertolucci",
+   "Alan Parker",
+   "John Schlesinger"
+  ],
+  "k": 0
+ },
+ {
+  "c": "film",
+  "d": 2,
+  "q": "Who composed the music for both Star Wars and E.T.?",
+  "a": [
+   "John Barry",
+   "Hans Zimmer",
+   "John Williams",
+   "Ennio Morricone"
+  ],
+  "k": 2
+ },
+ {
+  "c": "film",
+  "d": 2,
+  "q": "Who directed Kes (1969)?",
+  "a": [
+   "Tony Richardson",
+   "Lindsay Anderson",
+   "Ken Loach",
+   "Mike Leigh"
+  ],
+  "k": 2
+ },
+ {
+  "c": "film",
+  "d": 2,
+  "q": "Which singer performed the theme to Thunderball (1965)?",
+  "a": [
+   "Cliff Richard",
+   "Matt Monro",
+   "Tom Jones",
+   "Engelbert Humperdinck"
+  ],
+  "k": 2
+ },
+ {
+  "c": "film",
+  "d": 2,
+  "q": "Who played Eliza Doolittle in My Fair Lady (1964)?",
+  "a": [
+   "Audrey Hepburn",
+   "Leslie Caron",
+   "Julie Andrews",
+   "Shirley MacLaine"
+  ],
+  "k": 0
+ },
+ {
+  "c": "film",
+  "d": 2,
+  "q": "Who sang the Bond theme 'Nobody Does It Better'?",
+  "a": [
+   "Nancy Sinatra",
+   "Carly Simon",
+   "Lulu",
+   "Sheena Easton"
+  ],
+  "k": 1
+ },
+ {
+  "c": "film",
+  "d": 2,
+  "q": "Who played Miss Marple in four films in the early 1960s?",
+  "a": [
+   "Joyce Grenfell",
+   "Margaret Rutherford",
+   "Joan Hickson",
+   "Margaret Lockwood"
+  ],
+  "k": 1
+ },
+ {
+  "c": "film",
+  "d": 2,
+  "q": "Who played Withnail in Withnail and I?",
+  "a": [
+   "Richard Griffiths",
+   "Richard E. Grant",
+   "Rik Mayall",
+   "Paul McGann"
+  ],
+  "k": 1
+ },
+ {
+  "c": "film",
+  "d": 2,
+  "q": "The Commitments (1991) follows a soul band from which city?",
+  "a": [
+   "Belfast",
+   "Liverpool",
+   "Dublin",
+   "Cork"
+  ],
+  "k": 2
+ },
+ {
+  "c": "film",
+  "d": 2,
+  "q": "In The Italian Job (1969), in which city is the gold stolen?",
+  "a": [
+   "Genoa",
+   "Turin",
+   "Milan",
+   "Rome"
+  ],
+  "k": 1
+ },
+ {
+  "c": "film",
+  "d": 2,
+  "q": "What is the ship's computer called in 2001: A Space Odyssey?",
+  "a": [
+   "Deep Thought",
+   "HAL 9000",
+   "Skynet",
+   "Mother"
+  ],
+  "k": 1
+ },
+ {
+  "c": "film",
+  "d": 2,
+  "q": "Who played Rhett Butler in Gone with the Wind?",
+  "a": [
+   "Clark Gable",
+   "Cary Grant",
+   "Gary Cooper",
+   "Errol Flynn"
+  ],
+  "k": 0
+ },
+ {
+  "c": "film",
+  "d": 2,
+  "q": "Who played Ilsa in Casablanca?",
+  "a": [
+   "Katharine Hepburn",
+   "Greta Garbo",
+   "Ingrid Bergman",
+   "Lauren Bacall"
+  ],
+  "k": 2
+ },
+ {
+  "c": "film",
+  "d": 2,
+  "q": "Which Bristol studio made Chicken Run?",
+  "a": [
+   "Pixar",
+   "Cosgrove Hall",
+   "Hanna-Barbera",
+   "Aardman"
+  ],
+  "k": 3
+ },
+ {
+  "c": "film",
+  "d": 2,
+  "q": "Which 1963 epic starred Elizabeth Taylor and Richard Burton?",
+  "a": [
+   "Cleopatra",
+   "Ben-Hur",
+   "Spartacus",
+   "El Cid"
+  ],
+  "k": 0
+ },
+ {
+  "c": "film",
+  "d": 2,
+  "q": "Who played Captain von Trapp in The Sound of Music?",
+  "a": [
+   "Richard Chamberlain",
+   "Laurence Harvey",
+   "Peter Finch",
+   "Christopher Plummer"
+  ],
+  "k": 3
+ },
+ {
+  "c": "film",
+  "d": 2,
+  "q": "Who played Brian in Monty Python's Life of Brian?",
+  "a": [
+   "Michael Palin",
+   "Terry Jones",
+   "Eric Idle",
+   "Graham Chapman"
+  ],
+  "k": 3
+ },
+ {
+  "c": "film",
+  "d": 2,
+  "q": "Which 1961 musical moves Romeo and Juliet to New York?",
+  "a": [
+   "West Side Story",
+   "Kiss Me Kate",
+   "Seven Brides for Seven Brothers",
+   "Guys and Dolls"
+  ],
+  "k": 0
+ },
+ {
+  "c": "film",
+  "d": 2,
+  "q": "Who directed both Alien (1979) and Blade Runner?",
+  "a": [
+   "John Carpenter",
+   "George Lucas",
+   "James Cameron",
+   "Ridley Scott"
+  ],
+  "k": 3
+ },
+ {
+  "c": "film",
+  "d": 2,
+  "q": "Which 1959 thriller ends with a chase across Mount Rushmore?",
+  "a": [
+   "Rear Window",
+   "Vertigo",
+   "North by Northwest",
+   "The Man Who Knew Too Much"
+  ],
+  "k": 2
+ },
+ {
+  "c": "film",
+  "d": 2,
+  "q": "Who played apprentice witch Miss Price in Bedknobs and Broomsticks?",
+  "a": [
+   "Hermione Gingold",
+   "Maggie Smith",
+   "Angela Lansbury",
+   "Glynis Johns"
+  ],
+  "k": 2
+ },
+ {
+  "c": "film",
+  "d": 2,
+  "q": "Which 1995 film features the line 'Houston, we have a problem'?",
+  "a": [
+   "Armageddon",
+   "The Right Stuff",
+   "Space Cowboys",
+   "Apollo 13"
+  ],
+  "k": 3
+ },
+ {
+  "c": "film",
+  "d": 2,
+  "q": "Which 1966 Carry On film spoofed Hammer horror films?",
+  "a": [
+   "Carry On Up the Jungle",
+   "Carry On Screaming!",
+   "Carry On Cleo",
+   "Carry On Spying"
+  ],
+  "k": 1
+ },
+ {
+  "c": "film",
+  "d": 2,
+  "q": "In Gregory's Girl (1981), at which sport does Dorothy outshine the boys?",
+  "a": [
+   "Cricket",
+   "Rugby",
+   "Football",
+   "Basketball"
+  ],
+  "k": 2
+ },
+ {
+  "c": "film",
+  "d": 2,
+  "q": "Who played Honey Ryder in Dr. No?",
+  "a": [
+   "Honor Blackman",
+   "Ursula Andress",
+   "Jane Seymour",
+   "Britt Ekland"
+  ],
+  "k": 1
+ },
+ {
+  "c": "film",
+  "d": 2,
+  "q": "Who played the Sundance Kid opposite Paul Newman's Butch Cassidy?",
+  "a": [
+   "Robert Redford",
+   "Warren Beatty",
+   "Clint Eastwood",
+   "Jack Nicholson"
+  ],
+  "k": 0
+ },
+ {
+  "c": "film",
+  "d": 3,
+  "q": "Which instrument plays the famous theme tune of The Third Man?",
+  "a": [
+   "Balalaika",
+   "Mandolin",
+   "Accordion",
+   "Zither"
+  ],
+  "k": 3
+ },
+ {
+  "c": "film",
+  "d": 3,
+  "q": "Who played the Child Catcher in Chitty Chitty Bang Bang?",
+  "a": [
+   "Benny Hill",
+   "Robert Helpmann",
+   "Wilfrid Hyde-White",
+   "Gert Fröbe"
+  ],
+  "k": 1
+ },
+ {
+  "c": "film",
+  "d": 3,
+  "q": "In The Italian Job (1969), who played crime boss Mr Bridger?",
+  "a": [
+   "John Gielgud",
+   "David Niven",
+   "Ralph Richardson",
+   "Noël Coward"
+  ],
+  "k": 3
+ },
+ {
+  "c": "film",
+  "d": 3,
+  "q": "Which musician's company HandMade Films financed Monty Python's Life of Brian?",
+  "a": [
+   "Eric Clapton",
+   "Paul McCartney",
+   "George Harrison",
+   "Andrew Lloyd Webber"
+  ],
+  "k": 2
+ },
+ {
+  "c": "film",
+  "d": 3,
+  "q": "Who directed both Gregory's Girl and Local Hero?",
+  "a": [
+   "Alan Parker",
+   "Bill Douglas",
+   "Bill Forsyth",
+   "Hugh Hudson"
+  ],
+  "k": 2
+ },
+ {
+  "c": "film",
+  "d": 3,
+  "q": "Who won an Oscar as the schoolmaster in Goodbye, Mr Chips (1939)?",
+  "a": [
+   "Robert Donat",
+   "Ronald Colman",
+   "Charles Laughton",
+   "Leslie Howard"
+  ],
+  "k": 0
+ },
+ {
+  "c": "film",
+  "d": 3,
+  "q": "Who composed The Dam Busters March?",
+  "a": [
+   "Eric Coates",
+   "Malcolm Arnold",
+   "Ron Goodwin",
+   "William Walton"
+  ],
+  "k": 0
+ },
+ {
+  "c": "film",
+  "d": 3,
+  "q": "Who played Arthur Seaton in Saturday Night and Sunday Morning (1960)?",
+  "a": [
+   "Terence Stamp",
+   "Alan Bates",
+   "Stanley Baker",
+   "Albert Finney"
+  ],
+  "k": 3
+ },
+ {
+  "c": "film",
+  "d": 3,
+  "q": "Who won the Best Actress Oscar for Darling (1965)?",
+  "a": [
+   "Sarah Miles",
+   "Julie Christie",
+   "Vanessa Redgrave",
+   "Rita Tushingham"
+  ],
+  "k": 1
+ },
+ {
+  "c": "film",
+  "d": 3,
+  "q": "Who played Blofeld in You Only Live Twice?",
+  "a": [
+   "Charles Gray",
+   "Donald Pleasence",
+   "Telly Savalas",
+   "Max von Sydow"
+  ],
+  "k": 1
+ },
+ {
+  "c": "film",
+  "d": 3,
+  "q": "Who was Michael Powell's partner in the film-making team The Archers?",
+  "a": [
+   "Alberto Cavalcanti",
+   "Emeric Pressburger",
+   "Carol Reed",
+   "Alexander Korda"
+  ],
+  "k": 1
+ },
+ {
+  "c": "film",
+  "d": 3,
+  "q": "Hayley Mills won a special juvenile Oscar for which 1960 Disney film?",
+  "a": [
+   "Pollyanna",
+   "Tiger Bay",
+   "The Parent Trap",
+   "Summer Magic"
+  ],
+  "k": 0
  }
 ]

@@ -1570,5 +1570,713 @@
    "Jonathan Cape"
   ],
   "k": 2
+ },
+ {
+  "c": "words",
+  "d": 1,
+  "q": "Which Shakespeare tragedy opens with three witches?",
+  "a": [
+   "Julius Caesar",
+   "Coriolanus",
+   "Macbeth",
+   "Titus Andronicus"
+  ],
+  "k": 2
+ },
+ {
+  "c": "words",
+  "d": 1,
+  "q": "'The Fellowship of the Ring' is the first volume of which work?",
+  "a": [
+   "The Lord of the Rings",
+   "The Chronicles of Narnia",
+   "The Once and Future King",
+   "Gormenghast"
+  ],
+  "k": 0
+ },
+ {
+  "c": "words",
+  "d": 1,
+  "q": "Which author created Sherlock Holmes?",
+  "a": [
+   "Wilkie Collins",
+   "G. K. Chesterton",
+   "Edgar Rice Burroughs",
+   "Arthur Conan Doyle"
+  ],
+  "k": 3
+ },
+ {
+  "c": "words",
+  "d": 1,
+  "q": "In Anna Sewell's novel, what kind of animal is Black Beauty?",
+  "a": [
+   "Dog",
+   "Horse",
+   "Panther",
+   "Cat"
+  ],
+  "k": 1
+ },
+ {
+  "c": "words",
+  "d": 1,
+  "q": "In 'Robinson Crusoe', the castaway names his companion after which day?",
+  "a": [
+   "Sunday",
+   "Friday",
+   "Monday",
+   "Saturday"
+  ],
+  "k": 1
+ },
+ {
+  "c": "words",
+  "d": 1,
+  "q": "Which fictional spy did Ian Fleming create?",
+  "a": [
+   "George Smiley",
+   "Harry Palmer",
+   "Richard Hannay",
+   "James Bond"
+  ],
+  "k": 3
+ },
+ {
+  "c": "words",
+  "d": 1,
+  "q": "Harry Potter is a pupil at which school?",
+  "a": [
+   "Hogwarts",
+   "Malory Towers",
+   "St Trinian's",
+   "Grange Hill"
+  ],
+  "k": 0
+ },
+ {
+  "c": "words",
+  "d": 1,
+  "q": "What is a book of maps called?",
+  "a": [
+   "Almanac",
+   "Anthology",
+   "Atlas",
+   "Lexicon"
+  ],
+  "k": 2
+ },
+ {
+  "c": "words",
+  "d": 1,
+  "q": "Peter Roget's name is attached to which kind of reference book?",
+  "a": [
+   "Encyclopaedia",
+   "Almanac",
+   "Gazetteer",
+   "Thesaurus"
+  ],
+  "k": 3
+ },
+ {
+  "c": "words",
+  "d": 1,
+  "q": "'Raining cats and dogs' describes what kind of rain?",
+  "a": [
+   "Light",
+   "Freezing",
+   "Heavy",
+   "Warm"
+  ],
+  "k": 2
+ },
+ {
+  "c": "words",
+  "d": 1,
+  "q": "If you are 'under the weather', how do you feel?",
+  "a": [
+   "Lucky",
+   "Unwell",
+   "Hungry",
+   "Wide awake"
+  ],
+  "k": 1
+ },
+ {
+  "c": "words",
+  "d": 1,
+  "q": "How often does something 'once in a blue moon' happen?",
+  "a": [
+   "Very rarely",
+   "Once a month",
+   "Every night",
+   "Constantly"
+  ],
+  "k": 0
+ },
+ {
+  "c": "words",
+  "d": 1,
+  "q": "In 'The Jungle Book', what kind of animal is Baloo?",
+  "a": [
+   "Bear",
+   "Panther",
+   "Tiger",
+   "Wolf"
+  ],
+  "k": 0
+ },
+ {
+  "c": "words",
+  "d": 1,
+  "q": "In the Narnia books, what kind of animal is Aslan?",
+  "a": [
+   "Tiger",
+   "Lion",
+   "Unicorn",
+   "Stag"
+  ],
+  "k": 1
+ },
+ {
+  "c": "words",
+  "d": 1,
+  "q": "In the Winnie-the-Pooh stories, what kind of animal is Eeyore?",
+  "a": [
+   "Pig",
+   "Kangaroo",
+   "Donkey",
+   "Owl"
+  ],
+  "k": 2
+ },
+ {
+  "c": "words",
+  "d": 1,
+  "q": "On an invitation, what does RSVP ask you to do?",
+  "a": [
+   "Dress smartly",
+   "Bring a bottle",
+   "Arrive early",
+   "Reply"
+  ],
+  "k": 3
+ },
+ {
+  "c": "words",
+  "d": 1,
+  "q": "According to the proverb, a stitch in time saves how many?",
+  "a": [
+   "Seven",
+   "Nine",
+   "Ten",
+   "Five"
+  ],
+  "k": 1
+ },
+ {
+  "c": "words",
+  "d": 1,
+  "q": "According to the proverb, too many cooks spoil the what?",
+  "a": [
+   "Broth",
+   "Stew",
+   "Soup",
+   "Pudding"
+  ],
+  "k": 0
+ },
+ {
+  "c": "words",
+  "d": 1,
+  "q": "In The Beano, what is Dennis the Menace's dog called?",
+  "a": [
+   "Gromit",
+   "Bullseye",
+   "Dougal",
+   "Gnasher"
+  ],
+  "k": 3
+ },
+ {
+  "c": "words",
+  "d": 1,
+  "q": "What is a person's own written account of their life called?",
+  "a": [
+   "Authorised biography",
+   "Bibliography",
+   "Autobiography",
+   "Anthology"
+  ],
+  "k": 2
+ },
+ {
+  "c": "words",
+  "d": 1,
+  "q": "If you are 'gobsmacked', how do you feel?",
+  "a": [
+   "Hungry",
+   "Sleepy",
+   "Astonished",
+   "Embarrassed"
+  ],
+  "k": 2
+ },
+ {
+  "c": "words",
+  "d": 2,
+  "q": "Who wrote the poem 'If—'?",
+  "a": [
+   "Rudyard Kipling",
+   "Alfred Tennyson",
+   "John Masefield",
+   "Rupert Brooke"
+  ],
+  "k": 0
+ },
+ {
+  "c": "words",
+  "d": 2,
+  "q": "Who wrote 'The Tiger Who Came to Tea'?",
+  "a": [
+   "Shirley Hughes",
+   "Jill Murphy",
+   "Janet Ahlberg",
+   "Judith Kerr"
+  ],
+  "k": 3
+ },
+ {
+  "c": "words",
+  "d": 2,
+  "q": "Ian Rankin's Inspector Rebus novels are mostly set in which city?",
+  "a": [
+   "Glasgow",
+   "Edinburgh",
+   "Aberdeen",
+   "Inverness"
+  ],
+  "k": 1
+ },
+ {
+  "c": "words",
+  "d": 2,
+  "q": "Which clergyman created Thomas the Tank Engine?",
+  "a": [
+   "Rev. Sydney Smith",
+   "Rev. W. Awdry",
+   "Rev. Charles Kingsley",
+   "Rev. Francis Kilvert"
+  ],
+  "k": 1
+ },
+ {
+  "c": "words",
+  "d": 2,
+  "q": "Who wrote 'Jamaica Inn' and 'Frenchman's Creek'?",
+  "a": [
+   "Winston Graham",
+   "Rosamunde Pilcher",
+   "Mary Wesley",
+   "Daphne du Maurier"
+  ],
+  "k": 3
+ },
+ {
+  "c": "words",
+  "d": 2,
+  "q": "'Call me Ishmael' is the opening line of which novel?",
+  "a": [
+   "Moby-Dick",
+   "Kidnapped",
+   "Lord Jim",
+   "The Old Man and the Sea"
+  ],
+  "k": 0
+ },
+ {
+  "c": "words",
+  "d": 2,
+  "q": "'It was the best of times, it was the worst of times' opens which novel?",
+  "a": [
+   "Hard Times",
+   "War and Peace",
+   "A Tale of Two Cities",
+   "The Mill on the Floss"
+  ],
+  "k": 2
+ },
+ {
+  "c": "words",
+  "d": 2,
+  "q": "'Friends, Romans, countrymen, lend me your ears' is from which Shakespeare play?",
+  "a": [
+   "Antony and Cleopatra",
+   "Coriolanus",
+   "Titus Andronicus",
+   "Julius Caesar"
+  ],
+  "k": 3
+ },
+ {
+  "c": "words",
+  "d": 2,
+  "q": "Which Shakespeare king cries 'A horse! A horse! My kingdom for a horse!'?",
+  "a": [
+   "Henry V",
+   "Henry VIII",
+   "Richard III",
+   "King John"
+  ],
+  "k": 2
+ },
+ {
+  "c": "words",
+  "d": 2,
+  "q": "Who wrote 'The War of the Worlds'?",
+  "a": [
+   "Jules Verne",
+   "H. G. Wells",
+   "Arthur C. Clarke",
+   "John Christopher"
+  ],
+  "k": 1
+ },
+ {
+  "c": "words",
+  "d": 2,
+  "q": "Who wrote the 'His Dark Materials' trilogy?",
+  "a": [
+   "Philip Pullman",
+   "Eoin Colfer",
+   "Neil Gaiman",
+   "Michael Morpurgo"
+  ],
+  "k": 0
+ },
+ {
+  "c": "words",
+  "d": 2,
+  "q": "Terry Pratchett's Discworld rests on four elephants standing on a giant what?",
+  "a": [
+   "Turtle",
+   "Whale",
+   "Eagle",
+   "Crocodile"
+  ],
+  "k": 0
+ },
+ {
+  "c": "words",
+  "d": 2,
+  "q": "Which author created the teenage diarist Adrian Mole?",
+  "a": [
+   "Helen Fielding",
+   "Sue Townsend",
+   "Jilly Cooper",
+   "Victoria Wood"
+  ],
+  "k": 1
+ },
+ {
+  "c": "words",
+  "d": 2,
+  "q": "'The Hound of the Baskervilles' is set largely on which moor?",
+  "a": [
+   "Exmoor",
+   "Bodmin Moor",
+   "Dartmoor",
+   "Ilkley Moor"
+  ],
+  "k": 2
+ },
+ {
+  "c": "words",
+  "d": 2,
+  "q": "Which author created the spy George Smiley?",
+  "a": [
+   "Len Deighton",
+   "Frederick Forsyth",
+   "Graham Greene",
+   "John le Carré"
+  ],
+  "k": 3
+ },
+ {
+  "c": "words",
+  "d": 2,
+  "q": "English borrowed the word 'shampoo' from which language?",
+  "a": [
+   "Arabic",
+   "Hindi",
+   "Turkish",
+   "Persian"
+  ],
+  "k": 1
+ },
+ {
+  "c": "words",
+  "d": 2,
+  "q": "Words such as 'buzz' and 'hiss', which imitate a sound, are examples of what?",
+  "a": [
+   "Onomatopoeia",
+   "Alliteration",
+   "Metaphor",
+   "Hyperbole"
+  ],
+  "k": 0
+ },
+ {
+  "c": "words",
+  "d": 2,
+  "q": "'Deafening silence' is an example of which figure of speech?",
+  "a": [
+   "Simile",
+   "Euphemism",
+   "Pun",
+   "Oxymoron"
+  ],
+  "k": 3
+ },
+ {
+  "c": "words",
+  "d": 2,
+  "q": "How many lines does a traditional sonnet have?",
+  "a": [
+   "12",
+   "16",
+   "14",
+   "10"
+  ],
+  "k": 2
+ },
+ {
+  "c": "words",
+  "d": 2,
+  "q": "In English Scrabble, how many points is the letter Z worth?",
+  "a": [
+   "8",
+   "12",
+   "10",
+   "5"
+  ],
+  "k": 2
+ },
+ {
+  "c": "words",
+  "d": 2,
+  "q": "What is a 'white elephant'?",
+  "a": [
+   "A costly, useless possession",
+   "A rare stroke of luck",
+   "An obvious but unspoken problem",
+   "A harmless little lie"
+  ],
+  "k": 0
+ },
+ {
+  "c": "words",
+  "d": 2,
+  "q": "In the rhyming slang 'use your loaf', what is your loaf?",
+  "a": [
+   "Hands",
+   "Legs",
+   "Nose",
+   "Head"
+  ],
+  "k": 3
+ },
+ {
+  "c": "words",
+  "d": 2,
+  "q": "In rhyming slang, what is a 'Ruby Murray'?",
+  "a": [
+   "Hurry",
+   "Curry",
+   "Worry",
+   "Flurry"
+  ],
+  "k": 1
+ },
+ {
+  "c": "words",
+  "d": 2,
+  "q": "In the NATO phonetic alphabet, which word stands for Q?",
+  "a": [
+   "Quartz",
+   "Quebec",
+   "Quest",
+   "Quota"
+  ],
+  "k": 1
+ },
+ {
+  "c": "words",
+  "d": 2,
+  "q": "What does the abbreviation 'i.e.' mean?",
+  "a": [
+   "For example",
+   "And so on",
+   "Note well",
+   "That is"
+  ],
+  "k": 3
+ },
+ {
+  "c": "words",
+  "d": 2,
+  "q": "What is the symbol '&' called?",
+  "a": [
+   "Ampersand",
+   "Asterisk",
+   "Apostrophe",
+   "Caret"
+  ],
+  "k": 0
+ },
+ {
+  "c": "words",
+  "d": 3,
+  "q": "What is the dot above a lower-case 'i' called?",
+  "a": [
+   "Jot",
+   "Serif",
+   "Cedilla",
+   "Tittle"
+  ],
+  "k": 3
+ },
+ {
+  "c": "words",
+  "d": 3,
+  "q": "A sentence that uses every letter of the alphabet is called a what?",
+  "a": [
+   "Lipogram",
+   "Monogram",
+   "Pangram",
+   "Epigram"
+  ],
+  "k": 2
+ },
+ {
+  "c": "words",
+  "d": 3,
+  "q": "Which novel was named the 'Booker of Bookers' in 1993?",
+  "a": [
+   "Schindler's Ark",
+   "Midnight's Children",
+   "The Bone People",
+   "The Siege of Krishnapur"
+  ],
+  "k": 1
+ },
+ {
+  "c": "words",
+  "d": 3,
+  "q": "Who wrote the 1902 poem 'Sea-Fever'?",
+  "a": [
+   "John Masefield",
+   "Henry Newbolt",
+   "Walter de la Mare",
+   "Alfred Noyes"
+  ],
+  "k": 0
+ },
+ {
+  "c": "words",
+  "d": 3,
+  "q": "The leotard is named after Jules Léotard, a French what?",
+  "a": [
+   "Trapeze artist",
+   "Ballet dancer",
+   "Fencing master",
+   "Fashion designer"
+  ],
+  "k": 0
+ },
+ {
+  "c": "words",
+  "d": 3,
+  "q": "Which is Shakespeare's shortest play?",
+  "a": [
+   "The Two Gentlemen of Verona",
+   "The Comedy of Errors",
+   "Pericles",
+   "Timon of Athens"
+  ],
+  "k": 1
+ },
+ {
+  "c": "words",
+  "d": 3,
+  "q": "Which Shakespeare play has the stage direction 'Exit, pursued by a bear'?",
+  "a": [
+   "As You Like It",
+   "Cymbeline",
+   "The Winter's Tale",
+   "The Taming of the Shrew"
+  ],
+  "k": 2
+ },
+ {
+  "c": "words",
+  "d": 3,
+  "q": "In P. G. Wodehouse's stories, what is Lord Emsworth's prize pig called?",
+  "a": [
+   "Pride of Matchingham",
+   "Queen of Shropshire",
+   "Duchess of Market Blandings",
+   "Empress of Blandings"
+  ],
+  "k": 3
+ },
+ {
+  "c": "words",
+  "d": 3,
+  "q": "Hercule Poirot's first case was 'The Mysterious Affair at' where?",
+  "a": [
+   "Chimneys",
+   "Styles",
+   "Sittaford",
+   "Gossington"
+  ],
+  "k": 1
+ },
+ {
+  "c": "words",
+  "d": 3,
+  "q": "Who became chief editor of the Oxford English Dictionary in 1879?",
+  "a": [
+   "James Murray",
+   "Henry Fowler",
+   "Noah Webster",
+   "Ebenezer Brewer"
+  ],
+  "k": 0
+ },
+ {
+  "c": "words",
+  "d": 3,
+  "q": "Under which shared surname did the three Brontë sisters first publish?",
+  "a": [
+   "Grey",
+   "Hall",
+   "Marsh",
+   "Bell"
+  ],
+  "k": 3
+ },
+ {
+  "c": "words",
+  "d": 3,
+  "q": "In the poem 'Jabberwocky', which word describes the hero's sword?",
+  "a": [
+   "Frumious",
+   "Mimsy",
+   "Vorpal",
+   "Uffish"
+  ],
+  "k": 2
  }
 ]

@@ -137,3 +137,81 @@
 - Left as they are, because lint cannot see them and they are hints, not answers: fr-20 (“jilted”) points towards fr-76’s wedding dress; fr-87’s turkey points towards fr-29’s Thanksgiving; fr-83 and fr-97 both touch Ross’s second marriage without naming the other’s answer.
 - Wrong options that are actors (fr-64 to fr-66, fr-94 to fr-100) were checked by their absence from Wikipedia’s Friends character list, except Helena Bonham Carter, Jimmy Fallon and Ellen DeGeneres, which are wrong simply because the named actor is confirmed in the part.
 - fr-74 and fr-80 rest on press and design sources; Wikipedia’s summaries do not describe the flats.
+
+## 2026-12-30: 60 more questions
+- fr-101: Joey “loves sandwiches and pizza” (so pizza is not a wrong option). https://en.wikipedia.org/wiki/Joey_Tribbiani
+- fr-102: “Monica and Rachel have remained best friends since high school”. https://en.wikipedia.org/wiki/Monica_Geller
+- fr-103: Chandler and Joey share “a fondness for Baywatch”. https://en.wikipedia.org/wiki/Chandler_Bing
+- fr-104: The friends cannot say what Chandler does; the girls lose the quiz “because they cannot identify Chandler’s job”. https://www.looper.com/652386/the-best-running-gags-on-friends/ and https://en.wikipedia.org/wiki/The_One_with_the_Embryos
+- fr-105: Chandler is “chastised by his friends for breaking his non-smoking” spell and relapses several times. https://en.wikipedia.org/wiki/Chandler_Bing
+- fr-106: “Six people in their 20s making their way in Manhattan”. https://en.wikipedia.org/wiki/Friends
+- fr-107: Ross Geller is listed as Chandler’s brother-in-law; Chandler marries Monica at the end of season seven. https://en.wikipedia.org/wiki/Chandler_Bing
+- fr-108: “Monica and Chandler try to hide their relationship from the rest of the group for much of the fifth season”. https://en.wikipedia.org/wiki/List_of_Friends_and_Joey_characters
+- fr-109: Rachel enters Ross’s flat; “they kiss and declare their love for each other”. https://en.wikipedia.org/wiki/Friends_season_10
+- fr-110: Rachel “gets off the plane at the last minute”. https://en.wikipedia.org/wiki/Friends
+- fr-111: The cast dance with umbrellas around the fountain in the opening titles. https://graziadaily.co.uk/celebrity/news/friends-opening-credits-sequence-original
+- fr-112: The One Where They All Turn Thirty: Rachel frets over turning 30 and the others recall their own. https://en.wikipedia.org/wiki/Friends_season_7
+- fr-113: “The handclaps at the end of the first line of the song were a last-minute addition”. https://en.wikipedia.org/wiki/I%27ll_Be_There_for_You_(The_Rembrandts_song)
+- fr-114: Lyric “when the rain starts to pour”. https://americansongwriter.com/meaning-friends-theme-song-ill-be-there-for-you-song-lyrics/
+- fr-115: Lyric “your day, your week, your month, or even your year”. https://americansongwriter.com/meaning-friends-theme-song-ill-be-there-for-you-song-lyrics/
+- fr-116: “Aniston’s hairstyle was nicknamed ‘The Rachel’ and copied around the world”. https://en.wikipedia.org/wiki/Friends
+- fr-117: Filmed “in front of a live audience”, a “studio audience of 300 people”. https://en.wikipedia.org/wiki/Friends
+- fr-118: Six coloured dots sit between the letters of the logo. https://1000logos.net/friends-logo
+- fr-119: Aniston starred in Marley & Me (2008) and Horrible Bosses (2011). https://en.wikipedia.org/wiki/Jennifer_Aniston
+- fr-120: Won the Primetime Emmy Award for Outstanding Comedy Series in 2002. https://en.wikipedia.org/wiki/Friends
+- fr-121: Runtime 20–22 minutes per episode, a half-hour slot. https://en.wikipedia.org/wiki/Friends
+- fr-122: “Chandler was Ross Geller’s roommate in college”. https://en.wikipedia.org/wiki/Chandler_Bing
+- fr-123: Chandler becomes a junior advertising copywriter in seasons nine and ten. https://en.wikipedia.org/wiki/Chandler_Bing
+- fr-124: The One with the Secret Closet: Monica’s locked closet turns out to be a mess. https://en.wikipedia.org/wiki/Friends_season_8 and https://www.imdb.com/title/tt0583644/
+- fr-125: Phoebe “had moved in with her maternal grandmother”. https://en.wikipedia.org/wiki/Phoebe_Buffay
+- fr-126: Ross, a guest lecturer, “inexplicably lapses into a fake English accent”. https://en.wikipedia.org/wiki/Friends_season_6
+- fr-127: The yellow frame round the peephole of Monica’s door. https://www.looper.com/748504/the-iconic-friends-prop-you-didnt-know-was-a-complete-accident
+- fr-128: Dr Leonard Green is “a rich, Long Island vascular surgeon”. https://en.wikipedia.org/wiki/List_of_Friends_and_Joey_characters
+- fr-129: David, a scientist, “moves to Minsk on a research grant”. https://en.wikipedia.org/wiki/Friends
+- fr-130: The neighbour is “Ugly Naked Guy”. https://en.wikipedia.org/wiki/Friends_season_1
+- fr-131: Chandler and Rachel steal the cheesecake that belonged to their downstairs neighbour. https://en.wikipedia.org/wiki/Chandler_Bing
+- fr-132: Ross “has two children”, Ben and Emma. https://en.wikipedia.org/wiki/Ross_Geller
+- fr-133: Ross’s surprise for his sister’s wedding is “dreadful bagpipe playing”. https://en.wikipedia.org/wiki/Friends_season_7
+- fr-134: Chandler finds “their apartment decorated with candles and her waiting to propose”. https://en.wikipedia.org/wiki/Friends
+- fr-135: “Monica and Chandler prepare to move to a house in the suburbs”. https://en.wikipedia.org/wiki/Friends
+- fr-136: “The six all leave their keys to the apartment on the kitchen counter”. https://en.wikipedia.org/wiki/The_Last_One_(Friends)
+- fr-137: The video shows Monica and Rachel getting ready for their high-school prom, and Ross ready to take Rachel. https://en.wikipedia.org/wiki/The_One_with_the_Prom_Video
+- fr-138: Joey’s “moo point”, like a cow’s opinion. https://watchmojo.com/articles/top-10-times-joey-was-surprisingly-wise-on-friends
+- fr-139: “Chandler is unable to smile naturally for his and Monica’s engagement photo”. https://en.wikipedia.org/wiki/Friends_season_7
+- fr-140: Rachel is urged to be independent “by cutting up her father’s credit cards”. https://en.wikipedia.org/wiki/Friends_season_1
+- fr-141: Network NBC. https://en.wikipedia.org/wiki/Friends
+- fr-142: “$1 million-per-episode fee for the final two seasons”. https://en.wikipedia.org/wiki/Courteney_Cox
+- fr-143: George Clooney as Dr Mitchell and Noah Wyle as Dr Rosen; Edwards, La Salle and Višnjić are not in the season cast lists. https://en.wikipedia.org/wiki/Friends_season_1
+- fr-144: Jennifer Saunders as Andrea Waltham, wife of Emily’s father Stephen (Tom Conti). Sources differ on whether she is Emily’s mother or stepmother, so the question says neither. June Whitfield played the housekeeper. https://en.wikipedia.org/wiki/The_One_with_Ross%27s_Wedding
+- fr-145: “Sarah, Duchess of York as herself” (1998). https://en.wikipedia.org/wiki/The_One_with_Ross%27s_Wedding
+- fr-146: Cox was the young woman pulled on stage in Springsteen’s 1984 “Dancing in the Dark” video. https://en.wikipedia.org/wiki/Courteney_Cox
+- fr-147: Schwimmer “voiced Melman the giraffe in the animated Madagascar film franchise”. https://en.wikipedia.org/wiki/David_Schwimmer
+- fr-148: Filmed at Warner Bros. Studios, Burbank, California. https://en.wikipedia.org/wiki/Friends
+- fr-149: “Joey has seven sisters”. https://en.wikipedia.org/wiki/Joey_Tribbiani
+- fr-150: Chandler jokingly suggests “Joe Stalin”, then “Joseph”; Joseph Stalin is listed among Joey’s aliases. https://bardfilm.blogspot.com/2023/11/a-tiny-bit-of-shakespeare-in-friends.html and https://en.wikipedia.org/wiki/Joey_Tribbiani
+- fr-151: Phoebe changes her name to “Princess Consuela Bananahammock” (also spelt Banana-Hammock). https://en.wikipedia.org/wiki/Friends_season_10 and https://en.wikipedia.org/wiki/Phoebe_Buffay
+- fr-152: Marcel keeps playing “The Lion Sleeps Tonight”. https://knowyourmeme.com/memes/marcels-favorite-song
+- fr-153: Ross returns with Julie, “who he reconnected with in China”; Mona, Bonnie and Charlie are other girlfriends. https://en.wikipedia.org/wiki/Friends_season_2
+- fr-154: “Dr. Richard Burke (Tom Selleck), an ophthalmologist”. https://en.wikipedia.org/wiki/Friends_season_2
+- fr-155: “Chandler’s flamboyant romance-novelist mother, Nora Bing”. https://en.wikipedia.org/wiki/Friends_season_1
+- fr-156: Monica learns “that the recipe is Nestle Toll House’s”, the recipe printed on the chocolate-chip packet. https://en.wikipedia.org/wiki/Friends_season_7
+- fr-157: The TV Guide is addressed to “Miss Chanandler Bong”. https://www.tvguide.com/news/friends-oral-history-trivia-game-embryos-episode and https://en.wikipedia.org/wiki/The_One_with_the_Embryos
+- fr-158: A buyer steals most of the furniture (The One with the Cat); the boys then furnish the flat with a canoe and patio furniture (The One with the Cuffs). https://en.wikipedia.org/wiki/Friends_season_4 and https://techfak.uni-bielefeld.de/~joern/friends/season4/episode3.html
+- fr-159: “Ross invites Joey and Rachel to dine on fajitas with him and Charlie” and gets drunk. https://www.tvmaze.com/episodes/40865/friends-10x02-the-one-where-ross-is-fine
+- fr-160: Ursula “appeared as a recurring character on Mad About You”. https://en.wikipedia.org/wiki/List_of_Friends_and_Joey_characters
+
+### Dropped
+- Any question whose answer is one of the six leads’ first names (“Which friend says …?”): the name is in other questions’ wording, so lint counts it as a giveaway.
+- Spin-off title (Joey), Chandler’s “Could I be” catchphrase, what the friends drink, Rachel’s move into fashion: same reason, the answer word is already in other wording.
+- Joey’s table football and Phoebe’s ice-dancer husband: sport.
+- Jack and Judy Geller as the parents: “Geller” answers fr-68, and it would knock out a wrong option in fr-26.
+- Phoebe’s hair colour and the lamp in the opening titles: no source I could confirm.
+- The year of the first US broadcast: fr-44 gives the UK start as 1995, which nearly answers it.
+- Rachel’s former assistant Tag, Paolo, Eddie, Kathy, Mr Treeger: each is a wrong option in an older question.
+
+### Notes
+- Added 21 easy, 27 medium, 12 hard. The set is now 56 easy, 72 medium, 32 hard (35/45/20%).
+- Lint: no giveaway, near-duplicate or may-date lines. Fixed on the way: fr-132’s answer “Two” was in fr-19 and fr-77, so it became “Two children”; fr-112 lost “series seven”, which gave fr-149’s “Seven”.
+- No new wording uses “one”, because lint reads fr-77’s answer “The One” as “one”.
+- Hints lint cannot see, left in: fr-107 and fr-133 mention Monica’s wedding, which points towards fr-108’s romance; fr-109 and fr-110 are both about the final episode but neither states the other’s answer.
+- Thinner sources: fr-111, fr-118, fr-127, fr-138, fr-150, fr-152 and fr-159 rest on press or fan pages, not Wikipedia. fr-121 and fr-106 are honest but plain.

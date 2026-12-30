@@ -1498,5 +1498,725 @@
    "Sole"
   ],
   "k": 1
+ },
+ {
+  "c": "xmas",
+  "d": 1,
+  "q": "Which of these coins was traditionally hidden in the pudding at Christmas dinner?",
+  "a": [
+   "Sixpence",
+   "Half-crown",
+   "Florin",
+   "Farthing"
+  ],
+  "k": 0
+ },
+ {
+  "c": "xmas",
+  "d": 1,
+  "q": "Which of these is traditionally found inside a Christmas cracker?",
+  "a": [
+   "A candle",
+   "A chocolate coin",
+   "A sprig of holly",
+   "A paper hat"
+  ],
+  "k": 3
+ },
+ {
+  "c": "xmas",
+  "d": 1,
+  "q": "Which red-breasted bird often appears on British Christmas cards?",
+  "a": [
+   "Wren",
+   "Blue tit",
+   "Robin",
+   "Chaffinch"
+  ],
+  "k": 2
+ },
+ {
+  "c": "xmas",
+  "d": 1,
+  "q": "Father Christmas is based on which saint?",
+  "a": [
+   "St Christopher",
+   "St Nicholas",
+   "St Valentine",
+   "St Francis"
+  ],
+  "k": 1
+ },
+ {
+  "c": "xmas",
+  "d": 1,
+  "q": "In the Nativity story, what did the wise men follow?",
+  "a": [
+   "A river",
+   "A star",
+   "A dove",
+   "A shepherd"
+  ],
+  "k": 1
+ },
+ {
+  "c": "xmas",
+  "d": 1,
+  "q": "Which fruit sauce is a traditional part of a British Christmas dinner?",
+  "a": [
+   "Cranberry",
+   "Gooseberry",
+   "Rhubarb",
+   "Apricot"
+  ],
+  "k": 0
+ },
+ {
+  "c": "xmas",
+  "d": 1,
+  "q": "In British 'pigs in blankets', what are the sausages wrapped in?",
+  "a": [
+   "Pastry",
+   "Cabbage",
+   "Ham",
+   "Bacon"
+  ],
+  "k": 3
+ },
+ {
+  "c": "xmas",
+  "d": 1,
+  "q": "Which child actor played Kevin in 'Home Alone' (1990)?",
+  "a": [
+   "Elijah Wood",
+   "Haley Joel Osment",
+   "Macaulay Culkin",
+   "Fred Savage"
+  ],
+  "k": 2
+ },
+ {
+  "c": "xmas",
+  "d": 1,
+  "q": "Who played Buddy in the film 'Elf' (2003)?",
+  "a": [
+   "Jim Carrey",
+   "Steve Carell",
+   "Will Ferrell",
+   "Adam Sandler"
+  ],
+  "k": 2
+ },
+ {
+  "c": "xmas",
+  "d": 1,
+  "q": "Hogmanay is the Scots word for which day?",
+  "a": [
+   "Christmas Eve",
+   "New Year's Eve",
+   "Midsummer Day",
+   "Shrove Tuesday"
+  ],
+  "k": 1
+ },
+ {
+  "c": "xmas",
+  "d": 1,
+  "q": "Which song is traditionally sung with linked arms as midnight strikes on 31 December?",
+  "a": [
+   "Auld Lang Syne",
+   "Flower of Scotland",
+   "Jerusalem",
+   "Loch Lomond"
+  ],
+  "k": 0
+ },
+ {
+  "c": "xmas",
+  "d": 1,
+  "q": "Which dish is the centrepiece of a Burns supper?",
+  "a": [
+   "Roast goose",
+   "Salmon",
+   "Venison pie",
+   "Haggis"
+  ],
+  "k": 3
+ },
+ {
+  "c": "xmas",
+  "d": 1,
+  "q": "By what name is Shrove Tuesday better known in Britain?",
+  "a": [
+   "May Day",
+   "Bonfire Night",
+   "Mothering Sunday",
+   "Pancake Day"
+  ],
+  "k": 3
+ },
+ {
+  "c": "xmas",
+  "d": 1,
+  "q": "How many items are in a baker's dozen?",
+  "a": [
+   "11",
+   "12",
+   "13",
+   "14"
+  ],
+  "k": 2
+ },
+ {
+  "c": "xmas",
+  "d": 1,
+  "q": "In the nursery rhyme, what did Little Jack Horner pull out of his Christmas pie?",
+  "a": [
+   "A cherry",
+   "A plum",
+   "A fig",
+   "A walnut"
+  ],
+  "k": 1
+ },
+ {
+  "c": "xmas",
+  "d": 1,
+  "q": "In 'Peter Pan', what is the name of Peter's fairy companion?",
+  "a": [
+   "Tinker Bell",
+   "Tiger Lily",
+   "Wendy",
+   "The Blue Fairy"
+  ],
+  "k": 0
+ },
+ {
+  "c": "xmas",
+  "d": 1,
+  "q": "In 'Jack and the Beanstalk', the giant's chant begins 'Fee-fi-fo-' what?",
+  "a": [
+   "Fum",
+   "Fee",
+   "Fun",
+   "Fog"
+  ],
+  "k": 0
+ },
+ {
+  "c": "xmas",
+  "d": 1,
+  "q": "In C. S. Lewis's story, which land does the White Witch keep in endless winter?",
+  "a": [
+   "Neverland",
+   "Lilliput",
+   "Wonderland",
+   "Narnia"
+  ],
+  "k": 3
+ },
+ {
+  "c": "xmas",
+  "d": 1,
+  "q": "Which tin of chocolates includes 'the Purple One'?",
+  "a": [
+   "Roses",
+   "Miniature Heroes",
+   "Quality Street",
+   "Celebrations"
+  ],
+  "k": 2
+ },
+ {
+  "c": "xmas",
+  "d": 1,
+  "q": "Marzipan is made mainly from sugar and which ground nuts?",
+  "a": [
+   "Hazelnuts",
+   "Almonds",
+   "Walnuts",
+   "Peanuts"
+  ],
+  "k": 1
+ },
+ {
+  "c": "xmas",
+  "d": 1,
+  "q": "A golden wedding anniversary marks how many years?",
+  "a": [
+   "45",
+   "50",
+   "55",
+   "70"
+  ],
+  "k": 1
+ },
+ {
+  "c": "xmas",
+  "d": 2,
+  "q": "In ''Twas the Night Before Christmas', how many reindeer pull the sleigh?",
+  "a": [
+   "Eight",
+   "Six",
+   "Nine",
+   "Twelve"
+  ],
+  "k": 0
+ },
+ {
+  "c": "xmas",
+  "d": 2,
+  "q": "The decorated Christmas tree came to Britain from which country?",
+  "a": [
+   "Russia",
+   "Italy",
+   "Holland",
+   "Germany"
+  ],
+  "k": 3
+ },
+ {
+  "c": "xmas",
+  "d": 2,
+  "q": "Which Christmas fruit loaf, often filled with marzipan, is dusted with icing sugar?",
+  "a": [
+   "Lebkuchen",
+   "Strudel",
+   "Stollen",
+   "Baklava"
+  ],
+  "k": 2
+ },
+ {
+  "c": "xmas",
+  "d": 2,
+  "q": "Santa Claus Village is near Rovaniemi in which country?",
+  "a": [
+   "Iceland",
+   "Canada",
+   "Finland",
+   "Greenland"
+  ],
+  "k": 2
+ },
+ {
+  "c": "xmas",
+  "d": 2,
+  "q": "In which country did KFC become a popular Christmas meal after a 1970s campaign?",
+  "a": [
+   "Brazil",
+   "Japan",
+   "India",
+   "Turkey"
+  ],
+  "k": 1
+ },
+ {
+  "c": "xmas",
+  "d": 2,
+  "q": "Christmas Island in the Indian Ocean is a territory of which country?",
+  "a": [
+   "Australia",
+   "New Zealand",
+   "India",
+   "France"
+  ],
+  "k": 0
+ },
+ {
+  "c": "xmas",
+  "d": 2,
+  "q": "'Nadolig Llawen' means Merry Christmas in the language of which country?",
+  "a": [
+   "Ireland",
+   "Scotland",
+   "Iceland",
+   "Wales"
+  ],
+  "k": 3
+ },
+ {
+  "c": "xmas",
+  "d": 2,
+  "q": "Who played George Bailey in 'It's a Wonderful Life' (1946)?",
+  "a": [
+   "Cary Grant",
+   "Humphrey Bogart",
+   "Henry Fonda",
+   "James Stewart"
+  ],
+  "k": 3
+ },
+ {
+  "c": "xmas",
+  "d": 2,
+  "q": "In which 1947 film does Kris Kringle face a court hearing over being Santa Claus?",
+  "a": [
+   "It Happened on Fifth Avenue",
+   "The Bishop's Wife",
+   "Miracle on 34th Street",
+   "Holiday Inn"
+  ],
+  "k": 2
+ },
+ {
+  "c": "xmas",
+  "d": 2,
+  "q": "Which actor voiced the Conductor in 'The Polar Express' (2004)?",
+  "a": [
+   "Tim Allen",
+   "Tom Hanks",
+   "Robin Williams",
+   "Jim Broadbent"
+  ],
+  "k": 1
+ },
+ {
+  "c": "xmas",
+  "d": 2,
+  "q": "In 1929, J. M. Barrie gave the rights to 'Peter Pan' to which hospital?",
+  "a": [
+   "Great Ormond Street",
+   "Guy's",
+   "Royal Brompton Hospital",
+   "Alder Hey"
+  ],
+  "k": 0
+ },
+ {
+  "c": "xmas",
+  "d": 2,
+  "q": "Which is the last of the three spirits to show Scrooge his visions?",
+  "a": [
+   "Christmas Yet to Come",
+   "Christmas Past",
+   "Christmas Present",
+   "Christmas Long Forgotten"
+  ],
+  "k": 0
+ },
+ {
+  "c": "xmas",
+  "d": 2,
+  "q": "In which year did the Christmas truce take place on the Western Front?",
+  "a": [
+   "1916",
+   "1918",
+   "1940",
+   "1914"
+  ],
+  "k": 3
+ },
+ {
+  "c": "xmas",
+  "d": 2,
+  "q": "On which date is Burns Night celebrated?",
+  "a": [
+   "30 November",
+   "1 March",
+   "25 January",
+   "17 March"
+  ],
+  "k": 2
+ },
+ {
+  "c": "xmas",
+  "d": 2,
+  "q": "Which star sign covers 25 December?",
+  "a": [
+   "Sagittarius",
+   "Capricorn",
+   "Aquarius",
+   "Scorpio"
+  ],
+  "k": 1
+ },
+ {
+  "c": "xmas",
+  "d": 2,
+  "q": "How many arms does a typical snowflake have?",
+  "a": [
+   "Four",
+   "Six",
+   "Five",
+   "Eight"
+  ],
+  "k": 1
+ },
+ {
+  "c": "xmas",
+  "d": 2,
+  "q": "A Snowball cocktail mixes lemonade with which liqueur?",
+  "a": [
+   "Advocaat",
+   "Baileys",
+   "Tia Maria",
+   "Drambuie"
+  ],
+  "k": 0
+ },
+ {
+  "c": "xmas",
+  "d": 2,
+  "q": "Panettone is a Christmas bread from which country?",
+  "a": [
+   "Spain",
+   "Greece",
+   "Portugal",
+   "Italy"
+  ],
+  "k": 3
+ },
+ {
+  "c": "xmas",
+  "d": 2,
+  "q": "How many sides does a 50p coin have?",
+  "a": [
+   "Six",
+   "Eight",
+   "Seven",
+   "Ten"
+  ],
+  "k": 2
+ },
+ {
+  "c": "xmas",
+  "d": 2,
+  "q": "How many shillings was a guinea worth?",
+  "a": [
+   "20",
+   "25",
+   "21",
+   "30"
+  ],
+  "k": 2
+ },
+ {
+  "c": "xmas",
+  "d": 2,
+  "q": "How many items make a gross?",
+  "a": [
+   "100",
+   "144",
+   "120",
+   "1,000"
+  ],
+  "k": 1
+ },
+ {
+  "c": "xmas",
+  "d": 2,
+  "q": "How many tiles are in a standard set of dominoes?",
+  "a": [
+   "28",
+   "24",
+   "32",
+   "36"
+  ],
+  "k": 0
+ },
+ {
+  "c": "xmas",
+  "d": 2,
+  "q": "The French Christmas dessert 'bûche de Noël' is shaped like what?",
+  "a": [
+   "A star",
+   "A snowman",
+   "A bell",
+   "A log"
+  ],
+  "k": 3
+ },
+ {
+  "c": "xmas",
+  "d": 2,
+  "q": "In January 1993, Blue Peter showed how to make which sold-out Thunderbirds toy?",
+  "a": [
+   "Thunderbird 2",
+   "The Mole",
+   "Lady Penelope's car",
+   "Tracy Island"
+  ],
+  "k": 3
+ },
+ {
+  "c": "xmas",
+  "d": 2,
+  "q": "Rain on St Swithin's Day is said to bring how many more days of rain?",
+  "a": [
+   "7",
+   "14",
+   "40",
+   "100"
+  ],
+  "k": 2
+ },
+ {
+  "c": "xmas",
+  "d": 2,
+  "q": "Which Roman numeral stands for 100?",
+  "a": [
+   "D",
+   "C",
+   "L",
+   "M"
+  ],
+  "k": 1
+ },
+ {
+  "c": "xmas",
+  "d": 2,
+  "q": "A Christingle is made from a candle set in which fruit?",
+  "a": [
+   "An orange",
+   "An apple",
+   "A lemon",
+   "A grapefruit"
+  ],
+  "k": 0
+ },
+ {
+  "c": "xmas",
+  "d": 3,
+  "q": "In 'It's a Wonderful Life', what is the guardian angel's first name?",
+  "a": [
+   "Clarence",
+   "Gabriel",
+   "Harvey",
+   "Cornelius"
+  ],
+  "k": 0
+ },
+ {
+  "c": "xmas",
+  "d": 3,
+  "q": "In 'A Christmas Carol', what was the name of Scrooge's former fiancée?",
+  "a": [
+   "Fan",
+   "Martha",
+   "Estella",
+   "Belle"
+  ],
+  "k": 3
+ },
+ {
+  "c": "xmas",
+  "d": 3,
+  "q": "Candlemas falls on which date?",
+  "a": [
+   "13 December",
+   "28 December",
+   "2 February",
+   "14 February"
+  ],
+  "k": 2
+ },
+ {
+  "c": "xmas",
+  "d": 3,
+  "q": "The 'X' in 'Xmas' comes from which Greek letter?",
+  "a": [
+   "Xi",
+   "Chi",
+   "Psi",
+   "Chai"
+  ],
+  "k": 1
+ },
+ {
+  "c": "xmas",
+  "d": 3,
+  "q": "In which year did the UK issue its first Christmas stamps?",
+  "a": [
+   "1946",
+   "1966",
+   "1956",
+   "1976"
+  ],
+  "k": 1
+ },
+ {
+  "c": "xmas",
+  "d": 3,
+  "q": "In a standard pack of cards, which king has no moustache?",
+  "a": [
+   "Hearts",
+   "Spades",
+   "Clubs",
+   "Diamonds"
+  ],
+  "k": 0
+ },
+ {
+  "c": "xmas",
+  "d": 3,
+  "q": "How many sheets of paper are in a modern ream?",
+  "a": [
+   "100",
+   "250",
+   "1,000",
+   "500"
+  ],
+  "k": 3
+ },
+ {
+  "c": "xmas",
+  "d": 3,
+  "q": "A pearl wedding anniversary marks how many years?",
+  "a": [
+   "15",
+   "20",
+   "30",
+   "45"
+  ],
+  "k": 2
+ },
+ {
+  "c": "xmas",
+  "d": 3,
+  "q": "Which novelist, a Post Office official, introduced the pillar box to the British Isles in 1852?",
+  "a": [
+   "Charles Dickens",
+   "Elizabeth Gaskell",
+   "Anthony Trollope",
+   "Wilkie Collins"
+  ],
+  "k": 2
+ },
+ {
+  "c": "xmas",
+  "d": 3,
+  "q": "Tinsel was originally made from thin strands of which metal?",
+  "a": [
+   "Tin",
+   "Silver",
+   "Lead",
+   "Copper"
+  ],
+  "k": 1
+ },
+ {
+  "c": "xmas",
+  "d": 3,
+  "q": "Which poet wrote the children's novel 'The Box of Delights' (1935)?",
+  "a": [
+   "John Masefield",
+   "John Betjeman",
+   "Walter de la Mare",
+   "Ted Hughes"
+  ],
+  "k": 0
+ },
+ {
+  "c": "xmas",
+  "d": 3,
+  "q": "Which author wrote illustrated letters from Father Christmas to his children from 1920?",
+  "a": [
+   "C. S. Lewis",
+   "Arthur Conan Doyle",
+   "Kenneth Grahame",
+   "J. R. R. Tolkien"
+  ],
+  "k": 3
  }
 ]

@@ -160,3 +160,84 @@ Dropped before writing:
 - Lord Pirrie and Sir Cosmo Duff Gordon as distractors in ti-86: not confirmed on the page fetched, so Lightoller and Bride were used.
 
 Left as is: ti-75's distractors are period dramas set long before 1912, so they are easy to rule out; that suits an easy question. ti-74's distractors are deliberately soft for the same reason.
+
+
+## 2026-12-30: 60 more questions
+
+ti-101 to ti-160: 21 easy, 27 medium, 12 hard. Each checked by web search or by fetching the page named.
+
+- ti-101: "RMS Titanic was a British ocean liner". https://en.wikipedia.org/wiki/Titanic
+- ti-102: infobox: "reciprocating steam engines" plus a turbine. https://en.wikipedia.org/wiki/Titanic
+- ti-103: "The 2,000 hull plates were single pieces of rolled steel plate." https://en.wikipedia.org/wiki/Titanic
+- ti-104: "The boat deck, on which the lifeboats were housed." Poop, orlop and bridge (B) decks were other decks. https://en.wikipedia.org/wiki/Titanic
+- ti-105: rudder and the three propellers were at the stern (ship description). https://en.wikipedia.org/wiki/Titanic
+- ti-106: "A Deck, also called the promenade deck". https://en.wikipedia.org/wiki/Titanic
+- ti-107: third class "commonly referred to as steerage". https://en.wikipedia.org/wiki/Titanic
+- ti-108: emigrants "seeking a new life in the United States and Canada" (so Canada is not offered as a wrong option). https://en.wikipedia.org/wiki/Titanic
+- ti-109: "90 percent of the iceberg is below the water's surface" (US Coast Guard says about 7/8). https://usgs.gov/media/images/ninety-percent-iceberg-below-waterline
+- ti-110: Fleet telephoned the bridge: "Iceberg, right ahead!" https://en.wikipedia.org/wiki/Sinking_of_the_Titanic
+- ti-111: "rearranging the deckchairs on the Titanic": small changes that have no effect. https://phrases.org.uk/meanings/rearranging-the-deckchairs-on-the-titanic.html
+- ti-112: "The deep-diving submersible DSV Alvin could take people back to the Titanic for the first time" (1986); later dives used the submersibles Nautile and Mir. https://en.wikipedia.org/wiki/Wreck_of_the_Titanic
+- ti-113: "I'm flying, Jack." https://en.wikiquote.org/wiki/Titanic_(1997_film)
+- ti-114: Rose boards "with her wealthy fiancé, Cal Hockley"; "Cal's bride-to-be". https://en.wikipedia.org/wiki/Titanic_(1997_film) and https://www.gradesaver.com/titanic/study-guide/summary-part-2
+- ti-115: Jack and Rose are fictional characters in a romance set on the real voyage. https://en.wikipedia.org/wiki/Titanic_(1997_film)
+- ti-116: Molly gives Jack a tuxedo "to wear to dinner" in the first-class dining room; he gets "to mix with first-class passengers for a night". https://www.gradesaver.com/titanic/study-guide/summary-part-2 and https://en.wikipedia.org/wiki/Titanic_(1997_film)
+- ti-117: "I'll never let go, Jack. I'll never let go." https://en.wikiquote.org/wiki/Titanic_(1997_film)
+- ti-118: "In the United Kingdom, the single debuted at number one" (released 9 February 1998). https://en.wikipedia.org/wiki/My_Heart_Will_Go_On
+- ti-119: "Kate Elizabeth Winslet was born on 5 October 1975 in Reading, Berkshire". https://en.wikipedia.org/wiki/Kate_Winslet
+- ti-120: "centenarian Rose Dawson Calvert contacts Lovett". https://en.wikipedia.org/wiki/Titanic_(1997_film)
+- ti-121: third-class "party with fiddling, dancing, and alcohol"; Jack and Rose dance at it. https://www.gradesaver.com/titanic/study-guide/summary-part-2
+- ti-122: "four funnels, each painted in the White Star buff with black tops". https://en.wikipedia.org/wiki/Titanic
+- ti-123: "a gymnasium, a squash court, and a Victorian-style Turkish bath". https://en.wikipedia.org/wiki/Titanic
+- ti-124: "Two masts, each 155 ft (47 m) high". https://en.wikipedia.org/wiki/Titanic
+- ti-125: "a gymnasium, a squash court, and a Victorian-style Turkish bath"; no casino, ballroom or concert hall is listed among the facilities. https://en.wikipedia.org/wiki/Titanic
+- ti-126: "176 firemen working around the clock" (firemen were the stokers). https://en.wikipedia.org/wiki/Titanic
+- ti-127: "Two three-blade wing propellers and one three-blade centre propeller." https://en.wikipedia.org/wiki/Titanic
+- ti-128: "As was the custom with the White Star Line no christening ceremony was performed"; the launch was signalled by rockets, not a bottle. https://www.titanicbelfast.com/history-of-titanic/on-this-day/31st-may-1911 and https://www.irishtimes.com/news/the-launch-of-a-leviathan-1.584896
+- ti-129: "by the evening of Sunday 14 April, it became clear, calm, and very cold"; the collision was at 11.40 pm that day. https://en.wikipedia.org/wiki/Titanic
+- ti-130: Asquith was prime minister from April 1908 to December 1916. https://gov.uk/government/history/past-prime-ministers/herbert-henry-asquith
+- ti-131: cargo included "a 1912 Renault Type CE Coupe de Ville motor car". https://en.wikipedia.org/wiki/Titanic
+- ti-132: "the ocean was completely calm". https://en.wikipedia.org/wiki/Sinking_of_the_Titanic
+- ti-133: "large numbers of icebergs to shift off the west coast of Greenland". https://en.wikipedia.org/wiki/Sinking_of_the_Titanic
+- ti-134: the US Navy paid for the technology on condition it was used to survey two lost submarines; the mission was secret for years. https://www.nationalgeographic.com/history/article/titanic-nuclear-submarine-scorpion-thresher-ballard and https://www.cbsnews.com/news/robert-ballard-titanic-wreckage-1985-discovery-artifacts
+- ti-135: 2010 "saw the discovery of the new bacteria living in the rusticles", Halomonas titanicae. https://en.wikipedia.org/wiki/Wreck_of_the_Titanic
+- ti-136: "In his 1976 thriller Raise the Titanic!, author Clive Cussler's hero". https://en.wikipedia.org/wiki/Wreck_of_the_Titanic
+- ti-137: "four Engelhardt 'collapsible' (wooden bottom, collapsible canvas sides) lifeboats". https://en.wikipedia.org/wiki/Titanic
+- ti-138: "17-year-old Rose DeWitt Bukater boards the Titanic". https://en.wikipedia.org/wiki/Titanic_(1997_film)
+- ti-139: "Bill Paxton as Brock Lovett, a treasure hunter". Nucci, Warner and Hill play Fabrizio, Lovejoy and Captain Smith. https://en.wikipedia.org/wiki/Titanic_(1997_film)
+- ti-140: "a production budget of $200 million". https://en.wikipedia.org/wiki/Titanic_(1997_film)
+- ti-141: Cal says the Picasso "will not amount to a thing"; Cal "expresses distaste for the works of Pablo Picasso, whom Rose admires". https://news.artnet.com/art-world/as-seen-on-titanic-picasso-degas-2458617 and https://www.gradesaver.com/titanic/study-guide/summary-part-1
+- ti-142: timeline of the record: Jurassic Park (1993), then Titanic (1998). https://en.wikipedia.org/wiki/List_of_highest-grossing_films
+- ti-143: "released in the United States on December 19". https://en.wikipedia.org/wiki/Titanic_(1997_film)
+- ti-144: "The use of Tin Whistle is prominent"; Tony Hinnigan is credited on tin whistle. https://en.wikipedia.org/wiki/My_Heart_Will_Go_On
+- ti-145: Revolutionary Road (2008) is "the second onscreen collaboration for DiCaprio, Winslet and Bates, all of whom previously co-starred in Titanic". The Reader (2008) has Winslet only. https://en.wikipedia.org/wiki/Revolutionary_Road_(film)
+- ti-146: "It was the ship of dreams to everyone else." https://en.wikiquote.org/wiki/Titanic_(1997_film)
+- ti-147: "It's been 84 years, and I can still smell the fresh paint." https://en.wikiquote.org/wiki/Titanic_(1997_film)
+- ti-148: a third-class girl "dances with Jack at the Irish party". https://en.wikipedia.org/wiki/Titanic_(1997_film)
+- ti-149: "The design was overseen by Lord Pirrie, chairman of Harland and Wolff." https://en.wikipedia.org/wiki/Titanic
+- ti-150: "financier J. P. Morgan who helped found the International Mercantile Marine Co. trust to which the White Star Line" belonged. https://en.wikipedia.org/wiki/Titanic
+- ti-151: "Café Parisien decorated in the style of a French pavement café". https://en.wikipedia.org/wiki/Titanic
+- ti-152: "The White Star Line operated two tenders at Cherbourg: SS Traffic and SS Nomadic"; Nomadic took first and second class. Laurentic, Cedric and Celtic were White Star liners. https://en.wikipedia.org/wiki/Titanic and https://www.titanicbelfast.com/history-of-titanic/ship-fact-files/nomadic-ii-fact-file/
+- ti-153: the statue by Kathleen Scott stands in Beacon Park, Lichfield, unveiled 29 July 1914; Smith was born in Hanley, which asked for the statue and did not get it. https://memorials.rmg.co.uk/m2957 and https://en.wikipedia.org/wiki/Beacon_Park
+- ti-154: Browne, "a Jesuit trainee who was a keen photographer", "left the ship at Queenstown"; ordained 1915. https://en.wikipedia.org/wiki/Titanic and https://en.wikipedia.org/wiki/Francis_Browne
+- ti-155: Taft "was the 27th president of the United States from 1909 to 1913". https://en.wikipedia.org/wiki/William_Howard_Taft
+- ti-156: "the eight musicians ... travelled as second-class passengers". https://en.wikipedia.org/wiki/Titanic
+- ti-157: "a joint French–American expedition led by Jean-Louis Michel" of IFREMER with Robert Ballard. https://en.wikipedia.org/wiki/Wreck_of_the_Titanic
+- ti-158: "In his 1955 book A Night to Remember, historian Walter Lord". https://en.wikipedia.org/wiki/Titanic
+- ti-159: "Victor Garber as Thomas Andrews, the ship's builder". Hyde, Warner and Gruffudd play Ismay, Lovejoy and Lowe. https://en.wikipedia.org/wiki/Titanic_(1997_film)
+- ti-160: the full-scale replica was built at Baja Studios in Rosarito, Mexico. https://en.wikipedia.org/wiki/Titanic_(1997_film)
+
+Dropped or changed:
+
+- The captain's white beard: no source that says so in words, only photographs.
+- Top speed (23 knots): the page fetched gives 21 knots on trials and a 22-knot service speed, so no single safe figure.
+- The River Lagan (launch): the wrong options would have pointed at the city asked in ti-02.
+- W. T. Stead as a passenger: confirmed, but he was lost, and the hard quota was already full.
+- The Renault that Jack and Rose hide in: would give away ti-131 (a motor car in the hold).
+- Alvin by name: would give away ti-112.
+- The 3D re-release year: re-released more than once (2012, 2017, 2023), so ambiguous.
+- Number of Oscar nominations (14): 14 is a wrong option in ti-39.
+- ti-142 first named Steven Spielberg; lint flagged it as mirroring a Jurassic Park question in verified/film.json, so it now says "1993 blockbuster".
+- ti-112 first said "in 1986", which narrowed the year asked in ti-29; removed.
+
+Lint after the additions: 160 questions, 35/45/20, no giveaway, near-duplicate or may-date lines.
