@@ -875,6 +875,462 @@
         "Big Beacon"
       ],
       "d": 2
+    },
+    {
+      "id": "ap-70",
+      "subcategory": "On Air",
+      "question": "What kind of programme was Knowing Me Knowing You with Alan Partridge?",
+      "answer": "A chat show",
+      "wrong": [
+        "A quiz show",
+        "A cookery show",
+        "A travel show"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-71",
+      "subcategory": "On Air",
+      "question": "Alan Partridge made his debut in which decade?",
+      "answer": "1990s",
+      "wrong": [
+        "1970s",
+        "1980s",
+        "2000s"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-72",
+      "subcategory": "On Air",
+      "question": "Alan lives and works in which part of England?",
+      "answer": "East Anglia",
+      "wrong": [
+        "The West Country",
+        "The North East",
+        "The Midlands"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-73",
+      "subcategory": "On Air",
+      "question": "Alan shares his surname with a bird in which Christmas song?",
+      "answer": "The Twelve Days of Christmas",
+      "wrong": [
+        "While Shepherds Watched Their Flocks",
+        "Good King Wenceslas",
+        "The Holly and the Ivy"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-74",
+      "subcategory": "The Comeback",
+      "question": "What was Alan Partridge: Alpha Papa, released in 2013?",
+      "answer": "A feature film",
+      "wrong": [
+        "A stage musical",
+        "A video game",
+        "A radio series"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-75",
+      "subcategory": "On Air",
+      "question": "For Comic Relief in 1999, Alan performed a medley of whose songs?",
+      "answer": "Kate Bush",
+      "wrong": [
+        "Elton John",
+        "Bonnie Tyler",
+        "Cliff Richard"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ap-76",
+      "subcategory": "Travel Tavern",
+      "question": "Who played Dave Clifton, Alan's rival DJ on Radio Norwich?",
+      "answer": "Phil Cornwell",
+      "wrong": [
+        "James Lance",
+        "Peter Baynham",
+        "Patrick Marber"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ap-77",
+      "subcategory": "On Air",
+      "question": "The Day Today, which featured Alan in 1994, was a spoof of what?",
+      "answer": "News programmes",
+      "wrong": [
+        "Cookery programmes",
+        "Holiday programmes",
+        "Gardening programmes"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-78",
+      "subcategory": "The Comeback",
+      "question": "The title Alpha Papa uses the phonetic alphabet to spell which initials?",
+      "answer": "AP",
+      "wrong": [
+        "AB",
+        "OP",
+        "AL"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-79",
+      "subcategory": "Travel Tavern",
+      "question": "Which dinosaur film's title does Alan shout when he is delighted?",
+      "answer": "Jurassic Park",
+      "wrong": [
+        "The Land Before Time",
+        "One Million Years B.C.",
+        "Godzilla"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-80",
+      "subcategory": "On Air",
+      "question": "What is Alan Partridge's job?",
+      "answer": "Presenter",
+      "wrong": [
+        "Hotel manager",
+        "Car salesman",
+        "Estate agent"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-81",
+      "subcategory": "Travel Tavern",
+      "question": "At the hotel buffet, Alan gets more food by bringing his own what?",
+      "answer": "Big plate",
+      "wrong": [
+        "Carrier bag",
+        "Lunch box",
+        "Serving tray"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-82",
+      "subcategory": "On Air",
+      "question": "The actor behind Alan toured restaurants in The Trip with which Welsh comedian?",
+      "answer": "Rob Brydon",
+      "wrong": [
+        "Rhod Gilbert",
+        "Max Boyce",
+        "Griff Rhys Jones"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-83",
+      "subcategory": "Travel Tavern",
+      "question": "Alan claims he once drove barefoot to Dundee. Which country is Dundee in?",
+      "answer": "Scotland",
+      "wrong": [
+        "Wales",
+        "Northern Ireland",
+        "England"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-84",
+      "subcategory": "Travel Tavern",
+      "question": "In I'm Alan Partridge, what does Alan desperately want from the BBC?",
+      "answer": "A second series",
+      "wrong": [
+        "A pay rise",
+        "A company car",
+        "A bigger dressing room"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-85",
+      "subcategory": "On Air",
+      "question": "The actor behind Alan played which comedy great in the 2018 film Stan & Ollie?",
+      "answer": "Stan Laurel",
+      "wrong": [
+        "Oliver Hardy",
+        "Charlie Chaplin",
+        "Buster Keaton"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-86",
+      "subcategory": "Travel Tavern",
+      "question": "Bored in his hotel room in \"Basic Alan\", what does Alan take apart?",
+      "answer": "A trouser press",
+      "wrong": [
+        "A television set",
+        "An ironing board",
+        "A hairdryer"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-87",
+      "subcategory": "On Air",
+      "question": "What is Alan's daughter called?",
+      "answer": "Denise",
+      "wrong": [
+        "Agnetha",
+        "Frida",
+        "Chiquitita"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ap-88",
+      "subcategory": "On Air",
+      "question": "Alan's wife left him for a man in which job?",
+      "answer": "Fitness instructor",
+      "wrong": [
+        "Driving instructor",
+        "Airline pilot",
+        "Estate agent"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ap-89",
+      "subcategory": "Travel Tavern",
+      "question": "Where does Alan take Jill on their date in series 1?",
+      "answer": "An owl sanctuary",
+      "wrong": [
+        "A garden centre",
+        "A steam railway",
+        "A motor museum"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ap-90",
+      "subcategory": "Travel Tavern",
+      "question": "What was Alan's production company called?",
+      "answer": "Peartree Productions",
+      "wrong": [
+        "Aha Productions",
+        "Partridge Media",
+        "Gamebird Television"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ap-91",
+      "subcategory": "Travel Tavern",
+      "question": "Who was the manager at Alan's hotel in series 1?",
+      "answer": "Susan",
+      "wrong": [
+        "Sophie",
+        "Jill",
+        "Julie"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ap-92",
+      "subcategory": "Travel Tavern",
+      "question": "Alan's PA is a devoted member of which church?",
+      "answer": "Baptist",
+      "wrong": [
+        "Methodist",
+        "Quaker",
+        "Catholic"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ap-93",
+      "subcategory": "The Comeback",
+      "question": "On which pier does the climax of Alpha Papa take place?",
+      "answer": "Cromer",
+      "wrong": [
+        "Southwold",
+        "Clacton",
+        "Skegness"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ap-94",
+      "subcategory": "The Comeback",
+      "question": "On This Time, Alan first stands in for which regular host?",
+      "answer": "John Baskell",
+      "wrong": [
+        "Dave Clifton",
+        "Pat Farrell",
+        "Jed Maxwell"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ap-95",
+      "subcategory": "Chat Show",
+      "question": "Which composer played the house band's leader on Knowing Me Knowing You?",
+      "answer": "Steve Brown",
+      "wrong": [
+        "Howard Goodall",
+        "Jools Holland",
+        "Neil Hannon"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ap-96",
+      "subcategory": "Chat Show",
+      "question": "On Knowing Me Knowing You, what changed about the house band in every episode?",
+      "answer": "The band's name",
+      "wrong": [
+        "The band's leader",
+        "The band's uniform",
+        "The band's instruments"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ap-97",
+      "subcategory": "Travel Tavern",
+      "question": "What kind of programme is I'm Alan Partridge?",
+      "answer": "A sitcom",
+      "wrong": [
+        "A talent show",
+        "A soap opera",
+        "A documentary"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-98",
+      "subcategory": "The Comeback",
+      "question": "In Alpha Papa, what role do the police give Alan during the siege?",
+      "answer": "Negotiator",
+      "wrong": [
+        "Getaway driver",
+        "Sharpshooter",
+        "Decoy"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-99",
+      "subcategory": "On Air",
+      "question": "Which newspaper is Alan Partridge a loyal reader of?",
+      "answer": "Daily Mail",
+      "wrong": [
+        "The Guardian",
+        "Morning Star",
+        "Financial Times"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-100",
+      "subcategory": "Travel Tavern",
+      "question": "Asked for his favourite Beatles album, what does Alan choose?",
+      "answer": "The Best of the Beatles",
+      "wrong": [
+        "Sgt. Pepper's Lonely Hearts Club Band",
+        "Abbey Road",
+        "Revolver"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-101",
+      "subcategory": "Travel Tavern",
+      "question": "Alan ends a boastful story with \"Needless to say, I had the last…\" what?",
+      "answer": "Laugh",
+      "wrong": [
+        "Word",
+        "Dance",
+        "Biscuit"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-102",
+      "subcategory": "Travel Tavern",
+      "question": "What does Alan struggle to understand about his friend Michael?",
+      "answer": "His accent",
+      "wrong": [
+        "His jokes",
+        "His handwriting",
+        "His card tricks"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-103",
+      "subcategory": "Travel Tavern",
+      "question": "Complete the series 2 episode title: \"I Know What Alan Did Last…\"",
+      "answer": "Summer",
+      "wrong": [
+        "Winter",
+        "Christmas",
+        "Tuesday"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-104",
+      "subcategory": "On Air",
+      "question": "Alan describes his dress sense as \"sports\" what?",
+      "answer": "Casual",
+      "wrong": [
+        "Formal",
+        "Luxury",
+        "Vintage"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-105",
+      "subcategory": "Chat Show",
+      "question": "Which jacket was part of Alan's early look, worn with a badge and tie?",
+      "answer": "Blazer",
+      "wrong": [
+        "Anorak",
+        "Donkey jacket",
+        "Leather jacket"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-106",
+      "subcategory": "Chat Show",
+      "question": "On Knowing Me Knowing You, who were Alan's weekly guests?",
+      "answer": "Made-up characters",
+      "wrong": [
+        "Real film stars",
+        "Real politicians",
+        "Audience members"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-107",
+      "subcategory": "Chat Show",
+      "question": "On Knowing Me Knowing You, how did Alan often treat his guests?",
+      "answer": "Insulted them",
+      "wrong": [
+        "Flattered them",
+        "Ignored them",
+        "Gave them prizes"
+      ],
+      "d": 1
     }
   ]
 }

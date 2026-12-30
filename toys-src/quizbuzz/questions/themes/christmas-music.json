@@ -553,6 +553,654 @@
         "Here Comes Santa Claus"
       ],
       "d": 2
+    },
+    {
+      "id": "cm-47",
+      "subcategory": "Christmas Pop",
+      "question": "Who sang 'All I Want for Christmas Is You' in 1994?",
+      "answer": "Mariah Carey",
+      "wrong": [
+        "Whitney Houston",
+        "Celine Dion",
+        "Kylie Minogue"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-48",
+      "subcategory": "Christmas Pop",
+      "question": "Who sang with the Pogues on 'Fairytale of New York'?",
+      "answer": "Kirsty MacColl",
+      "wrong": [
+        "Sinéad O'Connor",
+        "Chrissie Hynde",
+        "Annie Lennox"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-49",
+      "subcategory": "Christmas Number Ones",
+      "question": "Which girl group had three Christmas No.1s in a row from 1996 to 1998?",
+      "answer": "Spice Girls",
+      "wrong": [
+        "All Saints",
+        "Eternal",
+        "B*Witched"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-50",
+      "subcategory": "Christmas Number Ones",
+      "question": "Winners of which TV talent show had every Christmas No.1 from 2005 to 2008?",
+      "answer": "The X Factor",
+      "wrong": [
+        "Pop Idol",
+        "Britain's Got Talent",
+        "Fame Academy"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-51",
+      "subcategory": "Carols",
+      "question": "In 'Good King Wenceslas', the king looks out on the feast of which saint?",
+      "answer": "Stephen",
+      "wrong": [
+        "Nicholas",
+        "Andrew",
+        "George"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-52",
+      "subcategory": "Classical & Screen",
+      "question": "In Love Actually, Bill Nighy's ageing rocker records which festive version of 'Love Is All Around'?",
+      "answer": "Christmas Is All Around",
+      "wrong": [
+        "Santa Is All Around",
+        "Tinsel Is All Around",
+        "Mistletoe Is All Around"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-53",
+      "subcategory": "Christmas Pop",
+      "question": "Who co-wrote 'Merry Xmas Everybody' with Noddy Holder?",
+      "answer": "Jim Lea",
+      "wrong": [
+        "Dave Hill",
+        "Don Powell",
+        "Chas Chandler"
+      ],
+      "d": 3
+    },
+    {
+      "id": "cm-54",
+      "subcategory": "Christmas Pop",
+      "question": "Which singer co-wrote 'The Christmas Song' ('Chestnuts roasting…') in 1945?",
+      "answer": "Mel Tormé",
+      "wrong": [
+        "Nat King Cole",
+        "Frank Sinatra",
+        "Tony Bennett"
+      ],
+      "d": 3
+    },
+    {
+      "id": "cm-55",
+      "subcategory": "Christmas Pop",
+      "question": "Who first recorded 'Christmas (Baby Please Come Home)' in 1963?",
+      "answer": "Darlene Love",
+      "wrong": [
+        "Ronnie Spector",
+        "Dusty Springfield",
+        "Dionne Warwick"
+      ],
+      "d": 3
+    },
+    {
+      "id": "cm-56",
+      "subcategory": "Christmas Number Ones",
+      "question": "Who had the first ever UK Christmas No.1 in 1952?",
+      "answer": "Al Martino",
+      "wrong": [
+        "Frankie Laine",
+        "Perry Como",
+        "Guy Mitchell"
+      ],
+      "d": 3
+    },
+    {
+      "id": "cm-57",
+      "subcategory": "Christmas Number Ones",
+      "question": "Which duo had the 1982 Christmas No.1 with 'Save Your Love'?",
+      "answer": "Renée and Renato",
+      "wrong": [
+        "Peters and Lee",
+        "Dollar",
+        "Esther and Abi Ofarim"
+      ],
+      "d": 3
+    },
+    {
+      "id": "cm-58",
+      "subcategory": "Christmas Number Ones",
+      "question": "Which song gave Dickie Valentine the 1955 Christmas No.1?",
+      "answer": "Christmas Alphabet",
+      "wrong": [
+        "Christmas Island",
+        "Winter Wonderland",
+        "The Christmas Waltz"
+      ],
+      "d": 3
+    },
+    {
+      "id": "cm-59",
+      "subcategory": "Carols",
+      "question": "Which composer wrote 'Cranham', the 1906 tune for 'In the Bleak Midwinter'?",
+      "answer": "Gustav Holst",
+      "wrong": [
+        "Edward Elgar",
+        "Hubert Parry",
+        "Ralph Vaughan Williams"
+      ],
+      "d": 3
+    },
+    {
+      "id": "cm-60",
+      "subcategory": "Carols",
+      "question": "Who composed the tune of 'Silent Night'?",
+      "answer": "Franz Gruber",
+      "wrong": [
+        "Franz Schubert",
+        "Joseph Haydn",
+        "Joseph Mohr"
+      ],
+      "d": 3
+    },
+    {
+      "id": "cm-61",
+      "subcategory": "Classical & Screen",
+      "question": "Who wrote the 1816 story that inspired the ballet The Nutcracker?",
+      "answer": "E. T. A. Hoffmann",
+      "wrong": [
+        "Hans Christian Andersen",
+        "Jacob Grimm",
+        "Charles Perrault"
+      ],
+      "d": 3
+    },
+    {
+      "id": "cm-62",
+      "subcategory": "Classical & Screen",
+      "question": "Which American composer wrote 'Sleigh Ride' in 1948?",
+      "answer": "Leroy Anderson",
+      "wrong": [
+        "Aaron Copland",
+        "George Gershwin",
+        "Leonard Bernstein"
+      ],
+      "d": 3
+    },
+    {
+      "id": "cm-63",
+      "subcategory": "Christmas Pop",
+      "question": "Who released 'Happy Xmas (War Is Over)' with Yoko Ono in 1971?",
+      "answer": "John Lennon",
+      "wrong": [
+        "George Harrison",
+        "Ringo Starr",
+        "Mick Jagger"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-64",
+      "subcategory": "Christmas Pop",
+      "question": "Who sang 'Step into Christmas' in 1973?",
+      "answer": "Elton John",
+      "wrong": [
+        "Rod Stewart",
+        "Gilbert O'Sullivan",
+        "Leo Sayer"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-65",
+      "subcategory": "Christmas Pop",
+      "question": "The title of José Feliciano's 'Feliz Navidad' is in which language?",
+      "answer": "Spanish",
+      "wrong": [
+        "Italian",
+        "Portuguese",
+        "French"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-66",
+      "subcategory": "Christmas Pop",
+      "question": "Which Canadian singer released the hit album Christmas in 2011?",
+      "answer": "Michael Bublé",
+      "wrong": [
+        "Bryan Adams",
+        "Gordon Lightfoot",
+        "Shania Twain"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-67",
+      "subcategory": "Christmas Pop",
+      "question": "In 'Merry Xmas Everybody', 'look to the future now, it's only just' what?",
+      "answer": "Begun",
+      "wrong": [
+        "Arrived",
+        "Christmas",
+        "Beginning"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-68",
+      "subcategory": "Christmas Number Ones",
+      "question": "Whose 'I Will Always Love You' was the 1992 Christmas No.1?",
+      "answer": "Whitney Houston",
+      "wrong": [
+        "Celine Dion",
+        "Olivia Newton-John",
+        "Gloria Estefan"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-69",
+      "subcategory": "Christmas Number Ones",
+      "question": "Which band had four Christmas No.1s in the 1960s?",
+      "answer": "The Beatles",
+      "wrong": [
+        "The Rolling Stones",
+        "The Kinks",
+        "The Hollies"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-70",
+      "subcategory": "Christmas Number Ones",
+      "question": "Whose 'Green, Green Grass of Home' was the 1966 Christmas No.1?",
+      "answer": "Tom Jones",
+      "wrong": [
+        "Engelbert Humperdinck",
+        "Val Doonican",
+        "Ken Dodd"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-71",
+      "subcategory": "Carols",
+      "question": "Which 'little town' is named in the title of a well-known carol?",
+      "answer": "Bethlehem",
+      "wrong": [
+        "Nazareth",
+        "Jerusalem",
+        "Jericho"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-72",
+      "subcategory": "Carols",
+      "question": "According to the carol 'We Three Kings', where are the kings from?",
+      "answer": "Orient",
+      "wrong": [
+        "Persia",
+        "Arabia",
+        "Egypt"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-73",
+      "subcategory": "Carols",
+      "question": "In 'The Twelve Days of Christmas', which birds arrive on the second day?",
+      "answer": "Turtle doves",
+      "wrong": [
+        "French hens",
+        "Calling birds",
+        "Geese"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-74",
+      "subcategory": "Carols",
+      "question": "In a famous carol, what did the shepherds watch by night?",
+      "answer": "Their flocks",
+      "wrong": [
+        "Their campfires",
+        "Their fires",
+        "The stable"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-75",
+      "subcategory": "Carols",
+      "question": "In 'Jingle Bells', what kind of open sleigh is it fun to ride in?",
+      "answer": "One-horse",
+      "wrong": [
+        "Two-horse",
+        "Four-horse",
+        "Reindeer"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-76",
+      "subcategory": "Classical & Screen",
+      "question": "'You're a Mean One' is a song about which Dr Seuss character?",
+      "answer": "The Grinch",
+      "wrong": [
+        "The Lorax",
+        "The Cat in the Hat",
+        "Horton"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-77",
+      "subcategory": "Classical & Screen",
+      "question": "Which BBC chart show's Christmas Day special rounded up the year's hits?",
+      "answer": "Top of the Pops",
+      "wrong": [
+        "Juke Box Jury",
+        "The Old Grey Whistle Test",
+        "The Tube"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-78",
+      "subcategory": "Christmas Pop",
+      "question": "Who had a 1980 Christmas hit with 'Stop the Cavalry'?",
+      "answer": "Jona Lewie",
+      "wrong": [
+        "Joe Dolce",
+        "Shakin' Stevens",
+        "Captain Sensible"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-79",
+      "subcategory": "Christmas Pop",
+      "question": "Who sang the 1975 hit 'I Believe in Father Christmas'?",
+      "answer": "Greg Lake",
+      "wrong": [
+        "Keith Emerson",
+        "Justin Hayward",
+        "Rick Wakeman"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-80",
+      "subcategory": "Christmas Pop",
+      "question": "Which band released the wintry single '2000 Miles' in 1983?",
+      "answer": "The Pretenders",
+      "wrong": [
+        "Blondie",
+        "Fleetwood Mac",
+        "Siouxsie and the Banshees"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-81",
+      "subcategory": "Christmas Pop",
+      "question": "On Band Aid's 1984 single, who sang 'thank God it's them instead of you'?",
+      "answer": "Bono",
+      "wrong": [
+        "Sting",
+        "Boy George",
+        "Simon Le Bon"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-82",
+      "subcategory": "Christmas Pop",
+      "question": "Which band released 'Christmas Time (Don't Let the Bells End)' in 2003?",
+      "answer": "The Darkness",
+      "wrong": [
+        "Status Quo",
+        "Stereophonics",
+        "Busted"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-83",
+      "subcategory": "Christmas Pop",
+      "question": "Who first recorded 'Santa Baby' in 1953?",
+      "answer": "Eartha Kitt",
+      "wrong": [
+        "Marilyn Monroe",
+        "Peggy Lee",
+        "Doris Day"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-84",
+      "subcategory": "Christmas Pop",
+      "question": "Mud's 'Lonely This Christmas' was sung in the style of which star?",
+      "answer": "Elvis Presley",
+      "wrong": [
+        "Roy Orbison",
+        "Jerry Lee Lewis",
+        "Johnny Cash"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-85",
+      "subcategory": "Christmas Number Ones",
+      "question": "Whose 'Earth Song' was the 1995 Christmas No.1?",
+      "answer": "Michael Jackson",
+      "wrong": [
+        "George Michael",
+        "Phil Collins",
+        "Bruce Springsteen"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-86",
+      "subcategory": "Christmas Number Ones",
+      "question": "Which boy band had the 1999 Christmas No.1 with 'I Have a Dream'?",
+      "answer": "Westlife",
+      "wrong": [
+        "Boyzone",
+        "Another Level",
+        "A1"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-87",
+      "subcategory": "Christmas Number Ones",
+      "question": "Which actress sang with Robbie Williams on the 2001 Christmas No.1?",
+      "answer": "Nicole Kidman",
+      "wrong": [
+        "Kate Winslet",
+        "Gwyneth Paltrow",
+        "Catherine Zeta-Jones"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-88",
+      "subcategory": "Christmas Number Ones",
+      "question": "Mr Blobby kept which boy band's 'Babe' off the 1993 Christmas No.1?",
+      "answer": "Take That",
+      "wrong": [
+        "East 17",
+        "Worlds Apart",
+        "Bad Boys Inc"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-89",
+      "subcategory": "Christmas Number Ones",
+      "question": "The 2015 Christmas No.1 was sung by a choir from which organisation?",
+      "answer": "The NHS",
+      "wrong": [
+        "The RNLI",
+        "Royal Mail",
+        "The Salvation Army"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-90",
+      "subcategory": "Christmas Number Ones",
+      "question": "Whose 'Perfect' was the 2017 Christmas No.1?",
+      "answer": "Ed Sheeran",
+      "wrong": [
+        "Sam Smith",
+        "George Ezra",
+        "Olly Murs"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-91",
+      "subcategory": "Carols",
+      "question": "In 'Ding Dong Merrily on High', where are the bells ringing?",
+      "answer": "In heaven",
+      "wrong": [
+        "In the steeple",
+        "In the village",
+        "In the valley"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-92",
+      "subcategory": "Carols",
+      "question": "Which instrument accompanied the first performance of 'Silent Night'?",
+      "answer": "Guitar",
+      "wrong": [
+        "Organ",
+        "Accordion",
+        "Violin"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-93",
+      "subcategory": "Carols",
+      "question": "'What Child Is This?' is sung to which old English tune?",
+      "answer": "Greensleeves",
+      "wrong": [
+        "Scarborough Fair",
+        "Lavender's Blue",
+        "Early One Morning"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-94",
+      "subcategory": "Carols",
+      "question": "The tune of 'Deck the Halls' comes from which country?",
+      "answer": "Wales",
+      "wrong": [
+        "Scotland",
+        "Ireland",
+        "France"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-95",
+      "subcategory": "Carols",
+      "question": "'O Tannenbaum' is a German song in praise of what?",
+      "answer": "A fir tree",
+      "wrong": [
+        "A snowy mountain",
+        "A church bell",
+        "A reindeer"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-96",
+      "subcategory": "Carols",
+      "question": "In 'Good King Wenceslas', who treads in the king's footsteps?",
+      "answer": "His page",
+      "wrong": [
+        "His queen",
+        "His jester",
+        "His hound"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-97",
+      "subcategory": "Classical & Screen",
+      "question": "Who first sang 'Have Yourself a Merry Little Christmas', in a 1944 film?",
+      "answer": "Judy Garland",
+      "wrong": [
+        "Doris Day",
+        "Deanna Durbin",
+        "Ginger Rogers"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-98",
+      "subcategory": "Classical & Screen",
+      "question": "Who composed the Christmas Oratorio, first performed in 1734?",
+      "answer": "J. S. Bach",
+      "wrong": [
+        "Vivaldi",
+        "Mendelssohn",
+        "Mozart"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-99",
+      "subcategory": "Classical & Screen",
+      "question": "In Love Actually, Emma Thompson's character weeps to a song by which singer?",
+      "answer": "Joni Mitchell",
+      "wrong": [
+        "Carole King",
+        "Dusty Springfield",
+        "Eva Cassidy"
+      ],
+      "d": 2
+    },
+    {
+      "id": "cm-100",
+      "subcategory": "Classical & Screen",
+      "question": "Near the end of 'Sleigh Ride', a trumpet imitates which animal?",
+      "answer": "A horse",
+      "wrong": [
+        "A reindeer",
+        "A donkey",
+        "A cockerel"
+      ],
+      "d": 2
     }
   ]
 }

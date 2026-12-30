@@ -15,6 +15,8 @@ Quizbuzz is a Buzz!-style family quiz played at Christmas in the UK, on a projec
 - Difficulty `d`: 1 (most of the room would get it), 2 (about half), 3 (one or two would know). Aim for roughly 35% / 45% / 20%.
 - Split the set into 2–4 `subcategory` values that mean something to players (eras, series, topics). They show as "Category · Subcategory" when the set is played alone.
 - No duplicates within the set, and none with the files your brief lists.
+- No giveaways. A set is often played on its own, and a long game asks most of it, so one question's wording must never contain another question's answer ("Which Belfast shipyard…" answers "In which city was she built?"). Leave the detail out, or ask about something else.
+- Don't ask the same fact from the other end as a question elsewhere in the bank ("Who played Jack?" against "What is DiCaprio's character called?").
 
 ## Checking
 Every question must be checked against a source by web search before it goes in: the right answer is right, and every distractor is wrong. Prefer Wikipedia, official sites, BBC, the British Comedy Guide, reputable press. If a fact can't be confirmed, drop the question or rewrite it around what you could confirm. Fewer, solid questions beat more, shaky ones.
@@ -29,5 +31,14 @@ Every question must be checked against a source by web search before it goes in:
 `answer` is the right option and `wrong` the three distractors (the game shuffles them). Indent with 2 spaces, UTF-8 (use real ’ “ ” é etc. or plain ASCII quotes consistently).
 
 2. `questions/themes/<file>.log.md`: one line per question: id, the fact checked, and the source URL. Then a list of anything you dropped and why.
+
+## Set review
+A fact-check looks at one question at a time, so it cannot see problems between questions. Before the set goes in, run `node questions/lint.mjs questions/themes/<file>.json` and read every line it prints:
+- **giveaway**: reword one of the pair, unless the answer was already obvious from the question's own options.
+- **near-duplicate**: replace the question.
+- **easy/medium/hard**: if the split is well off 35/45/20, write more of what is short rather than relabelling.
+- **may date**: put a year in the question or use the past tense.
+
+Note in the log what you changed and anything you left flagged, with the reason.
 
 Validate with `python3 -c "import json;d=json.load(open('PATH'));print(len(d['questions']))"`.

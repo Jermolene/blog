@@ -577,6 +577,570 @@
         "The Armstrong & Miller Show"
       ],
       "d": 1
+    },
+    {
+      "id": "ps-49",
+      "subcategory": "Behind the Scenes",
+      "question": "Who played Nancy, who marries Jez so that she can stay in Britain?",
+      "answer": "Rachel Blanchard",
+      "wrong": [
+        "Isy Suttie",
+        "Sophie Winkleman",
+        "Vera Filatova"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ps-50",
+      "subcategory": "Mark & Jeremy",
+      "question": "What is Mark’s surname?",
+      "answer": "Corrigan",
+      "wrong": [
+        "Carrington",
+        "Costello",
+        "Cooper"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ps-51",
+      "subcategory": "Friends & Foes",
+      "question": "At the credit firm, what is Johnson to Mark for much of the series?",
+      "answer": "His boss",
+      "wrong": [
+        "His assistant",
+        "His landlord",
+        "His cousin"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ps-52",
+      "subcategory": "Behind the Scenes",
+      "question": "How does the audience hear what Mark and Jez are privately thinking?",
+      "answer": "Voice-overs",
+      "wrong": [
+        "Subtitles",
+        "Thought bubbles",
+        "Diary entries"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ps-53",
+      "subcategory": "Mark & Jeremy",
+      "question": "In series 6, Mark becomes a waiter at which Mexican restaurant?",
+      "answer": "Banditos",
+      "wrong": [
+        "Amigos",
+        "El Sombrero",
+        "Casa Loco"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ps-54",
+      "subcategory": "Mark & Jeremy",
+      "question": "In series 8, Mark gets a job selling what?",
+      "answer": "Bathroom fittings",
+      "wrong": [
+        "Double glazing",
+        "Office furniture",
+        "Second-hand cars"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ps-55",
+      "subcategory": "Friends & Foes",
+      "question": "Which relative is Sophie and Mark’s little boy named after?",
+      "answer": "Sophie’s father",
+      "wrong": [
+        "Mark’s father",
+        "Sophie’s brother",
+        "Mark’s grandfather"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ps-56",
+      "subcategory": "Friends & Foes",
+      "question": "What is Mark’s young nephew called?",
+      "answer": "Joshy",
+      "wrong": [
+        "Alfie",
+        "Charlie",
+        "Archie"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ps-57",
+      "subcategory": "Famous Moments",
+      "question": "What is the title of the very first episode?",
+      "answer": "Warring Factions",
+      "wrong": [
+        "Dream Job",
+        "Mark Makes a Friend",
+        "Seasonal Beatings"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ps-58",
+      "subcategory": "Famous Moments",
+      "question": "Jez and Super Hans join a cult after doing what outside its centre?",
+      "answer": "Busking",
+      "wrong": [
+        "Handing out flyers",
+        "Washing cars",
+        "Selling T-shirts"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ps-59",
+      "subcategory": "Famous Moments",
+      "question": "Complete the title of the final episode: “Are We Going to Be …?”",
+      "answer": "Alright",
+      "wrong": [
+        "Friends",
+        "Happy",
+        "Together"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ps-60",
+      "subcategory": "Behind the Scenes",
+      "question": "Who composed the original theme music used only in series 1?",
+      "answer": "Daniel Pemberton",
+      "wrong": [
+        "Murray Gold",
+        "Howard Goodall",
+        "David Arnold"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ps-61",
+      "subcategory": "Behind the Scenes",
+      "question": "Which Big Bang Theory star played Mark in a 2005 American pilot?",
+      "answer": "Johnny Galecki",
+      "wrong": [
+        "Jim Parsons",
+        "Kunal Nayyar",
+        "Kevin Sussman"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ps-62",
+      "subcategory": "Behind the Scenes",
+      "question": "How many episodes of Peep Show were made in total?",
+      "answer": "54",
+      "wrong": [
+        "36",
+        "48",
+        "63"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ps-63",
+      "subcategory": "Mark & Jeremy",
+      "question": "Jez is mostly out of work, but what does he hope to make it as?",
+      "answer": "A musician",
+      "wrong": [
+        "An actor",
+        "A novelist",
+        "A stand-up comedian"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ps-64",
+      "subcategory": "Friends & Foes",
+      "question": "At the start of the series, how do Mark and Sophie know each other?",
+      "answer": "They work together",
+      "wrong": [
+        "They are next-door neighbours",
+        "They were at school together",
+        "They are cousins"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ps-65",
+      "subcategory": "Friends & Foes",
+      "question": "How soon after marrying Mark does Sophie walk out on him?",
+      "answer": "Right after the ceremony",
+      "wrong": [
+        "On their first anniversary",
+        "After six months",
+        "On the honeymoon"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ps-66",
+      "subcategory": "Famous Moments",
+      "question": "In the Christmas episode, what does Jez jokingly claim he forgot to buy?",
+      "answer": "The turkey",
+      "wrong": [
+        "The crackers",
+        "The sprouts",
+        "The Christmas pudding"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ps-67",
+      "subcategory": "Behind the Scenes",
+      "question": "From 2007, the actor who played Mark was a team captain on which panel show?",
+      "answer": "Would I Lie to You?",
+      "wrong": [
+        "Have I Got News for You",
+        "Mock the Week",
+        "QI"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ps-68",
+      "subcategory": "Behind the Scenes",
+      "question": "In 2021, the actor who played Jez was a contestant on which TV show?",
+      "answer": "Strictly",
+      "wrong": [
+        "Dancing on Ice",
+        "Celebrity MasterChef",
+        "Taskmaster"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ps-69",
+      "subcategory": "Behind the Scenes",
+      "question": "The actress who played Sophie went on to play the Queen in which Netflix drama?",
+      "answer": "The Crown",
+      "wrong": [
+        "Bridgerton",
+        "Downton Abbey",
+        "Victoria"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ps-70",
+      "subcategory": "Behind the Scenes",
+      "question": "The actress who played Sophie starred with David Tennant in which ITV detective drama?",
+      "answer": "Broadchurch",
+      "wrong": [
+        "Happy Valley",
+        "Line of Duty",
+        "Vera"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ps-71",
+      "subcategory": "Behind the Scenes",
+      "question": "In the sitcom “Upstart Crow”, the actor who played Mark starred as which writer?",
+      "answer": "Shakespeare",
+      "wrong": [
+        "Dickens",
+        "Chaucer",
+        "Samuel Pepys"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ps-72",
+      "subcategory": "Behind the Scenes",
+      "question": "Which Only Connect host did the actor who played Mark marry in 2012?",
+      "answer": "Victoria Coren",
+      "wrong": [
+        "Sandi Toksvig",
+        "Sue Perkins",
+        "Claudia Winkleman"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ps-73",
+      "subcategory": "Behind the Scenes",
+      "question": "Roughly how long is each episode of Peep Show?",
+      "answer": "25 minutes",
+      "wrong": [
+        "10 minutes",
+        "45 minutes",
+        "60 minutes"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ps-74",
+      "subcategory": "Behind the Scenes",
+      "question": "In 2007 UK adverts for Apple, the two leads played a Mac and a what?",
+      "answer": "A PC",
+      "wrong": [
+        "An iPod",
+        "A printer",
+        "A games console"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ps-75",
+      "subcategory": "Mark & Jeremy",
+      "question": "What is Mark’s job at the credit firm when the series begins?",
+      "answer": "Loan manager",
+      "wrong": [
+        "Payroll clerk",
+        "Sales rep",
+        "Office cleaner"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-76",
+      "subcategory": "Mark & Jeremy",
+      "question": "What happens to the credit firm where Mark works at the start of series 6?",
+      "answer": "It closes down",
+      "wrong": [
+        "It is sold to a rival",
+        "It wins an award",
+        "It doubles in size"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-77",
+      "subcategory": "Mark & Jeremy",
+      "question": "For Mark’s stag weekend, Jez takes him on what kind of holiday?",
+      "answer": "A canal boat trip",
+      "wrong": [
+        "A camping trip",
+        "A caravan break",
+        "A weekend in Prague"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-78",
+      "subcategory": "Mark & Jeremy",
+      "question": "In series 3, Jez is called up for what?",
+      "answer": "Jury service",
+      "wrong": [
+        "A job interview",
+        "The Territorial Army",
+        "A hospital check-up"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-79",
+      "subcategory": "Friends & Foes",
+      "question": "From which country does Nancy arrive in Britain?",
+      "answer": "America",
+      "wrong": [
+        "Canada",
+        "Australia",
+        "South Africa"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-80",
+      "subcategory": "Friends & Foes",
+      "question": "In series 3, Jez and Super Hans try their hand at running what?",
+      "answer": "A pub",
+      "wrong": [
+        "A record shop",
+        "A market stall",
+        "A minicab firm"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-81",
+      "subcategory": "Friends & Foes",
+      "question": "Complete the name Super Hans gives a new business: “Men with …”",
+      "answer": "Ven",
+      "wrong": [
+        "Brooms",
+        "Ladders",
+        "Hammers"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-82",
+      "subcategory": "Famous Moments",
+      "question": "In “Nether Zone”, Mark and Jez are on their way to which family occasion?",
+      "answer": "A christening",
+      "wrong": [
+        "A wedding",
+        "A funeral",
+        "A birthday party"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-83",
+      "subcategory": "Famous Moments",
+      "question": "In “Burgling”, how does Mark keep hold of an intruder at the flat?",
+      "answer": "He sits on him",
+      "wrong": [
+        "He handcuffs him",
+        "He hides his shoes",
+        "He offers him money"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-84",
+      "subcategory": "Famous Moments",
+      "question": "Complete Super Hans’s line: “The longer the note, the more ___.”",
+      "answer": "Dread",
+      "wrong": [
+        "Money",
+        "Drama",
+        "Applause"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-85",
+      "subcategory": "Famous Moments",
+      "question": "Mark: “Brown for first course, white for pudding.” What is he talking about?",
+      "answer": "Toast",
+      "wrong": [
+        "Rice",
+        "Sugar",
+        "Sauce"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-86",
+      "subcategory": "Behind the Scenes",
+      "question": "How many series of Peep Show were made?",
+      "answer": "Nine",
+      "wrong": [
+        "Five",
+        "Seven",
+        "Twelve"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-87",
+      "subcategory": "Behind the Scenes",
+      "question": "In which year was the final episode of Peep Show first shown?",
+      "answer": "2015",
+      "wrong": [
+        "2010",
+        "2012",
+        "2018"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-88",
+      "subcategory": "Behind the Scenes",
+      "question": "Who played Johnson?",
+      "answer": "Paterson Joseph",
+      "wrong": [
+        "Adrian Lester",
+        "Chiwetel Ejiofor",
+        "Lennie James"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-89",
+      "subcategory": "Behind the Scenes",
+      "question": "Who played Big Suze?",
+      "answer": "Sophie Winkleman",
+      "wrong": [
+        "Isy Suttie",
+        "Vera Filatova",
+        "Catherine Shepherd"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-90",
+      "subcategory": "Behind the Scenes",
+      "question": "At which university did the actors who played Mark and Jez meet?",
+      "answer": "Cambridge",
+      "wrong": [
+        "Oxford",
+        "Durham",
+        "Manchester"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-91",
+      "subcategory": "Behind the Scenes",
+      "question": "The actress who played Sophie won her Oscar for which 2018 film?",
+      "answer": "The Favourite",
+      "wrong": [
+        "The Lost Daughter",
+        "The Father",
+        "Empire of Light"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-92",
+      "subcategory": "Behind the Scenes",
+      "question": "In 2024, the actor who played Mark starred in which BBC detective drama?",
+      "answer": "Ludwig",
+      "wrong": [
+        "Luther",
+        "Sherlock",
+        "Shetland"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-93",
+      "subcategory": "Behind the Scenes",
+      "question": "The actor who played Mark became host of which Radio 4 panel game?",
+      "answer": "The Unbelievable Truth",
+      "wrong": [
+        "Just a Minute",
+        "The News Quiz",
+        "I’m Sorry I Haven’t a Clue"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-94",
+      "subcategory": "Behind the Scenes",
+      "question": "“Unruly”, a 2023 book by the actor who played Mark, is a history of England’s what?",
+      "answer": "Kings and queens",
+      "wrong": [
+        "Public schools",
+        "Railways",
+        "Castles and cathedrals"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ps-95",
+      "subcategory": "Behind the Scenes",
+      "question": "Jesse Armstrong was also a writer on which political comedy that began in 2005?",
+      "answer": "The Thick of It",
+      "wrong": [
+        "Yes Minister",
+        "The New Statesman",
+        "House of Cards"
+      ],
+      "d": 2
     }
   ]
 }

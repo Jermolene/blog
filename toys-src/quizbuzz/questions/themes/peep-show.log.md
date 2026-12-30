@@ -65,3 +65,86 @@ WQ = https://en.wikiquote.org/wiki/Peep_Show
 - Gerard dies of flu: confirmed, but left out as too grim for the family.
 - The Hair Blair Bunch and other band names: most of the names are crude; only Danny Dyer's Chocolate Homunculus kept.
 - Anything about the canal-boat dog, the wedding-day accident, drugs or sex: left out as unsuitable.
+
+## 2026-12-30 top-up
+
+- ps-49: Nancy played by Rachel Blanchard (series 2 and 4); she marries Jeremy to stay in the UK. Distractors played Dobby (Isy Suttie), Big Suze (Sophie Winkleman) and Elena (Vera Filatova). WP-chars
+
+## 2026-12-30 top-up to 20 per level
+
+WP-show = https://en.wikipedia.org/wiki/Peep_Show_(British_TV_series); WP-chars = https://en.wikipedia.org/wiki/List_of_Peep_Show_characters; WP-eps = https://en.wikipedia.org/wiki/List_of_Peep_Show_episodes
+
+- ps-50: Mark's surname is Corrigan. WP-show
+- ps-51: Johnson (Paterson Joseph) is "Mark's boss for much of the series". WP-show
+- ps-52: the leads' internal thoughts are heard as voice-overs. WP-show
+- ps-53: after JLB, Mark works as a waiter at the Mexican restaurant Banditos ("The Affair", S6E4). WP-chars; WP-eps (distractors invented)
+- ps-54: in series 8 Mark is a bathroom equipment salesman / gets a job in a bathroom fittings shop. WP-chars; https://comedy.co.uk/tv/peep_show/episodes/8/1
+- ps-55: Mark and Sophie's baby is named after Sophie's father, Ian Chapman. WP-chars
+- ps-56: Mark's nephew, his sister's five-year-old son, is Joshy ("Chairman Mark", S8E5). WP-chars; https://comedy.co.uk/tv/peep_show/episodes/8/5; https://www.tvguide.com/tvshows/peep-show/episodes-season-8/1000246646
+- ps-57: first episode is "Warring Factions", 19 September 2003 (distractors are titles of later episodes). WP-eps
+- ps-58: Jez and Hans join a cult after busking outside its centre ("Mark's Women", S5E6). WP-eps; https://www.avclub.com/peep-show-jeremy-s-manager-mark-s-women-1798180690
+- ps-59: final episode is "Are We Going to Be Alright?", 16 December 2015. WP-eps
+- ps-60: the series 1 theme was an original composition by Daniel Pemberton. WP-show
+- ps-61: Johnny Galecki played Mark in a 2005 US pilot that was not picked up. WP-show; https://chortle.co.uk/news/2022/12/14/52263/america_has_a_fifth_attempt_at_remaking_peep_show
+- ps-62: 9 series, 54 episodes. WP-show; WP-eps
+
+Lint: no new id flagged. Left as they were: ps-17/18/27 (Dobby, Simon) and ps-48 (David Mitchell), all older questions.
+
+Dropped:
+- Mark's series 9 employer (Met City Bank): only Wikipedia's character list names it.
+- Mark's Jack the Ripper walking tour: confirmed, but a bit grim for the family.
+- Big Suze leaving Jez for Johnson, and who played Dobby: the answer or wording would give away ps-15/ps-21.
+- Who played Jeff (Neil Fitzmaurice): confirmed, left out to avoid a third who-played question.
+- Elena's home country: Wikipedia only says "Eastern European".
+
+## 2026-12-30 top-up to the 35/45/20 split
+
+WP-DM = https://en.wikipedia.org/wiki/David_Mitchell_(comedian); WP-RW = https://en.wikipedia.org/wiki/Robert_Webb; WP-OC = https://en.wikipedia.org/wiki/Olivia_Colman; Yahoo20 = https://ca.news.yahoo.com/peep-show-gunny-chance-fine-151817105.html
+
+- ps-63: Jeremy is a "perpetually unemployed layabout and failed musician"; "pursues a musical career with his friend Super Hans". WP-show; WP-chars
+- ps-64: Sophie is "a colleague at JLB". WP-show; WP-chars
+- ps-65: "Sophie runs out on Mark after the ceremony"; "She leaves him immediately after the ceremony". WP-show; WP-chars
+- ps-66: in "Seasonal Beatings" (S7E5) Jez says he forgot the turkey, then admits it was a "Christmas joke" and the turkey is in the fridge. https://www.gamesradar.com/best-cringeworthy-peep-show-moments/; https://www.nme.com/?p=2141159
+- ps-67: David Mitchell team captain on Would I Lie to You? from 2007; only a guest or guest host on HIGNFY, Mock the Week and QI. WP-DM
+- ps-68: Robert Webb competed in Strictly Come Dancing in 2021 and withdrew; his page lists none of the distractors. WP-RW
+- ps-69: Olivia Colman played Elizabeth II in The Crown (Netflix, 2019–2020); her page lists none of the distractors. WP-OC
+- ps-70: Colman played DS Ellie Miller in Broadchurch (ITV, 2013–2017) with David Tennant; her page lists none of the distractors. WP-OC
+- ps-71: Mitchell played William Shakespeare in Upstart Crow (2016–2020). WP-DM
+- ps-72: Mitchell married Victoria Coren in November 2012; she has hosted Only Connect since 2008. WP-DM; https://en.wikipedia.org/wiki/Victoria_Coren_Mitchell
+- ps-73: running time 23–27 minutes. WP-show
+- ps-74: Mitchell and Webb fronted the UK "Get a Mac" adverts for Apple in 2007, Mitchell as the PC. WP-DM; WP-RW
+- ps-75: Mark is "a loan manager" at JLB when the series starts. WP-show; WP-chars
+- ps-76: series 6 "begins with JLB Credit closing down". WP-show; WP-chars
+- ps-77: "Holiday" (S4E5): "Jez takes Mark on a stag weekend during which they stay on a canal boat". WP-eps
+- ps-78: "Jurying" (S3E5): "Jez is called up for jury service". WP-eps
+- ps-79: Nancy is American, "arriving in Britain from the US". WP-show; WP-chars
+- ps-80: "Sectioning" (S3E2): Merry offers Jez a pub to manage and he makes Super Hans his partner; "Jez and Super Hans attempt to run a pub". https://comedy.co.uk/tv/peep_show/episodes/3/2; WP-show
+- ps-81: "Men with ven": "Super Hans has a hard time with his plurals when promoting a new business" (distractors invented). Yahoo20
+- ps-82: "Nether Zone" (S7E4): Mark collects Jeremy "on the way to Mark's son's christening". WP-eps
+- ps-83: "Burgling" (S5E1): Mark catches a burglar and holds him for the police by sitting on him (distractors invented). https://www.avclub.com/peep-show-burgling-spin-war-1798180598; WP-show
+- ps-84: Super Hans, "Jeremy Makes It" (S2E2): "See, the longer the note... the more dread!" WQ
+- ps-85: Mark, "The Interview" (S1E2), making toast: "Brown for first course, white for pudding." WQ
+- ps-86: 9 series. WP-show; WP-eps
+- ps-87: final episode shown 16 December 2015. WP-show; WP-eps
+- ps-88: Paterson Joseph played Alan Johnson. WP-show; WP-chars
+- ps-89: Sophie Winkleman played Big Suze; distractors played Dobby (Isy Suttie), Elena (Vera Filatova) and April (Catherine Shepherd). WP-show; https://en.wikipedia.org/wiki/Sophie_Winkleman; https://comedy.co.uk/tv/peep_show/cast_crew
+- ps-90: Mitchell and Webb met at Cambridge in 1993, through the Footlights. WP-DM; WP-RW
+- ps-91: Colman won the Best Actress Oscar for The Favourite (2018). WP-OC
+- ps-92: Mitchell stars in Ludwig, BBC One, first shown 25 September 2024. WP-DM
+- ps-93: Mitchell hosts The Unbelievable Truth on Radio 4 (the page gives both 2006 and 2007 as the start, so no year in the question). WP-DM
+- ps-94: Mitchell's Unruly (2023) is a history of England's kings and queens. WP-DM
+- ps-95: Jesse Armstrong wrote for The Thick of It, first shown 19 May 2005; the distractors all began before 1991. https://en.wikipedia.org/wiki/Jesse_Armstrong; https://en.wikipedia.org/wiki/The_Thick_of_It
+
+Lint: split now 34/45/21 (32 easy, 43 medium, 20 hard). No new id flagged; ps-70 first said "crime drama", which gave away ps-34, and now says "detective drama". Older flags left as before (ps-17/18/27, ps-48). Questions about the cast say "the actor who played Mark" and so on, because the actors' names are answers or in other wordings, and "who plays" trips the may-date check.
+
+Short of the ask: 12 easy written of 15, and 21 medium of 23. The honestly easy facts left were all given away by, or would give away, an existing question.
+
+Dropped:
+- "I'm not sick, but I'm not well" theme lyric: could not confirm the wording from a source.
+- Peep Show having no laughter track: no source says so outright.
+- Super Hans's twins: Wikipedia only says he "claims" to have them.
+- Who plays Mark, who plays Jez, Jez's full first name, who Mark marries, the city, the channel, sitcom as a genre: the answer is already in another question's wording.
+- Big Suze leaving Jez for Johnson: would clash with ps-89's wording.
+- Head-mounted cameras: gives away ps-46.
+- Four Lions, Webb's Let's Dance for Comic Relief win, Tim Key as Jerry, April's shoe shop, the 2017 sitcom Back: confirmed or likely, but honestly hard, not medium.
+- Crude or drug-related famous lines and the canal-boat dog: not for a family room.

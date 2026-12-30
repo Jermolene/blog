@@ -87,3 +87,101 @@ None.
 - rh-21 (Rinna and Hamlin) and rh-03 (Cohen as host) are present-tense facts that were current on the check date.
 - rh-30: sources spell the house both "Blue Stone Manor" and "Bluestone Manor"; the file keeps Bravo's more common two-word form.
 - rh-43: the answer and one distractor are the same length (15 characters), so the answer is not uniquely the longest.
+
+## 2026-12-30 easy top-up
+
+- rh-47: The franchise was inspired by Desperate Housewives (set on Wisteria Lane) and its title alludes to it; none of the three distractors is set there. https://en.wikipedia.org/wiki/The_Real_Housewives and https://www.sheknows.com/feature/desperate-housewives-real-housewives-2567042/
+- rh-48: The Real Housewives of Miami premiered 22 February 2011; there is no Orlando, Tampa or Key West series. https://en.wikipedia.org/wiki/The_Real_Housewives
+- rh-49: The Real Housewives of Cheshire debuted on ITVBe on 12 January 2015; it moved to ITV2 only when ITVBe closed in 2025, and was never on ITV4 or ITV Encore. https://en.wikipedia.org/wiki/The_Real_Housewives_of_Cheshire
+- rh-50: Beverly Hills is in California; the series has aired since 14 October 2010. https://en.wikipedia.org/wiki/The_Real_Housewives
+- rh-51: The Beverly Hills cast hold diamonds in the opening titles ("diamond-holders"). https://www.etonline.com/the-real-housewives-of-beverly-hills-season-11-taglines-are-here-exclusive-165370
+- rh-52: New York City cast summered in the Hamptons from the first episode onwards (Ramona and Luann in series 1, Hamptons episodes through series 12); Cape Cod, Nantucket and Martha's Vineyard are in Massachusetts, not on Long Island. https://www.bravotv.com/the-real-housewives-of-new-york-city/season-1/meet-the-wives
+- rh-53: Atlanta is in Georgia. https://en.wikipedia.org/wiki/The_Real_Housewives
+- rh-54: Phaedra Parks was in The Traitors US series 2, hosted by Alan Cumming at Ardross Castle in the Scottish Highlands, from 12 January 2024. https://en.wikipedia.org/wiki/The_Traitors_(American_TV_series)_season_2
+
+## 2026-12-30 set review
+
+Changes after a review of the set as a whole (`node questions/lint.mjs`), which found questions that answered each other and two facts that could date.
+
+- rh-03: "Who hosts" became "Who hosted … throughout the 2010s", so it cannot date.
+- rh-04: no longer names Andy Cohen, the answer to rh-03. Watch What Happens Live began in July 2009. https://en.wikipedia.org/wiki/Watch_What_Happens_Live_with_Andy_Cohen
+- rh-09: "Bravo" became "the original American channel"; it answered rh-01. The wording also now rules out the 2022 series made by other broadcasters.
+- rh-14, rh-15: no longer name Lisa Vanderpump, the answer to rh-13. SUR is in West Hollywood. https://en.wikipedia.org/wiki/Vanderpump_Rules
+- rh-21: "is married to" became "Which actor did Lisa Rinna marry in 1997?".
+- rh-43, rh-44: "Orange County" became "the very first series"; it answered rh-02.
+- Left flagged: rh-05 names Orange County, the answer to rh-02, but says nothing about it being the first series.
+
+## 2026-12-30 top-up to 20 per level
+
+- rh-55: The Upper East Side is a neighbourhood in the borough of Manhattan; the original New York City series centred on it. Brooklyn, Staten Island and the Bronx are other boroughs. https://en.wikipedia.org/wiki/Upper_East_Side and https://www.bravotv.com/the-daily-dish/where-is-the-real-housewives-of-new-york-city-filmed
+- rh-56: Ramona Singer launched Ramona Pinot Grigio (100% Pinot Grigio from the Veneto) in 2011; her only other wine was a red. https://www.nickiswift.com/1118376/what-happened-to-ramona-singers-ramona-pinot-grigio/ and https://www.wine.com/product/ramona-singer-pinot-grigio-2011/118993
+- rh-57: The Hudson marks the border between New York and New Jersey, with Manhattan on its east bank. https://en.wikipedia.org/wiki/Hudson_River
+- rh-58: 90210 is the best-known Beverly Hills ZIP code (the city's codes are 90209–90213) and the title of the teen drama Beverly Hills, 90210; 10001, 33139 and 60601 are New York, Miami Beach and Chicago codes. https://en.wikipedia.org/wiki/Beverly_Hills,_California and https://patch.com/california/beverlyhills/the-90210-zip-code-is-among-the-richest-in-america
+- rh-59: The Real Housewives of Jersey premiered on ITVBe on 28 December 2020 and is set on Jersey, the largest of the Channel Islands. https://en.wikipedia.org/wiki/The_Real_Housewives_of_Jersey and https://www.itv.com/presscentre/node/5200
+- rh-60: Kandi Burruss and Todd Tucker opened Old Lady Gang in Castleberry Hill, Atlanta, in March 2017. https://www.essence.com/celebrity/kandi-burruss-old-lady-gang-restaurant-open and https://www.ajc.com/blog/radiotvtalk/kandi-burruss-opens-second-olg-restaurant-camp-creek-area/7PutsaZYPwo098gzfLLlRK
+- rh-61: The Maloof family opened the Palms on 15 November 2001; the article names Adrienne Maloof and lists the family's only other Las Vegas casino as the Fiesta. https://en.wikipedia.org/wiki/Palms_Casino_Resort
+- rh-62: The Real Housewives of D.C. ran for one season (August–October 2010) and was cancelled in April 2011; Dallas ran five seasons, Chicago got no further than casting and there has been no Boston series. https://en.wikipedia.org/wiki/The_Real_Housewives and https://www.today.com/popculture/first-real-housewives-edition-get-canceled-wbna42497997
+
+Dropped or changed while writing:
+
+- A question on Porsha Williams's grandfather, the civil rights leader Hosea Williams: the shared surname gave the answer away.
+- Questions naming Skinnygirl, The Apprentice, Orange County or Lisa Vanderpump: each would have answered an existing question.
+- rh-58: all four options are five digits, so the answer is not uniquely the longest.
+- Lint after the top-up: 20 easy / 22 medium / 20 hard; only the older rh-05 giveaway remains flagged.
+
+## 2026-12-30 top-up to the 35/45/20 split
+
+Easy (`d` 1):
+
+- rh-63: The Real Housewives of Dallas ran for five seasons, 11 April 2016 to 11 May 2021; the Ewing family of Dallas (1978–91) lived in Dallas, Texas. No Houston, Austin or San Antonio series. https://en.wikipedia.org/wiki/The_Real_Housewives and https://en.wikipedia.org/wiki/Dallas_(1978_TV_series)
+- rh-64: The Real Housewives of Johannesburg premiered on 1Magic in South Africa on 3 August 2018. https://en.wikipedia.org/wiki/The_Real_Housewives
+- rh-65: The Real Housewives of Auckland ran in New Zealand from 22 August to 18 October 2016. https://en.wikipedia.org/wiki/The_Real_Housewives
+- rh-66: The Real Housewives of London premiered on Hayu on 18 August 2025; the only other British series are Cheshire and Jersey, so no Manchester, Edinburgh or Brighton. https://en.wikipedia.org/wiki/The_Real_Housewives
+- rh-67: The Church of Jesus Christ of Latter-day Saints, "informally known as the LDS Church or Mormon Church", "is headquartered in Salt Lake City"; the Salt Lake City series premiered 11 November 2020. https://en.wikipedia.org/wiki/The_Church_of_Jesus_Christ_of_Latter-day_Saints and https://en.wikipedia.org/wiki/The_Real_Housewives_of_Salt_Lake_City
+- rh-68: Rodeo Drive is a luxury shopping street in Beverly Hills; Fifth Avenue and Michigan Avenue are in New York and Chicago, Bond Street in London. https://en.wikipedia.org/wiki/Rodeo_Drive
+- rh-69: The "Woman yelling at a cat" meme went viral in 2019; its left half is Taylor Armstrong in Beverly Hills series 2, its right half Smudge the cat. https://en.wikipedia.org/wiki/Woman_yelling_at_a_cat
+- rh-70: Denise Richards married Charlie Sheen on 15 June 2002; divorce finalised 30 November 2006. Her only other husband is Aaron Phypers. https://en.wikipedia.org/wiki/Denise_Richards
+- rh-71: Boy George first appeared in Beverly Hills series 7 (2017) as a house guest of Dorit and PK Kemsley. https://www.bravotv.com/the-daily-dish/why-does-boy-george-live-with-dorit-kemsley and https://en.wikipedia.org/wiki/The_Real_Housewives_of_Beverly_Hills_season_7
+- rh-72: Sonja Morgan was married to John Adams Morgan from 1998 to 2006; his "great-grandfather was J. P. Morgan". https://en.wikipedia.org/wiki/Sonja_Morgan and https://en.wikipedia.org/wiki/John_Adams_Morgan
+- rh-73: The Sopranos is set in North Jersey and ran from 10 January 1999 to 10 June 2007. The Wire is set in Baltimore, Ozark in Missouri, Peaky Blinders in Birmingham; Boardwalk Empire was kept out of the options because it is set in Atlantic City. https://en.wikipedia.org/wiki/The_Sopranos
+- rh-74: Teresa Giudice's parents emigrated from Sala Consilina, Italy; she was born in Paterson, New Jersey. https://en.wikipedia.org/wiki/Teresa_Giudice
+- rh-75: Kandi Burruss won series 3 of the American Masked Singer (2 February to 20 May 2020) as Night Angel. https://en.wikipedia.org/wiki/The_Masked_Singer_(American_TV_series)_season_3
+- rh-76: NeNe Leakes was in Dancing with the Stars series 18 (2014) with Tony Dovolani, finishing seventh; none of the three distractors is in her credits. https://en.wikipedia.org/wiki/NeNe_Leakes
+- rh-77: NeNe Leakes was in The Celebrity Apprentice 4 (6 March to 22 May 2011), where Donald Trump ran the boardroom; Schwarzenegger only fronted the 2017 series. https://en.wikipedia.org/wiki/The_Celebrity_Apprentice_4 and https://en.wikipedia.org/wiki/NeNe_Leakes
+
+Medium (`d` 2):
+
+- rh-78: Each housewife delivers a tagline, a short quip, in the opening titles. https://en.wikipedia.org/wiki/The_Real_Housewives
+- rh-79: "Friends of the Housewives" are part-time cast members. https://en.wikipedia.org/wiki/The_Real_Housewives
+- rh-80: Hayu, a reality-TV streaming service, launched on 1 March 2016 and made The Real Housewives of London (August 2025). BritBox, Crunchyroll and Mubi are not reality services and made no such series. https://en.wikipedia.org/wiki/Hayu_(streaming_service)
+- rh-81: The Salt Lake City cast hold snowflakes in the title card. https://www.distractify.com/p/angie-katsanevas-center-snowflake-rhoslc and https://www.bravotv.com/the-daily-dish/the-real-housewives-of-salt-lake-city-season-7-taglines-intro-video-photos
+- rh-82: The Real Housewives of Vancouver (4 April 2012) was the first Canadian series; Toronto followed in 2017; no Calgary or Quebec City series. https://en.wikipedia.org/wiki/The_Real_Housewives
+- rh-83: Erika Jayne (Girardi) debuted as Roxie Hart in Chicago on Broadway on 6 January 2020. https://en.wikipedia.org/wiki/Erika_Jayne
+- rh-84: Kyle Richards played Alicia Sanderson Edwards in Little House on the Prairie; The Waltons, Happy Days and Seven Brides for Seven Brothers are not in her credits. https://en.wikipedia.org/wiki/Kyle_Richards
+- rh-85: Yolanda Hadid was born in Papendrecht, the Netherlands. https://en.wikipedia.org/wiki/Yolanda_Hadid
+- rh-86: Lisa Rinna played Taylor McBride in Melrose Place, 1996–98; Dawson's Creek, Twin Peaks and Ally McBeal are not in her credits (Baywatch was kept out of the options: she guested in it in 1991). https://en.wikipedia.org/wiki/Lisa_Rinna
+- rh-87: Denise Richards played Carmen Ibanez, an aspiring starship pilot, in Starship Troopers (1997). https://en.wikipedia.org/wiki/Starship_Troopers_(film) and https://en.wikipedia.org/wiki/Denise_Richards
+- rh-88: Kyle Richards "has been known to break out the splits on the dance floor", her "signature dance move, as seen on RHOBH". https://www.bravotv.com/the-daily-dish/kyle-richards-teaches-kim-kardashian-daughter-north-west-splits
+- rh-89: Garcelle Beauvais was born in Saint-Marc, Haiti, and joined Beverly Hills for series 10 in 2020. https://en.wikipedia.org/wiki/Garcelle_Beauvais
+- rh-90: Bethenny Frankel's brand began in 2009 with a pre-packaged margarita. https://en.wikipedia.org/wiki/Bethenny_Frankel
+- rh-91: Luann de Lesseps first headlined her cabaret show at Feinstein's/54 Below in February 2018 and took it on tour that August. https://en.wikipedia.org/wiki/Luann_de_Lesseps
+- rh-92: New York City series 14 (from 16 July 2023) was "completely recast", the first in the franchise. https://en.wikipedia.org/wiki/The_Real_Housewives_of_New_York_City
+- rh-93: New Jersey cast trips to the Jersey Shore recur across series 6 to 14, with episode titles such as "Shady Down the Shore" (series 12). https://www.bravotv.com/the-daily-dish/rhonj-cast-trip-to-jersey-shore-behind-the-scenes-photos and https://www.bravotv.com/the-daily-dish/rhonj-cast-jersey-shore-beach-homes
+- rh-94: Kandi Burruss co-wrote Bills, Bills, Bills (1999) for Destiny's Child with Kevin Briggs. https://en.wikipedia.org/wiki/Kandi_Burruss
+- rh-95: Burruss, Tameka Cottle and Briggs were given co-writing credits on Ed Sheeran's Shape of You in 2017. https://en.wikipedia.org/wiki/Kandi_Burruss
+- rh-96: Cynthia Bailey was a Wilhelmina model before joining Atlanta in series 3 (2010); she has not been a newsreader, lawyer or singer. https://en.wikipedia.org/wiki/Cynthia_Bailey
+- rh-97: Phaedra Parks is an attorney who founded her law firm in 2000 and joined Atlanta in series 3 (2010). https://en.wikipedia.org/wiki/Phaedra_Parks
+- rh-98: Eva Marcille won cycle 3 of America's Next Top Model in 2004 and became a full Atlanta housewife for series 11 (2018). So You Think You Can Dance did not start until 2005. https://en.wikipedia.org/wiki/Eva_Marcille
+- rh-99: Wigs have been part of Kim Zolciak's "signature glam look" since Atlanta series 1; she owns more than 150. https://www.bravotv.com/the-real-housewives-of-atlanta/lookbook/meet-kim-zolciak-biermanns-most-fabulous-wigs and https://www.bravotv.com/dont-be-tardy/lookbook/kim-zolciak-biermann-shares-why-she-wears-wigs
+- rh-100: Kenya Moore's twirl dates from series 5 of Atlanta; a later tagline was "Don't come for me, unless I twirl for you". https://www.bustle.com/p/14-iconic-kenya-moore-moments-from-real-housewives-of-atlanta-19284330 and https://www.bravotv.com/the-daily-dish/the-real-housewives-of-atlanta-drop-their-new-taglines
+
+Dropped or changed while writing:
+
+- rh-69: "confused white animal" became "confused-looking pet"; lint read it as a mirror of the Blofeld's cat question in verified/film.json.
+- rh-71: "Culture Club singer" became "Karma Chameleon singer"; it mirrored "Boy George was the singer in which band?" in verified/music.json.
+- A "complete the title" question on Bethenny Getting Married?: the answer "Married" is in rh-19's wording. A question on her chat show Bethenny, for the same reason (her first name is in several questions).
+- A question on the stars the Dallas cast held in the titles: "star" is in rh-19's wording.
+- Questions on Kathy Hilton, Kelsey Grammer in Cheers, Joe Gorga, Terry Dubrow's job, Kim Zolciak's Don't Be Tardy and the O.C.: each would have answered or all but answered an existing question.
+- Questions naming Cheshire, Miami, Orange County, Bravo or Andy Cohen: all are answers elsewhere in the set.
+- rh-64 and rh-87: the answer ties with one distractor for length, so it is not uniquely the longest.
+- Lint after the top-up: 100 questions, 35/45/20%; only the older rh-05 giveaway remains flagged.
