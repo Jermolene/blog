@@ -462,7 +462,7 @@ body.solo,body.solo *{touch-action:none}
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea{-webkit-user-select:text;user-select:text}
 /* Mastermind */
-.pad .subs{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:8px;min-height:0}
+.pad .subs{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(44px,1fr);gap:8px;min-height:0;overflow-y:auto}
 .pad .subb{border:0;border-radius:14px;background:var(--mustard);color:var(--ink);padding:4px 8px;font:700 16px/1.1 var(--f-body);box-shadow:inset 0 -4px 0 #0003;text-wrap:balance}
 .pad .subb:active{transform:scale(.97)}
 /* waiting for the chair is not being knocked out: dimmed a little, not struck through */
@@ -1300,7 +1300,7 @@ function mmRandomLevel(c){
 }
 function startMastermind(){
   H.players.forEach(p=>Object.assign(p,{score:0,shown:0,ans:null,ok:null,out:false,hearts:0,bet:0,pos:0,place:0,mult:1,ready:false,subject:null,level:null,mmMs:0,mmRight:0,mmDone:false}));
-  H.mm={chair:null,asked:new Set()};H.q=null;H.qi=0;
+  H.mm={chair:null,asked:new Set(),skipped:new Set()};H.q=null;H.qi=0;
   setPhase('mmpick');H.qStart=Clock.v;H.qDur=MM_PICK_MS;SFX.fanfare();sync();autoNext(MM_PICK_MS,mmClosePick);
 }
 function onSubject(pid,m){
@@ -1329,14 +1329,17 @@ function mmNextChair(){
   setPhase('intro');SFX.fanfare();sync();autoNext(5000,mmAsk);
 }
 function mmAsk(){
-  const c=P(H.mm.chair);ROUNDS.mm.diffs=[c.level||mmRandomLevel(c)];
+  const c=P(H.mm.chair);
+  // mmOpen leaves ten each, and a skip spends one of them: when the chair has none left, the skipped ones come back
+  if(!Bank.all.some(inSet)){H.mm.skipped.forEach(id=>H.mm.asked.delete(id));H.mm.skipped.clear()}
+  ROUNDS.mm.diffs=[c.level||mmRandomLevel(c)];
   freshQuestion();H.mm.asked.add(H.q.id);
   H.qDur=ROUNDS.mm.dur;setPhase('q');H.qStart=Clock.v;sync();later(H.qDur,reveal);
 }
 function mmNextQ(){
   const c=P(H.mm.chair);
   // a skipped question arrives here still in the q phase, and costs no time
-  if(H.phase==='reveal'){c.mmMs+=c.ans?c.ans.ms:H.qDur;if(c.ok===true)c.mmRight++}
+  if(H.phase==='reveal'){c.mmMs+=c.ans?c.ans.ms:H.qDur;if(c.ok===true)c.mmRight++}else H.mm.skipped.add(H.q.id);
   H.qi++;
   if(H.qi<ROUNDS.mm.n)return mmAsk();
   c.mmDone=true;setPhase('mmdone');SFX.right();sync();autoNext(5000,mmNextChair);
@@ -1360,7 +1363,7 @@ function mmPadView(p,base,answer){
   if(!c)return null;
   if(ph==='intro')return {...base,s:'msg',h:me?'You’re in the chair':`${c.name} is in the chair`,p:me?`Ten questions on ${sub(p)}. Answer on this buzzer.`:`Specialist subject: ${sub(c)}.`};
   if(ph==='mmdone')return {...base,s:'msg',h:me?`${p.score} points`:`${c.name} scored ${c.score}`,p:`${c.mmRight} out of ${ROUNDS.mm.n} on ${sub(c)}.`};
-  if(ph==='q')return me?{...base,s:'q',qid:H.q.id,text:H.q.text,opts:H.q.opts,locked:p.ans?p.ans.i:null,qn:`Question ${H.qi+1} of ${ROUNDS.mm.n}`,...timeLeft()}:{...base,s:'msg',h:`${c.name} is in the chair`,p:`Question ${H.qi+1} of ${ROUNDS.mm.n} on ${sub(c)}.`};
+  if(ph==='q')return me?{...base,s:'q',qid:H.q.id,text:H.q.text,opts:H.q.opts,locked:p.ans?p.ans.i:null,perm:p.perm,frozenMs:Math.max(0,(p.frozenUntil||0)-Clock.v),qn:`Question ${H.qi+1} of ${ROUNDS.mm.n}`,...timeLeft()}:{...base,s:'msg',h:`${c.name} is in the chair`,p:`Question ${H.qi+1} of ${ROUNDS.mm.n} on ${sub(c)}.`};
   if(ph==='reveal')return me?{...base,s:'verdict',ok:p.ok===true?'ok':p.ok===false?'bad':'none',delta:p.delta||0,correct:answer(),note:`${p.score} so far.`}:{...base,s:'msg',h:c.ok?'Correct!':'Not this time',p:`${c.name} has ${c.score} so far.`};
   return null;
 }

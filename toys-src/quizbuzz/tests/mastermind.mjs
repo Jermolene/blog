@@ -73,5 +73,35 @@ try{
   }
   assert.equal(await tod.evaluate('H.phase'),'final');
   assert.deepEqual(tod.errs,[]);
+  await tod.close();
+
+  // what the toddler does to the player in the chair has to reach their phone
+  const hit=await lobby();
+  await hit.click('#bStart');
+  await hit.waitForFunction("H.phase==='q'&&H.mm.chair",null,{timeout:60000});
+  const chairView=await hit.evaluate("(c=>{c.perm=[1,0,3,2];c.frozenUntil=Clock.v+6000;return padView(c)})(P(H.mm.chair))");
+  assert.deepEqual(chairView.perm,[1,0,3,2],'jumbled buttons missing from the chair’s view');
+  assert.ok(chairView.frozenMs>0,'freeze missing from the chair’s view');
+
+  // skipping must not run a subject dry: leave the chair ten questions, then skip more than that
+  const left=await hit.evaluate(()=>{
+    const c=P(H.mm.chair);Clock.paused||togglePause();
+    const pool=Bank.all.filter(q=>q.c===c.subject&&(!c.level||q.d===c.level)&&!H.mm.asked.has(q.id));
+    pool.slice(2).forEach(q=>H.mm.asked.add(q.id));
+    for(let i=0;i<5;i++)skipQuestion();
+    return {phase:H.phase,q:!!H.q,subject:H.q&&H.q.c===c.subject};
+  });
+  assert.deepEqual(left,{phase:'q',q:true,subject:true});
+  assert.deepEqual(hit.errs,[]);
+  await hit.close();
+
+  // the subject list has to be tappable on a small phone
+  const small=await lobby();
+  await small.fill('.pad input','Pat');await small.click('.pad .go');
+  await small.waitForFunction('H.players.length===6');
+  await small.click('#bStart');
+  await small.waitForSelector('.pad .subs .subb');
+  const short=await small.evaluate("[...document.querySelector('.pad .subs').querySelectorAll('.subb')].filter(b=>b.offsetHeight<40).length");
+  assert.equal(short,0,short+' subject buttons are under 40px tall');
   console.log('mastermind: ok',players.map(p=>`${p.name} ${p.score}`).join(', '));
 }finally{await browser.close()}
