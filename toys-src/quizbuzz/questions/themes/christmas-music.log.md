@@ -81,3 +81,53 @@ Christmas number ones checked against https://en.wikipedia.org/wiki/List_of_Chri
 Dropped or left:
 - Rage Against the Machine's 2009 Christmas No.1 'Killing in the Name': confirmed, but lint flagged it as a near-duplicate of xmas#100; replaced by cm-58.
 - Lint flags on older ids (cm-03, cm-04, cm-05, cm-09, cm-28) left alone; no new id is flagged.
+
+## 2026-12-30 top-up to the 35/45/20 split
+- cm-63: 'Happy Xmas (War Is Over)' is a 1971 single by John Lennon and Yoko Ono with the Plastic Ono Band — https://en.wikipedia.org/wiki/Happy_Xmas_(War_Is_Over)
+- cm-64: 'Step into Christmas' written by Elton John and Bernie Taupin, performed by John, released November 1973 — https://en.wikipedia.org/wiki/Step_into_Christmas
+- cm-65: 'Feliz Navidad' is the Spanish Christmas greeting; written and recorded by José Feliciano, 1970 — https://en.wikipedia.org/wiki/Feliz_Navidad_(song)
+- cm-66: Christmas is the 2011 album by Canadian singer Michael Bublé — https://en.wikipedia.org/wiki/Christmas_(Michael_Bublé_album)
+- cm-67: Slade's line is 'Look to the future now, it's only just begun' — https://en.wikipedia.org/wiki/Merry_Xmas_Everybody
+- cm-68: Whitney Houston's 'I Will Always Love You' was the 1992 Christmas No.1 — https://en.wikipedia.org/wiki/List_of_UK_singles_chart_Christmas_number_ones
+- cm-69: The Beatles were Christmas No.1 in 1963, 1964, 1965 and 1967; the Rolling Stones, Kinks and Hollies never were — https://en.wikipedia.org/wiki/List_of_UK_singles_chart_Christmas_number_ones
+- cm-70: Tom Jones's 'Green, Green Grass of Home' was the 1966 Christmas No.1 — https://en.wikipedia.org/wiki/List_of_UK_singles_chart_Christmas_number_ones
+- cm-71: The carol is 'O Little Town of Bethlehem' — https://en.wikipedia.org/wiki/O_Little_Town_of_Bethlehem
+- cm-72: 'We Three Kings of Orient Are' — https://en.wikipedia.org/wiki/We_Three_Kings
+- cm-73: Second day is 'two turtle doves'; French hens are third, calling birds fourth, geese sixth — https://en.wikipedia.org/wiki/The_Twelve_Days_of_Christmas_(song)
+- cm-74: 'While shepherds watched their flocks by night' — https://en.wikipedia.org/wiki/While_shepherds_watched_their_flocks
+- cm-75: 'Jingle Bells' was first published as 'The One Horse Open Sleigh' — https://en.wikipedia.org/wiki/Jingle_Bells
+- cm-76: 'You're a Mean One, Mr. Grinch' was written for the 1966 Dr Seuss special How the Grinch Stole Christmas! — https://en.wikipedia.org/wiki/You%27re_a_Mean_One,_Mr._Grinch
+- cm-77: Top of the Pops had a Christmas Day edition from 1965 to 2021 featuring the year's best-selling singles — https://en.wikipedia.org/wiki/Top_of_the_Pops
+- cm-78: 'Stop the Cavalry' written and performed by Jona Lewie, 1980 — https://en.wikipedia.org/wiki/Stop_the_Cavalry
+- cm-79: 'I Believe in Father Christmas' is by Greg Lake (1975) — https://en.wikipedia.org/wiki/I_Believe_in_Father_Christmas
+- cm-80: '2000 Miles' released by the Pretenders, November 1983 — https://en.wikipedia.org/wiki/2000_Miles
+- cm-81: Bono sang 'Well, tonight thank God it's them instead of you'; Sting, Boy George and Simon Le Bon sang other lines — https://en.wikipedia.org/wiki/Do_They_Know_It%27s_Christmas%3F
+- cm-82: 'Christmas Time (Don't Let the Bells End)' released by the Darkness, December 2003 — https://en.wikipedia.org/wiki/Christmas_Time_(Don%27t_Let_the_Bells_End)
+- cm-83: 'Santa Baby' first released in 1953 by Eartha Kitt — https://en.wikipedia.org/wiki/Santa_Baby
+- cm-84: 'Lonely This Christmas' was performed in the style of Elvis Presley — https://en.wikipedia.org/wiki/Lonely_This_Christmas
+- cm-85: Michael Jackson's 'Earth Song' was the 1995 Christmas No.1 — https://en.wikipedia.org/wiki/Earth_Song
+- cm-86: Westlife's 'I Have a Dream'/'Seasons in the Sun' was the 1999 Christmas No.1 — https://en.wikipedia.org/wiki/List_of_UK_singles_chart_Christmas_number_ones
+- cm-87: Robbie Williams and Nicole Kidman's 'Somethin' Stupid' was the 2001 Christmas No.1 — https://en.wikipedia.org/wiki/List_of_UK_singles_chart_Christmas_number_ones
+- cm-88: Mr Blobby climbed back to No.1, denying Take That's 'Babe' the 1993 Christmas No.1 — https://en.wikipedia.org/wiki/Babe_(Take_That_song)
+- cm-89: Lewisham and Greenwich NHS Choir's 'A Bridge over You' was the 2015 Christmas No.1 — https://en.wikipedia.org/wiki/List_of_UK_singles_chart_Christmas_number_ones
+- cm-90: Ed Sheeran's 'Perfect' was the 2017 Christmas No.1 — https://en.wikipedia.org/wiki/List_of_UK_singles_chart_Christmas_number_ones
+- cm-91: First verse has the bells ringing in heaven — https://www.classicfm.com/discover-music/occasions/christmas/ding-dong-merrily-on-high-lyrics-meaning/
+- cm-92: Mohr accompanied the first performance on the guitar; the church organ may have been damaged — https://en.wikipedia.org/wiki/Silent_Night
+- cm-93: 'What Child Is This?' is set to 'Greensleeves', a traditional English folk tune — https://en.wikipedia.org/wiki/What_Child_Is_This%3F
+- cm-94: The melody of 'Deck the Halls' is Welsh ('Nos Galan'); the English words are by a Scot — https://en.wikipedia.org/wiki/Deck_the_Halls
+- cm-95: 'O Tannenbaum' means 'O fir tree' — https://en.wikipedia.org/wiki/O_Tannenbaum
+- cm-96: The page follows the king's footprints through the snow — https://en.wikipedia.org/wiki/Good_King_Wenceslas
+- cm-97: Sung by Judy Garland in Meet Me in St. Louis (1944) — https://en.wikipedia.org/wiki/Have_Yourself_a_Merry_Little_Christmas
+- cm-98: Christmas Oratorio by J. S. Bach, written for Christmas 1734 — https://en.wikipedia.org/wiki/Christmas_Oratorio
+- cm-99: Karen (Emma Thompson) cries to Joni Mitchell's 'Both Sides, Now' — https://lwlies.com/articles/both-sides-now-joni-mitchell-love-actually-hereditary-coda/
+- cm-100: Towards the end of 'Sleigh Ride' a trumpet imitates a horse whinnying — https://en.wikipedia.org/wiki/Sleigh_Ride
+
+Dropped or left:
+- Brenda Lee, Bing Crosby's 'White Christmas', Handel's 'Hallelujah' chorus, 'Can We Fix It?', LadBaby's five in a row: each would have put another question's answer in the wording or answer.
+- 'Silent Night' ('all is bright'): dropped, the set already has three questions on the carol with cm-92.
+- Nutcracker premiere in St Petersburg, Handel born in Germany, 'O Come, O Come, Emmanuel' (Advent), Danny Kaye in White Christmas (1954): confirmed, dropped for balance; the last also hints at cm-42.
+- The Scaffold's 'Lily the Pink' (1968): confirmed, but honestly hard for this room, so not used as a medium.
+- The Nightmare Before Christmas ('What's This?'): the right answer would have been much the longest option.
+- 'The Holly and the Ivy' (running of the deer): lyric not confirmed from a source.
+- Split is now 35/45/20 (35 easy, 45 medium, 20 hard). Lint flags on older ids (cm-03, cm-04, cm-05, cm-09, cm-28) left alone; no new id is flagged.
+- Not changed, but worth knowing: Wikipedia's list now shows 'Last Christmas' as Christmas No.1 again in 2026, so cm-24 ('in both 2023 and 2024') is still true but no longer the whole story.

@@ -90,3 +90,57 @@ Dropped or changed:
 - Painted lady: the red admiral is not offered as a wrong option, as it also migrates to Britain.
 - Considered and not used: rowan as 'mountain ash' (the wording would give away na-27); 'haar' as sea fog (too close to na-39); red deer as the largest land mammal (named in na-08).
 - na-50 replaced: "Conkers are the seeds of which tree?" is word for word a question in `verified/sci.json`, so the build dropped it. Now: the fruit of the bramble is the blackberry (sloes grow on blackthorn, elderberries on elder). https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/plants/wild-flowers/bramble/
+
+## 2026-12-30 top-up to the 35/45/20 split
+
+- na-61 — Frogspawn hatches into tadpoles, which grow hind legs, then front legs, and leave the pond as froglets (elver = young eel, fry = young fish, nymph = young insect) — https://nhm.ac.uk/discover/frogspawn-tadpoles-and-froglets.html; https://woodlandtrust.org.uk/blog/2019/04/amphibian-life-cycle/
+- na-62 — Rabbits live in colonies in underground burrow systems known as warrens — https://www.wildlifetrusts.org/node/46; https://mammal.org.uk/british-mammals/european-rabbit
+- na-63 — The 7-spot ladybird is red with black spots; adults and larvae eat aphids (greenfly), hence 'the gardener's friend' — https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/animals/beetles/7-spot-ladybird/; https://www.wildlifetrusts.org/node/5793686
+- na-64 — Molehills are soil pushed up from a mole's tunnels; lawns are where they are most noticed — https://wildlifetrusts.org/node/5; https://www.rhs.org.uk/biodiversity/moles
+- na-65 — Atlantic salmon return from the sea to the rivers where they hatched to spawn, leaping weirs and waterfalls over 3 metres — https://wildlifetrusts.org/node/811; https://www.discoverwildlife.com/fish/where-and-when-to-see-leaping-salmon-in-the-uk
+- na-66 — The ostrich is the largest living bird, up to 2.74 m and 156 kg — https://www.guinnessworldrecords.com/world-records/70905-largest-bird-living; https://www.nhm.ac.uk/discover/what-is-the-biggest-bird-in-the-world.html
+- na-67 — Herring gulls are the gulls known for taking chips at the seaside (Exeter and Sussex studies) — https://sussex.ac.uk/broadcast/read/61042; https://itv.com/news/2019-08-07/staring-out-seagulls-is-the-secret-to-protecting-your-chips-scientists-say
+- na-68 — The Crown has had the right to claim all unmarked mute swans in open water since at least the twelfth century — https://www.royal.uk/swans
+- na-69 — Canada's flag has a stylised 11-point red maple leaf — https://www.canada.ca/en/canadian-heritage/services/flag-canada-description.html; https://en.wikipedia.org/wiki/Flag_of_Canada
+- na-70 — Holly: evergreen, spiny leaves, red berries, still used for Christmas wreaths — https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/british-trees/a-z-of-british-trees/holly
+- na-71 — The dandelion's yellow flower is followed by the fluffy seed 'clock' children blow — https://wildlifetrusts.org/node/517; https://sussexwildlifetrust.org.uk/species/common-dandelion/
+- na-72 — The red poppy is the symbol of Remembrance, worn for the Poppy Appeal each November — https://www.britishlegion.org.uk/get-involved/remembrance/the-poppy/wearing-a-poppy-shows-you-care
+- na-73 — A rainbow is traditionally given seven colours, after Newton: red, orange, yellow, green, blue, indigo, violet — https://metoffice.gov.uk/learning/rainbows/colours-of-the-rainbow
+- na-74 — Hail is solid precipitation in balls of ice, formed in thunderclouds (sleet is a mix of rain and snow) — https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/hail
+- na-75 — 'Red sky at night, shepherd's delight' — https://weather.metoffice.gov.uk/learn-about/weather/how-weather-works/red-sky-at-night
+- na-76 — The hazel dormouse hibernates from October to April or May; the Dormouse is a guest in 'A Mad Tea-Party', chapter VII of Alice — https://www.wildlifetrusts.org/node/5560432; https://en.wikipedia.org/wiki/Dormouse_(Alice%27s_Adventures_in_Wonderland_character)
+- na-77 — A fox's den is called an earth in Britain (sett = badger, holt = otter, lodge = beaver) — https://www.wildlifeonline.me.uk/animals/article/red-fox-dens-earths-resting-sites; https://sussexwildlifetrust.org.uk/news/going-underground-animal-architects-of-the-natural-world
+- na-78 — A baby hedgehog is a hoglet — https://www.nhm.ac.uk/discover/hedgehog-erinaceus-europaeus.html; https://woodlandtrust.org.uk/trees-woods-and-wildlife/animals/mammals/hedgehog/
+- na-79 — Toads lay long strings of spawn; frogs lay clumps; newts lay single eggs folded in leaves — https://www.froglife.org/info-advice/frequently-asked-questions/spawn-tadpoles-identification/; https://www.wwt.org.uk/discover-wetlands/blog/how-to-tell-the-difference-between-frog-and-toad-spawn
+- na-80 — Otters were confirmed in Kent in August 2011, the last English county without them, after near-extinction in the 1970s — https://www.kentonline.co.uk/kent/news/amp/otters-back-in-kent-a72602/; https://livescience.com/30697-otters-return-to-england.html
+- na-81 — The Moray Firth has a resident population of about 200 bottlenose dolphins, the most northerly in the world — https://www.nature.scot/plants-animals-and-fungi/mammals/marine-mammals/bottlenose-dolphin; https://www.abdn.ac.uk/news/4356/
+- na-82 — The pike: long body, rows of sharp teeth, an apex predator of UK fresh waters — https://wildlifetrusts.org/node/819; https://canalrivertrust.org.uk/enjoy-the-waterways/fishing/fish-species/pike
+- na-83 — 'Twit-twoo' is the tawny owl: the female's 'ke-wick' and the male's hoot — https://woodlandtrust.org.uk/blog/2017/12/owl-calls; https://bto.org/learn/about-birds/birdfacts/tawny-owl
+- na-84 — Starlings gather at dusk from November to February in flocks called murmurations — https://www.rspb.org.uk/whats-happening/news/starlings-murmurations
+- na-85 — The farthing carried Harold Wilson Parker's wren on its reverse from 1937 to 1956 — https://col.rct.uk/collection/443692/george-vi-uniface-proof-of-the-reverse-of-the-farthing; https://onlinecoin.club/Coins/CoinType/United_Kingdom/Farthing_Wren
+- na-86 — Professor Yaffle in 'Bagpuss' is a carved wooden bookend in the shape of a woodpecker; 'yaffle' is a dialect name for the green woodpecker — https://en.wikipedia.com/wiki/Bagpuss
+- na-87 — The song thrush smashes snails against a stone known as an 'anvil'; the only British breeding thrush to do so — https://rspb.org.uk/birds-and-wildlife/song-thrush; https://www.discoverwildlife.com/animal-facts/birds/do-birds-other-than-song-thrushes-break-snail-shells-on-stones
+- na-88 — Vaughan Williams's 'The Lark Ascending', many times top of the Classic FM Hall of Fame — https://classicfm.com/composers/vaughan-williams/the-lark-ascending-history; https://en.wikipedia.com/wiki/Classic_FM_Hall_of_Fame
+- na-89 — Hummingbirds can hover and are the only birds able to fly backwards for any distance — https://www.discoverwildlife.com/animal-facts/facts-about-hummingbirds; https://discovermagazine.com/planet-earth/watch-this-hummingbirds-fly-forwards-and-backwards-with-equal-ease
+- na-90 — Sloes are the fruit of the blackthorn — https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/british-trees/a-z-of-british-trees/blackthorn
+- na-91 — Hazel's hanging male catkins are called 'lambs' tails' — https://www.countryfile.com/wildlife/trees-plants/hedgerow-plants-and-flowers-guide-how-to-identify-common-species/
+- na-92 — Dutch elm disease killed tens of millions of elms across the UK in the 1970s epidemic — https://www.forestresearch.gov.uk/tools-and-resources/fthr/pest-and-disease-resources/dutch-elm-disease; https://woodlandtrust.org.uk/trees-woods-and-wildlife/tree-pests-and-diseases/key-tree-pests-and-diseases/dutch-elm-disease/
+- na-93 — The Scottish Parliament named the Scots pine the national tree on 30 January 2014; rowan and holly trailed in the consultation — https://treesforlife.org.uk/concerted-action-needed-ensure-future-scotlands-national-tree/; https://www.countryfile.com/news/scots-pine-voted-a-scottish-national-emblem
+- na-94 — 'Daisy' is from Old English dæges ēage, 'day's eye' — https://merriam-webster.com/dictionary/daisy; https://www.etymonline.com/word/Daisy
+- na-95 — The fly agaric has a bright red cap with white spots — https://woodlandtrust.org.uk/trees-woods-and-wildlife/fungi-and-lichens/fly-agaric
+- na-96 — Windermere is the largest lake in England by length, area and volume (14.73 km²) — https://en.wikipedia.org/wiki/Windermere
+- na-97 — Durdle Door is a natural limestone arch near Lulworth in Dorset — https://en.wikipedia.org/wiki/Durdle_Door
+- na-98 — Wind speed is measured with an anemometer — https://weather.metoffice.gov.uk/guides/observations/how-we-measure-wind
+- na-99 — Isobars are the lines of equal pressure on a weather chart — https://rmets.org/metmatters/how-interpret-weather-chart
+- na-100 — The Giant's Causeway is over 40,000 interlocking basalt columns — https://www.nationaltrust.org.uk/visit/northern-ireland/giants-causeway
+
+Dropped or changed:
+
+- Lint after the easy pass and again after the medium pass: 35/45/20%, no giveaway, near-duplicate or may-date lines for the set.
+- na-73 was "Which is the highest mountain in Britain?" (Ben Nevis) and na-97 was "Which is Britain's longest river?" (Severn). Both facts are already asked in `verified/geo.json`, in other words, so lint did not catch them; replaced with the rainbow and Durdle Door questions.
+- na-96 says 'natural lake' so that reservoirs do not come into it.
+- na-89: the kingfisher is not offered as a wrong option, as some sources say it can fly backwards briefly.
+- na-78: 'piglet' is not offered as a wrong option, as one source gives it as another name for a baby hedgehog.
+- na-65: no trout among the wrong options, as sea trout also run upriver to spawn.
+- na-63: worded 'red insect', not 'beetle', which is the answer to na-07.
+- Considered and not used: great crested newt, mallard and mistletoe's white berries (too easy to be honest mediums); avocet as the RSPB's emblem and larch (too hard for medium); red grouse and badger facts (the words are in na-22 and na-51); crane fly as daddy-long-legs (the leatherjacket question in `verified/sci.json` has the same answer); no cricket-bat willow (sport).

@@ -83,3 +83,57 @@
 - fr-58: some listings spell the cat “Mrs. Whiskerson”, a few “Whiskerton”; the distractors are far enough away that the spelling does not matter.
 - fr-17, fr-31, fr-38 and fr-58 rest partly on press sources because Wikipedia’s episode summaries do not quote the line or name.
 - Distractor actors and invented names (fr-02, fr-24, fr-33, fr-38, fr-58, fr-61, fr-63) were checked only by their absence from the Wikipedia cast and episode lists.
+
+## 2026-12-30 top-up to the 35/45/20 split
+- fr-64: “Matt LeBlanc as Joey Tribbiani”. https://en.wikipedia.org/wiki/Friends
+- fr-65: “Courteney Cox as Monica Geller”. https://en.wikipedia.org/wiki/Friends
+- fr-66: “David Schwimmer as Ross Geller”; David Hyde Pierce (Frasier) and David Duchovny are not in the cast lists. https://en.wikipedia.org/wiki/Friends
+- fr-67: The character is Chandler Bing. https://en.wikipedia.org/wiki/Friends
+- fr-68: The character is Ross Geller. https://en.wikipedia.org/wiki/Friends
+- fr-69: The character is Phoebe Buffay. https://en.wikipedia.org/wiki/Phoebe_Buffay
+- fr-70: “Joey comes from a working-class Italian-American family of eight children”. https://en.wikipedia.org/wiki/Joey_Tribbiani
+- fr-71: Monica is “known for being a ‘neat freak’ obsessed with cleanliness”. https://en.wikipedia.org/wiki/Monica_Geller
+- fr-72: Phoebe is “a masseuse, vegetarian and self-taught musician”. https://en.wikipedia.org/wiki/Friends
+- fr-73: Chandler’s humour is “a defense mechanism developed during his parents’ divorce”. https://en.wikipedia.org/wiki/Chandler_Bing
+- fr-74: Monica’s flat is “across the landing from Joey and Chandler”, whose door is “across the hall”. https://planner5d.com/blog/friends-apartment/
+- fr-75: “He does not like sharing food”; his line “Joey doesn’t share food”. https://en.wikipedia.org/wiki/Joey_Tribbiani
+- fr-76: “Rachel arrives at Central Perk, wearing her wedding dress”. https://en.wikipedia.org/wiki/Friends
+- fr-77: “Episode titles officially begin with ‘The One ...’” (the pilot and the finale are the exceptions). https://en.wikipedia.org/wiki/Friends
+- fr-78: The theme’s first verse has “stuck in second gear”. https://americansongwriter.com/meaning-friends-theme-song-ill-be-there-for-you-song-lyrics/
+- fr-79: Ross works “at the American Museum of Natural History”, later a professor at New York University. https://en.wikipedia.org/wiki/Friends
+- fr-80: Monica’s set was painted purple (designer John Shaffner); “the living room has the purple walls”. https://www.marieclaire.co.uk/entertainment/tv-and-film/friends-purple-apartment-585516 and https://planner5d.com/blog/friends-apartment/
+- fr-81: “Joey … borrows Phoebe’s taxicab”; “Phoebe and Joey drive back to New York in Phoebe’s cab”. https://en.wikipedia.org/wiki/Friends_season_5 and https://en.wikipedia.org/wiki/Friends_season_6
+- fr-82: “Ross’s son, Ben”. https://en.wikipedia.org/wiki/Ross_Geller
+- fr-83: Emily is “an English woman”; Ross “says Rachel’s name instead of Emily’s during his vows”. https://en.wikipedia.org/wiki/Ross_Geller
+- fr-84: “Phoebe and Mike marry in season ten”; David, Gary and Pete are other characters’ or earlier boyfriends. https://en.wikipedia.org/wiki/Friends
+- fr-85: “Ross and Rachel marry each other after getting drunk in Las Vegas”. https://en.wikipedia.org/wiki/Ross_Geller
+- fr-86: “Chandler rebuts by suggesting Rachel and Monica give up their apartment to them”; “The girls lose the lightning round”. https://en.wikipedia.org/wiki/The_One_with_the_Embryos
+- fr-87: “To make amends, Monica visits Chandler at his apartment with a turkey stuck on her head”. https://en.wikipedia.org/wiki/The_One_with_All_the_Thanksgivings
+- fr-88: Ross wears new leather trousers on a first date and cannot get them back on in the bathroom. https://en.wikipedia.org/wiki/Friends_season_5 and https://www.bustle.com/entertainment/friends-ross-leather-pants-new-years-resolution
+- fr-89: “Ross wants to impress an impending date by whitening his teeth but overdoes it”. https://en.wikipedia.org/wiki/Friends_season_6
+- fr-90: “Joey takes the chair cushions, then puts on all of Chandler’s clothes”. https://en.wikipedia.org/wiki/Friends_season_3
+- fr-91: “Phoebe tries to teach Joey how to speak French for a play”. https://en.wikipedia.org/wiki/Friends_season_10
+- fr-92: “The gang goes to Barbados for Ross’ conference, where Monica’s hair becomes frizzy due to the humidity”. https://en.wikipedia.org/wiki/Friends_season_9
+- fr-93: Friends “aired on NBC from September 22, 1994, to May 6, 2004”. https://en.wikipedia.org/wiki/Friends
+- fr-94: “The special was hosted by James Corden”; it premiered on 27 May 2021. https://en.wikipedia.org/wiki/Friends:_The_Reunion
+- fr-95: “Richard Branson as the vendor who sells Joey a hat”. https://en.wikipedia.org/wiki/The_One_with_Ross%27s_Wedding
+- fr-96: “Hugh Laurie as the man sitting next to Rachel on the plane”; Fry, Atkinson and Firth are not in the article or the character list. https://en.wikipedia.org/wiki/The_One_with_Ross%27s_Wedding
+- fr-97: “Helen Baxendale as Emily Waltham”, Ross’s second wife. https://en.wikipedia.org/wiki/Friends_season_4
+- fr-98: “Julia Roberts as Susie Moss”, who is “seeking revenge” on Chandler for a humiliation in the fourth grade. https://en.wikipedia.org/wiki/Friends_season_2
+- fr-99: “Joey takes in a new roommate: dancer Janine (Elle Macpherson)”. https://en.wikipedia.org/wiki/Friends_season_6
+- fr-100: “Rachel’s sister Jill (Reese Witherspoon)”; Christina Applegate played the other sister, Amy. https://en.wikipedia.org/wiki/Friends_season_6 and https://en.wikipedia.org/wiki/List_of_Friends_and_Joey_characters
+
+### Dropped or changed while writing
+- The haircut question (“The Rachel”): the answer is a main character’s name, which is in most of the set’s wording.
+- “Where did Monica and Rachel become friends?” (at school): fr-46 already says “at school”.
+- Theme-song first line (“…gonna be this way”): its wording has “no one”, and “The One” is the answer to fr-77. fr-78 uses the “second gear” line instead.
+- Chandler’s move into advertising: confirmed, but closer to hard than medium.
+- “In which decade/year did Friends begin?”: fr-44 gives 1995 for the UK start.
+- Phoebe inheriting the taxi from her grandmother: one source says an aunt, so fr-81 only asks what she owns.
+- Questions with a main character as the answer (who says the wrong name, who is the vegetarian) were turned round so the name is in the question.
+
+### Notes
+- Lint after the easy pass and again after the medium pass: no giveaway, near-duplicate or may-date lines. Split 35/45/20 (35 easy, 45 medium, 20 hard of 100).
+- Left as they are, because lint cannot see them and they are hints, not answers: fr-20 (“jilted”) points towards fr-76’s wedding dress; fr-87’s turkey points towards fr-29’s Thanksgiving; fr-83 and fr-97 both touch Ross’s second marriage without naming the other’s answer.
+- Wrong options that are actors (fr-64 to fr-66, fr-94 to fr-100) were checked by their absence from Wikipedia’s Friends character list, except Helena Bonham Carter, Jimmy Fallon and Ellen DeGeneres, which are wrong simply because the named actor is confirmed in the part.
+- fr-74 and fr-80 rest on press and design sources; Wikipedia’s summaries do not describe the flats.

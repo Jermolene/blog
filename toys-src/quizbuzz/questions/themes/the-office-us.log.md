@@ -90,3 +90,59 @@ Nothing.
 - of-24: Wikipedia’s episode pages do not explain “Big Tuna”; the sources are the Cornell Daily Sun and Showbiz Cheat Sheet.
 - Considered and not used: Jim and Pam’s son (sources spell it both Philip and Phillip), the Scranton branch’s street address (1725 Slough Avenue would give away of-53), Michael’s charity fun run (no sport).
 - of-61: Wikipedia calls the picture a “drawing” in one place and the show’s pieces “paintings” in another, so the question says “picture”.
+
+## 2026-12-30 top-up to the 35/45/20 split
+
+- of-64: Filmed single-camera, with no audience or laugh track, “to mirror the look of an actual documentary”. https://en.wikipedia.org/wiki/The_Office_(American_TV_series)
+- of-65: “The characters, especially Jim and Pam, also look towards the camera when Michael creates an awkward situation.” https://en.wikipedia.org/wiki/The_Office_(American_TV_series)
+- of-66: Aired from 24 March 2005 to 16 May 2013. https://en.wikipedia.org/wiki/The_Office_(American_TV_series)
+- of-67: Jim is based on Tim Canterbury, played by Martin Freeman; Crook played Gareth, Ineson played Finch, Merchant co-created the series. https://en.wikipedia.org/wiki/Jim_Halpert and https://en.wikipedia.org/wiki/The_Office_(British_TV_series)
+- of-68: Pam’s counterpart in the British series is Dawn Tinsley; Donna, Trudy and Rachel are other characters in it. https://en.wikipedia.org/wiki/Pam_Beesly and https://en.wikipedia.org/wiki/The_Office_(British_TV_series)
+- of-69: “Based on the BBC series The Office”; first broadcast on BBC Two, 9 July 2001. https://en.wikipedia.org/wiki/The_Office_(British_TV_series)
+- of-70: “Halloween” (series two, first shown 18 October 2005); the cast wear costumes instead of their usual suits. https://en.wikipedia.org/wiki/Halloween_(The_Office)
+- of-71: The staff hold a Secret Santa gift exchange at the party before Michael turns it into Yankee Swap. https://en.wikipedia.org/wiki/Christmas_Party_(The_Office)
+- of-72: Series six, episode 13: Michael is outraged that Phyllis has been allowed to be Santa at the office party. https://en.wikipedia.org/wiki/Secret_Santa_(The_Office)
+- of-73: “The company’s downstairs warehouse”. https://en.wikipedia.org/wiki/Pilot_(The_Office)
+- of-74: Series five: Dwight stages a fire in the office to test fire safety, then reveals it was a drill. https://en.wikipedia.org/wiki/Stress_Relief_(The_Office)
+- of-75: The first-aid instructor tells the staff to pump to the tune of “Stayin’ Alive” by the Bee Gees. https://en.wikipedia.org/wiki/Stress_Relief_(The_Office) and https://en.wikipedia.org/wiki/Stayin%27_Alive
+- of-76: John Krasinski married English actress Emily Blunt on 10 July 2010. https://en.wikipedia.org/wiki/John_Krasinski
+- of-77: Kathy Bates plays Jo Bennett; she won the Best Actress Oscar for Misery (1990). https://en.wikipedia.org/wiki/List_of_The_Office_(American_TV_series)_characters and https://en.wikipedia.org/wiki/Kathy_Bates
+- of-78: Series three, episode six: Kelly invites the office to a Diwali celebration. https://en.wikipedia.org/wiki/Diwali_(The_Office)
+- of-79: Michael puts a brave face on “potential downsizing from corporate”. https://en.wikipedia.org/wiki/Pilot_(The_Office)
+- of-80: Stanley “is known for working on crossword puzzles during work and the various staff meetings”. https://en.wikipedia.org/wiki/List_of_The_Office_(American_TV_series)_characters
+- of-81: In the final episode Stanley “is enjoying retirement in Florida”. https://en.wikipedia.org/wiki/Finale_(The_Office)
+- of-82: Series three: Andy punches a hole in the office wall and is sent to anger management. https://en.wikipedia.org/wiki/The_Return_(The_Office) and https://en.wikipedia.org/wiki/Andy_Bernard
+- of-83: Series two: Michael accidentally burns his foot on a grill. https://en.wikipedia.org/wiki/The_Injury
+- of-84: Series four: in debt, Michael yells “I declare bankruptcy!” in the middle of the office. https://en.wikipedia.org/wiki/Money_(The_Office)
+- of-85: Series five: Michael starts a Willy Wonka-inspired promotion giving discounts to customers who find golden tickets. https://en.wikipedia.org/wiki/Golden_Ticket_(The_Office)
+- of-86: Series seven: Pam finds Michael at the airport and says goodbye as he is about to board. https://en.wikipedia.org/wiki/Goodbye,_Michael
+- of-87: Series two: Dwight is given a bobblehead model of himself as a Valentine’s gift. https://en.wikipedia.org/wiki/Valentine%27s_Day_(The_Office)
+- of-88: Jim helps a friend start a company in Philadelphia in the last series. https://en.wikipedia.org/wiki/Jim_Halpert
+- of-89: Dwight and Mose have turned Schrute Farms into a bed and breakfast. https://en.wikipedia.org/wiki/Dwight_Schrute
+- of-90: Dwight is Pennsylvania Dutch (descended from German settlers) with more recent German family. https://en.wikipedia.org/wiki/Dwight_Schrute
+- of-91: “His most recurring business wear is a mustard-colored, short-sleeved shirt.” https://en.wikipedia.org/wiki/Dwight_Schrute
+- of-92: David Wallace, CFO and later CEO, buys Dunder Mifflin at the end of series eight; Miner, Porter and Packer do not. https://en.wikipedia.org/wiki/List_of_The_Office_(American_TV_series)_characters
+- of-93: In the UK the show was named in listings magazines as The Office: An American Workplace. https://en.wikipedia.org/wiki/The_Office_(American_TV_series)
+- of-94: The run ended on 16 May 2013 with a two-part finale. https://en.wikipedia.org/wiki/The_Office_(American_TV_series)
+- of-95: Steve Carell voiced Gru in Despicable Me (2010). https://en.wikipedia.org/wiki/Steve_Carell
+- of-96: John Krasinski directed, co-wrote and co-starred in A Quiet Place (2018). https://en.wikipedia.org/wiki/John_Krasinski
+- of-97: Rashida Jones played Karen Filippelli in The Office and Ann Perkins in Parks and Recreation. https://en.wikipedia.org/wiki/Rashida_Jones
+- of-98: Series five opener: Jim proposes outside an interstate rest stop in the pouring rain. https://en.wikipedia.org/wiki/Weight_Loss_(The_Office)
+- of-99: The British series is set at the fictional Wernham Hogg; the three wrong options are invented names. https://en.wikipedia.org/wiki/The_Office_(British_TV_series)
+- of-100: Series two: Michael buys a $400 video iPod, far over the $20 limit. https://en.wikipedia.org/wiki/Christmas_Party_(The_Office)
+
+Dropped before writing, and why:
+
+- Michael’s meetings in the conference room, Dwight’s glasses, Michael’s improv class and the forklift in “Boys and Girls”: nothing in the pages read confirmed them.
+- Michael’s catchphrase: it is an innuendo tag, so not for a family room.
+- Questions answered by Jim, Pam, Dwight, Michael, Andy or Stanley: those names are in other questions’ wording.
+- “Who runs the warehouse?”, a salesman question, an accountant question and Pam’s mural: each would give away, or be given away by, another question (of-73, of-37, of-52).
+- Jim and Pam’s number of children: the answer “Two” is written out in “series two” elsewhere.
+- Anything about the company Jim joins beyond its city: it is a sports firm.
+
+Notes:
+
+- Lint prints no giveaway, near-duplicate or may-date line. Split is now 35/45/20 of 100.
+- of-64 and of-65 are close in subject (documentary, camera) but neither wording contains the other’s answer.
+- of-76 is labelled easy on the strength of a British audience and the options; it is the most borderline of the easy ones.
+- of-98: the answer says “rest stop”, as the source does; the scene is at a petrol station there.

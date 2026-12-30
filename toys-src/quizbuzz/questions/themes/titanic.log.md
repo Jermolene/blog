@@ -106,3 +106,57 @@ Dropped before writing:
 - Miranda Richardson as a distractor in ti-62: her not being in the film could not be confirmed from the page fetched, so Gloria Stuart was used.
 
 Left as is: the split is now 31/38/31%, hard-heavy against the 35/45/20 aim, because the top-up asked for 20 at every level. ti-51's distractors "QED" and "Man overboard" are deliberately soft, since Mayday is the only other real distress call that could be confirmed as wrong for 1912.
+
+## 2026-12-30 top-up to the 35/45/20 split
+
+Fifteen easy (ti-65 to ti-79) and 21 medium (ti-80 to ti-100) questions added, written and linted in two passes. The set is now 35 easy, 45 medium and 20 hard of 100. `node questions/lint.mjs questions/themes/titanic.json` prints no giveaway, near-duplicate or may-date lines.
+
+- ti-65: "RMS Titanic was a British ocean liner"; infobox flag United Kingdom. https://en.wikipedia.org/wiki/Titanic
+- ti-66: "she was the largest ship afloat upon entering service". Not the fastest: Mauretania held the Blue Riband from 1909 to 1929. https://en.wikipedia.org/wiki/Titanic and https://en.wikipedia.org/wiki/RMS_Mauretania_(1906)
+- ti-67: "The name Titanic derives from the Titans of Greek mythology." https://en.wikipedia.org/wiki/Titanic
+- ti-68: first class had "a 7 ft deep saltwater swimming pool, a gymnasium, a squash court, and a Victorian-style Turkish bath"; no cinema, bowling alley or ice rink is listed. https://en.wikipedia.org/wiki/Titanic
+- ti-69: she "departed westwards across the Atlantic". https://en.wikipedia.org/wiki/Sinking_of_the_Titanic
+- ti-70: "communication was in Morse code". https://en.wikipedia.org/wiki/Titanic
+- ti-71: left Southampton on 10 April 1912 and sank in the early hours of 15 April. https://en.wikipedia.org/wiki/Titanic
+- ti-72: "she struck an iceberg at 23:40" ship's time. https://en.wikipedia.org/wiki/Sinking_of_the_Titanic
+- ti-73: Smith ordered "put the women and children in and lower away"; Murdoch took it as women and children first, Lightoller as women and children only. https://en.wikipedia.org/wiki/Sinking_of_the_Titanic
+- ti-74: "A total of eight distress rockets were fired." https://en.wikipedia.org/wiki/Sinking_of_the_Titanic
+- ti-75: Downton Abbey's first episode starts as news of the sinking reaches the house. Poldark is set 1781–1801, Victoria begins in 1837 and Pride and Prejudice is set in the early 19th century. https://en.wikipedia.org/wiki/Downton_Abbey, https://en.wikipedia.org/wiki/Poldark_(2015_TV_series), https://en.wikipedia.org/wiki/Victoria_(British_TV_series), https://en.wikipedia.org/wiki/Pride_and_Prejudice_(1995_TV_series)
+- ti-76: "I'm the king of the world!" is Jack Dawson's line. https://en.wikiquote.org/wiki/Titanic_(1997_film)
+- ti-77: "Cameron's next film, Avatar (2009), surpassed it in 2010." Up, Sherlock Holmes and The Hangover are 2009 films that grossed far less. https://en.wikipedia.org/wiki/Titanic_(1997_film) and https://en.wikipedia.org/wiki/2009_in_film
+- ti-78: Titanic won Best Picture. Winslet lost Best Actress to Helen Hunt, and nobody from the film was nominated for Best Actor or Best Supporting Actor. https://en.wikipedia.org/wiki/70th_Academy_Awards
+- ti-79: running time 195 minutes. https://en.wikipedia.org/wiki/Titanic_(1997_film)
+- ti-80: "the hull was held together with over three million iron and steel rivets". https://en.wikipedia.org/wiki/Titanic
+- ti-81: "882 feet 9 inches (269.06 m) long". https://en.wikipedia.org/wiki/Titanic
+- ti-82: White Star gave its ships names ending in -ic. https://en.wikipedia.org/wiki/White_Star_Line
+- ti-83: the Grand Staircase "was capped with a dome of wrought iron and glass". https://en.wikipedia.org/wiki/Titanic
+- ti-84: lifeboats "could accommodate 1,178 people" against 2,207 aboard, 53%. https://en.wikipedia.org/wiki/Titanic
+- ti-85: "the lookouts had no binoculars in the crow's nest". Fleet "rang the lookout bell three times and telephoned the bridge", and Reginald Lee was with him. https://en.wikipedia.org/wiki/Sinking_of_the_Titanic
+- ti-86: "White Star chairman and managing director J. Bruce Ismay, Titanic's most controversial survivor". Gracie, Lightoller and Bride also survived but held no such post. https://en.wikipedia.org/wiki/Sinking_of_the_Titanic
+- ti-87: Marconi "supplied two of its employees, Jack Phillips and Harold Bride, as wireless operators". https://en.wikipedia.org/wiki/Titanic
+- ti-88: George V reigned from 6 May 1910 to 20 January 1936, after Edward VII and before Edward VIII. https://en.wikipedia.org/wiki/George_V
+- ti-89: "She sank two hours and forty minutes later at 02:20 ship's time." https://en.wikipedia.org/wiki/Sinking_of_the_Titanic
+- ti-90: the wreck "lies at a depth of about 12,500 feet (3,800 metres)", about 2.4 miles. https://en.wikipedia.org/wiki/Wreck_of_the_Titanic
+- ti-91: "The formations, which Ballard dubbed 'rusticles'". https://en.wikipedia.org/wiki/Wreck_of_the_Titanic
+- ti-92: the International Ice Patrol "was established in 1914 in response to the sinking of RMS Titanic". Trinity House dates from 1514, the RNLI from 1824 and the IMO from 1948. https://en.wikipedia.org/wiki/International_Ice_Patrol, https://en.wikipedia.org/wiki/Trinity_House, https://en.wikipedia.org/wiki/Royal_National_Lifeboat_Institution, https://en.wikipedia.org/wiki/International_Maritime_Organization
+- ti-93: Carpathia "finally arrived in New York on the evening of 18 April 1912". https://en.wikipedia.org/wiki/RMS_Carpathia
+- ti-94: "It lies in two main pieces about 2,000 feet (600 m) apart." https://en.wikipedia.org/wiki/Wreck_of_the_Titanic
+- ti-95: "about 325 nautical miles (370 miles; 600 kilometres) south-southeast off the coast of Newfoundland". https://en.wikipedia.org/wiki/Wreck_of_the_Titanic
+- ti-96: Kenneth More played Douglas Bader in Reach for the Sky (1956) and Second Officer Lightoller in A Night to Remember (1958). Bogarde, Mills and Hawkins are not in its cast list. https://en.wikipedia.org/wiki/Kenneth_More and https://en.wikipedia.org/wiki/A_Night_to_Remember_(1958_film)
+- ti-97: Titanic tied Ben-Hur (1959) for most Academy Awards won; only Ben-Hur, Titanic and The Return of the King have 11. https://en.wikipedia.org/wiki/Titanic_(1997_film) and https://en.wikipedia.org/wiki/List_of_Academy_Award_records
+- ti-98: "Titanic was the first film to reach the billion-dollar mark." https://en.wikipedia.org/wiki/Titanic_(1997_film)
+- ti-99: the treasure hunters recover "a safe containing a drawing of a young woman wearing the necklace". https://en.wikipedia.org/wiki/Titanic_(1997_film)
+- ti-100: Rose takes an axe from an emergency case and frees Jack from his handcuffs. https://www.gradesaver.com/titanic/study-guide/summary-part-4
+
+Dropped before writing:
+
+- Which painter Cal says "won't amount to a thing" (Picasso): not on the Wikipedia or Wikiquote pages fetched, so unconfirmed.
+- What Rose floats on after the sinking: Wikipedia says only "floating debris", so "a door" or "a panel" could not be confirmed, and it dwells on the ending.
+- "Who played Jack?" and "Which Titanic star won an Oscar for The Revenant?": both mirror the DiCaprio question in verified/film.json.
+- The ship's band playing on: given away by the wording of ti-32.
+- Rose travelling first class: too close to ti-53, which asks the same of Jack.
+- Questions needing "three" (propellers, rivets by number), "Belfast", "1912" or "North Atlantic" in the wording: they would answer older questions.
+- Number aboard, time the ship went down, sea temperature: kept out so the set does not dwell on the loss of life.
+- Lord Pirrie and Sir Cosmo Duff Gordon as distractors in ti-86: not confirmed on the page fetched, so Lightoller and Bride were used.
+
+Left as is: ti-75's distractors are period dramas set long before 1912, so they are easy to rule out; that suits an easy question. ti-74's distractors are deliberately soft for the same reason.

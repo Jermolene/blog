@@ -745,6 +745,462 @@
         "Chicago, Illinois"
       ],
       "d": 3
+    },
+    {
+      "id": "rh-63",
+      "subcategory": "The Franchise",
+      "question": "Which Texan city, home of TV’s Ewing family, had a Real Housewives series from 2016 to 2021?",
+      "answer": "Dallas",
+      "wrong": [
+        "Houston",
+        "Austin",
+        "San Antonio"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-64",
+      "subcategory": "The Franchise",
+      "question": "The Real Housewives of Johannesburg, first shown in 2018, was set in which country?",
+      "answer": "South Africa",
+      "wrong": [
+        "Kenya",
+        "Sierra Leone",
+        "Mozambique"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-65",
+      "subcategory": "The Franchise",
+      "question": "The Real Housewives of Auckland, shown in 2016, was set in which country?",
+      "answer": "New Zealand",
+      "wrong": [
+        "Australia",
+        "South Africa",
+        "Ireland"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-66",
+      "subcategory": "The Franchise",
+      "question": "In 2025, which British city got its own Real Housewives series?",
+      "answer": "London",
+      "wrong": [
+        "Manchester",
+        "Edinburgh",
+        "Brighton"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-67",
+      "subcategory": "The Franchise",
+      "question": "Salt Lake City, home of a Real Housewives series from 2020, is the headquarters of which church?",
+      "answer": "The Mormon Church",
+      "wrong": [
+        "The Quakers",
+        "The Amish",
+        "The Salvation Army"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-68",
+      "subcategory": "Beverly Hills",
+      "question": "Beverly Hills, setting of a Real Housewives series, is home to which luxury shopping street?",
+      "answer": "Rodeo Drive",
+      "wrong": [
+        "Fifth Avenue",
+        "Bond Street",
+        "Michigan Avenue"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-69",
+      "subcategory": "Beverly Hills",
+      "question": "A 2019 internet meme paired a shouting Beverly Hills housewife with which confused-looking pet?",
+      "answer": "A cat",
+      "wrong": [
+        "A rabbit",
+        "A llama",
+        "An owl"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-70",
+      "subcategory": "Beverly Hills",
+      "question": "Which actor was Denise Richards’s husband from 2002 to 2006?",
+      "answer": "Charlie Sheen",
+      "wrong": [
+        "Rob Lowe",
+        "Kiefer Sutherland",
+        "Matthew Perry"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-71",
+      "subcategory": "Beverly Hills",
+      "question": "Which Karma Chameleon singer appeared in the Beverly Hills series in 2017 as Dorit Kemsley’s house guest?",
+      "answer": "Boy George",
+      "wrong": [
+        "Simon Le Bon",
+        "Tony Hadley",
+        "Adam Ant"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-72",
+      "subcategory": "New York & New Jersey",
+      "question": "Sonja Morgan’s husband from 1998 to 2006 was a great-grandson of which famous banker?",
+      "answer": "J. P. Morgan",
+      "wrong": [
+        "Nathan Rothschild",
+        "John D. Rockefeller",
+        "Andrew Carnegie"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-73",
+      "subcategory": "New York & New Jersey",
+      "question": "Which TV mob drama of 1999–2007 shared its New Jersey setting with a Real Housewives series?",
+      "answer": "The Sopranos",
+      "wrong": [
+        "The Wire",
+        "Ozark",
+        "Peaky Blinders"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-74",
+      "subcategory": "New York & New Jersey",
+      "question": "Teresa Giudice’s parents emigrated to New Jersey from which country?",
+      "answer": "Italy",
+      "wrong": [
+        "Greece",
+        "Portugal",
+        "Spain"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-75",
+      "subcategory": "Atlanta & Orange County",
+      "question": "In 2020, Kandi Burruss won which American singing contest disguised as the Night Angel?",
+      "answer": "The Masked Singer",
+      "wrong": [
+        "American Idol",
+        "The Voice",
+        "America’s Got Talent"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-76",
+      "subcategory": "Atlanta & Orange County",
+      "question": "In 2014, NeNe Leakes competed on which American version of Strictly Come Dancing?",
+      "answer": "Dancing with the Stars",
+      "wrong": [
+        "So You Think You Can Dance",
+        "America’s Got Talent",
+        "Dance Moms"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-77",
+      "subcategory": "Atlanta & Orange County",
+      "question": "NeNe Leakes was a contestant in 2011 on The Celebrity Apprentice, hosted by whom?",
+      "answer": "Donald Trump",
+      "wrong": [
+        "Alan Sugar",
+        "Simon Cowell",
+        "Arnold Schwarzenegger"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-78",
+      "subcategory": "The Franchise",
+      "question": "In the opening titles, each housewife delivers a short quip known as what?",
+      "answer": "A tagline",
+      "wrong": [
+        "A toast",
+        "A limerick",
+        "A shout-out"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-79",
+      "subcategory": "The Franchise",
+      "question": "On the show, a part-time cast member is known as what ‘of the housewives’?",
+      "answer": "A friend",
+      "wrong": [
+        "A guest",
+        "A neighbour",
+        "A cousin"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-80",
+      "subcategory": "The Franchise",
+      "question": "Which reality-TV streaming service, launched in 2016, made its own British Real Housewives series in 2025?",
+      "answer": "Hayu",
+      "wrong": [
+        "BritBox",
+        "Crunchyroll",
+        "Mubi"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-81",
+      "subcategory": "The Franchise",
+      "question": "In their opening titles, the Salt Lake City housewives each hold which object?",
+      "answer": "A snowflake",
+      "wrong": [
+        "A snow globe",
+        "An icicle",
+        "A pine cone"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-82",
+      "subcategory": "The Franchise",
+      "question": "Which city got Canada’s first Real Housewives series in 2012?",
+      "answer": "Vancouver",
+      "wrong": [
+        "Toronto",
+        "Quebec City",
+        "Calgary"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-83",
+      "subcategory": "Beverly Hills",
+      "question": "Erika Girardi made her Broadway debut in 2020 as Roxie Hart in which musical?",
+      "answer": "Chicago",
+      "wrong": [
+        "Wicked",
+        "Hairspray",
+        "Mamma Mia!"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-84",
+      "subcategory": "Beverly Hills",
+      "question": "As a child, Kyle Richards played Alicia in which family drama series?",
+      "answer": "Little House on the Prairie",
+      "wrong": [
+        "The Waltons",
+        "Happy Days",
+        "Seven Brides for Seven Brothers"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-85",
+      "subcategory": "Beverly Hills",
+      "question": "Former Beverly Hills housewife Yolanda Hadid was born in which country?",
+      "answer": "The Netherlands",
+      "wrong": [
+        "Denmark",
+        "Sweden",
+        "The Czech Republic"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-86",
+      "subcategory": "Beverly Hills",
+      "question": "Lisa Rinna played Taylor McBride in which 1990s drama?",
+      "answer": "Melrose Place",
+      "wrong": [
+        "Dawson’s Creek",
+        "Twin Peaks",
+        "Ally McBeal"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-87",
+      "subcategory": "Beverly Hills",
+      "question": "Denise Richards played pilot Carmen Ibanez in which 1997 sci-fi film?",
+      "answer": "Starship Troopers",
+      "wrong": [
+        "The Fifth Element",
+        "Men in Black",
+        "Event Horizon"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-88",
+      "subcategory": "Beverly Hills",
+      "question": "Kyle Richards became known on the Beverly Hills series for which dance-floor trick?",
+      "answer": "The splits",
+      "wrong": [
+        "A cartwheel",
+        "A backflip",
+        "The limbo"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-89",
+      "subcategory": "Beverly Hills",
+      "question": "Garcelle Beauvais, a Beverly Hills housewife from 2020, was born in which Caribbean country?",
+      "answer": "Haiti",
+      "wrong": [
+        "Jamaica",
+        "Barbados",
+        "Trinidad and Tobago"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-90",
+      "subcategory": "New York & New Jersey",
+      "question": "Bethenny Frankel’s drinks brand began in 2009 with a bottled version of which cocktail?",
+      "answer": "Margarita",
+      "wrong": [
+        "Mojito",
+        "Cosmopolitan",
+        "Piña Colada"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-91",
+      "subcategory": "New York & New Jersey",
+      "question": "In 2018, Luann de Lesseps began performing which kind of stage show?",
+      "answer": "Cabaret",
+      "wrong": [
+        "Magic",
+        "Stand-up comedy",
+        "Ballet"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-92",
+      "subcategory": "New York & New Jersey",
+      "question": "For its 2023 series, what did the New York City show replace entirely?",
+      "answer": "Its cast",
+      "wrong": [
+        "Its theme tune",
+        "Its title",
+        "Its host"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-93",
+      "subcategory": "New York & New Jersey",
+      "question": "The New Jersey housewives often spent summer weekends ‘down the…’ what?",
+      "answer": "Shore",
+      "wrong": [
+        "Coast",
+        "Strand",
+        "Bay"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-94",
+      "subcategory": "Atlanta & Orange County",
+      "question": "Kandi Burruss co-wrote the 1999 hit Bills, Bills, Bills for which group?",
+      "answer": "Destiny’s Child",
+      "wrong": [
+        "En Vogue",
+        "All Saints",
+        "The Pussycat Dolls"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-95",
+      "subcategory": "Atlanta & Orange County",
+      "question": "Kandi Burruss gained a songwriting credit on which Ed Sheeran hit of 2017?",
+      "answer": "Shape of You",
+      "wrong": [
+        "Perfect",
+        "Galway Girl",
+        "Castle on the Hill"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-96",
+      "subcategory": "Atlanta & Orange County",
+      "question": "What was Cynthia Bailey’s career before she joined the Atlanta series in 2010?",
+      "answer": "Model",
+      "wrong": [
+        "Newsreader",
+        "Lawyer",
+        "Singer"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-97",
+      "subcategory": "Atlanta & Orange County",
+      "question": "What was Phaedra Parks’s profession when she joined the Atlanta series in 2010?",
+      "answer": "Lawyer",
+      "wrong": [
+        "Dentist",
+        "Accountant",
+        "Estate agent"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-98",
+      "subcategory": "Atlanta & Orange County",
+      "question": "Eva Marcille, an Atlanta housewife from 2018, had won which TV contest in 2004?",
+      "answer": "America’s Next Top Model",
+      "wrong": [
+        "Project Runway",
+        "Star Search",
+        "So You Think You Can Dance"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-99",
+      "subcategory": "Atlanta & Orange County",
+      "question": "Kim Zolciak’s signature look on the Atlanta series relied on a large collection of what?",
+      "answer": "Wigs",
+      "wrong": [
+        "Tiaras",
+        "Cowboy hats",
+        "Feather boas"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-100",
+      "subcategory": "Atlanta & Orange County",
+      "question": "Which move became Kenya Moore’s signature on the Atlanta series?",
+      "answer": "A twirl",
+      "wrong": [
+        "A curtsey",
+        "A moonwalk",
+        "A high kick"
+      ],
+      "d": 2
     }
   ]
 }

@@ -757,6 +757,450 @@
         "Brian Baumgartner"
       ],
       "d": 3
+    },
+    {
+      "id": "of-64",
+      "subcategory": "Cast & Crew",
+      "question": "The American Office is filmed to look like which kind of programme?",
+      "answer": "A documentary",
+      "wrong": [
+        "A soap opera",
+        "A game show",
+        "A news bulletin"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-65",
+      "subcategory": "Pranks & Plots",
+      "question": "What do Jim and Pam often glance at when Michael makes things awkward?",
+      "answer": "The camera",
+      "wrong": [
+        "The clock",
+        "The ceiling",
+        "The door"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-66",
+      "subcategory": "Cast & Crew",
+      "question": "In which decade did the American Office begin?",
+      "answer": "The 2000s",
+      "wrong": [
+        "The 1980s",
+        "The 1990s",
+        "The 2010s"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-67",
+      "subcategory": "Cast & Crew",
+      "question": "Which British actor played Tim, the character Jim is based on?",
+      "answer": "Martin Freeman",
+      "wrong": [
+        "Mackenzie Crook",
+        "Ralph Ineson",
+        "Stephen Merchant"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-68",
+      "subcategory": "The Staff",
+      "question": "Pam is based on which character in the British original?",
+      "answer": "Dawn",
+      "wrong": [
+        "Donna",
+        "Trudy",
+        "Rachel"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-69",
+      "subcategory": "Cast & Crew",
+      "question": "Which broadcaster made the British original of The Office?",
+      "answer": "The BBC",
+      "wrong": [
+        "ITV",
+        "Channel 4",
+        "Sky"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-70",
+      "subcategory": "Pranks & Plots",
+      "question": "For which October festival do the staff come to work in fancy dress?",
+      "answer": "Halloween",
+      "wrong": [
+        "Thanksgiving",
+        "Oktoberfest",
+        "Mardi Gras"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-71",
+      "subcategory": "Pranks & Plots",
+      "question": "The series two Christmas party starts with which anonymous gift-giving game?",
+      "answer": "Secret Santa",
+      "wrong": [
+        "Pass the parcel",
+        "Lucky dip",
+        "Tombola"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-72",
+      "subcategory": "Pranks & Plots",
+      "question": "Phyllis dresses as which festive figure in series six, to Michael’s fury?",
+      "answer": "Father Christmas",
+      "wrong": [
+        "An elf",
+        "A snowman",
+        "Rudolph the reindeer"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-73",
+      "subcategory": "Dunder Mifflin",
+      "question": "Which part of the Dunder Mifflin building lies downstairs from the office?",
+      "answer": "The warehouse",
+      "wrong": [
+        "The call centre",
+        "The print room",
+        "The staff canteen"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-74",
+      "subcategory": "Pranks & Plots",
+      "question": "In series five, Dwight causes panic by staging which emergency as a safety drill?",
+      "answer": "A fire",
+      "wrong": [
+        "A flood",
+        "A gas leak",
+        "A burglary"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-75",
+      "subcategory": "Pranks & Plots",
+      "question": "Which Bee Gees hit are the staff told to keep time to during first-aid training?",
+      "answer": "Stayin’ Alive",
+      "wrong": [
+        "Night Fever",
+        "How Deep Is Your Love",
+        "Jive Talkin’"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-76",
+      "subcategory": "Cast & Crew",
+      "question": "The actor who played Jim married which British actress in 2010?",
+      "answer": "Emily Blunt",
+      "wrong": [
+        "Keira Knightley",
+        "Carey Mulligan",
+        "Kate Winslet"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-77",
+      "subcategory": "Cast & Crew",
+      "question": "Which Oscar-winning star of Misery played company boss Jo Bennett?",
+      "answer": "Kathy Bates",
+      "wrong": [
+        "Glenn Close",
+        "Sissy Spacek",
+        "Meryl Streep"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-78",
+      "subcategory": "Pranks & Plots",
+      "question": "Kelly invites the office to celebrate which Hindu festival in series three?",
+      "answer": "Diwali",
+      "wrong": [
+        "Holi",
+        "Navaratri",
+        "Raksha Bandhan"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-79",
+      "subcategory": "Dunder Mifflin",
+      "question": "In the first episode, which threat from head office hangs over the branch?",
+      "answer": "Downsizing",
+      "wrong": [
+        "A pay freeze",
+        "An audit",
+        "A change of name"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-80",
+      "subcategory": "The Staff",
+      "question": "Which puzzles does Stanley do during work and staff meetings?",
+      "answer": "Crosswords",
+      "wrong": [
+        "Sudoku",
+        "Jigsaws",
+        "Word searches"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-81",
+      "subcategory": "The Staff",
+      "question": "To which American state has Stanley retired by the final episode?",
+      "answer": "Florida",
+      "wrong": [
+        "Arizona",
+        "Hawaii",
+        "California"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-82",
+      "subcategory": "The Staff",
+      "question": "What does a furious Andy punch a hole in during series three?",
+      "answer": "The wall",
+      "wrong": [
+        "A door",
+        "His desk",
+        "A window"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-83",
+      "subcategory": "Pranks & Plots",
+      "question": "Which part of his body does Michael burn in series two?",
+      "answer": "His foot",
+      "wrong": [
+        "His hand",
+        "His ear",
+        "His nose"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-84",
+      "subcategory": "Pranks & Plots",
+      "question": "Deep in debt in series four, what does Michael “declare” by shouting it across the office?",
+      "answer": "Bankruptcy",
+      "wrong": [
+        "Independence",
+        "War",
+        "An emergency"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-85",
+      "subcategory": "Pranks & Plots",
+      "question": "Michael’s series five discount promotion is inspired by which children’s book character?",
+      "answer": "Willy Wonka",
+      "wrong": [
+        "Peter Pan",
+        "Mary Poppins",
+        "Paddington Bear"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-86",
+      "subcategory": "Pranks & Plots",
+      "question": "Where does Pam catch up with Michael to say goodbye in series seven?",
+      "answer": "The airport",
+      "wrong": [
+        "The railway station",
+        "The car park",
+        "The bus depot"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-87",
+      "subcategory": "The Staff",
+      "question": "Which kind of doll of himself is Dwight given on Valentine’s Day in series two?",
+      "answer": "A bobblehead",
+      "wrong": [
+        "A Russian doll",
+        "A rag doll",
+        "A glove puppet"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-88",
+      "subcategory": "Dunder Mifflin",
+      "question": "In the final series, Jim helps a friend start a company in which Pennsylvania city?",
+      "answer": "Philadelphia",
+      "wrong": [
+        "Pittsburgh",
+        "Erie",
+        "Wilkes-Barre"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-89",
+      "subcategory": "The Staff",
+      "question": "As a sideline, Dwight and his cousin run their farm as what?",
+      "answer": "A bed and breakfast",
+      "wrong": [
+        "A petting zoo for children",
+        "A campsite",
+        "A riding school"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-90",
+      "subcategory": "The Staff",
+      "question": "Dwight’s family has its roots in which European country?",
+      "answer": "Germany",
+      "wrong": [
+        "Sweden",
+        "Switzerland",
+        "Hungary"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-91",
+      "subcategory": "The Staff",
+      "question": "What colour is the short-sleeved shirt Dwight most often wears to work?",
+      "answer": "Mustard",
+      "wrong": [
+        "Pale blue",
+        "White",
+        "Pink"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-92",
+      "subcategory": "Dunder Mifflin",
+      "question": "Which former chief financial officer buys Dunder Mifflin in series eight?",
+      "answer": "David Wallace",
+      "wrong": [
+        "Charles Miner",
+        "Josh Porter",
+        "Todd Packer"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-93",
+      "subcategory": "Cast & Crew",
+      "question": "British listings first billed the show as The Office: An American what?",
+      "answer": "Workplace",
+      "wrong": [
+        "Comedy",
+        "Adaptation",
+        "Story"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-94",
+      "subcategory": "Cast & Crew",
+      "question": "In which year was the final episode first shown?",
+      "answer": "2013",
+      "wrong": [
+        "2010",
+        "2011",
+        "2015"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-95",
+      "subcategory": "Cast & Crew",
+      "question": "The actor who played Michael voiced which villain in Despicable Me (2010)?",
+      "answer": "Gru",
+      "wrong": [
+        "Megamind",
+        "Syndrome",
+        "Lord Farquaad"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-96",
+      "subcategory": "Cast & Crew",
+      "question": "Which 2018 horror film did the actor who played Jim direct and star in?",
+      "answer": "A Quiet Place",
+      "wrong": [
+        "Get Out",
+        "Hereditary",
+        "The Conjuring"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-97",
+      "subcategory": "Cast & Crew",
+      "question": "Which Parks and Recreation actress played Karen, Jim’s girlfriend in series three?",
+      "answer": "Rashida Jones",
+      "wrong": [
+        "Amy Poehler",
+        "Aubrey Plaza",
+        "Natalie Morales"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-98",
+      "subcategory": "Pranks & Plots",
+      "question": "Where does Jim propose to Pam, in pouring rain, in series five?",
+      "answer": "A roadside rest stop",
+      "wrong": [
+        "A railway platform",
+        "A hospital waiting room",
+        "A ferry terminal"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-99",
+      "subcategory": "Cast & Crew",
+      "question": "What is the company called in the British original of The Office?",
+      "answer": "Wernham Hogg",
+      "wrong": [
+        "Wenlock Pryce",
+        "Hartley Brand",
+        "Dunmore Finch"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-100",
+      "subcategory": "Pranks & Plots",
+      "question": "Which pricey gadget does Michael buy as his office Christmas gift in series two?",
+      "answer": "An iPod",
+      "wrong": [
+        "A digital camera",
+        "A sat-nav",
+        "A games console"
+      ],
+      "d": 2
     }
   ]
 }

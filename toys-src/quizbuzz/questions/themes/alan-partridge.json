@@ -1199,6 +1199,138 @@
         "The band's instruments"
       ],
       "d": 3
+    },
+    {
+      "id": "ap-97",
+      "subcategory": "Travel Tavern",
+      "question": "What kind of programme is I'm Alan Partridge?",
+      "answer": "A sitcom",
+      "wrong": [
+        "A talent show",
+        "A soap opera",
+        "A documentary"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-98",
+      "subcategory": "The Comeback",
+      "question": "In Alpha Papa, what role do the police give Alan during the siege?",
+      "answer": "Negotiator",
+      "wrong": [
+        "Getaway driver",
+        "Sharpshooter",
+        "Decoy"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-99",
+      "subcategory": "On Air",
+      "question": "Which newspaper is Alan Partridge a loyal reader of?",
+      "answer": "Daily Mail",
+      "wrong": [
+        "The Guardian",
+        "Morning Star",
+        "Financial Times"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-100",
+      "subcategory": "Travel Tavern",
+      "question": "Asked for his favourite Beatles album, what does Alan choose?",
+      "answer": "The Best of the Beatles",
+      "wrong": [
+        "Sgt. Pepper's Lonely Hearts Club Band",
+        "Abbey Road",
+        "Revolver"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-101",
+      "subcategory": "Travel Tavern",
+      "question": "Alan ends a boastful story with \"Needless to say, I had the last…\" what?",
+      "answer": "Laugh",
+      "wrong": [
+        "Word",
+        "Dance",
+        "Biscuit"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-102",
+      "subcategory": "Travel Tavern",
+      "question": "What does Alan struggle to understand about his friend Michael?",
+      "answer": "His accent",
+      "wrong": [
+        "His jokes",
+        "His handwriting",
+        "His card tricks"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-103",
+      "subcategory": "Travel Tavern",
+      "question": "Complete the series 2 episode title: \"I Know What Alan Did Last…\"",
+      "answer": "Summer",
+      "wrong": [
+        "Winter",
+        "Christmas",
+        "Tuesday"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-104",
+      "subcategory": "On Air",
+      "question": "Alan describes his dress sense as \"sports\" what?",
+      "answer": "Casual",
+      "wrong": [
+        "Formal",
+        "Luxury",
+        "Vintage"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-105",
+      "subcategory": "Chat Show",
+      "question": "Which jacket was part of Alan's early look, worn with a badge and tie?",
+      "answer": "Blazer",
+      "wrong": [
+        "Anorak",
+        "Donkey jacket",
+        "Leather jacket"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-106",
+      "subcategory": "Chat Show",
+      "question": "On Knowing Me Knowing You, who were Alan's weekly guests?",
+      "answer": "Made-up characters",
+      "wrong": [
+        "Real film stars",
+        "Real politicians",
+        "Audience members"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ap-107",
+      "subcategory": "Chat Show",
+      "question": "On Knowing Me Knowing You, how did Alan often treat his guests?",
+      "answer": "Insulted them",
+      "wrong": [
+        "Flattered them",
+        "Ignored them",
+        "Gave them prizes"
+      ],
+      "d": 1
     }
   ]
 }

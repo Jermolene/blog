@@ -769,6 +769,438 @@
         "Ohio"
       ],
       "d": 3
+    },
+    {
+      "id": "ti-65",
+      "subcategory": "The Ship",
+      "question": "Under which country’s flag did the Titanic sail?",
+      "answer": "Britain",
+      "wrong": [
+        "United States",
+        "Germany",
+        "Canada"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ti-66",
+      "subcategory": "The Ship",
+      "question": "When she entered service, the Titanic was the world’s what?",
+      "answer": "Largest ship",
+      "wrong": [
+        "Fastest ship",
+        "First steel ship",
+        "First ocean liner"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ti-67",
+      "subcategory": "The Ship",
+      "question": "The Titanic took her name from which giants of Greek mythology?",
+      "answer": "Titans",
+      "wrong": [
+        "Cyclopes",
+        "Gorgons",
+        "Argonauts"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ti-68",
+      "subcategory": "The Ship",
+      "question": "Which of these could passengers use aboard the Titanic?",
+      "answer": "Swimming pool",
+      "wrong": [
+        "Cinema",
+        "Bowling alley",
+        "Ice rink"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ti-69",
+      "subcategory": "The Voyage",
+      "question": "In which direction was the Titanic crossing the ocean?",
+      "answer": "East to west",
+      "wrong": [
+        "West to east",
+        "North to south",
+        "South to north"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ti-70",
+      "subcategory": "The Voyage",
+      "question": "In which code did the Titanic’s wireless operators send their messages?",
+      "answer": "Morse code",
+      "wrong": [
+        "Semaphore",
+        "Braille",
+        "Pitman shorthand"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ti-71",
+      "subcategory": "The Voyage",
+      "question": "How long had the Titanic been at sea with passengers when she sank?",
+      "answer": "Under a week",
+      "wrong": [
+        "About a month",
+        "About a year",
+        "About five years"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ti-72",
+      "subcategory": "The Sinking",
+      "question": "At about what time did the Titanic strike the iceberg?",
+      "answer": "Near midnight",
+      "wrong": [
+        "Just after dawn",
+        "Around midday",
+        "Early evening"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ti-73",
+      "subcategory": "The Sinking",
+      "question": "Which rule was followed when the Titanic’s lifeboats were loaded?",
+      "answer": "Women and children first",
+      "wrong": [
+        "First come, first served",
+        "Officers and crew first",
+        "Passengers in ticket order"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ti-74",
+      "subcategory": "The Sinking",
+      "question": "What did the Titanic’s crew fire into the night sky to signal distress?",
+      "answer": "Rockets",
+      "wrong": [
+        "Cannon",
+        "Flaming arrows",
+        "Harpoons"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ti-75",
+      "subcategory": "The Sinking",
+      "question": "Which period drama’s first episode opens with news of the Titanic’s sinking?",
+      "answer": "Downton Abbey",
+      "wrong": [
+        "Poldark",
+        "Victoria",
+        "Pride and Prejudice"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ti-76",
+      "subcategory": "The 1997 Film",
+      "question": "Which line does Jack famously shout in the film Titanic?",
+      "answer": "I’m the king of the world!",
+      "wrong": [
+        "I’m on top of the world!",
+        "I’m the luckiest man alive!",
+        "Nothing can stop us now!"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ti-77",
+      "subcategory": "The 1997 Film",
+      "question": "Which 2009 film, by the same director, took Titanic’s place as the highest-grossing film ever?",
+      "answer": "Avatar",
+      "wrong": [
+        "Up",
+        "Sherlock Holmes",
+        "The Hangover"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ti-78",
+      "subcategory": "The 1997 Film",
+      "question": "Which of these Oscars did the 1997 film Titanic win?",
+      "answer": "Best Picture",
+      "wrong": [
+        "Best Actor",
+        "Best Actress",
+        "Best Supporting Actor"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ti-79",
+      "subcategory": "The 1997 Film",
+      "question": "Roughly how long does the 1997 film Titanic run?",
+      "answer": "Just over 3 hours",
+      "wrong": [
+        "About 1½ hours",
+        "Just over 2 hours",
+        "Nearly 5 hours"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ti-80",
+      "subcategory": "The Ship",
+      "question": "Millions of which fastenings held the Titanic’s hull together?",
+      "answer": "Rivets",
+      "wrong": [
+        "Bolts",
+        "Screws",
+        "Welds"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-81",
+      "subcategory": "The Ship",
+      "question": "Roughly how long was the Titanic?",
+      "answer": "About 880 feet",
+      "wrong": [
+        "About 480 feet",
+        "About 1,280 feet",
+        "About 1,680 feet"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-82",
+      "subcategory": "The Ship",
+      "question": "The names of the Titanic’s owners’ liners traditionally ended in which letters?",
+      "answer": "-ic",
+      "wrong": [
+        "-ia",
+        "-us",
+        "-on"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-83",
+      "subcategory": "The Ship",
+      "question": "Which feature of the Titanic was capped by a dome of iron and glass?",
+      "answer": "The Grand Staircase",
+      "wrong": [
+        "The ship’s bridge",
+        "The wireless cabin",
+        "The forward boiler room"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-84",
+      "subcategory": "The Ship",
+      "question": "The Titanic’s lifeboats had room for roughly what share of those on board?",
+      "answer": "About half",
+      "wrong": [
+        "About a tenth",
+        "About a quarter",
+        "Almost everyone"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-85",
+      "subcategory": "The Voyage",
+      "question": "What did the Titanic’s lookouts lack in the crow’s nest?",
+      "answer": "Binoculars",
+      "wrong": [
+        "A telephone",
+        "A warning bell",
+        "A second lookout"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-86",
+      "subcategory": "The Voyage",
+      "question": "Which survivor was chairman of the company that owned the Titanic?",
+      "answer": "Bruce Ismay",
+      "wrong": [
+        "Archibald Gracie",
+        "Charles Lightoller",
+        "Harold Bride"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-87",
+      "subcategory": "The Voyage",
+      "question": "Which company employed the Titanic’s wireless operators?",
+      "answer": "Marconi",
+      "wrong": [
+        "Western Union",
+        "The Post Office",
+        "Bell Telephone"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-88",
+      "subcategory": "The Voyage",
+      "question": "The Titanic sailed during the reign of which British monarch?",
+      "answer": "George V",
+      "wrong": [
+        "Victoria",
+        "Edward VII",
+        "Edward VIII"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-89",
+      "subcategory": "The Sinking",
+      "question": "About how long did the Titanic take to sink after striking the iceberg?",
+      "answer": "2 hours 40 minutes",
+      "wrong": [
+        "40 minutes",
+        "1 hour 20 minutes",
+        "5 hours 20 minutes"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-90",
+      "subcategory": "The Sinking",
+      "question": "At roughly what depth does the Titanic’s wreck lie?",
+      "answer": "About 2.5 miles",
+      "wrong": [
+        "About 300 feet",
+        "About half a mile",
+        "About 7 miles"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-91",
+      "subcategory": "The Sinking",
+      "question": "What name was given to the icicle-like rust formations on the Titanic’s wreck?",
+      "answer": "Rusticles",
+      "wrong": [
+        "Ironweed",
+        "Sea candles",
+        "Wreck barnacles"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-92",
+      "subcategory": "The Sinking",
+      "question": "Which body was set up in 1914, after the Titanic disaster, to warn ships of icebergs?",
+      "answer": "International Ice Patrol",
+      "wrong": [
+        "Trinity House",
+        "International Maritime Organization",
+        "Royal National Lifeboat Institution"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-93",
+      "subcategory": "The Sinking",
+      "question": "To which city did the rescue ship take the Titanic’s survivors?",
+      "answer": "New York",
+      "wrong": [
+        "Halifax",
+        "Boston",
+        "Southampton"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-94",
+      "subcategory": "The Sinking",
+      "question": "The Titanic’s wreck lies on the seabed in how many main pieces?",
+      "answer": "Two",
+      "wrong": [
+        "One",
+        "Four",
+        "Six"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-95",
+      "subcategory": "The Sinking",
+      "question": "The Titanic’s wreck lies about 370 miles off which Canadian island?",
+      "answer": "Newfoundland",
+      "wrong": [
+        "Vancouver Island",
+        "Baffin Island",
+        "Prince Edward Island"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-96",
+      "subcategory": "The Sinking",
+      "question": "Which star of Reach for the Sky played a Titanic officer in a 1958 film?",
+      "answer": "Kenneth More",
+      "wrong": [
+        "Dirk Bogarde",
+        "John Mills",
+        "Jack Hawkins"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-97",
+      "subcategory": "The 1997 Film",
+      "question": "Titanic equalled the record for most Oscar wins set by which 1959 epic?",
+      "answer": "Ben-Hur",
+      "wrong": [
+        "Spartacus",
+        "Lawrence of Arabia",
+        "The Ten Commandments"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-98",
+      "subcategory": "The 1997 Film",
+      "question": "Titanic was the first film to take more than how much at the worldwide box office?",
+      "answer": "$1 billion",
+      "wrong": [
+        "$100 million",
+        "$500 million",
+        "$5 billion"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-99",
+      "subcategory": "The 1997 Film",
+      "question": "In the film Titanic, the treasure hunters recover what from the wreck, hoping it holds a diamond?",
+      "answer": "A safe",
+      "wrong": [
+        "A suitcase",
+        "A hat box",
+        "A jewellery box"
+      ],
+      "d": 2
+    },
+    {
+      "id": "ti-100",
+      "subcategory": "The 1997 Film",
+      "question": "In the film Titanic, what does Rose use to free Jack from his handcuffs?",
+      "answer": "An axe",
+      "wrong": [
+        "A hairpin",
+        "A crowbar",
+        "A spare key"
+      ],
+      "d": 2
     }
   ]
 }

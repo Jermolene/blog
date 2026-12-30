@@ -49,3 +49,29 @@ One line per question: id — fact checked — source.
 - ap-96 answer first written as "Its name": lint flagged it against ap-04 ("takes its name from"), so reworded to "The band's name".
 
 Left flagged by lint: only older ids (giveaways among ap-01 to ap-69, ap-52 near-duplicate, "who plays" may-date lines). Split is now 21/58/21%.
+
+## 2026-12-30 top-up to the 35/45/20 split
+
+Asked for 15 easy; 11 added. All `"d": 1`.
+
+- ap-97 — I'm Alan Partridge is "a British sitcom created by Steve Coogan, Peter Baynham and Armando Iannucci" — https://en.wikipedia.org/wiki/I%27m_Alan_Partridge
+- ap-98 — "The police enlist Alan as a negotiator, and he gains Pat's trust" — https://en.wikipedia.org/wiki/Alan_Partridge:_Alpha_Papa
+- ap-99 — "He reads the right-wing newspaper the Daily Mail" — https://en.wikipedia.org/wiki/Alan_Partridge
+- ap-100 — Ben: "What's your favourite Beatles album then?" Alan: "Tough one. I think I'd have to say, 'The Best of The Beatles'" — https://everyrecordtellsastory.com/2013/04/01/its-the-40th-birthday-of-alan-partridges-favourite-beatles-album
+- ap-101 — "Needless to say, I had the last laugh" is listed among the I'm Alan Partridge quotes — https://en.wikiquote.org/wiki/Alan_Partridge
+- ap-102 — Alan "often has trouble understanding his strong northern accent" (Michael) — https://www.comedy.co.uk/tv/im_alan_partridge/characters/
+- ap-103 — Series 2 (2002) episode 5 is "I Know What Alan Did Last Summer" — https://en.wikipedia.org/wiki/I%27m_Alan_Partridge
+- ap-104 — Partridge described his styles as "sports casual" and "imperial leisure" — https://en.wikipedia.org/wiki/Alan_Partridge
+- ap-105 — "In earlier incarnations, Partridge's wardrobe included a blazer, badge and tie, driving gloves" — https://en.wikipedia.org/wiki/Alan_Partridge
+- ap-106 — David Schneider, Rebecca Front, Doon Mackichan and Patrick Marber "played Alan's weekly guests"; guest roles are characters such as "Sue Lewis, a quiet showjumper" — https://en.wikipedia.org/wiki/Knowing_Me_Knowing_You_with_Alan_Partridge_(TV_series)
+- ap-107 — Alan "often insults his guests and humiliates himself in the process" — https://en.wikipedia.org/wiki/Knowing_Me_Knowing_You_with_Alan_Partridge_(TV_series)
+
+### Dropped
+
+- Travel Tavern "equidistant between London and Norwich": no page I could open has the line.
+- "A Partridge Amongst the Pigeons" pitch: only a search summary mentions it; not on any page I opened.
+- "In which city is Alan based?" (Norwich) and "On which medium did Alan first appear?" (radio): honestly easy, but the answers are written out in many existing questions.
+- Michael's home city, the Irish TV executives, Alan's job on Mid Morning Matters, "Smell my cheese", "Stop getting Bond wrong": each is given away by, or gives away, an existing question.
+- Not labelled easy, so left out of this pass: "Cashback!", the traffic cone in "Basic Alan", the tour bus in Alpha Papa, the webcam on Mid Morning Matters, the 2025 mental-health series, how many series of I'm Alan Partridge. All sourced and usable as medium.
+
+Lint shows none of ap-97 to ap-107. Split is now 31 easy / 56 medium / 20 hard (29/52/19%).
