@@ -1,0 +1,77 @@
+// Mastermind, played by the studio's robots at 20×: every player gets ten questions on their own subject at their own level, nothing repeats, and the scores add up. Then once more with the toddler throwing things. Node Playwright (npm install in toys-src); run after building. PW_CHANNEL=chrome uses an installed Chrome.
+import assert from 'node:assert/strict';
+import {chromium} from 'playwright';
+const U=new URL('../quizbuzz-standalone.html',import.meta.url).href+'?speed=20';
+const browser=await chromium.launch({channel:process.env.PW_CHANNEL});
+async function lobby(){
+  const tab=await browser.newPage({viewport:{width:1180,height:900}});
+  tab.errs=[];tab.on('pageerror',e=>tab.errs.push(String(e)));
+  await tab.goto(U);
+  await tab.click('button[data-set="game"][data-val="mm"]');
+  await tab.waitForFunction('H.players.length===5');
+  return tab;
+}
+try{
+  const tab=await lobby();
+  assert.equal(await tab.getAttribute('.seg:has(button[data-set="game"])','aria-label'),'Quiz Mode');
+  await tab.click('#bStart');
+  await tab.evaluate("H.players.forEach(p=>onHostMsg(p.id,{t:'subject',c:'film'}))");
+  const view=await tab.evaluate('padView(H.players[0])');
+  assert.equal(view.s,'level');
+  assert.deepEqual(view.levels.map(l=>l.n),['Easy','Medium','Hard','Random']);
+  await tab.evaluate("[3,0,2,2,1].forEach((d,i)=>onHostMsg(H.players[i].id,{t:'level',d}))");
+
+  const phases=new Set(),asked=new Map(),numbered=new Set();
+  for(let i=0;i<4000;i++){
+    const now=await tab.evaluate("({phase:H.phase,chair:H.mm&&H.mm.chair,q:H.q&&{id:H.q.id,c:H.q.c,d:H.q.d},n:H.qi+1,pad:H.mm&&H.mm.chair&&H.phase==='q'?pads.find(p=>p.pid===H.mm.chair).el.innerText.toLowerCase():''})");
+    phases.add(now.phase);
+    if(now.phase==='final')break;
+    if(now.pad.includes(`question ${now.n} of 10`))numbered.add(now.chair+' '+now.n);
+    if(now.phase==='q')asked.set(now.chair+' '+now.q.id,{chair:now.chair,...now.q});
+    await tab.waitForTimeout(40);
+  }
+  const players=await tab.evaluate('H.players.map(p=>({id:p.id,name:p.name,subject:p.subject,level:p.level,score:p.score,right:p.mmRight,ms:p.mmMs}))');
+  const stage=await tab.evaluate("document.querySelector('#screen').innerText");
+  assert.deepEqual(tab.errs,[]);
+  for(const ph of ['mmpick','intro','q','reveal','mmdone','final'])assert.ok(phases.has(ph),ph);
+  const qs=[...asked.values()];
+  assert.equal(new Set(qs.map(q=>q.id)).size,qs.length,'a question was asked twice');
+  for(const p of players){
+    const theirs=qs.filter(q=>q.chair===p.id);
+    assert.equal(theirs.length,10,p.name);
+    for(let n=1;n<=10;n++)assert.ok(numbered.has(p.id+' '+n),`${p.name} question ${n}`);
+    assert.ok(theirs.every(q=>q.c==='film'),p.name);
+    if(p.level){assert.ok(theirs.every(q=>q.d===p.level),p.name);assert.equal(p.score,p.right*p.level*100,p.name)}
+    else assert.ok(p.score>=p.right*100&&p.score<=p.right*300,p.name);
+  }
+  assert.deepEqual(players.map(p=>p.level),[3,0,2,2,1]);
+  const at=[...players].sort((a,b)=>b.score-a.score||a.ms-b.ms).map(p=>stage.indexOf(p.name));
+  assert.ok(at.every(i=>i>=0));
+  assert.deepEqual(at,[...at].sort((a,b)=>a-b),'final board out of order');
+
+  const share=await tab.evaluate(()=>{
+    const c=H.players[0];Object.assign(c,{subject:'film',level:0});H.mm={chair:c.id,asked:new Set()};
+    const n={1:0,2:0,3:0};for(let i=0;i<6000;i++)n[mmRandomLevel(c)]++;
+    return [1,2,3].map(d=>Math.round(n[d]/60));
+  });
+  [35,45,20].forEach((want,i)=>assert.ok(Math.abs(share[i]-want)<=3,'Random mix '+share));
+  await tab.close();
+
+  const full=await lobby();
+  await full.click('#bStart');
+  const took=await full.evaluate("(H.players.forEach(p=>{onHostMsg(p.id,{t:'subject',c:'titanic'});onHostMsg(p.id,{t:'level',d:0})}),H.players.filter(p=>p.subject==='titanic'&&p.level===0).length)");
+  const fits=await full.evaluate("Math.floor(Bank.all.filter(q=>q.c==='titanic').length/10)");
+  assert.equal(took,Math.min(5,fits),'a subject took more players than it has questions for');
+  await full.close();
+
+  const tod=await lobby();
+  await tod.click('button[data-set="toddler"][data-val="true"]');
+  await tod.click('#bStart');
+  for(let i=0;i<4000&&await tod.evaluate("H.phase!=='final'");i++){
+    if(i%25===0)await tod.evaluate("H.mm&&H.mm.chair&&onToddler(H.mm.chair)");
+    await tod.waitForTimeout(40);
+  }
+  assert.equal(await tod.evaluate('H.phase'),'final');
+  assert.deepEqual(tod.errs,[]);
+  console.log('mastermind: ok',players.map(p=>`${p.name} ${p.score}`).join(', '));
+}finally{await browser.close()}
