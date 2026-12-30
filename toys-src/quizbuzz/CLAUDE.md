@@ -83,6 +83,19 @@ Scores never go below zero.
 
 The podiums stand in score order, highest on the left (seat order while tied), and slide when it changes (`slidePods`, Web Animations, so the constant redraws don't restart a slide). The order is held while a question is up. Since 2026-12-26.
 
+## Mastermind
+
+A second game, chosen in the lobby with **Quiz Mode** (`H.settings.game`: `show` or `mm`). Added 2026-12-30 from Fergus Ruston's fork. It is written as additions: the quiz show's rounds are untouched, and the code sits in the `mm…` functions plus `ROUNDS.mm`.
+
+- **Choosing**: on Start every phone picks a specialist subject (any themed set or general category, `mmSubjects`), then a level: Random (listed first, as the default), Easy, Medium or Hard (`MM_LEVELS`). 30 seconds (`MM_PICK_MS`); anyone who hasn't finished gets Random, and a random subject if they have none (`mmClosePick`).
+- **No repeats**: players may share a subject. `mmOpen` shows a level as taken once the subject couldn't give everyone on it ten different questions, so a small set holds fewer players. `H.mm.asked` keeps this game's questions apart.
+- **In the chair**: players go in seat order, ten questions each (`ROUNDS.mm.n`), 15 seconds a question, answered on their own phone, which shows "Question 3 of 10". The stage shows the question and the verdict; other phones show who is in the chair.
+- **Scoring**: a right answer scores by the question's own difficulty, 100/200/300 (`MM_PTS`). Random draws 35% easy, 45% medium, 20% hard (`MM_MIX`, `mmRandomLevel`) from whatever the subject has left.
+- **The end**: a board of scores with each player's subject and level; ties go to the faster total answering time (`mmMs`).
+- **Skips**: a skipped question costs no time but is spent (`H.mm.skipped`). If the chair's subject runs dry, the skipped ones come back (`mmAsk`), so a small set can't stop the game.
+- The subject list on the phone scrolls, with buttons at least 44px tall.
+- The lobby hides Length, the question sets and the running order while Mastermind is chosen. The toddler still works: a pie takes 150 from whoever it hits, and the chair's phone is sent freeze and jumble (`perm`, `frozenMs`) as in the quiz show.
+
 ## The toddler
 
 Decision: real power, and the toddler chooses whom to attack. Their phone shows a big coloured circle (initial) per player. A tap throws something at that player's podium, then a 25 s recharge ring. During a question, if the target can still answer: one of **freeze** (their buttons iced for 6 s), **jumble** (their answer buttons reorder), or **pie** (−150). At other times always **pie**. In the lobby a tap just makes confetti. Turned off with the Toddler button setting. The toddler's phone and the lobby (under the setting) say what the buttons do.
@@ -114,6 +127,7 @@ Chosen per game in the lobby: **Playing** (Jeremy is a contestant; nothing on th
 - `multi.py`: host + three phone windows + toddler over BroadcastChannel (needs `python3 -m http.server 8765` in the repo root), including a phone reload that rejoins.
 - `rejoin.mjs` (Node): phones coming back over the spare links (`python3 -m http.server 8766` here). The shared `../shared/test/lan.mjs` covers joining and reconnecting in all three games.
 - `lan.py`: real WebRTC joining between separate browser processes (needs `python3 -m http.server 8766`), handing each reply code to the host as the camera would; includes a mid-game rejoin.
+- `mastermind.mjs` (Node): a whole Mastermind game by the robots at 20×, checking subjects, levels, scores, no repeats and the Random mix, then a game with the toddler on. `PW_CHANNEL=chrome` uses an installed Chrome.
 - `join.py`, `tut.py`: lobby join walkthrough and phone tutorial screenshots.
 
 Headless Chromium reports `prefers-reduced-motion: reduce`, so CSS animations collapse in screenshots. The toddler's recharge ring is deliberately exempt.
