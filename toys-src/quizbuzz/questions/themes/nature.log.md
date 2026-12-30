@@ -60,3 +60,33 @@ One line per question: id — fact checked — source.
 - Elephant: says 'land animal', as the frilled shark's pregnancy may be longer.
 - Yellowhammer: the RSPB says the 'bread and no cheese' rhyme is a loose match, so the question asks whose song it is 'said to' be.
 - Michael Fish: he says he was talking about a hurricane in Florida, but the question only says what he told viewers.
+
+## 2026-12-30 top-up
+
+- na-46 — Brown hares do not burrow; they shelter in 'forms', shallow depressions in the ground or grass (sett = badger, holt = otter, drey = squirrel) — https://www.wildlifetrusts.org/node/44
+- na-47 — Shrikes are known as 'butcher birds' for keeping a larder of prey on thorns; the genus name Lanius is Latin for butcher — https://en.wikipedia.org/wiki/Red-backed_shrike; https://rspb.org.uk/birds-and-wildlife/red-backed-shrike
+
+## 2026-12-30 top-up to 20 per level
+
+- na-48 — The adder is Britain's only venomous snake (grass snake and smooth snake are not venomous; the slow worm is a legless lizard) — https://wildlifetrusts.org/wildlife-explorer/reptiles/adder
+- na-49 — Cuckoos never build a nest; females lay their eggs in other birds' nests, mostly meadow pipits, dunnocks and reed warblers — https://rspb.org.uk/birds-and-wildlife/cuckoo
+- na-50 — Conkers are the seeds of the horse chestnut; sweet chestnut seeds are a different, edible nut — https://www.woodlandtrust.org.uk/blog/2019/09/can-you-eat-conkers
+- na-51 — A male badger is a boar, a female a sow, the young cubs — https://gwct.org.uk/wildlife/species-of-the-month/2013/november/; https://www.daera-ni.gov.uk/articles/advice-badgers
+- na-52 — Painted ladies spread north each spring and summer from North Africa and reach Britain and Ireland; they cannot survive the British winter (peacock, brimstone and orange-tip are residents) — https://www.butterfly-conservation.org/butterflies/painted-lady
+- na-53 — The water shrew's saliva is venomous and stuns its prey, unusual among mammals — https://mammal.org.uk/british-mammals/water-shrew; https://www.wildlifetrusts.org/wildlife-explorer/mammals/water-shrew
+- na-54 — Male bitterns 'boom' from reedbeds, mid-March to mid-May; the loudest call of any UK bird — https://rspb.org.uk/birds-and-wildlife/bittern; https://rspb.org.uk/whats-happening/news/booming-bitterns
+- na-55 — The Manx shearwater's scientific name is Puffinus puffinus (the Atlantic puffin is Fratercula arctica) — https://en.wikipedia.org/wiki/Manx_shearwater; https://bto.org/learn/about-birds/birdfacts/manx-shearwater
+- na-56 — The lapwing is also known as the peewit, in imitation of its display calls — https://www.rspb.org.uk/birds-and-wildlife/lapwing
+- na-57 — The Fortingall Yew in a Perthshire churchyard; the Woodland Trust believes it the UK's oldest tree, 2,000–3,000 years old — https://en.wikipedia.org/wiki/Fortingall_Yew; https://woodlandtrust.org.uk/blog/2024/01/the-oldest-tree-in-the-uk-how-long-do-trees-live/
+- na-58 — Foxglove is Digitalis purpurea — https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/plants/wild-flowers/foxglove/
+- na-59 — Cloud cover is measured in oktas, eighths of the sky, from 0 to 8 — https://weather.metoffice.gov.uk/guides/observations/how-we-measure-cloud
+- na-60 — On a limestone pavement the fissures are grikes and the blocks between them clints — https://en.wikipedia.org/wiki/Limestone_pavement
+
+Dropped or changed:
+
+- Nothing dropped after checking. Lint prints no giveaway, near-duplicate or may-date lines for the set.
+- Water shrew: the mole is not offered as a wrong option, as its saliva is also said to contain a toxin; no other shrew is offered either.
+- Fortingall Yew: worded 'often called Britain's oldest', as a yew at Defynnog in Wales is a rival and the age is an estimate.
+- Painted lady: the red admiral is not offered as a wrong option, as it also migrates to Britain.
+- Considered and not used: rowan as 'mountain ash' (the wording would give away na-27); 'haar' as sea fog (too close to na-39); red deer as the largest land mammal (named in na-08).
+- na-50 replaced: "Conkers are the seeds of which tree?" is word for word a question in `verified/sci.json`, so the build dropped it. Now: the fruit of the bramble is the blackberry (sloes grow on blackthorn, elderberries on elder). https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/plants/wild-flowers/bramble/

@@ -64,3 +64,45 @@ Nothing.
 - Britannica could not be fetched, so every source is Wikipedia.
 - ti-33 (victims buried in Halifax) is accurate but sits close to the “nothing grim” rule. Left in.
 - ti-08, ti-23 and ti-26 have the answer tied for longest with a distractor.
+
+## 2026-12-30 set review
+
+Changes after a review of the set as a whole (`node questions/lint.mjs`), which found questions that answered each other.
+
+- ti-03: dropped "Belfast", which answered ti-02.
+- ti-07: dropped "at Belfast", which answered ti-02.
+- ti-08: "Harland & Wolff designer" became "of the Titanic's designers"; it answered ti-03.
+- ti-21: dropped "of 1912", which answered ti-22.
+- ti-47: "on arriving in New York" became "after she is rescued"; it answered ti-15.
+- ti-36: replaced. "Who played Jack?" mirrored "What is Leonardo DiCaprio's character called in Titanic?" in `verified/film.json`. Now asks where Jack and Rose stand with their arms outstretched: the bow, in the "I'm flying" scene. https://www.dga.org/craft/dgaq/issues/1401-winter-2014/shot-to-remember-titanic
+
+
+## 2026-12-30 top-up to 20 per level
+
+Seven easy and ten hard questions added. `node questions/lint.mjs` prints no giveaway, near-duplicate or may-date lines for the set.
+
+- ti-48: RMS is Royal Mail Ship; the Titanic carried mail under contract with the Royal Mail. https://en.wikipedia.org/wiki/Titanic
+- ti-49: the boilers were fuelled by burning coal. https://en.wikipedia.org/wiki/Titanic
+- ti-50: three passenger classes, First, Second and Third. https://en.wikipedia.org/wiki/Titanic
+- ti-51: the Titanic's Marconi operators intermixed CQD and SOS calls. Mayday dates from the early 1920s. https://en.wikipedia.org/wiki/SOS and https://en.wikipedia.org/wiki/Mayday
+- ti-52: Jack is "a poor nomadic artist". https://en.wikipedia.org/wiki/Titanic_(1997_film)
+- ti-53: Jack wins third-class tickets and travels third class. https://en.wikipedia.org/wiki/Titanic_(1997_film)
+- ti-54: the elderly Rose drops the necklace into the sea over the wreck. https://en.wikipedia.org/wiki/Titanic_(1997_film)
+- ti-55: Olympic and Titanic were both registered at Liverpool. https://en.wikipedia.org/wiki/Titanic
+- ti-56: Britannic, third of the class, was launched on 26 February 1914. Oceanic and Adriatic were not sister ships and Olympic was the older one. https://en.wikipedia.org/wiki/HMHS_Britannic
+- ti-57: Jack Phillips was chief wireless operator; Harold Bride was his junior, Harold Cottam was on the Carpathia and Cyril Evans on the Californian. https://en.wikipedia.org/wiki/Jack_Phillips_(wireless_officer) and https://en.wikipedia.org/wiki/Harold_Bride
+- ti-58: Lady Duff Gordon was the fashion designer "Lucile"; the novelist was her sister Elinor Glyn. https://en.wikipedia.org/wiki/Lucy,_Lady_Duff-Gordon
+- ti-59: Millvina Dean was the last living survivor and died on 31 May 2009. Eva Hart died in 1996, Edith Haisman in 1997 and Lillian Asplund in 2006. https://en.wikipedia.org/wiki/Millvina_Dean and https://en.wikipedia.org/wiki/Edith_Haisman
+- ti-60: First Officer Murdoch was in charge when the iceberg was sighted. Lightoller had handed over the watch at about 10 pm and Boxhall was in the officers' quarters. https://en.wikipedia.org/wiki/William_McMaster_Murdoch
+- ti-61: Arthur Rostron was captain of the Carpathia. Stanley Lord captained the Californian, Herbert Haddock the Olympic and William Turner the Lusitania. https://en.wikipedia.org/wiki/Arthur_Rostron and https://en.wikipedia.org/wiki/Stanley_Lord
+- ti-62: Frances Fisher played Ruth DeWitt Bukater. Kathy Bates played Molly Brown, Suzy Amis played Lizzy Calvert and Gloria Stuart the elderly Rose. https://en.wikipedia.org/wiki/Titanic_(1997_film)
+- ti-63: Fabrizio De Rossi is Jack's Italian best friend. https://en.wikipedia.org/wiki/Titanic_(1997_film)
+- ti-64: Jack is from Chippewa Falls, Wisconsin. https://en.wikipedia.org/wiki/Titanic_(1997_film)
+
+Dropped before writing:
+
+- "What did the Titanic hit?" and "The Titanic was said to be what?": the answers (iceberg, unsinkable) are written out in ti-19, ti-26 and ti-27.
+- Who played Thomas Andrews in the film: the wording would answer ti-08.
+- Miranda Richardson as a distractor in ti-62: her not being in the film could not be confirmed from the page fetched, so Gloria Stuart was used.
+
+Left as is: the split is now 31/38/31%, hard-heavy against the 35/45/20 aim, because the top-up asked for 20 at every level. ti-51's distractors "QED" and "Man overboard" are deliberately soft, since Mayday is the only other real distress call that could be confirmed as wrong for 1912.

@@ -29,7 +29,7 @@
     {
       "id": "rh-03",
       "subcategory": "The Franchise",
-      "question": "Who hosts the American Real Housewives reunion shows?",
+      "question": "Who hosted the American Real Housewives reunion shows throughout the 2010s?",
       "answer": "Andy Cohen",
       "wrong": [
         "Ryan Seacrest",
@@ -41,7 +41,7 @@
     {
       "id": "rh-04",
       "subcategory": "The Franchise",
-      "question": "What is the name of Andy Cohen’s late-night chat show?",
+      "question": "Which late-night chat show did the Real Housewives’ reunion host launch in 2009?",
       "answer": "Watch What Happens Live",
       "wrong": [
         "Chelsea Lately",
@@ -101,7 +101,7 @@
     {
       "id": "rh-09",
       "subcategory": "The Franchise",
-      "question": "Which city outside America got its own Bravo Real Housewives series in 2022?",
+      "question": "In 2022, which city became the first outside America to get a Real Housewives series from the original American channel?",
       "answer": "Dubai",
       "wrong": [
         "London",
@@ -161,7 +161,7 @@
     {
       "id": "rh-14",
       "subcategory": "Beverly Hills",
-      "question": "What was the name of Lisa Vanderpump’s famous Pomeranian?",
+      "question": "A Beverly Hills housewife’s Pomeranian became famous in his own right. What was his name?",
       "answer": "Giggy",
       "wrong": [
         "Gizmo",
@@ -173,7 +173,7 @@
     {
       "id": "rh-15",
       "subcategory": "Beverly Hills",
-      "question": "Which spin-off followed the staff at Lisa Vanderpump’s restaurant SUR?",
+      "question": "Which spin-off followed the staff at the West Hollywood restaurant SUR?",
       "answer": "Vanderpump Rules",
       "wrong": [
         "Million Dollar Listing",
@@ -245,7 +245,7 @@
     {
       "id": "rh-21",
       "subcategory": "Beverly Hills",
-      "question": "Lisa Rinna is married to which actor?",
+      "question": "Which actor did Lisa Rinna marry in 1997?",
       "answer": "Harry Hamlin",
       "wrong": [
         "Tom Selleck",
@@ -509,7 +509,7 @@
     {
       "id": "rh-43",
       "subcategory": "Atlanta & Orange County",
-      "question": "Which original Orange County housewife ran her own insurance business?",
+      "question": "Which housewife from the very first series ran her own insurance business?",
       "answer": "Vicki Gunvalson",
       "wrong": [
         "Kimberly Bryant",
@@ -521,7 +521,7 @@
     {
       "id": "rh-44",
       "subcategory": "Atlanta & Orange County",
-      "question": "The early Orange County series centred on which gated community?",
+      "question": "The very first Real Housewives series centred on which gated community?",
       "answer": "Coto de Caza",
       "wrong": [
         "Laguna Beach",
@@ -551,6 +551,198 @@
         "Smash",
         "Nashville",
         "Empire"
+      ],
+      "d": 3
+    },
+    {
+      "id": "rh-47",
+      "subcategory": "The Franchise",
+      "question": "The Real Housewives title was a nod to which hit drama set on Wisteria Lane?",
+      "answer": "Desperate Housewives",
+      "wrong": [
+        "Sex and the City",
+        "The Good Wife",
+        "The Bold and the Beautiful"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-48",
+      "subcategory": "The Franchise",
+      "question": "Which Florida city got its own Real Housewives series in 2011?",
+      "answer": "Miami",
+      "wrong": [
+        "Orlando",
+        "Tampa",
+        "Key West"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-49",
+      "subcategory": "The Franchise",
+      "question": "Which ITV channel launched Britain’s first Real Housewives series in 2015?",
+      "answer": "ITVBe",
+      "wrong": [
+        "ITV2",
+        "ITV4",
+        "ITV Encore"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-50",
+      "subcategory": "Beverly Hills",
+      "question": "Beverly Hills, home of a Real Housewives series since 2010, is in which American state?",
+      "answer": "California",
+      "wrong": [
+        "Florida",
+        "Nevada",
+        "North Carolina"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-51",
+      "subcategory": "Beverly Hills",
+      "question": "In their opening titles, the Beverly Hills housewives each hold which object?",
+      "answer": "A diamond",
+      "wrong": [
+        "A pearl necklace",
+        "A champagne flute",
+        "A gold star"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-52",
+      "subcategory": "New York & New Jersey",
+      "question": "The New York City housewives often spent summers in which Long Island resort area?",
+      "answer": "The Hamptons",
+      "wrong": [
+        "Cape Cod",
+        "Nantucket",
+        "Martha’s Vineyard"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-53",
+      "subcategory": "Atlanta & Orange County",
+      "question": "The Real Housewives of Atlanta is set in which American state?",
+      "answer": "Georgia",
+      "wrong": [
+        "Alabama",
+        "Tennessee",
+        "Louisiana"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-54",
+      "subcategory": "Atlanta & Orange County",
+      "question": "Atlanta’s Phaedra Parks played which Scottish-castle game show, hosted in America by Alan Cumming, in 2024?",
+      "answer": "The Traitors",
+      "wrong": [
+        "The Mole",
+        "Big Brother",
+        "The Amazing Race"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-55",
+      "subcategory": "New York & New Jersey",
+      "question": "The Upper East Side, home to several original New York City housewives, is in which borough?",
+      "answer": "Manhattan",
+      "wrong": [
+        "Brooklyn",
+        "Staten Island",
+        "The Bronx"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-56",
+      "subcategory": "New York & New Jersey",
+      "question": "New York City housewife Ramona Singer put her name to which white wine?",
+      "answer": "Pinot Grigio",
+      "wrong": [
+        "Chardonnay",
+        "Sauvignon Blanc",
+        "Riesling"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-57",
+      "subcategory": "New York & New Jersey",
+      "question": "Which river separates New Jersey, home of a Real Housewives series, from New York City?",
+      "answer": "The Hudson",
+      "wrong": [
+        "The Potomac",
+        "The Mississippi",
+        "The Colorado"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-58",
+      "subcategory": "Beverly Hills",
+      "question": "Which zip code, made famous by a 1990s teen drama, covers much of Beverly Hills?",
+      "answer": "90210",
+      "wrong": [
+        "10001",
+        "33139",
+        "60601"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-59",
+      "subcategory": "The Franchise",
+      "question": "The Real Housewives of Jersey, a British series from 2020, is set in which island group?",
+      "answer": "The Channel Islands",
+      "wrong": [
+        "The Isles of Scilly",
+        "The Hebrides",
+        "The Shetland Islands"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-60",
+      "subcategory": "Atlanta & Orange County",
+      "question": "Complete the name of Kandi Burruss’s Atlanta restaurant, opened in 2017: Old Lady…",
+      "answer": "Gang",
+      "wrong": [
+        "Club",
+        "Crew",
+        "Kitchen"
+      ],
+      "d": 3
+    },
+    {
+      "id": "rh-61",
+      "subcategory": "Beverly Hills",
+      "question": "Adrienne Maloof’s family opened which Las Vegas casino resort in 2001?",
+      "answer": "The Palms",
+      "wrong": [
+        "The Bellagio",
+        "Caesars Palace",
+        "The Venetian"
+      ],
+      "d": 3
+    },
+    {
+      "id": "rh-62",
+      "subcategory": "The Franchise",
+      "question": "Which American city’s Real Housewives series was cancelled after just one season in 2010?",
+      "answer": "Washington, D.C.",
+      "wrong": [
+        "Dallas, Texas",
+        "Boston, Massachusetts",
+        "Chicago, Illinois"
       ],
       "d": 3
     }

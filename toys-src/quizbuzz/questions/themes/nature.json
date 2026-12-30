@@ -541,6 +541,186 @@
         "Sandstone"
       ],
       "d": 2
+    },
+    {
+      "id": "na-46",
+      "subcategory": "British Wildlife",
+      "question": "What is the shallow hollow where a hare rests called?",
+      "answer": "Form",
+      "wrong": [
+        "Sett",
+        "Holt",
+        "Drey"
+      ],
+      "d": 3
+    },
+    {
+      "id": "na-47",
+      "subcategory": "Birds",
+      "question": "Which bird is nicknamed the ‘butcher bird’?",
+      "answer": "Shrike",
+      "wrong": [
+        "Sparrowhawk",
+        "Magpie",
+        "Kestrel"
+      ],
+      "d": 3
+    },
+    {
+      "id": "na-48",
+      "subcategory": "British Wildlife",
+      "question": "Which is Britain’s only venomous snake?",
+      "answer": "Adder",
+      "wrong": [
+        "Grass snake",
+        "Smooth snake",
+        "Slow worm"
+      ],
+      "d": 1
+    },
+    {
+      "id": "na-49",
+      "subcategory": "Birds",
+      "question": "Which bird lays its eggs in other birds’ nests?",
+      "answer": "Cuckoo",
+      "wrong": [
+        "Magpie",
+        "Jay",
+        "Woodpigeon"
+      ],
+      "d": 1
+    },
+    {
+      "id": "na-50",
+      "subcategory": "Trees & Plants",
+      "question": "What is the fruit of the bramble called?",
+      "answer": "Blackberry",
+      "wrong": [
+        "Raspberry",
+        "Sloe",
+        "Elderberry"
+      ],
+      "d": 1
+    },
+    {
+      "id": "na-51",
+      "subcategory": "British Wildlife",
+      "question": "What is a male badger called?",
+      "answer": "Boar",
+      "wrong": [
+        "Buck",
+        "Dog",
+        "Jack"
+      ],
+      "d": 3
+    },
+    {
+      "id": "na-52",
+      "subcategory": "British Wildlife",
+      "question": "Which butterfly reaches Britain each year from as far away as North Africa?",
+      "answer": "Painted lady",
+      "wrong": [
+        "Peacock",
+        "Brimstone",
+        "Orange-tip"
+      ],
+      "d": 3
+    },
+    {
+      "id": "na-53",
+      "subcategory": "British Wildlife",
+      "question": "Which small British mammal has venomous saliva to stun its prey?",
+      "answer": "Water shrew",
+      "wrong": [
+        "Harvest mouse",
+        "Hazel dormouse",
+        "Bank vole"
+      ],
+      "d": 3
+    },
+    {
+      "id": "na-54",
+      "subcategory": "Birds",
+      "question": "Which shy reedbed bird is known for its deep ‘boom’ in spring?",
+      "answer": "Bittern",
+      "wrong": [
+        "Water rail",
+        "Reed warbler",
+        "Marsh harrier"
+      ],
+      "d": 3
+    },
+    {
+      "id": "na-55",
+      "subcategory": "Birds",
+      "question": "Which seabird has the Latin name Puffinus puffinus?",
+      "answer": "Manx shearwater",
+      "wrong": [
+        "Atlantic puffin",
+        "Razorbill",
+        "Storm petrel"
+      ],
+      "d": 3
+    },
+    {
+      "id": "na-56",
+      "subcategory": "Birds",
+      "question": "Which farmland bird is also called the peewit, after its call?",
+      "answer": "Lapwing",
+      "wrong": [
+        "Curlew",
+        "Snipe",
+        "Corncrake"
+      ],
+      "d": 3
+    },
+    {
+      "id": "na-57",
+      "subcategory": "Trees & Plants",
+      "question": "The ancient Fortingall tree in Perthshire, often called Britain’s oldest, is which kind?",
+      "answer": "Yew",
+      "wrong": [
+        "Oak",
+        "Scots pine",
+        "Lime"
+      ],
+      "d": 3
+    },
+    {
+      "id": "na-58",
+      "subcategory": "Trees & Plants",
+      "question": "Which wild flower has the Latin name Digitalis?",
+      "answer": "Foxglove",
+      "wrong": [
+        "Snowdrop",
+        "Primrose",
+        "Honeysuckle"
+      ],
+      "d": 3
+    },
+    {
+      "id": "na-59",
+      "subcategory": "Weather & Landscape",
+      "question": "Cloud cover is measured in eighths of the sky called what?",
+      "answer": "Oktas",
+      "wrong": [
+        "Knots",
+        "Isobars",
+        "Millibars"
+      ],
+      "d": 3
+    },
+    {
+      "id": "na-60",
+      "subcategory": "Weather & Landscape",
+      "question": "On a limestone pavement, what are the deep cracks between the blocks called?",
+      "answer": "Grikes",
+      "wrong": [
+        "Clints",
+        "Tarns",
+        "Becks"
+      ],
+      "d": 3
     }
   ]
 }

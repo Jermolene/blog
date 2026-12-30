@@ -1,0 +1,762 @@
+{
+  "code": "friends",
+  "category": "Friends",
+  "questions": [
+    {
+      "id": "fr-01",
+      "subcategory": "The Six Friends",
+      "question": "In which city is Friends set?",
+      "answer": "New York",
+      "wrong": [
+        "Chicago",
+        "Boston",
+        "Philadelphia"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fr-02",
+      "subcategory": "The Six Friends",
+      "question": "What is the name of the coffee house where the friends meet?",
+      "answer": "Central Perk",
+      "wrong": [
+        "Java Joe’s",
+        "The Daily Grind",
+        "Café Nervosa"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fr-03",
+      "subcategory": "The Six Friends",
+      "question": "What is Joey’s famous chat-up line?",
+      "answer": "How you doin’?",
+      "wrong": [
+        "Come here often?",
+        "Hey, gorgeous!",
+        "What’s cooking?"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fr-04",
+      "subcategory": "The Six Friends",
+      "question": "What is Monica’s profession for most of the series?",
+      "answer": "Chef",
+      "wrong": [
+        "Nurse",
+        "Teacher",
+        "Florist"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fr-05",
+      "subcategory": "The Six Friends",
+      "question": "What does Ross study for a living?",
+      "answer": "Dinosaurs",
+      "wrong": [
+        "Butterflies",
+        "Volcanoes",
+        "Ancient Egypt"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fr-06",
+      "subcategory": "The Six Friends",
+      "question": "How are Ross and Monica related?",
+      "answer": "Brother and sister",
+      "wrong": [
+        "Cousins",
+        "Uncle and niece",
+        "Stepbrother and stepsister"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fr-07",
+      "subcategory": "The Six Friends",
+      "question": "What job does Rachel take at the start of the series?",
+      "answer": "Waitress",
+      "wrong": [
+        "Nanny",
+        "Receptionist",
+        "Shop assistant"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fr-08",
+      "subcategory": "The Six Friends",
+      "question": "What is Joey’s surname?",
+      "answer": "Tribbiani",
+      "wrong": [
+        "Tortelli",
+        "Castellano",
+        "Barone"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fr-09",
+      "subcategory": "The Six Friends",
+      "question": "What is Rachel’s surname?",
+      "answer": "Green",
+      "wrong": [
+        "Geller",
+        "Bing",
+        "Buffay"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fr-10",
+      "subcategory": "The Six Friends",
+      "question": "Which instrument does Phoebe play?",
+      "answer": "Guitar",
+      "wrong": [
+        "Violin",
+        "Piano",
+        "Banjo"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fr-11",
+      "subcategory": "The Six Friends",
+      "question": "What is Phoebe’s job?",
+      "answer": "Masseuse",
+      "wrong": [
+        "Hairdresser",
+        "Florist",
+        "Dog walker"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-12",
+      "subcategory": "The Six Friends",
+      "question": "How many times does Ross get divorced?",
+      "answer": "Three",
+      "wrong": [
+        "Two",
+        "Four",
+        "Seven"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-13",
+      "subcategory": "The Six Friends",
+      "question": "For which fashion house does Rachel work in the later series?",
+      "answer": "Ralph Lauren",
+      "wrong": [
+        "Calvin Klein",
+        "Donna Karan",
+        "Tommy Hilfiger"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-14",
+      "subcategory": "The Six Friends",
+      "question": "Which false name does Phoebe use as a running joke?",
+      "answer": "Regina Phalange",
+      "wrong": [
+        "Rita Flamingo",
+        "Ramona Patella",
+        "Roberta Clavicle"
+      ],
+      "d": 3
+    },
+    {
+      "id": "fr-15",
+      "subcategory": "The Six Friends",
+      "question": "What name does Joey give his favourite reclining armchair?",
+      "answer": "Rosita",
+      "wrong": [
+        "Juanita",
+        "Carmela",
+        "Margarita"
+      ],
+      "d": 3
+    },
+    {
+      "id": "fr-16",
+      "subcategory": "The Six Friends",
+      "question": "What is Chandler’s embarrassing middle name?",
+      "answer": "Muriel",
+      "wrong": [
+        "Marion",
+        "Mildred",
+        "Meredith"
+      ],
+      "d": 3
+    },
+    {
+      "id": "fr-17",
+      "subcategory": "Family, Flames & Neighbours",
+      "question": "Which girlfriend of Chandler’s is known for shrieking “Oh. My. God.”?",
+      "answer": "Janice",
+      "wrong": [
+        "Kathy",
+        "Denise",
+        "Sandra"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fr-18",
+      "subcategory": "Family, Flames & Neighbours",
+      "question": "What is the name of Ross’s pet monkey?",
+      "answer": "Marcel",
+      "wrong": [
+        "Maurice",
+        "George",
+        "Bubbles"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-19",
+      "subcategory": "Family, Flames & Neighbours",
+      "question": "Which two birds do Joey and Chandler keep in their flat?",
+      "answer": "A chick and a duck",
+      "wrong": [
+        "A parrot and a budgie",
+        "A goose and a pigeon",
+        "A hen and a cockerel"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-20",
+      "subcategory": "Family, Flames & Neighbours",
+      "question": "Which fiancé has Rachel just jilted when the series begins?",
+      "answer": "Barry",
+      "wrong": [
+        "Paolo",
+        "Joshua",
+        "Tag"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-21",
+      "subcategory": "Family, Flames & Neighbours",
+      "question": "What is the name of Phoebe’s twin sister?",
+      "answer": "Ursula",
+      "wrong": [
+        "Ulrika",
+        "Ingrid",
+        "Astrid"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-22",
+      "subcategory": "Family, Flames & Neighbours",
+      "question": "What do Ross and Rachel name their daughter?",
+      "answer": "Emma",
+      "wrong": [
+        "Ella",
+        "Emily",
+        "Isabella"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-23",
+      "subcategory": "Family, Flames & Neighbours",
+      "question": "Which coffee-house worker pines for Rachel for years?",
+      "answer": "Gunther",
+      "wrong": [
+        "Gustav",
+        "Dieter",
+        "Sebastian"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-24",
+      "subcategory": "Family, Flames & Neighbours",
+      "question": "What is the name of Joey’s cuddly toy penguin?",
+      "answer": "Hugsy",
+      "wrong": [
+        "Waddles",
+        "Snuggles",
+        "Pingu"
+      ],
+      "d": 3
+    },
+    {
+      "id": "fr-25",
+      "subcategory": "Family, Flames & Neighbours",
+      "question": "Which grumpy downstairs neighbour leaves his belongings to Monica and Rachel?",
+      "answer": "Mr Heckles",
+      "wrong": [
+        "Mr Treeger",
+        "Mr Zelner",
+        "Mr Waltham"
+      ],
+      "d": 3
+    },
+    {
+      "id": "fr-26",
+      "subcategory": "Family, Flames & Neighbours",
+      "question": "What are Monica and Chandler’s adopted twins called?",
+      "answer": "Jack and Erica",
+      "wrong": [
+        "Jack and Judy",
+        "Charlie and Nora",
+        "Leonard and Sandra"
+      ],
+      "d": 3
+    },
+    {
+      "id": "fr-27",
+      "subcategory": "Famous Moments",
+      "question": "What is the title of Phoebe’s best-known song?",
+      "answer": "Smelly Cat",
+      "wrong": [
+        "Grumpy Dog",
+        "Soggy Sock",
+        "Lonely Pigeon"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fr-28",
+      "subcategory": "Famous Moments",
+      "question": "Complete Ross’s famous protest: “We were on a …!”",
+      "answer": "Break",
+      "wrong": [
+        "Roll",
+        "Date",
+        "Holiday"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fr-29",
+      "subcategory": "Famous Moments",
+      "question": "Which American holiday did Friends mark with a special episode in most years?",
+      "answer": "Thanksgiving",
+      "wrong": [
+        "Halloween",
+        "Independence Day",
+        "Labor Day"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fr-30",
+      "subcategory": "Famous Moments",
+      "question": "In which city do Monica and Chandler first get together?",
+      "answer": "London",
+      "wrong": [
+        "Las Vegas",
+        "Barbados",
+        "Edinburgh"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-31",
+      "subcategory": "Famous Moments",
+      "question": "What does Ross keep shouting while a new sofa is carried upstairs?",
+      "answer": "Pivot!",
+      "wrong": [
+        "Lift!",
+        "Rotate!",
+        "Heave!"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-32",
+      "subcategory": "Famous Moments",
+      "question": "Which of Joey’s roles is killed off by falling down a lift shaft?",
+      "answer": "Dr Drake Ramoray",
+      "wrong": [
+        "Dr Chase Lassiter",
+        "Dr Blake Remington",
+        "Dr Dirk Ravenscroft"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-33",
+      "subcategory": "Famous Moments",
+      "question": "Unable to find a Santa suit, what does Ross dress as for his son?",
+      "answer": "Holiday Armadillo",
+      "wrong": [
+        "Christmas Kangaroo",
+        "Festive Flamingo",
+        "Winter Walrus"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-34",
+      "subcategory": "Famous Moments",
+      "question": "Which savoury ingredient does Rachel wrongly put in a trifle?",
+      "answer": "Beef",
+      "wrong": [
+        "Bacon",
+        "Tuna",
+        "Cheese"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-35",
+      "subcategory": "Famous Moments",
+      "question": "To which city is Rachel about to move in the final episode?",
+      "answer": "Paris",
+      "wrong": [
+        "Milan",
+        "Rome",
+        "Tokyo"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-36",
+      "subcategory": "Famous Moments",
+      "question": "According to Phoebe, Rachel is Ross’s what?",
+      "answer": "Lobster",
+      "wrong": [
+        "Swan",
+        "Penguin",
+        "Seahorse"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-37",
+      "subcategory": "Famous Moments",
+      "question": "In a quiz, what does Rachel wrongly guess Chandler’s job to be?",
+      "answer": "Transponster",
+      "wrong": [
+        "Actuary",
+        "Systems analyst",
+        "Auditor"
+      ],
+      "d": 3
+    },
+    {
+      "id": "fr-38",
+      "subcategory": "Famous Moments",
+      "question": "What does Ross call the gravy-soaked bread in the middle of his sandwich?",
+      "answer": "The Moist Maker",
+      "wrong": [
+        "The Gravy Sponge",
+        "The Soaker",
+        "The Middle Man"
+      ],
+      "d": 3
+    },
+    {
+      "id": "fr-39",
+      "subcategory": "Famous Moments",
+      "question": "Which Japanese word does Ross misuse to mean total awareness?",
+      "answer": "Unagi",
+      "wrong": [
+        "Wasabi",
+        "Sashimi",
+        "Tempura"
+      ],
+      "d": 3
+    },
+    {
+      "id": "fr-40",
+      "subcategory": "Behind the Scenes",
+      "question": "Who played Rachel?",
+      "answer": "Jennifer Aniston",
+      "wrong": [
+        "Courteney Cox",
+        "Lisa Kudrow",
+        "Calista Flockhart"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fr-41",
+      "subcategory": "Behind the Scenes",
+      "question": "Who played Chandler?",
+      "answer": "Matthew Perry",
+      "wrong": [
+        "Matt LeBlanc",
+        "David Schwimmer",
+        "David Hyde Pierce"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fr-42",
+      "subcategory": "Behind the Scenes",
+      "question": "What is the title of the Friends theme song?",
+      "answer": "I’ll Be There for You",
+      "wrong": [
+        "Thank You for Being a Friend",
+        "With a Little Help",
+        "You’ve Got a Friend"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fr-43",
+      "subcategory": "Behind the Scenes",
+      "question": "Who played Monica’s older boyfriend Richard?",
+      "answer": "Tom Selleck",
+      "wrong": [
+        "Burt Reynolds",
+        "Ted Danson",
+        "Don Johnson"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-44",
+      "subcategory": "Behind the Scenes",
+      "question": "Which UK channel began showing Friends in 1995?",
+      "answer": "Channel 4",
+      "wrong": [
+        "BBC Two",
+        "ITV",
+        "Channel 5"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-45",
+      "subcategory": "Behind the Scenes",
+      "question": "Which band recorded the Friends theme song?",
+      "answer": "The Rembrandts",
+      "wrong": [
+        "Barenaked Ladies",
+        "Gin Blossoms",
+        "Crowded House"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-46",
+      "subcategory": "Behind the Scenes",
+      "question": "Which film star guest-starred as Will, who had hated Rachel at school?",
+      "answer": "Brad Pitt",
+      "wrong": [
+        "Tom Cruise",
+        "Johnny Depp",
+        "Matt Damon"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-47",
+      "subcategory": "Behind the Scenes",
+      "question": "Which future Marvel star played the pianist Phoebe marries?",
+      "answer": "Paul Rudd",
+      "wrong": [
+        "Chris Pratt",
+        "Mark Ruffalo",
+        "Jeremy Renner"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-48",
+      "subcategory": "Behind the Scenes",
+      "question": "Which film star played the father of Ross’s student girlfriend Elizabeth?",
+      "answer": "Bruce Willis",
+      "wrong": [
+        "Mel Gibson",
+        "Kevin Costner",
+        "Harrison Ford"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-49",
+      "subcategory": "Behind the Scenes",
+      "question": "How many series of Friends were made?",
+      "answer": "Ten",
+      "wrong": [
+        "Eight",
+        "Nine",
+        "Twelve"
+      ],
+      "d": 2
+    },
+    {
+      "id": "fr-50",
+      "subcategory": "Behind the Scenes",
+      "question": "Who created Friends with David Crane?",
+      "answer": "Marta Kauffman",
+      "wrong": [
+        "Diane English",
+        "Susan Harris",
+        "Amy Sherman-Palladino"
+      ],
+      "d": 3
+    },
+    {
+      "id": "fr-51",
+      "subcategory": "The Six Friends",
+      "question": "What colour is the friends’ usual sofa in the coffee house?",
+      "answer": "Orange",
+      "wrong": [
+        "Yellow",
+        "Purple",
+        "Blue"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fr-52",
+      "subcategory": "Famous Moments",
+      "question": "In the opening titles, what do the friends splash about in?",
+      "answer": "A fountain",
+      "wrong": [
+        "A swimming pool",
+        "The sea",
+        "A boating lake"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fr-53",
+      "subcategory": "Behind the Scenes",
+      "question": "Who played Phoebe?",
+      "answer": "Lisa Kudrow",
+      "wrong": [
+        "Courteney Cox",
+        "Meg Ryan",
+        "Sarah Jessica Parker"
+      ],
+      "d": 1
+    },
+    {
+      "id": "fr-54",
+      "subcategory": "The Six Friends",
+      "question": "In which real American soap opera does Joey land a part?",
+      "answer": "Days of Our Lives",
+      "wrong": [
+        "General Hospital",
+        "The Bold and the Beautiful",
+        "All My Children"
+      ],
+      "d": 3
+    },
+    {
+      "id": "fr-55",
+      "subcategory": "The Six Friends",
+      "question": "At which department store does Rachel become an assistant buyer?",
+      "answer": "Bloomingdale’s",
+      "wrong": [
+        "Macy’s",
+        "Saks Fifth Avenue",
+        "Barneys"
+      ],
+      "d": 3
+    },
+    {
+      "id": "fr-56",
+      "subcategory": "Family, Flames & Neighbours",
+      "question": "What is the first name of Joey’s agent?",
+      "answer": "Estelle",
+      "wrong": [
+        "Doris",
+        "Phyllis",
+        "Gladys"
+      ],
+      "d": 3
+    },
+    {
+      "id": "fr-57",
+      "subcategory": "Family, Flames & Neighbours",
+      "question": "What is the name of the partner of Ross’s first wife, Carol?",
+      "answer": "Susan",
+      "wrong": [
+        "Sharon",
+        "Helen",
+        "Diane"
+      ],
+      "d": 3
+    },
+    {
+      "id": "fr-58",
+      "subcategory": "Family, Flames & Neighbours",
+      "question": "What does Rachel name the hairless cat she buys?",
+      "answer": "Mrs Whiskerson",
+      "wrong": [
+        "Mrs Tiddles",
+        "Lady Fluffington",
+        "Miss Mittens"
+      ],
+      "d": 3
+    },
+    {
+      "id": "fr-59",
+      "subcategory": "Family, Flames & Neighbours",
+      "question": "What is the name of Phoebe’s half-brother, whose triplets she carries?",
+      "answer": "Frank",
+      "wrong": [
+        "Eddie",
+        "Larry",
+        "Gary"
+      ],
+      "d": 3
+    },
+    {
+      "id": "fr-60",
+      "subcategory": "Famous Moments",
+      "question": "Which made-up game does Chandler invent so he can lose money to Joey?",
+      "answer": "Cups",
+      "wrong": [
+        "Saucers",
+        "Spoons",
+        "Buckets"
+      ],
+      "d": 3
+    },
+    {
+      "id": "fr-61",
+      "subcategory": "Famous Moments",
+      "question": "Which baffling new game show does Joey audition to host?",
+      "answer": "Bamboozled",
+      "wrong": [
+        "Hoodwinked",
+        "Flummoxed",
+        "Befuddled"
+      ],
+      "d": 3
+    },
+    {
+      "id": "fr-62",
+      "subcategory": "Behind the Scenes",
+      "question": "Which film star played Monica’s father?",
+      "answer": "Elliott Gould",
+      "wrong": [
+        "Alan Alda",
+        "Judd Hirsch",
+        "Donald Sutherland"
+      ],
+      "d": 3
+    },
+    {
+      "id": "fr-63",
+      "subcategory": "Behind the Scenes",
+      "question": "What was the title of the final episode of Friends?",
+      "answer": "The Last One",
+      "wrong": [
+        "The One Where It Ends",
+        "The One with the Goodbye",
+        "The Final One"
+      ],
+      "d": 3
+    }
+  ]
+}

@@ -577,6 +577,174 @@
         "The Armstrong & Miller Show"
       ],
       "d": 1
+    },
+    {
+      "id": "ps-49",
+      "subcategory": "Behind the Scenes",
+      "question": "Who played Nancy, who marries Jez so that she can stay in Britain?",
+      "answer": "Rachel Blanchard",
+      "wrong": [
+        "Isy Suttie",
+        "Sophie Winkleman",
+        "Vera Filatova"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ps-50",
+      "subcategory": "Mark & Jeremy",
+      "question": "What is Mark’s surname?",
+      "answer": "Corrigan",
+      "wrong": [
+        "Carrington",
+        "Costello",
+        "Cooper"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ps-51",
+      "subcategory": "Friends & Foes",
+      "question": "At the credit firm, what is Johnson to Mark for much of the series?",
+      "answer": "His boss",
+      "wrong": [
+        "His assistant",
+        "His landlord",
+        "His cousin"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ps-52",
+      "subcategory": "Behind the Scenes",
+      "question": "How does the audience hear what Mark and Jez are privately thinking?",
+      "answer": "Voice-overs",
+      "wrong": [
+        "Subtitles",
+        "Thought bubbles",
+        "Diary entries"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ps-53",
+      "subcategory": "Mark & Jeremy",
+      "question": "In series 6, Mark becomes a waiter at which Mexican restaurant?",
+      "answer": "Banditos",
+      "wrong": [
+        "Amigos",
+        "El Sombrero",
+        "Casa Loco"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ps-54",
+      "subcategory": "Mark & Jeremy",
+      "question": "In series 8, Mark gets a job selling what?",
+      "answer": "Bathroom fittings",
+      "wrong": [
+        "Double glazing",
+        "Office furniture",
+        "Second-hand cars"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ps-55",
+      "subcategory": "Friends & Foes",
+      "question": "Which relative is Sophie and Mark’s little boy named after?",
+      "answer": "Sophie’s father",
+      "wrong": [
+        "Mark’s father",
+        "Sophie’s brother",
+        "Mark’s grandfather"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ps-56",
+      "subcategory": "Friends & Foes",
+      "question": "What is Mark’s young nephew called?",
+      "answer": "Joshy",
+      "wrong": [
+        "Alfie",
+        "Charlie",
+        "Archie"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ps-57",
+      "subcategory": "Famous Moments",
+      "question": "What is the title of the very first episode?",
+      "answer": "Warring Factions",
+      "wrong": [
+        "Dream Job",
+        "Mark Makes a Friend",
+        "Seasonal Beatings"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ps-58",
+      "subcategory": "Famous Moments",
+      "question": "Jez and Super Hans join a cult after doing what outside its centre?",
+      "answer": "Busking",
+      "wrong": [
+        "Handing out flyers",
+        "Washing cars",
+        "Selling T-shirts"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ps-59",
+      "subcategory": "Famous Moments",
+      "question": "Complete the title of the final episode: “Are We Going to Be …?”",
+      "answer": "Alright",
+      "wrong": [
+        "Friends",
+        "Happy",
+        "Together"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ps-60",
+      "subcategory": "Behind the Scenes",
+      "question": "Who composed the original theme music used only in series 1?",
+      "answer": "Daniel Pemberton",
+      "wrong": [
+        "Murray Gold",
+        "Howard Goodall",
+        "David Arnold"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ps-61",
+      "subcategory": "Behind the Scenes",
+      "question": "Which Big Bang Theory star played Mark in a 2005 American pilot?",
+      "answer": "Johnny Galecki",
+      "wrong": [
+        "Jim Parsons",
+        "Kunal Nayyar",
+        "Kevin Sussman"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ps-62",
+      "subcategory": "Behind the Scenes",
+      "question": "How many episodes of Peep Show were made in total?",
+      "answer": "54",
+      "wrong": [
+        "36",
+        "48",
+        "63"
+      ],
+      "d": 3
     }
   ]
 }

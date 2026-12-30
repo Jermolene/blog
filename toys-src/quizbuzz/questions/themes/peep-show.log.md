@@ -65,3 +65,34 @@ WQ = https://en.wikiquote.org/wiki/Peep_Show
 - Gerard dies of flu: confirmed, but left out as too grim for the family.
 - The Hair Blair Bunch and other band names: most of the names are crude; only Danny Dyer's Chocolate Homunculus kept.
 - Anything about the canal-boat dog, the wedding-day accident, drugs or sex: left out as unsuitable.
+
+## 2026-12-30 top-up
+
+- ps-49: Nancy played by Rachel Blanchard (series 2 and 4); she marries Jeremy to stay in the UK. Distractors played Dobby (Isy Suttie), Big Suze (Sophie Winkleman) and Elena (Vera Filatova). WP-chars
+
+## 2026-12-30 top-up to 20 per level
+
+WP-show = https://en.wikipedia.org/wiki/Peep_Show_(British_TV_series); WP-chars = https://en.wikipedia.org/wiki/List_of_Peep_Show_characters; WP-eps = https://en.wikipedia.org/wiki/List_of_Peep_Show_episodes
+
+- ps-50: Mark's surname is Corrigan. WP-show
+- ps-51: Johnson (Paterson Joseph) is "Mark's boss for much of the series". WP-show
+- ps-52: the leads' internal thoughts are heard as voice-overs. WP-show
+- ps-53: after JLB, Mark works as a waiter at the Mexican restaurant Banditos ("The Affair", S6E4). WP-chars; WP-eps (distractors invented)
+- ps-54: in series 8 Mark is a bathroom equipment salesman / gets a job in a bathroom fittings shop. WP-chars; https://comedy.co.uk/tv/peep_show/episodes/8/1
+- ps-55: Mark and Sophie's baby is named after Sophie's father, Ian Chapman. WP-chars
+- ps-56: Mark's nephew, his sister's five-year-old son, is Joshy ("Chairman Mark", S8E5). WP-chars; https://comedy.co.uk/tv/peep_show/episodes/8/5; https://www.tvguide.com/tvshows/peep-show/episodes-season-8/1000246646
+- ps-57: first episode is "Warring Factions", 19 September 2003 (distractors are titles of later episodes). WP-eps
+- ps-58: Jez and Hans join a cult after busking outside its centre ("Mark's Women", S5E6). WP-eps; https://www.avclub.com/peep-show-jeremy-s-manager-mark-s-women-1798180690
+- ps-59: final episode is "Are We Going to Be Alright?", 16 December 2015. WP-eps
+- ps-60: the series 1 theme was an original composition by Daniel Pemberton. WP-show
+- ps-61: Johnny Galecki played Mark in a 2005 US pilot that was not picked up. WP-show; https://chortle.co.uk/news/2022/12/14/52263/america_has_a_fifth_attempt_at_remaking_peep_show
+- ps-62: 9 series, 54 episodes. WP-show; WP-eps
+
+Lint: no new id flagged. Left as they were: ps-17/18/27 (Dobby, Simon) and ps-48 (David Mitchell), all older questions.
+
+Dropped:
+- Mark's series 9 employer (Met City Bank): only Wikipedia's character list names it.
+- Mark's Jack the Ripper walking tour: confirmed, but a bit grim for the family.
+- Big Suze leaving Jez for Johnson, and who played Dobby: the answer or wording would give away ps-15/ps-21.
+- Who played Jeff (Neil Fitzmaurice): confirmed, left out to avoid a third who-played question.
+- Elena's home country: Wikipedia only says "Eastern European".

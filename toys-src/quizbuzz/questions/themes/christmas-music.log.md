@@ -59,3 +59,25 @@ Christmas number ones checked against https://en.wikipedia.org/wiki/List_of_Chri
 - Muppet Christmas Carol: Gonzo as Dickens is film trivia, not music; Paul Williams's songs too obscure.
 - Nutcracker heroine's name: varies by production (Clara/Marie), so not unambiguous.
 - Hallelujah Chorus standing tradition: the King George II story is unproven.
+
+## 2026-12-30 top-up to 20 per level
+- cm-47: Mariah Carey released 'All I Want for Christmas Is You' in 1994 — https://en.wikipedia.org/wiki/All_I_Want_for_Christmas_Is_You
+- cm-48: Kirsty MacColl sang with the Pogues on the 1987 single — https://en.wikipedia.org/wiki/Fairytale_of_New_York
+- cm-49: Spice Girls were Christmas No.1 in 1996, 1997 and 1998; All Saints, Eternal and B*Witched never were — https://en.wikipedia.org/wiki/List_of_UK_singles_chart_Christmas_number_ones
+- cm-50: 2005–2008 Christmas No.1s (Shayne Ward, Leona Lewis, Leon Jackson, Alexandra Burke) were all X Factor winners — https://en.wikipedia.org/wiki/List_of_UK_singles_chart_Christmas_number_ones
+- cm-51: The king looks out on the Feast of Stephen — https://en.wikipedia.org/wiki/Good_King_Wenceslas
+- cm-52: Bill Nighy's Billy Mack records a Christmas version of 'Love Is All Around', titled 'Christmas Is All Around' — https://en.wikipedia.org/wiki/Love_Actually
+- cm-53: Written by Noddy Holder and Jim Lea; Chas Chandler produced — https://en.wikipedia.org/wiki/Merry_Xmas_Everybody
+- cm-54: Written in 1945 by Robert Wells and Mel Tormé — https://en.wikipedia.org/wiki/The_Christmas_Song
+- cm-55: Originally sung by Darlene Love, 1963 — https://en.wikipedia.org/wiki/Christmas_(Baby_Please_Come_Home)
+- cm-56: Al Martino's 'Here in My Heart' was the first Christmas No.1, 1952; Frankie Laine's was 1953, Perry Como and Guy Mitchell never had one — https://en.wikipedia.org/wiki/List_of_UK_singles_chart_Christmas_number_ones
+- cm-57: Renée and Renato, 'Save Your Love', Christmas No.1 1982; Peters and Lee, Dollar and Esther and Abi Ofarim never had one — https://en.wikipedia.org/wiki/List_of_UK_singles_chart_Christmas_number_ones
+- cm-58: Dickie Valentine, 'Christmas Alphabet', Christmas No.1 1955 — https://en.wikipedia.org/wiki/List_of_UK_singles_chart_Christmas_number_ones
+- cm-59: Holst's tune Cranham, published 1906 in The English Hymnal — https://en.wikipedia.org/wiki/In_the_Bleak_Midwinter
+- cm-60: Melody by Franz Xaver Gruber, words by Joseph Mohr — https://en.wikipedia.org/wiki/Silent_Night
+- cm-61: Based (via Dumas) on E. T. A. Hoffmann's 1816 story The Nutcracker and the Mouse King — https://en.wikipedia.org/wiki/The_Nutcracker
+- cm-62: Leroy Anderson finished 'Sleigh Ride' in February 1948 — https://en.wikipedia.org/wiki/Sleigh_Ride
+
+Dropped or left:
+- Rage Against the Machine's 2009 Christmas No.1 'Killing in the Name': confirmed, but lint flagged it as a near-duplicate of xmas#100; replaced by cm-58.
+- Lint flags on older ids (cm-03, cm-04, cm-05, cm-09, cm-28) left alone; no new id is flagged.

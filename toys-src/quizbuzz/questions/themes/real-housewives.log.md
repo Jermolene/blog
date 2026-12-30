@@ -87,3 +87,44 @@ None.
 - rh-21 (Rinna and Hamlin) and rh-03 (Cohen as host) are present-tense facts that were current on the check date.
 - rh-30: sources spell the house both "Blue Stone Manor" and "Bluestone Manor"; the file keeps Bravo's more common two-word form.
 - rh-43: the answer and one distractor are the same length (15 characters), so the answer is not uniquely the longest.
+
+## 2026-12-30 easy top-up
+
+- rh-47: The franchise was inspired by Desperate Housewives (set on Wisteria Lane) and its title alludes to it; none of the three distractors is set there. https://en.wikipedia.org/wiki/The_Real_Housewives and https://www.sheknows.com/feature/desperate-housewives-real-housewives-2567042/
+- rh-48: The Real Housewives of Miami premiered 22 February 2011; there is no Orlando, Tampa or Key West series. https://en.wikipedia.org/wiki/The_Real_Housewives
+- rh-49: The Real Housewives of Cheshire debuted on ITVBe on 12 January 2015; it moved to ITV2 only when ITVBe closed in 2025, and was never on ITV4 or ITV Encore. https://en.wikipedia.org/wiki/The_Real_Housewives_of_Cheshire
+- rh-50: Beverly Hills is in California; the series has aired since 14 October 2010. https://en.wikipedia.org/wiki/The_Real_Housewives
+- rh-51: The Beverly Hills cast hold diamonds in the opening titles ("diamond-holders"). https://www.etonline.com/the-real-housewives-of-beverly-hills-season-11-taglines-are-here-exclusive-165370
+- rh-52: New York City cast summered in the Hamptons from the first episode onwards (Ramona and Luann in series 1, Hamptons episodes through series 12); Cape Cod, Nantucket and Martha's Vineyard are in Massachusetts, not on Long Island. https://www.bravotv.com/the-real-housewives-of-new-york-city/season-1/meet-the-wives
+- rh-53: Atlanta is in Georgia. https://en.wikipedia.org/wiki/The_Real_Housewives
+- rh-54: Phaedra Parks was in The Traitors US series 2, hosted by Alan Cumming at Ardross Castle in the Scottish Highlands, from 12 January 2024. https://en.wikipedia.org/wiki/The_Traitors_(American_TV_series)_season_2
+
+## 2026-12-30 set review
+
+Changes after a review of the set as a whole (`node questions/lint.mjs`), which found questions that answered each other and two facts that could date.
+
+- rh-03: "Who hosts" became "Who hosted … throughout the 2010s", so it cannot date.
+- rh-04: no longer names Andy Cohen, the answer to rh-03. Watch What Happens Live began in July 2009. https://en.wikipedia.org/wiki/Watch_What_Happens_Live_with_Andy_Cohen
+- rh-09: "Bravo" became "the original American channel"; it answered rh-01. The wording also now rules out the 2022 series made by other broadcasters.
+- rh-14, rh-15: no longer name Lisa Vanderpump, the answer to rh-13. SUR is in West Hollywood. https://en.wikipedia.org/wiki/Vanderpump_Rules
+- rh-21: "is married to" became "Which actor did Lisa Rinna marry in 1997?".
+- rh-43, rh-44: "Orange County" became "the very first series"; it answered rh-02.
+- Left flagged: rh-05 names Orange County, the answer to rh-02, but says nothing about it being the first series.
+
+## 2026-12-30 top-up to 20 per level
+
+- rh-55: The Upper East Side is a neighbourhood in the borough of Manhattan; the original New York City series centred on it. Brooklyn, Staten Island and the Bronx are other boroughs. https://en.wikipedia.org/wiki/Upper_East_Side and https://www.bravotv.com/the-daily-dish/where-is-the-real-housewives-of-new-york-city-filmed
+- rh-56: Ramona Singer launched Ramona Pinot Grigio (100% Pinot Grigio from the Veneto) in 2011; her only other wine was a red. https://www.nickiswift.com/1118376/what-happened-to-ramona-singers-ramona-pinot-grigio/ and https://www.wine.com/product/ramona-singer-pinot-grigio-2011/118993
+- rh-57: The Hudson marks the border between New York and New Jersey, with Manhattan on its east bank. https://en.wikipedia.org/wiki/Hudson_River
+- rh-58: 90210 is the best-known Beverly Hills ZIP code (the city's codes are 90209–90213) and the title of the teen drama Beverly Hills, 90210; 10001, 33139 and 60601 are New York, Miami Beach and Chicago codes. https://en.wikipedia.org/wiki/Beverly_Hills,_California and https://patch.com/california/beverlyhills/the-90210-zip-code-is-among-the-richest-in-america
+- rh-59: The Real Housewives of Jersey premiered on ITVBe on 28 December 2020 and is set on Jersey, the largest of the Channel Islands. https://en.wikipedia.org/wiki/The_Real_Housewives_of_Jersey and https://www.itv.com/presscentre/node/5200
+- rh-60: Kandi Burruss and Todd Tucker opened Old Lady Gang in Castleberry Hill, Atlanta, in March 2017. https://www.essence.com/celebrity/kandi-burruss-old-lady-gang-restaurant-open and https://www.ajc.com/blog/radiotvtalk/kandi-burruss-opens-second-olg-restaurant-camp-creek-area/7PutsaZYPwo098gzfLLlRK
+- rh-61: The Maloof family opened the Palms on 15 November 2001; the article names Adrienne Maloof and lists the family's only other Las Vegas casino as the Fiesta. https://en.wikipedia.org/wiki/Palms_Casino_Resort
+- rh-62: The Real Housewives of D.C. ran for one season (August–October 2010) and was cancelled in April 2011; Dallas ran five seasons, Chicago got no further than casting and there has been no Boston series. https://en.wikipedia.org/wiki/The_Real_Housewives and https://www.today.com/popculture/first-real-housewives-edition-get-canceled-wbna42497997
+
+Dropped or changed while writing:
+
+- A question on Porsha Williams's grandfather, the civil rights leader Hosea Williams: the shared surname gave the answer away.
+- Questions naming Skinnygirl, The Apprentice, Orange County or Lisa Vanderpump: each would have answered an existing question.
+- rh-58: all four options are five digits, so the answer is not uniquely the longest.
+- Lint after the top-up: 20 easy / 22 medium / 20 hard; only the older rh-05 giveaway remains flagged.

@@ -553,6 +553,198 @@
         "Here Comes Santa Claus"
       ],
       "d": 2
+    },
+    {
+      "id": "cm-47",
+      "subcategory": "Christmas Pop",
+      "question": "Who sang 'All I Want for Christmas Is You' in 1994?",
+      "answer": "Mariah Carey",
+      "wrong": [
+        "Whitney Houston",
+        "Celine Dion",
+        "Kylie Minogue"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-48",
+      "subcategory": "Christmas Pop",
+      "question": "Who sang with the Pogues on 'Fairytale of New York'?",
+      "answer": "Kirsty MacColl",
+      "wrong": [
+        "Sinéad O'Connor",
+        "Chrissie Hynde",
+        "Annie Lennox"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-49",
+      "subcategory": "Christmas Number Ones",
+      "question": "Which girl group had three Christmas No.1s in a row from 1996 to 1998?",
+      "answer": "Spice Girls",
+      "wrong": [
+        "All Saints",
+        "Eternal",
+        "B*Witched"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-50",
+      "subcategory": "Christmas Number Ones",
+      "question": "Winners of which TV talent show had every Christmas No.1 from 2005 to 2008?",
+      "answer": "The X Factor",
+      "wrong": [
+        "Pop Idol",
+        "Britain's Got Talent",
+        "Fame Academy"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-51",
+      "subcategory": "Carols",
+      "question": "In 'Good King Wenceslas', the king looks out on the feast of which saint?",
+      "answer": "Stephen",
+      "wrong": [
+        "Nicholas",
+        "Andrew",
+        "George"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-52",
+      "subcategory": "Classical & Screen",
+      "question": "In Love Actually, Bill Nighy's ageing rocker records which festive version of 'Love Is All Around'?",
+      "answer": "Christmas Is All Around",
+      "wrong": [
+        "Santa Is All Around",
+        "Tinsel Is All Around",
+        "Mistletoe Is All Around"
+      ],
+      "d": 1
+    },
+    {
+      "id": "cm-53",
+      "subcategory": "Christmas Pop",
+      "question": "Who co-wrote 'Merry Xmas Everybody' with Noddy Holder?",
+      "answer": "Jim Lea",
+      "wrong": [
+        "Dave Hill",
+        "Don Powell",
+        "Chas Chandler"
+      ],
+      "d": 3
+    },
+    {
+      "id": "cm-54",
+      "subcategory": "Christmas Pop",
+      "question": "Which singer co-wrote 'The Christmas Song' ('Chestnuts roasting…') in 1945?",
+      "answer": "Mel Tormé",
+      "wrong": [
+        "Nat King Cole",
+        "Frank Sinatra",
+        "Tony Bennett"
+      ],
+      "d": 3
+    },
+    {
+      "id": "cm-55",
+      "subcategory": "Christmas Pop",
+      "question": "Who first recorded 'Christmas (Baby Please Come Home)' in 1963?",
+      "answer": "Darlene Love",
+      "wrong": [
+        "Ronnie Spector",
+        "Dusty Springfield",
+        "Dionne Warwick"
+      ],
+      "d": 3
+    },
+    {
+      "id": "cm-56",
+      "subcategory": "Christmas Number Ones",
+      "question": "Who had the first ever UK Christmas No.1 in 1952?",
+      "answer": "Al Martino",
+      "wrong": [
+        "Frankie Laine",
+        "Perry Como",
+        "Guy Mitchell"
+      ],
+      "d": 3
+    },
+    {
+      "id": "cm-57",
+      "subcategory": "Christmas Number Ones",
+      "question": "Which duo had the 1982 Christmas No.1 with 'Save Your Love'?",
+      "answer": "Renée and Renato",
+      "wrong": [
+        "Peters and Lee",
+        "Dollar",
+        "Esther and Abi Ofarim"
+      ],
+      "d": 3
+    },
+    {
+      "id": "cm-58",
+      "subcategory": "Christmas Number Ones",
+      "question": "Which song gave Dickie Valentine the 1955 Christmas No.1?",
+      "answer": "Christmas Alphabet",
+      "wrong": [
+        "Christmas Island",
+        "Winter Wonderland",
+        "The Christmas Waltz"
+      ],
+      "d": 3
+    },
+    {
+      "id": "cm-59",
+      "subcategory": "Carols",
+      "question": "Which composer wrote 'Cranham', the 1906 tune for 'In the Bleak Midwinter'?",
+      "answer": "Gustav Holst",
+      "wrong": [
+        "Edward Elgar",
+        "Hubert Parry",
+        "Ralph Vaughan Williams"
+      ],
+      "d": 3
+    },
+    {
+      "id": "cm-60",
+      "subcategory": "Carols",
+      "question": "Who composed the tune of 'Silent Night'?",
+      "answer": "Franz Gruber",
+      "wrong": [
+        "Franz Schubert",
+        "Joseph Haydn",
+        "Joseph Mohr"
+      ],
+      "d": 3
+    },
+    {
+      "id": "cm-61",
+      "subcategory": "Classical & Screen",
+      "question": "Who wrote the 1816 story that inspired the ballet The Nutcracker?",
+      "answer": "E. T. A. Hoffmann",
+      "wrong": [
+        "Hans Christian Andersen",
+        "Jacob Grimm",
+        "Charles Perrault"
+      ],
+      "d": 3
+    },
+    {
+      "id": "cm-62",
+      "subcategory": "Classical & Screen",
+      "question": "Which American composer wrote 'Sleigh Ride' in 1948?",
+      "answer": "Leroy Anderson",
+      "wrong": [
+        "Aaron Copland",
+        "George Gershwin",
+        "Leonard Bernstein"
+      ],
+      "d": 3
     }
   ]
 }

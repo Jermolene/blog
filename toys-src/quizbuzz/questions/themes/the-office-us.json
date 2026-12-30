@@ -1,0 +1,762 @@
+{
+  "code": "office",
+  "category": "The Office (US)",
+  "questions": [
+    {
+      "id": "of-01",
+      "subcategory": "Dunder Mifflin",
+      "question": "In which Pennsylvania city is the American version of The Office set?",
+      "answer": "Scranton",
+      "wrong": [
+        "Pittsburgh",
+        "Allentown",
+        "Harrisburg"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-02",
+      "subcategory": "Dunder Mifflin",
+      "question": "What does Dunder Mifflin mainly sell?",
+      "answer": "Paper",
+      "wrong": [
+        "Car parts",
+        "Office furniture",
+        "Insurance"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-03",
+      "subcategory": "Dunder Mifflin",
+      "question": "To which Dunder Mifflin branch does Jim transfer after series two?",
+      "answer": "Stamford",
+      "wrong": [
+        "Utica",
+        "Binghamton",
+        "Albany"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-04",
+      "subcategory": "Dunder Mifflin",
+      "question": "Which printer company takes over Dunder Mifflin in series six?",
+      "answer": "Sabre",
+      "wrong": [
+        "Staples",
+        "Xerox",
+        "Initech"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-05",
+      "subcategory": "Dunder Mifflin",
+      "question": "What are Michael’s annual staff awards called?",
+      "answer": "The Dundies",
+      "wrong": [
+        "The Scotties",
+        "The Mifflins",
+        "The Golden Staplers"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-06",
+      "subcategory": "Dunder Mifflin",
+      "question": "What do the words on Michael’s favourite mug say?",
+      "answer": "World’s Best Boss",
+      "wrong": [
+        "World’s Greatest Manager",
+        "Number One Dad",
+        "Boss of the Year"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-07",
+      "subcategory": "Dunder Mifflin",
+      "question": "At which chain restaurant does Michael host the staff awards night in series two?",
+      "answer": "Chili’s",
+      "wrong": [
+        "Applebee’s",
+        "Denny’s",
+        "Olive Garden"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-08",
+      "subcategory": "The Staff",
+      "question": "What is Pam’s job at the start of the series?",
+      "answer": "Receptionist",
+      "wrong": [
+        "Accountant",
+        "Saleswoman",
+        "Office cleaner"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-09",
+      "subcategory": "The Staff",
+      "question": "Which mild-mannered human resources man does Michael loathe?",
+      "answer": "Toby",
+      "wrong": [
+        "Stanley",
+        "Oscar",
+        "Creed"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-10",
+      "subcategory": "The Staff",
+      "question": "Who spills a huge pot of his home-made chilli on the office carpet?",
+      "answer": "Kevin",
+      "wrong": [
+        "Darryl",
+        "Oscar",
+        "Creed"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-11",
+      "subcategory": "The Staff",
+      "question": "Which character is the American counterpart of Gareth Keenan from the British original?",
+      "answer": "Dwight Schrute",
+      "wrong": [
+        "Kevin Malone",
+        "Toby Flenderson",
+        "Ryan Howard"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-12",
+      "subcategory": "The Staff",
+      "question": "Which character is the American counterpart of David Brent?",
+      "answer": "Michael Scott",
+      "wrong": [
+        "Jim Halpert",
+        "Andy Bernard",
+        "Stanley Hudson"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-13",
+      "subcategory": "The Staff",
+      "question": "What does Dwight’s family farm mainly grow?",
+      "answer": "Beetroot",
+      "wrong": [
+        "Turnips",
+        "Pumpkins",
+        "Potatoes"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-14",
+      "subcategory": "The Staff",
+      "question": "Which university does Andy constantly boast of attending?",
+      "answer": "Cornell",
+      "wrong": [
+        "Harvard",
+        "Yale",
+        "Princeton"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-15",
+      "subcategory": "The Staff",
+      "question": "What is Andy’s old university a cappella group called?",
+      "answer": "Here Comes Treble",
+      "wrong": [
+        "The Treble Makers",
+        "Note Worthy",
+        "The Harmonaires"
+      ],
+      "d": 3
+    },
+    {
+      "id": "of-16",
+      "subcategory": "The Staff",
+      "question": "What is the name of Pam’s fiancé at the start of the series?",
+      "answer": "Roy",
+      "wrong": [
+        "Todd",
+        "Danny",
+        "Pete"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-17",
+      "subcategory": "The Staff",
+      "question": "Which character, played by Ellie Kemper, joins the office in series five?",
+      "answer": "Erin",
+      "wrong": [
+        "Karen",
+        "Jo",
+        "Val"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-18",
+      "subcategory": "The Staff",
+      "question": "Which former colleague does Michael follow to Colorado in series seven?",
+      "answer": "Holly",
+      "wrong": [
+        "Jan",
+        "Carol",
+        "Helene"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-19",
+      "subcategory": "The Staff",
+      "question": "What is the name of Dwight’s bearded cousin who lives on the farm?",
+      "answer": "Mose",
+      "wrong": [
+        "Amos",
+        "Gunther",
+        "Klaus"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-20",
+      "subcategory": "The Staff",
+      "question": "What is the first name of the temp who starts work in the first episode?",
+      "answer": "Ryan",
+      "wrong": [
+        "Clark",
+        "Gabe",
+        "Josh"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-21",
+      "subcategory": "The Staff",
+      "question": "What is Michael’s middle name?",
+      "answer": "Gary",
+      "wrong": [
+        "Gerald",
+        "Gordon",
+        "Glenn"
+      ],
+      "d": 3
+    },
+    {
+      "id": "of-22",
+      "subcategory": "The Staff",
+      "question": "What does Michael accidentally hit Meredith with in series four?",
+      "answer": "His car",
+      "wrong": [
+        "An office chair",
+        "A fire extinguisher",
+        "A filing cabinet"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-23",
+      "subcategory": "The Staff",
+      "question": "Which colleague does Dwight marry in the final episode?",
+      "answer": "Angela",
+      "wrong": [
+        "Pam",
+        "Kelly",
+        "Nellie"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-24",
+      "subcategory": "The Staff",
+      "question": "What nickname does Andy give Jim after seeing his lunch?",
+      "answer": "Big Tuna",
+      "wrong": [
+        "Slim Jim",
+        "Ham Man",
+        "Sandwich Boy"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-25",
+      "subcategory": "Pranks & Plots",
+      "question": "In the first episode, what does Jim set Dwight’s stapler in?",
+      "answer": "Jelly",
+      "wrong": [
+        "Ice",
+        "Concrete",
+        "Wax"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-26",
+      "subcategory": "Pranks & Plots",
+      "question": "Near which famous waterfall do Jim and Pam get married?",
+      "answer": "Niagara Falls",
+      "wrong": [
+        "Victoria Falls",
+        "Yosemite Falls",
+        "Angel Falls"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-27",
+      "subcategory": "Pranks & Plots",
+      "question": "What is the title of Michael’s home-made spy film?",
+      "answer": "Threat Level Midnight",
+      "wrong": [
+        "Goldenface Rising",
+        "The Midnight Protocol",
+        "Licence to Sell"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-28",
+      "subcategory": "Pranks & Plots",
+      "question": "Stanley counts the days until which free snack is handed out each year?",
+      "answer": "Pretzels",
+      "wrong": [
+        "Doughnuts",
+        "Bagels",
+        "Popcorn"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-29",
+      "subcategory": "Pranks & Plots",
+      "question": "Which Christmas present, stuffed with keepsakes, does Jim give Pam in series two?",
+      "answer": "A teapot",
+      "wrong": [
+        "A music box",
+        "A snow globe",
+        "A jewellery box"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-30",
+      "subcategory": "Pranks & Plots",
+      "question": "What do Jim and Pam call their first child for short?",
+      "answer": "Cece",
+      "wrong": [
+        "Lily",
+        "Sophie",
+        "Molly"
+      ],
+      "d": 3
+    },
+    {
+      "id": "of-31",
+      "subcategory": "Pranks & Plots",
+      "question": "What is Jan’s home-made candle business called?",
+      "answer": "Serenity by Jan",
+      "wrong": [
+        "Scents and Sensibility",
+        "Wick and Wax Works",
+        "Levinson Lights"
+      ],
+      "d": 3
+    },
+    {
+      "id": "of-32",
+      "subcategory": "Pranks & Plots",
+      "question": "Which Police tribute band plays at Phyllis’s wedding?",
+      "answer": "Scrantonicity",
+      "wrong": [
+        "Synchronicity Two",
+        "The Sting Things",
+        "Roxanne’s Revenge"
+      ],
+      "d": 3
+    },
+    {
+      "id": "of-33",
+      "subcategory": "Pranks & Plots",
+      "question": "At which New York design school does Pam study in series five?",
+      "answer": "Pratt Institute",
+      "wrong": [
+        "Parsons",
+        "Cooper Union",
+        "Rhode Island School of Design"
+      ],
+      "d": 3
+    },
+    {
+      "id": "of-34",
+      "subcategory": "Pranks & Plots",
+      "question": "What colour bandana does Michael wear as his alter ego “Prison Mike”?",
+      "answer": "Purple",
+      "wrong": [
+        "Red",
+        "Black",
+        "Yellow"
+      ],
+      "d": 3
+    },
+    {
+      "id": "of-35",
+      "subcategory": "Cast & Crew",
+      "question": "Which actor played the branch manager in the American Office?",
+      "answer": "Steve Carell",
+      "wrong": [
+        "Jason Bateman",
+        "Ben Stiller",
+        "Jim Carrey"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-36",
+      "subcategory": "Cast & Crew",
+      "question": "Which actor played Jim Halpert?",
+      "answer": "John Krasinski",
+      "wrong": [
+        "Jason Segel",
+        "Zach Braff",
+        "Joseph Gordon-Levitt"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-37",
+      "subcategory": "Cast & Crew",
+      "question": "Which actor played Dwight, the office’s eccentric top salesman?",
+      "answer": "Rainn Wilson",
+      "wrong": [
+        "Patton Oswalt",
+        "Bill Hader",
+        "Jon Heder"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-38",
+      "subcategory": "Cast & Crew",
+      "question": "Which actress played Pam Beesly?",
+      "answer": "Jenna Fischer",
+      "wrong": [
+        "Isla Fisher",
+        "Zooey Deschanel",
+        "Alyson Hannigan"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-39",
+      "subcategory": "Cast & Crew",
+      "question": "Which actor, later a star of The Hangover, played Andy Bernard?",
+      "answer": "Ed Helms",
+      "wrong": [
+        "Zach Galifianakis",
+        "Bradley Cooper",
+        "Justin Bartha"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-40",
+      "subcategory": "Cast & Crew",
+      "question": "Which cast member, also one of the show’s writers, played Kelly Kapoor?",
+      "answer": "Mindy Kaling",
+      "wrong": [
+        "Ellie Kemper",
+        "Kate Flannery",
+        "Aubrey Plaza"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-41",
+      "subcategory": "Cast & Crew",
+      "question": "Which actor played the unsettling chief executive Robert California?",
+      "answer": "James Spader",
+      "wrong": [
+        "Kevin Spacey",
+        "John Malkovich",
+        "Jeff Goldblum"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-42",
+      "subcategory": "Cast & Crew",
+      "question": "Which British actor played hard-nosed executive Charles Miner in series five?",
+      "answer": "Idris Elba",
+      "wrong": [
+        "David Harewood",
+        "Chiwetel Ejiofor",
+        "Adrian Lester"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-43",
+      "subcategory": "Cast & Crew",
+      "question": "Which British comedian joined the cast as Nellie Bertram?",
+      "answer": "Catherine Tate",
+      "wrong": [
+        "Miranda Hart",
+        "Jennifer Saunders",
+        "Sharon Horgan"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-44",
+      "subcategory": "Cast & Crew",
+      "question": "Which Anchorman star played short-lived manager Deangelo Vickers?",
+      "answer": "Will Ferrell",
+      "wrong": [
+        "Paul Rudd",
+        "David Koechner",
+        "Vince Vaughn"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-45",
+      "subcategory": "Cast & Crew",
+      "question": "Which co-creator of the British original turns up as David Brent in the American one?",
+      "answer": "Ricky Gervais",
+      "wrong": [
+        "Stephen Merchant",
+        "Steve Coogan",
+        "Rob Brydon"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-46",
+      "subcategory": "Cast & Crew",
+      "question": "Who developed The Office for American television?",
+      "answer": "Greg Daniels",
+      "wrong": [
+        "Larry David",
+        "Chuck Lorre",
+        "Bill Lawrence"
+      ],
+      "d": 3
+    },
+    {
+      "id": "of-47",
+      "subcategory": "Cast & Crew",
+      "question": "Which writer, later co-creator of Parks and Recreation, played Dwight’s farm-dwelling cousin?",
+      "answer": "Michael Schur",
+      "wrong": [
+        "Paul Lieberstein",
+        "B. J. Novak",
+        "Dan Goor"
+      ],
+      "d": 3
+    },
+    {
+      "id": "of-48",
+      "subcategory": "Cast & Crew",
+      "question": "Cast member Creed Bratton really was in which 1960s band?",
+      "answer": "The Grass Roots",
+      "wrong": [
+        "The Byrds",
+        "The Turtles",
+        "The Lovin’ Spoonful"
+      ],
+      "d": 3
+    },
+    {
+      "id": "of-49",
+      "subcategory": "Cast & Crew",
+      "question": "How many series of the American Office were made?",
+      "answer": "Nine",
+      "wrong": [
+        "Seven",
+        "Eight",
+        "Ten"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-50",
+      "subcategory": "Cast & Crew",
+      "question": "Which American network first showed The Office?",
+      "answer": "NBC",
+      "wrong": [
+        "ABC",
+        "CBS",
+        "Fox"
+      ],
+      "d": 2
+    },
+    {
+      "id": "of-51",
+      "subcategory": "Dunder Mifflin",
+      "question": "What is Michael’s job title?",
+      "answer": "Regional Manager",
+      "wrong": [
+        "Managing Director",
+        "Chief Executive",
+        "Head of Sales"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-52",
+      "subcategory": "The Staff",
+      "question": "Which pets does the office’s prim, disapproving senior accountant dote on?",
+      "answer": "Cats",
+      "wrong": [
+        "Dogs",
+        "Rabbits",
+        "Parrots"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-53",
+      "subcategory": "Cast & Crew",
+      "question": "The American Office is based on a British sitcom set in which town?",
+      "answer": "Slough",
+      "wrong": [
+        "Swindon",
+        "Reading",
+        "Croydon"
+      ],
+      "d": 1
+    },
+    {
+      "id": "of-54",
+      "subcategory": "Dunder Mifflin",
+      "question": "In series four, the company’s new technology drive is called Dunder Mifflin what?",
+      "answer": "Infinity",
+      "wrong": [
+        "Direct",
+        "Unlimited",
+        "Tomorrow"
+      ],
+      "d": 3
+    },
+    {
+      "id": "of-55",
+      "subcategory": "Dunder Mifflin",
+      "question": "Phyllis’s husband Bob Vance runs a neighbouring firm dealing in what?",
+      "answer": "Refrigeration",
+      "wrong": [
+        "Carpets",
+        "Security alarms",
+        "Vending machines"
+      ],
+      "d": 3
+    },
+    {
+      "id": "of-56",
+      "subcategory": "The Staff",
+      "question": "In which department does Creed work?",
+      "answer": "Quality assurance",
+      "wrong": [
+        "Supplier relations",
+        "Customer service",
+        "Accounts"
+      ],
+      "d": 3
+    },
+    {
+      "id": "of-57",
+      "subcategory": "The Staff",
+      "question": "What is Dwight’s middle name?",
+      "answer": "Kurt",
+      "wrong": [
+        "Karl",
+        "Otto",
+        "Hans"
+      ],
+      "d": 3
+    },
+    {
+      "id": "of-58",
+      "subcategory": "The Staff",
+      "question": "What is Phyllis’s surname before she marries?",
+      "answer": "Lapin",
+      "wrong": [
+        "Larkin",
+        "Lawson",
+        "Lambert"
+      ],
+      "d": 3
+    },
+    {
+      "id": "of-59",
+      "subcategory": "Pranks & Plots",
+      "question": "What is the name of the secret agent Michael plays in his own film?",
+      "answer": "Michael Scarn",
+      "wrong": [
+        "Michael Steele",
+        "Jack Scarn",
+        "Dirk Danger"
+      ],
+      "d": 3
+    },
+    {
+      "id": "of-60",
+      "subcategory": "Pranks & Plots",
+      "question": "To which Caribbean island does Michael go on holiday in series three?",
+      "answer": "Jamaica",
+      "wrong": [
+        "Barbados",
+        "The Bahamas",
+        "Antigua"
+      ],
+      "d": 3
+    },
+    {
+      "id": "of-61",
+      "subcategory": "Pranks & Plots",
+      "question": "At Pam’s art show, Michael buys her picture of what?",
+      "answer": "The office building",
+      "wrong": [
+        "A bowl of fruit",
+        "Michael himself",
+        "A vase of garden flowers"
+      ],
+      "d": 3
+    },
+    {
+      "id": "of-62",
+      "subcategory": "Cast & Crew",
+      "question": "Which actress played Michael’s boss and girlfriend Jan?",
+      "answer": "Melora Hardin",
+      "wrong": [
+        "Amy Ryan",
+        "Rashida Jones",
+        "Angela Kinsey"
+      ],
+      "d": 3
+    },
+    {
+      "id": "of-63",
+      "subcategory": "Cast & Crew",
+      "question": "Which of the show’s writers, later its showrunner, also played the long-suffering HR man?",
+      "answer": "Paul Lieberstein",
+      "wrong": [
+        "B. J. Novak",
+        "Michael Schur",
+        "Brian Baumgartner"
+      ],
+      "d": 3
+    }
+  ]
+}

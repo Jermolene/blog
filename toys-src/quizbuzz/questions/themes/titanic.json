@@ -29,7 +29,7 @@
     {
       "id": "ti-03",
       "subcategory": "The Ship",
-      "question": "Which Belfast shipyard built the Titanic?",
+      "question": "Which shipyard built the Titanic?",
       "answer": "Harland & Wolff",
       "wrong": [
         "Cammell Laird",
@@ -77,7 +77,7 @@
     {
       "id": "ti-07",
       "subcategory": "The Ship",
-      "question": "In which year was the Titanic’s hull launched at Belfast?",
+      "question": "In which year was the Titanic’s hull launched?",
       "answer": "1911",
       "wrong": [
         "1909",
@@ -89,7 +89,7 @@
     {
       "id": "ti-08",
       "subcategory": "The Ship",
-      "question": "Which Harland & Wolff designer sailed on the Titanic and went down with the ship?",
+      "question": "Which of the Titanic’s designers sailed on her and went down with the ship?",
       "answer": "Thomas Andrews",
       "wrong": [
         "Bruce Ismay",
@@ -245,7 +245,7 @@
     {
       "id": "ti-21",
       "subcategory": "The Voyage",
-      "question": "In which month of 1912 did the Titanic set sail?",
+      "question": "In which month did the Titanic set sail on her maiden voyage?",
       "answer": "April",
       "wrong": [
         "March",
@@ -425,12 +425,12 @@
     {
       "id": "ti-36",
       "subcategory": "The 1997 Film",
-      "question": "Who played Jack in the 1997 film Titanic?",
-      "answer": "Leonardo DiCaprio",
+      "question": "In the film Titanic, where on the ship do Jack and Rose stand with their arms outstretched?",
+      "answer": "The bow",
       "wrong": [
-        "Matthew McConaughey",
-        "Matt Damon",
-        "Johnny Depp"
+        "The stern",
+        "The bridge",
+        "The crow’s nest"
       ],
       "d": 1
     },
@@ -557,7 +557,7 @@
     {
       "id": "ti-47",
       "subcategory": "The 1997 Film",
-      "question": "In the film Titanic, what name does Rose give on arriving in New York?",
+      "question": "In the film Titanic, what name does Rose give after she is rescued?",
       "answer": "Rose Dawson",
       "wrong": [
         "Rose DeWitt Bukater",
@@ -565,6 +565,210 @@
         "Rose Calvert"
       ],
       "d": 2
+    },
+    {
+      "id": "ti-48",
+      "subcategory": "The Ship",
+      "question": "What does RMS stand for in RMS Titanic?",
+      "answer": "Royal Mail Ship",
+      "wrong": [
+        "Royal Merchant Ship",
+        "Royal Marine Steamer",
+        "Royal Majesty’s Ship"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ti-49",
+      "subcategory": "The Ship",
+      "question": "Which fuel fired the Titanic’s boilers?",
+      "answer": "Coal",
+      "wrong": [
+        "Oil",
+        "Wood",
+        "Diesel"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ti-50",
+      "subcategory": "The Voyage",
+      "question": "How many classes of passenger did the Titanic carry?",
+      "answer": "Three",
+      "wrong": [
+        "Two",
+        "Four",
+        "Five"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ti-51",
+      "subcategory": "The Sinking",
+      "question": "Alongside the older CQD, which distress call did the Titanic’s wireless operators send?",
+      "answer": "SOS",
+      "wrong": [
+        "Mayday",
+        "QED",
+        "Man overboard"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ti-52",
+      "subcategory": "The 1997 Film",
+      "question": "In the film Titanic, Jack is a penniless what?",
+      "answer": "Artist",
+      "wrong": [
+        "Musician",
+        "Poet",
+        "Stoker"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ti-53",
+      "subcategory": "The 1997 Film",
+      "question": "In the film Titanic, in which class does Jack travel?",
+      "answer": "Third class",
+      "wrong": [
+        "First class",
+        "Second class",
+        "As a stowaway"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ti-54",
+      "subcategory": "The 1997 Film",
+      "question": "At the end of the film Titanic, what does the elderly Rose do with her diamond necklace?",
+      "answer": "Drops it into the sea",
+      "wrong": [
+        "Gives it to her granddaughter",
+        "Sells it at auction",
+        "Hands it to the treasure hunters"
+      ],
+      "d": 1
+    },
+    {
+      "id": "ti-55",
+      "subcategory": "The Ship",
+      "question": "In which port was the Titanic registered?",
+      "answer": "Liverpool",
+      "wrong": [
+        "Southampton",
+        "Belfast",
+        "London"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ti-56",
+      "subcategory": "The Ship",
+      "question": "Which sister ship of the Titanic was launched in 1914?",
+      "answer": "Britannic",
+      "wrong": [
+        "Olympic",
+        "Oceanic",
+        "Adriatic"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ti-57",
+      "subcategory": "The Voyage",
+      "question": "Who was the Titanic’s senior wireless operator?",
+      "answer": "Jack Phillips",
+      "wrong": [
+        "Harold Bride",
+        "Harold Cottam",
+        "Cyril Evans"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ti-58",
+      "subcategory": "The Voyage",
+      "question": "Titanic survivor Lady Duff Gordon was well known in which profession?",
+      "answer": "Fashion designer",
+      "wrong": [
+        "Romantic novelist",
+        "Opera singer",
+        "Stage actress"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ti-59",
+      "subcategory": "The Voyage",
+      "question": "Who was the last living survivor of the Titanic, who died in 2009?",
+      "answer": "Millvina Dean",
+      "wrong": [
+        "Eva Hart",
+        "Edith Haisman",
+        "Lillian Asplund"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ti-60",
+      "subcategory": "The Sinking",
+      "question": "Which officer was in charge on the Titanic’s bridge when the iceberg was sighted?",
+      "answer": "William Murdoch",
+      "wrong": [
+        "Charles Lightoller",
+        "Henry Wilde",
+        "Joseph Boxhall"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ti-61",
+      "subcategory": "The Sinking",
+      "question": "Who captained the ship that rescued the Titanic’s survivors?",
+      "answer": "Arthur Rostron",
+      "wrong": [
+        "Stanley Lord",
+        "Herbert Haddock",
+        "William Turner"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ti-62",
+      "subcategory": "The 1997 Film",
+      "question": "Who played Rose’s mother, Ruth, in the 1997 film Titanic?",
+      "answer": "Frances Fisher",
+      "wrong": [
+        "Kathy Bates",
+        "Suzy Amis",
+        "Gloria Stuart"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ti-63",
+      "subcategory": "The 1997 Film",
+      "question": "In the film Titanic, what is the name of Jack’s Italian friend?",
+      "answer": "Fabrizio",
+      "wrong": [
+        "Luigi",
+        "Antonio",
+        "Giovanni"
+      ],
+      "d": 3
+    },
+    {
+      "id": "ti-64",
+      "subcategory": "The 1997 Film",
+      "question": "In the film Titanic, Jack comes from which US state?",
+      "answer": "Wisconsin",
+      "wrong": [
+        "Minnesota",
+        "Nebraska",
+        "Ohio"
+      ],
+      "d": 3
     }
   ]
 }
