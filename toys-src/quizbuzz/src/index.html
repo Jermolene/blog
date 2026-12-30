@@ -491,10 +491,10 @@ const ORD=n=>n+(['th','st','nd','rd'][(n%100>>3^1&&n%10)]||'th');
 
 /* ============ question bank (lightly scrambled so the answers aren't readable in the source) ============ */
 const BANK_DATA="__BANK__";
-const CATS={hist:'History',geo:'Geography',tv:'TV & Radio',film:'Film',music:'Pop Music',food:'Food & Drink',words:'Books & Words',sci:'Science & Nature',xmas:'Christmas & Miscellany',ap:'Alan Partridge',kids:'Bluey & Duggee',nature:'Nature',xmusic:'Christmas Music',animals:'Animals for Children',peep:'Peep Show',modfam:'Modern Family',beer:'British Beers'};
+const CATS={hist:'History',geo:'Geography',tv:'TV & Radio',film:'Film',music:'Pop Music',food:'Food & Drink',words:'Books & Words',sci:'Science & Nature',xmas:'Christmas & Miscellany',ap:'Alan Partridge',kids:'Bluey & Duggee',nature:'Nature',xmusic:'Christmas Music',animals:'Animals for Children',peep:'Peep Show',modfam:'Modern Family',beer:'British Beers',titanic:'Titanic',rhw:'The Real Housewives'};
 // question sets, ticked in the lobby: the general categories and the themed sets (each its own category, split into subcategories).
 // Food & Drink was a general category until 2026-12-25; its questions now make one set with the themed food questions
-const THEMES=['food','nature','xmusic','animals','ap','peep','modfam','kids','beer'],
+const THEMES=['food','nature','xmusic','animals','ap','peep','modfam','kids','beer','titanic','rhw'],
   QSETS=[['general','General knowledge'],...THEMES.map(c=>[c,CATS[c]])];
 function inSet(q){return H.settings.sets.includes(THEMES.includes(q.c)?q.c:'general')}
 function onlyTheme(q){return H.settings.sets.length===1&&H.settings.sets[0]===q.c}

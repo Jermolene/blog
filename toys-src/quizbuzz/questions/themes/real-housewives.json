@@ -1,0 +1,558 @@
+{
+  "code": "rhw",
+  "category": "The Real Housewives",
+  "questions": [
+    {
+      "id": "rh-01",
+      "subcategory": "The Franchise",
+      "question": "Which American channel launched The Real Housewives?",
+      "answer": "Bravo",
+      "wrong": [
+        "E!",
+        "MTV",
+        "Lifetime"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-02",
+      "subcategory": "The Franchise",
+      "question": "Which was the first Real Housewives series, starting in 2006?",
+      "answer": "Orange County",
+      "wrong": [
+        "New York City",
+        "Beverly Hills",
+        "Atlanta"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-03",
+      "subcategory": "The Franchise",
+      "question": "Who hosts the American Real Housewives reunion shows?",
+      "answer": "Andy Cohen",
+      "wrong": [
+        "Ryan Seacrest",
+        "Jimmy Fallon",
+        "RuPaul"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-04",
+      "subcategory": "The Franchise",
+      "question": "What is the name of Andy Cohen’s late-night chat show?",
+      "answer": "Watch What Happens Live",
+      "wrong": [
+        "Chelsea Lately",
+        "Late Night with Seth Meyers",
+        "Fashion Police"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-05",
+      "subcategory": "The Franchise",
+      "question": "In their opening titles, the Orange County housewives each hold which fruit?",
+      "answer": "An orange",
+      "wrong": [
+        "A peach",
+        "An apple",
+        "A grapefruit"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-06",
+      "subcategory": "The Franchise",
+      "question": "In their opening titles, the Atlanta housewives each hold which fruit?",
+      "answer": "A peach",
+      "wrong": [
+        "An apple",
+        "An orange",
+        "A cherry"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-07",
+      "subcategory": "The Franchise",
+      "question": "The Real Housewives of Potomac is set in which American state?",
+      "answer": "Maryland",
+      "wrong": [
+        "Virginia",
+        "Georgia",
+        "Texas"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-08",
+      "subcategory": "The Franchise",
+      "question": "The Real Housewives of Salt Lake City is set in which American state?",
+      "answer": "Utah",
+      "wrong": [
+        "Nevada",
+        "Colorado",
+        "Arizona"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-09",
+      "subcategory": "The Franchise",
+      "question": "Which city outside America got its own Bravo Real Housewives series in 2022?",
+      "answer": "Dubai",
+      "wrong": [
+        "London",
+        "Sydney",
+        "Monaco"
+      ],
+      "d": 3
+    },
+    {
+      "id": "rh-10",
+      "subcategory": "The Franchise",
+      "question": "Britain’s first Real Housewives series, from 2015, is set in which county?",
+      "answer": "Cheshire",
+      "wrong": [
+        "Essex",
+        "Surrey",
+        "Hertfordshire"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-11",
+      "subcategory": "The Franchise",
+      "question": "Which spin-off sends housewives from different cities on holiday together?",
+      "answer": "Ultimate Girls Trip",
+      "wrong": [
+        "Ladies of London",
+        "Below Deck Mediterranean",
+        "Summer House"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-12",
+      "subcategory": "The Franchise",
+      "question": "Australia’s first Real Housewives series, from 2014, is set in which city?",
+      "answer": "Melbourne",
+      "wrong": [
+        "Sydney",
+        "Brisbane",
+        "Gold Coast"
+      ],
+      "d": 3
+    },
+    {
+      "id": "rh-13",
+      "subcategory": "Beverly Hills",
+      "question": "Which British restaurateur was an original Beverly Hills housewife?",
+      "answer": "Lisa Vanderpump",
+      "wrong": [
+        "Lisa Rinna",
+        "Dorit Kemsley",
+        "Caroline Stanbury"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-14",
+      "subcategory": "Beverly Hills",
+      "question": "What was the name of Lisa Vanderpump’s famous Pomeranian?",
+      "answer": "Giggy",
+      "wrong": [
+        "Gizmo",
+        "Teddy",
+        "Coco"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-15",
+      "subcategory": "Beverly Hills",
+      "question": "Which spin-off followed the staff at Lisa Vanderpump’s restaurant SUR?",
+      "answer": "Vanderpump Rules",
+      "wrong": [
+        "Million Dollar Listing",
+        "Summer House",
+        "Southern Charm"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-16",
+      "subcategory": "Beverly Hills",
+      "question": "Kyle Richards is the aunt of which hotel heiress?",
+      "answer": "Paris Hilton",
+      "wrong": [
+        "Ivanka Trump",
+        "Nicole Richie",
+        "Tori Spelling"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-17",
+      "subcategory": "Beverly Hills",
+      "question": "As a child, Kyle Richards appeared in which 1978 horror film?",
+      "answer": "Halloween",
+      "wrong": [
+        "The Omen",
+        "Carrie",
+        "The Amityville Horror"
+      ],
+      "d": 3
+    },
+    {
+      "id": "rh-18",
+      "subcategory": "Beverly Hills",
+      "question": "Which of Kyle Richards’s sisters was also an original Beverly Hills housewife?",
+      "answer": "Kim Richards",
+      "wrong": [
+        "Kathy Hilton",
+        "Nicky Hilton",
+        "Denise Richards"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-19",
+      "subcategory": "Beverly Hills",
+      "question": "Camille Grammer was married to the star of which sitcom?",
+      "answer": "Frasier",
+      "wrong": [
+        "Friends",
+        "Seinfeld",
+        "Everybody Loves Raymond"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-20",
+      "subcategory": "Beverly Hills",
+      "question": "Yolanda Hadid is the mother of which supermodel?",
+      "answer": "Gigi Hadid",
+      "wrong": [
+        "Kendall Jenner",
+        "Cara Delevingne",
+        "Hailey Bieber"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-21",
+      "subcategory": "Beverly Hills",
+      "question": "Lisa Rinna is married to which actor?",
+      "answer": "Harry Hamlin",
+      "wrong": [
+        "Tom Selleck",
+        "John Stamos",
+        "Pierce Brosnan"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-22",
+      "subcategory": "Beverly Hills",
+      "question": "Denise Richards played a Bond girl in which film?",
+      "answer": "The World Is Not Enough",
+      "wrong": [
+        "Tomorrow Never Dies",
+        "Die Another Day",
+        "The Man with the Golden Gun"
+      ],
+      "d": 3
+    },
+    {
+      "id": "rh-23",
+      "subcategory": "Beverly Hills",
+      "question": "Under what stage name does Erika Girardi perform pop music?",
+      "answer": "Erika Jayne",
+      "wrong": [
+        "Erika Diamond",
+        "Erika Rose",
+        "Erika Lane"
+      ],
+      "d": 3
+    },
+    {
+      "id": "rh-24",
+      "subcategory": "Beverly Hills",
+      "question": "Garcelle Beauvais starred in which 1990s sitcom?",
+      "answer": "The Jamie Foxx Show",
+      "wrong": [
+        "The Steve Harvey Show",
+        "Moesha",
+        "Martin"
+      ],
+      "d": 3
+    },
+    {
+      "id": "rh-25",
+      "subcategory": "New York & New Jersey",
+      "question": "In their opening titles, the New York City housewives each hold which fruit?",
+      "answer": "An apple",
+      "wrong": [
+        "A peach",
+        "An orange",
+        "A pear"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-26",
+      "subcategory": "New York & New Jersey",
+      "question": "Bethenny Frankel founded which low-calorie cocktail brand?",
+      "answer": "Skinnygirl",
+      "wrong": [
+        "Whispering Angel",
+        "Casamigos",
+        "Cîroc"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-27",
+      "subcategory": "New York & New Jersey",
+      "question": "By what title is Luann de Lesseps known?",
+      "answer": "The Countess",
+      "wrong": [
+        "The Duchess",
+        "The Baroness",
+        "The Marchioness"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-28",
+      "subcategory": "New York & New Jersey",
+      "question": "Complete the title of Luann de Lesseps’s song: Money Can’t Buy You…",
+      "answer": "Class",
+      "wrong": [
+        "Love",
+        "Style",
+        "Taste"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-29",
+      "subcategory": "New York & New Jersey",
+      "question": "Complete Dorinda Medley’s catchphrase: ‘I made it…’",
+      "answer": "Nice",
+      "wrong": [
+        "Big",
+        "Happen",
+        "Work"
+      ],
+      "d": 3
+    },
+    {
+      "id": "rh-30",
+      "subcategory": "New York & New Jersey",
+      "question": "What is the name of Dorinda Medley’s house in the Berkshires?",
+      "answer": "Blue Stone Manor",
+      "wrong": [
+        "Villa Rosa",
+        "Greystone Mansion",
+        "Chateau Shereé"
+      ],
+      "d": 3
+    },
+    {
+      "id": "rh-31",
+      "subcategory": "New York & New Jersey",
+      "question": "What did Teresa Giudice famously flip at a dinner in New Jersey’s first series?",
+      "answer": "A table",
+      "wrong": [
+        "A sofa",
+        "A piano",
+        "A drinks trolley"
+      ],
+      "d": 1
+    },
+    {
+      "id": "rh-32",
+      "subcategory": "New York & New Jersey",
+      "question": "What was the title of Teresa Giudice’s first cookbook?",
+      "answer": "Skinny Italian",
+      "wrong": [
+        "Jersey Kitchen",
+        "Mamma Knows Best",
+        "Pasta La Vista"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-33",
+      "subcategory": "New York & New Jersey",
+      "question": "How is Melissa Gorga related to Teresa Giudice?",
+      "answer": "Sister-in-law",
+      "wrong": [
+        "Cousin",
+        "Sister",
+        "Daughter-in-law"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-34",
+      "subcategory": "New York & New Jersey",
+      "question": "What is the name of Teresa Giudice’s eldest daughter?",
+      "answer": "Gia",
+      "wrong": [
+        "Milania",
+        "Gabriella",
+        "Audriana"
+      ],
+      "d": 3
+    },
+    {
+      "id": "rh-35",
+      "subcategory": "New York & New Jersey",
+      "question": "Bethenny Frankel was runner-up on a version of The Apprentice fronted by whom?",
+      "answer": "Martha Stewart",
+      "wrong": [
+        "Oprah Winfrey",
+        "Ivanka Trump",
+        "Arianna Huffington"
+      ],
+      "d": 3
+    },
+    {
+      "id": "rh-36",
+      "subcategory": "New York & New Jersey",
+      "question": "In which year did The Real Housewives of New York City first air?",
+      "answer": "2008",
+      "wrong": [
+        "2004",
+        "2006",
+        "2011"
+      ],
+      "d": 3
+    },
+    {
+      "id": "rh-37",
+      "subcategory": "Atlanta & Orange County",
+      "question": "Kandi Burruss was a member of which R&B group?",
+      "answer": "Xscape",
+      "wrong": [
+        "TLC",
+        "En Vogue",
+        "SWV"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-38",
+      "subcategory": "Atlanta & Orange County",
+      "question": "Kandi Burruss co-wrote which TLC hit?",
+      "answer": "No Scrubs",
+      "wrong": [
+        "Waterfalls",
+        "Creep",
+        "Unpretty"
+      ],
+      "d": 3
+    },
+    {
+      "id": "rh-39",
+      "subcategory": "Atlanta & Orange County",
+      "question": "Complete the title of Kim Zolciak’s song: Tardy for the…",
+      "answer": "Party",
+      "wrong": [
+        "Wedding",
+        "Meeting",
+        "Plane"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-40",
+      "subcategory": "Atlanta & Orange County",
+      "question": "Which Atlanta housewife asked, ‘Who gon’ check me, boo?’",
+      "answer": "Shereé Whitfield",
+      "wrong": [
+        "NeNe Leakes",
+        "Kenya Moore",
+        "Kim Zolciak-Biermann"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-41",
+      "subcategory": "Atlanta & Orange County",
+      "question": "Kenya Moore won which beauty title in 1993?",
+      "answer": "Miss USA",
+      "wrong": [
+        "Miss America",
+        "Miss Universe",
+        "Miss World"
+      ],
+      "d": 3
+    },
+    {
+      "id": "rh-42",
+      "subcategory": "Atlanta & Orange County",
+      "question": "Kenya Moore declared herself ‘Gone with the Wind…’ what?",
+      "answer": "Fabulous",
+      "wrong": [
+        "Gorgeous",
+        "Glamorous",
+        "Fierce"
+      ],
+      "d": 3
+    },
+    {
+      "id": "rh-43",
+      "subcategory": "Atlanta & Orange County",
+      "question": "Which original Orange County housewife ran her own insurance business?",
+      "answer": "Vicki Gunvalson",
+      "wrong": [
+        "Kimberly Bryant",
+        "Jeana Keough",
+        "Lauri Peterson"
+      ],
+      "d": 2
+    },
+    {
+      "id": "rh-44",
+      "subcategory": "Atlanta & Orange County",
+      "question": "The early Orange County series centred on which gated community?",
+      "answer": "Coto de Caza",
+      "wrong": [
+        "Laguna Beach",
+        "Newport Coast",
+        "Calabasas"
+      ],
+      "d": 3
+    },
+    {
+      "id": "rh-45",
+      "subcategory": "Atlanta & Orange County",
+      "question": "Heather Dubrow’s husband Terry co-hosted which plastic surgery show from 2014?",
+      "answer": "Botched",
+      "wrong": [
+        "Nip/Tuck",
+        "Dr. 90210",
+        "Extreme Makeover"
+      ],
+      "d": 3
+    },
+    {
+      "id": "rh-46",
+      "subcategory": "Atlanta & Orange County",
+      "question": "NeNe Leakes played coach Roz Washington in which musical TV series?",
+      "answer": "Glee",
+      "wrong": [
+        "Smash",
+        "Nashville",
+        "Empire"
+      ],
+      "d": 3
+    }
+  ]
+}
