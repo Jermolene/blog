@@ -23,7 +23,7 @@ try{
 
   const phases=new Set(),asked=new Map(),numbered=new Set();
   for(let i=0;i<4000;i++){
-    const now=await tab.evaluate("({phase:H.phase,chair:H.mm&&H.mm.chair,q:H.q&&{id:H.q.id,c:H.q.c,d:H.q.d},n:H.qi+1,pad:H.mm&&H.mm.chair&&H.phase==='q'?pads.find(p=>p.pid===H.mm.chair).el.innerText.toLowerCase():''})");
+    const now=await tab.evaluate("({phase:H.phase,chair:H.mm&&H.mm.chair,q:H.q&&{id:H.q.id,c:H.q.c,d:H.q.d,drawn:ROUNDS.mm.diffs[0]},n:H.qi+1,pad:H.mm&&H.mm.chair&&H.phase==='q'?pads.find(p=>p.pid===H.mm.chair).el.innerText.toLowerCase():''})");
     phases.add(now.phase);
     if(now.phase==='final')break;
     if(now.pad.includes(`question ${now.n} of 10`))numbered.add(now.chair+' '+now.n);
@@ -41,6 +41,7 @@ try{
     assert.equal(theirs.length,10,p.name);
     for(let n=1;n<=10;n++)assert.ok(numbered.has(p.id+' '+n),`${p.name} question ${n}`);
     assert.ok(theirs.every(q=>q.c==='film'),p.name);
+    assert.deepEqual(theirs.map(q=>q.d),theirs.map(q=>q.drawn),p.name+' was asked a question from another level than the one drawn');
     if(p.level){assert.ok(theirs.every(q=>q.d===p.level),p.name);assert.equal(p.score,p.right*p.level*100,p.name)}
     else assert.ok(p.score>=p.right*100&&p.score<=p.right*300,p.name);
   }

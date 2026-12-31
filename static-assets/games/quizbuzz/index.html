@@ -901,6 +901,8 @@ function drawQuestion(diffs){
   if(pool.length<12){all.forEach(q=>Bank.used.delete(q.id));pool=all}
   let p=pool.filter(q=>diffs.includes(q.d)&&cat(q)!==Bank.lastCat);
   if(!p.length)p=pool.filter(q=>cat(q)!==Bank.lastCat);
+  // when everything is one category (a Mastermind subject), the difficulty still counts
+  if(!p.length)p=pool.filter(q=>diffs.includes(q.d));
   if(!p.length)p=pool;
   const q=pick(p);Bank.used.add(q.id);store.set('qb.used',[...Bank.used]);Bank.lastCat=cat(q);
   const order=shuffle([0,1,2,3]);
