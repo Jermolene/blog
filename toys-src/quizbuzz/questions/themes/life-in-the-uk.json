@@ -1,0 +1,1206 @@
+{
+  "code": "lifeuk",
+  "category": "Life in the UK",
+  "questions": [
+    {
+      "id": "uk-01",
+      "subcategory": "A Long History",
+      "question": "Who was king of England when the Normans invaded in 1066?",
+      "answer": "Harold",
+      "wrong": [
+        "Alfred",
+        "Edgar",
+        "Stephen"
+      ],
+      "d": 1
+    },
+    {
+      "id": "uk-02",
+      "subcategory": "A Long History",
+      "question": "By what name do we know the plague that reached Britain in 1348?",
+      "answer": "The Black Death",
+      "wrong": [
+        "The Great Pox",
+        "The Red Death",
+        "The Sweating Sickness"
+      ],
+      "d": 1
+    },
+    {
+      "id": "uk-03",
+      "subcategory": "A Long History",
+      "question": "Which country sent the Armada of 1588?",
+      "answer": "Spain",
+      "wrong": [
+        "France",
+        "Portugal",
+        "The Netherlands"
+      ],
+      "d": 1
+    },
+    {
+      "id": "uk-04",
+      "subcategory": "A Long History",
+      "question": "In which decade was the National Health Service founded?",
+      "answer": "1940s",
+      "wrong": [
+        "1920s",
+        "1930s",
+        "1960s"
+      ],
+      "d": 1
+    },
+    {
+      "id": "uk-05",
+      "subcategory": "A Long History",
+      "question": "At which battle was Richard III killed?",
+      "answer": "Bosworth Field",
+      "wrong": [
+        "Naseby",
+        "Towton",
+        "Agincourt"
+      ],
+      "d": 2
+    },
+    {
+      "id": "uk-06",
+      "subcategory": "A Long History",
+      "question": "What colour was the rose of the House of Lancaster?",
+      "answer": "Red",
+      "wrong": [
+        "White",
+        "Yellow",
+        "Pink"
+      ],
+      "d": 2
+    },
+    {
+      "id": "uk-07",
+      "subcategory": "A Long History",
+      "question": "What were the Protestant refugees who fled France for Britain called?",
+      "answer": "Huguenots",
+      "wrong": [
+        "Jacobites",
+        "Puritans",
+        "Cavaliers"
+      ],
+      "d": 2
+    },
+    {
+      "id": "uk-08",
+      "subcategory": "A Long History",
+      "question": "When some British women first won the vote in 1918, what was the minimum age?",
+      "answer": "30",
+      "wrong": [
+        "21",
+        "25",
+        "40"
+      ],
+      "d": 2
+    },
+    {
+      "id": "uk-09",
+      "subcategory": "A Long History",
+      "question": "Which report of 1942 laid the foundations of the welfare state?",
+      "answer": "The Beveridge Report",
+      "wrong": [
+        "The Butler Report",
+        "The Beeching Report",
+        "The Wolfenden Report"
+      ],
+      "d": 2
+    },
+    {
+      "id": "uk-10",
+      "subcategory": "A Long History",
+      "question": "What did Margaret Thatcher’s father do for a living?",
+      "answer": "Grocer",
+      "wrong": [
+        "Butcher",
+        "Bank manager",
+        "Doctor"
+      ],
+      "d": 2
+    },
+    {
+      "id": "uk-11",
+      "subcategory": "A Long History",
+      "question": "The world’s first cash machine opened in 1967 at a branch of which bank?",
+      "answer": "Barclays",
+      "wrong": [
+        "Lloyds",
+        "Midland",
+        "NatWest"
+      ],
+      "d": 2
+    },
+    {
+      "id": "uk-12",
+      "subcategory": "A Long History",
+      "question": "Which Act of 1679 protects people from unlawful imprisonment?",
+      "answer": "Habeas Corpus Act",
+      "wrong": [
+        "Riot Act",
+        "Bill of Rights",
+        "Test Act"
+      ],
+      "d": 3
+    },
+    {
+      "id": "uk-13",
+      "subcategory": "A Long History",
+      "question": "In which year did the Acts of Union create the Kingdom of Great Britain?",
+      "answer": "1707",
+      "wrong": [
+        "1603",
+        "1688",
+        "1745"
+      ],
+      "d": 3
+    },
+    {
+      "id": "uk-14",
+      "subcategory": "A Long History",
+      "question": "Beveridge’s ‘giant evils’ were Want, Disease, Ignorance, Squalor and what?",
+      "answer": "Idleness",
+      "wrong": [
+        "Greed",
+        "Poverty",
+        "Despair"
+      ],
+      "d": 3
+    },
+    {
+      "id": "uk-15",
+      "subcategory": "A Long History",
+      "question": "Sake Dean Mahomet, who opened an early London curry house, also introduced Britain to what?",
+      "answer": "Shampooing",
+      "wrong": [
+        "Yoga",
+        "Henna tattoos",
+        "Pyjamas"
+      ],
+      "d": 3
+    },
+    {
+      "id": "uk-16",
+      "subcategory": "A Long History",
+      "question": "In which town was the world’s first test-tube baby born in 1978?",
+      "answer": "Oldham",
+      "wrong": [
+        "Stockport",
+        "Bolton",
+        "Rochdale"
+      ],
+      "d": 3
+    },
+    {
+      "id": "uk-17",
+      "subcategory": "Government & Law",
+      "question": "Which minister is in charge of the nation’s finances?",
+      "answer": "Chancellor of the Exchequer",
+      "wrong": [
+        "Home Secretary",
+        "Lord Chancellor",
+        "Foreign Secretary"
+      ],
+      "d": 1
+    },
+    {
+      "id": "uk-18",
+      "subcategory": "Government & Law",
+      "question": "Who keeps order during debates in the House of Commons?",
+      "answer": "The Speaker",
+      "wrong": [
+        "Black Rod",
+        "The Chief Whip",
+        "The Prime Minister"
+      ],
+      "d": 1
+    },
+    {
+      "id": "uk-19",
+      "subcategory": "Government & Law",
+      "question": "What is the vote called when a single constituency elects a new MP between general elections?",
+      "answer": "By-election",
+      "wrong": [
+        "Referendum",
+        "Recount",
+        "Primary"
+      ],
+      "d": 1
+    },
+    {
+      "id": "uk-20",
+      "subcategory": "Government & Law",
+      "question": "How many people sit on a jury in an English Crown Court?",
+      "answer": "12",
+      "wrong": [
+        "10",
+        "15",
+        "18"
+      ],
+      "d": 1
+    },
+    {
+      "id": "uk-21",
+      "subcategory": "Government & Law",
+      "question": "What is the minimum age for most people to drive a car on Britain’s roads?",
+      "answer": "17",
+      "wrong": [
+        "16",
+        "18",
+        "21"
+      ],
+      "d": 1
+    },
+    {
+      "id": "uk-22",
+      "subcategory": "Government & Law",
+      "question": "What does the tax system PAYE stand for?",
+      "answer": "Pay As You Earn",
+      "wrong": [
+        "Pay After Year End",
+        "Pay All You Earn",
+        "Pay At Year End"
+      ],
+      "d": 1
+    },
+    {
+      "id": "uk-23",
+      "subcategory": "Government & Law",
+      "question": "At what time do polling stations close for a UK general election?",
+      "answer": "10pm",
+      "wrong": [
+        "8pm",
+        "9pm",
+        "Midnight"
+      ],
+      "d": 1
+    },
+    {
+      "id": "uk-24",
+      "subcategory": "Government & Law",
+      "question": "What are an MP’s local advice sessions for constituents called?",
+      "answer": "Surgeries",
+      "wrong": [
+        "Clinics",
+        "Hearings",
+        "Hustings"
+      ],
+      "d": 1
+    },
+    {
+      "id": "uk-25",
+      "subcategory": "Government & Law",
+      "question": "‘Shadow’ ministers in Parliament belong to which group?",
+      "answer": "The opposition",
+      "wrong": [
+        "The House of Lords",
+        "The civil service",
+        "The Privy Council"
+      ],
+      "d": 1
+    },
+    {
+      "id": "uk-26",
+      "subcategory": "Government & Law",
+      "question": "What is the highest-value note the Bank of England issues to the public?",
+      "answer": "£50",
+      "wrong": [
+        "£20",
+        "£100",
+        "£200"
+      ],
+      "d": 1
+    },
+    {
+      "id": "uk-27",
+      "subcategory": "Government & Law",
+      "question": "What is the Prime Minister’s official country house called?",
+      "answer": "Chequers",
+      "wrong": [
+        "Chartwell",
+        "Sandringham",
+        "Chevening"
+      ],
+      "d": 2
+    },
+    {
+      "id": "uk-28",
+      "subcategory": "Government & Law",
+      "question": "On which day of the week are Prime Minister’s Questions held?",
+      "answer": "Wednesday",
+      "wrong": [
+        "Monday",
+        "Tuesday",
+        "Thursday"
+      ],
+      "d": 2
+    },
+    {
+      "id": "uk-29",
+      "subcategory": "Government & Law",
+      "question": "What is the official report of debates in Parliament called?",
+      "answer": "Hansard",
+      "wrong": [
+        "The Gazette",
+        "Erskine May",
+        "Burke’s"
+      ],
+      "d": 2
+    },
+    {
+      "id": "uk-30",
+      "subcategory": "Government & Law",
+      "question": "What is the voting system used to elect MPs called?",
+      "answer": "First past the post",
+      "wrong": [
+        "Single transferable vote",
+        "Alternative vote",
+        "Party list"
+      ],
+      "d": 2
+    },
+    {
+      "id": "uk-31",
+      "subcategory": "Government & Law",
+      "question": "Where does the Northern Ireland Assembly meet?",
+      "answer": "Stormont",
+      "wrong": [
+        "Hillsborough Castle",
+        "Belfast City Hall",
+        "Armagh"
+      ],
+      "d": 2
+    },
+    {
+      "id": "uk-32",
+      "subcategory": "Government & Law",
+      "question": "What is the Welsh Parliament called in Welsh?",
+      "answer": "Senedd",
+      "wrong": [
+        "Eisteddfod",
+        "Hiraeth",
+        "Cymanfa"
+      ],
+      "d": 2
+    },
+    {
+      "id": "uk-33",
+      "subcategory": "Government & Law",
+      "question": "Who writes the King’s Speech for the State Opening of Parliament?",
+      "answer": "The government",
+      "wrong": [
+        "The King",
+        "The Poet Laureate",
+        "The Archbishop of Canterbury"
+      ],
+      "d": 2
+    },
+    {
+      "id": "uk-34",
+      "subcategory": "Government & Law",
+      "question": "Which verdict could Scottish juries give besides ‘guilty’ and ‘not guilty’, until it was scrapped?",
+      "answer": "Not proven",
+      "wrong": [
+        "Not known",
+        "Not decided",
+        "Not certain"
+      ],
+      "d": 2
+    },
+    {
+      "id": "uk-35",
+      "subcategory": "Government & Law",
+      "question": "How many permanent members does the UN Security Council have, including the UK?",
+      "answer": "Five",
+      "wrong": [
+        "Three",
+        "Seven",
+        "Ten"
+      ],
+      "d": 2
+    },
+    {
+      "id": "uk-36",
+      "subcategory": "Government & Law",
+      "question": "In which year did the UK join the European Economic Community?",
+      "answer": "1973",
+      "wrong": [
+        "1957",
+        "1969",
+        "1979"
+      ],
+      "d": 2
+    },
+    {
+      "id": "uk-37",
+      "subcategory": "Government & Law",
+      "question": "From what age must UK drivers renew their licence every three years?",
+      "answer": "70",
+      "wrong": [
+        "65",
+        "75",
+        "80"
+      ],
+      "d": 2
+    },
+    {
+      "id": "uk-38",
+      "subcategory": "Government & Law",
+      "question": "To which age was the UK voting age lowered in 1969?",
+      "answer": "18",
+      "wrong": [
+        "16",
+        "17",
+        "19"
+      ],
+      "d": 2
+    },
+    {
+      "id": "uk-39",
+      "subcategory": "Government & Law",
+      "question": "A constitution not set out in one single document, like the UK’s, is described as what?",
+      "answer": "Unwritten",
+      "wrong": [
+        "Unofficial",
+        "Unspoken",
+        "Unratified"
+      ],
+      "d": 2
+    },
+    {
+      "id": "uk-40",
+      "subcategory": "Government & Law",
+      "question": "Lords who cannot pass on their titles are known as what kind of peers?",
+      "answer": "Life peers",
+      "wrong": [
+        "Law peers",
+        "Lay peers",
+        "Loyal peers"
+      ],
+      "d": 2
+    },
+    {
+      "id": "uk-41",
+      "subcategory": "Government & Law",
+      "question": "How many people sit on the jury in a Scottish criminal trial?",
+      "answer": "15",
+      "wrong": [
+        "9",
+        "10",
+        "13"
+      ],
+      "d": 3
+    },
+    {
+      "id": "uk-42",
+      "subcategory": "Government & Law",
+      "question": "Which letter plate must newly qualified drivers display in Northern Ireland?",
+      "answer": "R",
+      "wrong": [
+        "N",
+        "P",
+        "D"
+      ],
+      "d": 3
+    },
+    {
+      "id": "uk-43",
+      "subcategory": "Government & Law",
+      "question": "How many London boroughs are there, not counting the City of London?",
+      "answer": "32",
+      "wrong": [
+        "24",
+        "28",
+        "40"
+      ],
+      "d": 3
+    },
+    {
+      "id": "uk-44",
+      "subcategory": "Government & Law",
+      "question": "What is Scotland’s highest civil court called?",
+      "answer": "Court of Session",
+      "wrong": [
+        "High Court of Justiciary",
+        "Sheriff Court",
+        "Court of Chancery"
+      ],
+      "d": 3
+    },
+    {
+      "id": "uk-45",
+      "subcategory": "Government & Law",
+      "question": "How many questions are there in the Life in the UK test?",
+      "answer": "24",
+      "wrong": [
+        "12",
+        "30",
+        "50"
+      ],
+      "d": 3
+    },
+    {
+      "id": "uk-46",
+      "subcategory": "Government & Law",
+      "question": "Members of the Northern Ireland Assembly put which letters after their names?",
+      "answer": "MLA",
+      "wrong": [
+        "MNI",
+        "AMS",
+        "MSP"
+      ],
+      "d": 3
+    },
+    {
+      "id": "uk-47",
+      "subcategory": "Customs & Culture",
+      "question": "Which day is the first day of Lent?",
+      "answer": "Ash Wednesday",
+      "wrong": [
+        "Palm Sunday",
+        "Good Friday",
+        "Maundy Thursday"
+      ],
+      "d": 1
+    },
+    {
+      "id": "uk-48",
+      "subcategory": "Customs & Culture",
+      "question": "By tradition, at what time should April Fool’s Day jokes stop?",
+      "answer": "Midday",
+      "wrong": [
+        "9am",
+        "Teatime",
+        "Midnight"
+      ],
+      "d": 1
+    },
+    {
+      "id": "uk-49",
+      "subcategory": "Customs & Culture",
+      "question": "Which saint’s day is celebrated in Wales on 1 March?",
+      "answer": "St David",
+      "wrong": [
+        "St Andrew",
+        "St Patrick",
+        "St Swithin"
+      ],
+      "d": 1
+    },
+    {
+      "id": "uk-50",
+      "subcategory": "Customs & Culture",
+      "question": "Eid al-Fitr marks the end of which month of fasting?",
+      "answer": "Ramadan",
+      "wrong": [
+        "Lent",
+        "Muharram",
+        "Advent"
+      ],
+      "d": 1
+    },
+    {
+      "id": "uk-51",
+      "subcategory": "Customs & Culture",
+      "question": "Which festival of lights is celebrated by Hindus and Sikhs each autumn?",
+      "answer": "Diwali",
+      "wrong": [
+        "Holi",
+        "Vaisakhi",
+        "Onam"
+      ],
+      "d": 1
+    },
+    {
+      "id": "uk-52",
+      "subcategory": "Customs & Culture",
+      "question": "Haggis is traditionally made with the offal of which animal?",
+      "answer": "Sheep",
+      "wrong": [
+        "Pig",
+        "Cow",
+        "Deer"
+      ],
+      "d": 1
+    },
+    {
+      "id": "uk-53",
+      "subcategory": "Customs & Culture",
+      "question": "Which concert hall hosts the Last Night of the Proms?",
+      "answer": "Royal Albert Hall",
+      "wrong": [
+        "Royal Festival Hall",
+        "Wigmore Hall",
+        "The Barbican"
+      ],
+      "d": 1
+    },
+    {
+      "id": "uk-54",
+      "subcategory": "Customs & Culture",
+      "question": "How many days does Lent traditionally last, not counting Sundays?",
+      "answer": "40",
+      "wrong": [
+        "12",
+        "30",
+        "50"
+      ],
+      "d": 1
+    },
+    {
+      "id": "uk-55",
+      "subcategory": "Customs & Culture",
+      "question": "On which date is St George’s Day?",
+      "answer": "23 April",
+      "wrong": [
+        "1 April",
+        "30 April",
+        "17 May"
+      ],
+      "d": 2
+    },
+    {
+      "id": "uk-56",
+      "subcategory": "Customs & Culture",
+      "question": "Which English city has one of the biggest Festival of Lights celebrations outside India?",
+      "answer": "Leicester",
+      "wrong": [
+        "York",
+        "Exeter",
+        "Norwich"
+      ],
+      "d": 2
+    },
+    {
+      "id": "uk-57",
+      "subcategory": "Customs & Culture",
+      "question": "Vaisakhi is a major festival in which religion?",
+      "answer": "Sikhism",
+      "wrong": [
+        "Buddhism",
+        "Islam",
+        "Judaism"
+      ],
+      "d": 2
+    },
+    {
+      "id": "uk-58",
+      "subcategory": "Customs & Culture",
+      "question": "For how many days is Hanukkah celebrated?",
+      "answer": "Eight",
+      "wrong": [
+        "Five",
+        "Seven",
+        "Twelve"
+      ],
+      "d": 2
+    },
+    {
+      "id": "uk-59",
+      "subcategory": "Customs & Culture",
+      "question": "Which plant is most associated with St Patrick and Northern Ireland?",
+      "answer": "Shamrock",
+      "wrong": [
+        "Heather",
+        "Mistletoe",
+        "Ivy"
+      ],
+      "d": 2
+    },
+    {
+      "id": "uk-60",
+      "subcategory": "Customs & Culture",
+      "question": "What is the annual Welsh festival of poetry, music and performance called?",
+      "answer": "Eisteddfod",
+      "wrong": [
+        "Hogmanay",
+        "Ceilidh",
+        "Mabinogion"
+      ],
+      "d": 2
+    },
+    {
+      "id": "uk-61",
+      "subcategory": "Customs & Culture",
+      "question": "Which part of the UK has 2 January as an extra bank holiday?",
+      "answer": "Scotland",
+      "wrong": [
+        "Wales",
+        "England",
+        "Northern Ireland"
+      ],
+      "d": 2
+    },
+    {
+      "id": "uk-62",
+      "subcategory": "Customs & Culture",
+      "question": "Which battle does Northern Ireland’s July bank holiday commemorate?",
+      "answer": "The Boyne",
+      "wrong": [
+        "The Somme",
+        "Waterloo",
+        "Trafalgar"
+      ],
+      "d": 2
+    },
+    {
+      "id": "uk-63",
+      "subcategory": "Customs & Culture",
+      "question": "Who composed the tune used for Land of Hope and Glory?",
+      "answer": "Edward Elgar",
+      "wrong": [
+        "Gustav Holst",
+        "Hubert Parry",
+        "Thomas Arne"
+      ],
+      "d": 2
+    },
+    {
+      "id": "uk-64",
+      "subcategory": "Customs & Culture",
+      "question": "Which bread is a traditional part of an Ulster fry?",
+      "answer": "Soda bread",
+      "wrong": [
+        "Bara brith",
+        "Stottie cake",
+        "Naan"
+      ],
+      "d": 2
+    },
+    {
+      "id": "uk-65",
+      "subcategory": "Customs & Culture",
+      "question": "Which UK nation has no cross of its own on the Union Flag?",
+      "answer": "Wales",
+      "wrong": [
+        "England",
+        "Scotland",
+        "Northern Ireland"
+      ],
+      "d": 2
+    },
+    {
+      "id": "uk-66",
+      "subcategory": "Customs & Culture",
+      "question": "Which satirical magazine, founded in 1841, popularised the word ‘cartoon’ for a comic drawing?",
+      "answer": "Punch",
+      "wrong": [
+        "Private Eye",
+        "The Spectator",
+        "Tatler"
+      ],
+      "d": 2
+    },
+    {
+      "id": "uk-67",
+      "subcategory": "Customs & Culture",
+      "question": "For which king did Handel write his Water Music?",
+      "answer": "George I",
+      "wrong": [
+        "George III",
+        "Charles II",
+        "William IV"
+      ],
+      "d": 3
+    },
+    {
+      "id": "uk-68",
+      "subcategory": "Customs & Culture",
+      "question": "The hymn I Vow to Thee, My Country uses a tune from which of Holst’s Planets?",
+      "answer": "Jupiter",
+      "wrong": [
+        "Venus",
+        "Saturn",
+        "Neptune"
+      ],
+      "d": 3
+    },
+    {
+      "id": "uk-69",
+      "subcategory": "Customs & Culture",
+      "question": "Which music festival on the east coast did Benjamin Britten help to found?",
+      "answer": "Aldeburgh",
+      "wrong": [
+        "Glyndebourne",
+        "Glastonbury",
+        "Edinburgh"
+      ],
+      "d": 3
+    },
+    {
+      "id": "uk-70",
+      "subcategory": "Customs & Culture",
+      "question": "What was the real first name of the landscape gardener ‘Capability’ Brown?",
+      "answer": "Lancelot",
+      "wrong": [
+        "Percival",
+        "Humphry",
+        "Gawain"
+      ],
+      "d": 3
+    },
+    {
+      "id": "uk-71",
+      "subcategory": "Customs & Culture",
+      "question": "Which architect designed the Cenotaph in Whitehall?",
+      "answer": "Edwin Lutyens",
+      "wrong": [
+        "Giles Gilbert Scott",
+        "Charles Barry",
+        "Inigo Jones"
+      ],
+      "d": 3
+    },
+    {
+      "id": "uk-72",
+      "subcategory": "Nations & Places",
+      "question": "What is the capital of Northern Ireland?",
+      "answer": "Belfast",
+      "wrong": [
+        "Londonderry",
+        "Newry",
+        "Lisburn"
+      ],
+      "d": 1
+    },
+    {
+      "id": "uk-73",
+      "subcategory": "Nations & Places",
+      "question": "Which place is at the far end of the famous long journey from John o’ Groats?",
+      "answer": "Land’s End",
+      "wrong": [
+        "The Lizard",
+        "Dover",
+        "Penzance"
+      ],
+      "d": 1
+    },
+    {
+      "id": "uk-74",
+      "subcategory": "Nations & Places",
+      "question": "What has the Big Ben clock tower been officially called since 2012?",
+      "answer": "Elizabeth Tower",
+      "wrong": [
+        "Victoria Tower",
+        "Jubilee Tower",
+        "St Stephen’s Tower"
+      ],
+      "d": 2
+    },
+    {
+      "id": "uk-75",
+      "subcategory": "Nations & Places",
+      "question": "What are the Beefeaters at the Tower of London officially called?",
+      "answer": "Yeomen Warders",
+      "wrong": [
+        "Life Guards",
+        "Gentlemen Ushers",
+        "Pikemen"
+      ],
+      "d": 2
+    },
+    {
+      "id": "uk-76",
+      "subcategory": "Nations & Places",
+      "question": "In which city can you visit Nelson’s ship HMS Victory?",
+      "answer": "Portsmouth",
+      "wrong": [
+        "Plymouth",
+        "Bristol",
+        "Liverpool"
+      ],
+      "d": 2
+    },
+    {
+      "id": "uk-77",
+      "subcategory": "Nations & Places",
+      "question": "The Isle of Man is not part of the UK. What is its official status?",
+      "answer": "Crown dependency",
+      "wrong": [
+        "Overseas territory",
+        "Royal duchy",
+        "Free state"
+      ],
+      "d": 2
+    },
+    {
+      "id": "uk-78",
+      "subcategory": "Nations & Places",
+      "question": "Housesteads and Vindolanda were forts on or near which landmark?",
+      "answer": "Hadrian’s Wall",
+      "wrong": [
+        "Offa’s Dyke",
+        "Antonine Wall",
+        "Fosse Way"
+      ],
+      "d": 2
+    },
+    {
+      "id": "uk-79",
+      "subcategory": "Nations & Places",
+      "question": "Which lake did ITV viewers vote Britain’s favourite view in 2007?",
+      "answer": "Wastwater",
+      "wrong": [
+        "Loch Ness",
+        "Bala Lake",
+        "Buttermere"
+      ],
+      "d": 3
+    },
+    {
+      "id": "uk-80",
+      "subcategory": "Nations & Places",
+      "question": "The Iron Age hill fort of Maiden Castle is in which county?",
+      "answer": "Dorset",
+      "wrong": [
+        "Norfolk",
+        "Shropshire",
+        "Cumbria"
+      ],
+      "d": 3
+    },
+    {
+      "id": "uk-81",
+      "subcategory": "Government & Law",
+      "question": "Once a car is three years old in England, which yearly test must it pass?",
+      "answer": "MOT",
+      "wrong": [
+        "DVLA",
+        "PAYE",
+        "TUC"
+      ],
+      "d": 1
+    },
+    {
+      "id": "uk-82",
+      "subcategory": "Government & Law",
+      "question": "Which test must learner drivers pass before taking their practical test?",
+      "answer": "Theory test",
+      "wrong": [
+        "Eyesight exam",
+        "First aid test",
+        "Parking test"
+      ],
+      "d": 1
+    },
+    {
+      "id": "uk-83",
+      "subcategory": "Government & Law",
+      "question": "To whom do new British citizens swear allegiance at their ceremony?",
+      "answer": "The monarch",
+      "wrong": [
+        "The Prime Minister",
+        "Parliament",
+        "The flag"
+      ],
+      "d": 1
+    },
+    {
+      "id": "uk-84",
+      "subcategory": "Government & Law",
+      "question": "Which government department collects income tax?",
+      "answer": "HM Revenue & Customs",
+      "wrong": [
+        "The Home Office",
+        "The Treasury",
+        "The Cabinet Office"
+      ],
+      "d": 1
+    },
+    {
+      "id": "uk-85",
+      "subcategory": "Government & Law",
+      "question": "Which agency keeps the register of drivers and vehicles in Great Britain?",
+      "answer": "DVLA",
+      "wrong": [
+        "HMRC",
+        "DEFRA",
+        "Ofcom"
+      ],
+      "d": 1
+    },
+    {
+      "id": "uk-86",
+      "subcategory": "Government & Law",
+      "question": "Which number are young people in the UK sent shortly before they turn 16?",
+      "answer": "National Insurance number",
+      "wrong": [
+        "Passport number",
+        "Electoral number",
+        "Tax return number"
+      ],
+      "d": 1
+    },
+    {
+      "id": "uk-87",
+      "subcategory": "Customs & Culture",
+      "question": "What do many people wear in November to remember the war dead?",
+      "answer": "A poppy",
+      "wrong": [
+        "A white rose",
+        "A black tie",
+        "A yellow ribbon"
+      ],
+      "d": 1
+    },
+    {
+      "id": "uk-88",
+      "subcategory": "Customs & Culture",
+      "question": "How many people are usually inside a pantomime horse?",
+      "answer": "Two",
+      "wrong": [
+        "One",
+        "Three",
+        "Four"
+      ],
+      "d": 1
+    },
+    {
+      "id": "uk-89",
+      "subcategory": "Customs & Culture",
+      "question": "What is a rented plot for growing your own fruit and vegetables called?",
+      "answer": "An allotment",
+      "wrong": [
+        "A smallholding",
+        "A paddock",
+        "A common"
+      ],
+      "d": 1
+    },
+    {
+      "id": "uk-90",
+      "subcategory": "Customs & Culture",
+      "question": "What must UK households buy to watch live television?",
+      "answer": "A TV licence",
+      "wrong": [
+        "A TV permit",
+        "A viewing card",
+        "A set-top box"
+      ],
+      "d": 1
+    },
+    {
+      "id": "uk-91",
+      "subcategory": "Nations & Places",
+      "question": "Which charity cares for historic houses and coastline in England, Wales and Northern Ireland?",
+      "answer": "The National Trust",
+      "wrong": [
+        "English Heritage",
+        "The Woodland Trust",
+        "The Landmark Trust"
+      ],
+      "d": 1
+    },
+    {
+      "id": "uk-92",
+      "subcategory": "A Long History",
+      "question": "Before 1832, what were parliamentary seats with hardly any voters called?",
+      "answer": "Rotten boroughs",
+      "wrong": [
+        "Empty boroughs",
+        "Hollow boroughs",
+        "Ghost boroughs"
+      ],
+      "d": 2
+    },
+    {
+      "id": "uk-93",
+      "subcategory": "A Long History",
+      "question": "Which laws, repealed in 1846, kept out cheap foreign grain?",
+      "answer": "The Corn Laws",
+      "wrong": [
+        "The Poor Laws",
+        "The Game Laws",
+        "The Factory Acts"
+      ],
+      "d": 2
+    },
+    {
+      "id": "uk-94",
+      "subcategory": "A Long History",
+      "question": "What name is given to the mass evictions of Scottish crofters in the 1700s and 1800s?",
+      "answer": "Highland Clearances",
+      "wrong": [
+        "Border Reivings",
+        "Glencoe Marches",
+        "Lowland Enclosures"
+      ],
+      "d": 2
+    },
+    {
+      "id": "uk-95",
+      "subcategory": "A Long History",
+      "question": "Which politician gave his name to the 1944 Education Act?",
+      "answer": "Rab Butler",
+      "wrong": [
+        "Anthony Eden",
+        "Stafford Cripps",
+        "Anthony Crosland"
+      ],
+      "d": 2
+    },
+    {
+      "id": "uk-96",
+      "subcategory": "A Long History",
+      "question": "What was the English-ruled area around medieval Dublin called?",
+      "answer": "The Pale",
+      "wrong": [
+        "The Danelaw",
+        "The Marches",
+        "The Plantation"
+      ],
+      "d": 2
+    },
+    {
+      "id": "uk-97",
+      "subcategory": "Government & Law",
+      "question": "How is a new Speaker of the House of Commons chosen?",
+      "answer": "Secret ballot of MPs",
+      "wrong": [
+        "Public vote",
+        "By the Prime Minister",
+        "By the House of Lords"
+      ],
+      "d": 2
+    },
+    {
+      "id": "uk-98",
+      "subcategory": "Government & Law",
+      "question": "Which house in Downing Street is the Chancellor’s official residence?",
+      "answer": "Number 11",
+      "wrong": [
+        "Number 9",
+        "Number 12",
+        "Number 14"
+      ],
+      "d": 2
+    },
+    {
+      "id": "uk-99",
+      "subcategory": "A Long History",
+      "question": "What was Richard Arkwright’s trade before he made his fortune in cotton mills?",
+      "answer": "Barber",
+      "wrong": [
+        "Blacksmith",
+        "Baker",
+        "Shepherd"
+      ],
+      "d": 3
+    },
+    {
+      "id": "uk-100",
+      "subcategory": "A Long History",
+      "question": "Which Act of 1689 set out the limits on the monarch’s power?",
+      "answer": "Bill of Rights",
+      "wrong": [
+        "Act of Settlement",
+        "Triennial Act",
+        "Act of Supremacy"
+      ],
+      "d": 3
+    }
+  ]
+}
