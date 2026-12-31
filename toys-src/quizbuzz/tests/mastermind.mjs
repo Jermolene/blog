@@ -55,6 +55,24 @@ try{
     return [1,2,3].map(d=>Math.round(n[d]/60));
   });
   [35,45,20].forEach((want,i)=>assert.ok(Math.abs(share[i]-want)<=3,'Random mix '+share));
+
+  const strays=await tab.evaluate(()=>{
+    const c=H.players[0];let off=0;
+    for(let round=0;round<20;round++){
+      H.mm={chair:c.id,asked:new Set()};
+      for(let i=0;i<10;i++){const d=mmRandomLevel(c),q=drawQuestion([d]);H.mm.asked.add(q.id);if(q.d!==d)off++}
+    }
+    return off;
+  });
+  assert.equal(strays,0,strays+' of 200 Random questions were not from the level drawn');
+
+  // the quiz show, on a set with a single subcategory: the round's difficulties have to hold there too
+  const tooHard=await tab.evaluate(()=>{
+    H.mm=null;H.settings.sets=['titanic'];let hard=0;
+    for(let game=0;game<20;game++){Bank.used.clear();for(let i=0;i<40;i++)if(drawQuestion([1,2]).d===3)hard++}
+    return hard;
+  });
+  assert.equal(tooHard,0,tooHard+' of 800 easy and medium questions were hard');
   await tab.close();
 
   const full=await lobby();
