@@ -12,6 +12,7 @@ export TIDDLYWIKI_PLUGIN_PATH="$(dirname "$0")/plugins"
 
 rm -Rf main-wiki/output/*
 rm -Rf talkytalky-wiki/output/*
+rm -Rf plugin-library/output/*
 
 # The talkytalky slides are built first so that they can be screenshotted
 tiddlywiki talkytalky-wiki --verbose --build index || exit 1
@@ -29,6 +30,9 @@ node "$(dirname "$0")/build-social.js"
 
 tiddlywiki main-wiki --verbose --build || exit 1
 
+# The library of the TiddlyWiki plugins in plugins/jermolene
+tiddlywiki plugin-library --verbose --build library || exit 1
+
 # The save command writes .meta sidecar files for binary tiddlers; they are
 # not part of the published site
 find main-wiki/output -name "*.meta" -delete
@@ -37,9 +41,10 @@ find main-wiki/output -name "*.meta" -delete
 # Static assets are copied last and overwrite the wiki output on conflict; the
 # trailing /. copies dotfiles (.nojekyll) too
 rm -Rf site
-mkdir -p site/talkytalky
+mkdir -p site/talkytalky site/tiddlywiki/library
 cp -R main-wiki/output/* site/
 cp -R talkytalky-wiki/output/* site/talkytalky/
+cp -R plugin-library/output/* site/tiddlywiki/library/
 cp -R static-assets/. site/
 find site -name ".DS_Store" -delete
 

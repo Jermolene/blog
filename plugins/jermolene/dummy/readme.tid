@@ -1,0 +1,7 @@
+title: $:/plugins/jermolene/dummy/readme
+
+This plugin does nothing useful. It is here to show that the ~Jermolene plugin library works.
+
+It provides one global procedure: typing `<<dummy-greeting>>` in a tiddler displays "Hello from the dummy plugin!"
+
+[[Source code|https://github.com/Jermolene/blog/tree/master/plugins/jermolene/dummy]]
