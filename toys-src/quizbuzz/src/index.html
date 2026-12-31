@@ -503,7 +503,7 @@ const ORD=n=>n+(['th','st','nd','rd'][(n%100>>3^1&&n%10)]||'th');
 
 /* ============ question bank (lightly scrambled so the answers aren't readable in the source) ============ */
 const BANK_DATA="__BANK__";
-const CATS={hist:'History',geo:'Geography',tv:'TV & Radio',film:'Film',music:'Pop Music',food:'Food & Drink',words:'Books & Words',sci:'Science & Nature',xmas:'Christmas & Miscellany',ap:'Alan Partridge',kids:'Bluey & Duggee',nature:'Nature',xmusic:'Christmas Music',animals:'Animals for Children',peep:'Peep Show',modfam:'Modern Family',beer:'British Beers',titanic:'Titanic',rhw:'The Real Housewives',friends:'Friends',office:'The Office (US)',lifeuk:'Life in the UK'};
+const CATS={hist:'History',geo:'Geography',tv:'TV & Radio',film:'Film',music:'Pop Music',food:'Food & Drink',words:'Books & Words',sci:'Science & Nature',xmas:'Christmas & Miscellany',ap:'Alan Partridge',kids:'Bluey & Duggee',nature:'Nature',xmusic:'Christmas Music',animals:'Animals for Children',peep:'Peep Show',modfam:'Modern Family',beer:'British Beers',titanic:'Titanic (the film)',rhw:'The Real Housewives',friends:'Friends',office:'The Office (US)',lifeuk:'Life in the UK'};
 // question sets, ticked in the lobby: the general categories and the themed sets (each its own category, split into subcategories).
 // Food & Drink was a general category until 2026-12-25; its questions now make one set with the themed food questions
 const THEMES=['food','nature','xmusic','animals','ap','peep','modfam','kids','beer','titanic','rhw','friends','office','lifeuk'],
@@ -523,9 +523,10 @@ function drawQuestion(diffs){
   let pool=all.filter(q=>!Bank.used.has(q.id));
   if(pool.length<12){all.forEach(q=>Bank.used.delete(q.id));pool=all}
   let p=pool.filter(q=>diffs.includes(q.d)&&cat(q)!==Bank.lastCat);
-  if(!p.length)p=pool.filter(q=>cat(q)!==Bank.lastCat);
-  // when everything is one category (a Mastermind subject), the difficulty still counts
   if(!p.length)p=pool.filter(q=>diffs.includes(q.d));
+  // Mastermind scores by level, so it takes a question from an earlier game before one at the wrong level
+  if(!p.length&&mmOn())p=all.filter(q=>diffs.includes(q.d));
+  if(!p.length)p=pool.filter(q=>cat(q)!==Bank.lastCat);
   if(!p.length)p=pool;
   const q=pick(p);Bank.used.add(q.id);store.set('qb.used',[...Bank.used]);Bank.lastCat=cat(q);
   const order=shuffle([0,1,2,3]);
