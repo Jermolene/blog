@@ -222,3 +222,7 @@ Dropped or changed:
 - na-131: no shag among the wrong options, as it dries its wings the same way.
 - na-135: no swallow among the wrong options, as it also builds with mud.
 - na-119: 'mainly', as the Sun contributes too.
+
+## 2026-12-31: second check of the 60 added on 2026-12-30
+- na-149: "Britain's largest bat" could be answered with the greater mouse-eared bat, which PTES calls the largest British species although only one male has been recorded in recent years. Now "the largest bat that breeds in Britain". https://ptes.org/get-informed/facts-figures/greater-mouse-eared-bat/
+- na-102: wrong option "Shore crab" became "Limpet", because crabs regrow lost limbs too. https://en.wikipedia.org/wiki/Autotomy

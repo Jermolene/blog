@@ -115,3 +115,6 @@ Dropped after the set check: "Which TV cook was known as 'The Galloping Gourmet'
 
 ## 2026-12-30: replacements after review
 - "Which lager was advertised as 'reassuringly expensive'?" → "Which brand's 1970s adverts starred a 'secret lemonade drinker'?" (R White's): R. White's 'Secret Lemonade Drinker' campaign was launched in 1973. https://en.wikipedia.org/wiki/R._White%27s
+
+## 2026-12-31: second check of the 60 added on 2026-12-30
+- Toblerone: "until 2022" was wrong. The change was announced in March 2023 and planned for later that year, so the question now asks which mountain Toblerone said in 2023 it was dropping. https://www.npr.org/2023/03/06/1161259572/toblerone-matterhorn-packaging-swissness , https://www.bloomberg.com/news/articles/2023-03-03/toblerone-to-drop-matterhorn-from-packaging-due-to-swiss-rules
