@@ -241,3 +241,75 @@ Dropped or changed:
 - ti-112 first said "in 1986", which narrowed the year asked in ti-29; removed.
 
 Lint after the additions: 160 questions, 35/45/20, no giveaway, near-duplicate or may-date lines.
+
+
+## 2026-12-31: 51 more film questions
+
+ti-161 to ti-211, all about the 1997 film and all in "The 1997 Film": 15 easy, 23 medium, 13 hard. Checked against the pages named. "Script" is the screenplay at https://imsdb.com/scripts/Titanic.html, a draft, so it is only used alone where the scene is the same in the finished film; lines were checked against Wikiquote or a second source.
+
+- ti-161: Jack: "You jump, I jump, remember?" https://en.wikiquote.org/wiki/Titanic_(1997_film)
+- ti-162: Cal: "It is unsinkable. God himself could not sink this ship." https://en.wikiquote.org/wiki/Titanic_(1997_film)
+- ti-163: Cal "has Lovejoy plant the necklace on Jack, framing him for theft". https://en.wikipedia.org/wiki/Titanic_(1997_film)
+- ti-164: "Ruth stresses that the marriage will resolve their financial problems"; her father's death "left the family debt-ridden". https://en.wikipedia.org/wiki/Titanic_(1997_film)
+- ti-165: Cameron and Bill Paxton "had previously collaborated on The Terminator, Aliens, and The Abyss". Jaws, Blade Runner and Top Gun had other directors. https://en.wikipedia.org/wiki/Titanic_(1997_film)
+- ti-166: "Jack wins the bet five minutes before Titanic is due to depart". https://www.gradesaver.com/titanic/study-guide/summary-part-1
+- ti-167: "Jack and Fabrizio rush to the ship's bow and peer over the edge, spotting dolphins". https://www.gradesaver.com/titanic/study-guide/summary-part-1
+- ti-168: Winslet, a natural blonde, dyed her hair red to play Rose. https://news.yahoo.com/kate-winslet-says-took-her-192646262.html
+- ti-169: "When you got nothing, you got nothing to lose." (Jack Dawson). https://graciousquotes.com/titanic-movie/
+- ti-170: "the lovers kissing on the bow"; the crew waited eight days for "the perfectly hued sunset". https://www.dga.org/craft/dgaq/issues/1401-winter-2014/shot-to-remember-titanic
+- ti-171: Cal fastens the necklace on Rose: "It was once worn by Louis the Sixteenth." Script; Cal is her fiancé per https://en.wikipedia.org/wiki/Titanic_(1997_film)
+- ti-172: Jack stops Rose going over the stern rail; he "is invited to dinner in the first-class dining saloon". https://en.wikipedia.org/wiki/Titanic_(1997_film)
+- ti-173: "As her lifeboat is lowered, Rose jumps back onto the ship". https://en.wikipedia.org/wiki/Titanic_(1997_film)
+- ti-174: "Rose narrates the film in a framing device"; the 1912 story is her recollection. https://en.wikipedia.org/wiki/Titanic_(1997_film)
+- ti-175: Rose is "a 17-year-old girl from Philadelphia". https://en.wikipedia.org/wiki/Titanic_(1997_film)
+- ti-176: "Kate Winslet as Rose DeWitt Bukater". https://en.wikipedia.org/wiki/Titanic_(1997_film)
+- ti-177: the note reads "Make it count. Meet me at the clock." https://www.gradesaver.com/titanic/study-guide/summary-part-2
+- ti-178: "While lacing up Rose's corset, Ruth reminds her" of the family's debts. (The draft script has it the other way round; the film is as GradeSaver says.) https://www.gradesaver.com/titanic/study-guide/summary-part-2
+- ti-179: Fabrizio: "I can see the Statue of Liberty already. Very small... of course." Script; also https://www.slashfilm.com/1186890/billy-zane-almost-totally-murdered-fabrizio-in-titanics-original-ending
+- ti-180: Jack: "I figure life's a gift and I don't intend on wasting it." https://en.wikiquote.org/wiki/Titanic_(1997_film)
+- ti-181: Old Rose: "A woman's heart is a deep ocean of secrets." https://en.wikiquote.org/wiki/Titanic_(1997_film)
+- ti-182: Hartley: "Gentlemen, it has been a privilege playing with you tonight." https://en.wikiquote.org/wiki/Titanic_(1997_film)
+- ti-183: Cal: "A real man makes his own luck, Archie." Script; the dinner-scene wording is confirmed at https://overthinkingit.com/2008/11/10/the-luckiest-line-in-movies
+- ti-184: "the helicopter taking Rose and her granddaughter out to the Keldysh" (IMDb goofs, https://www.imdb.com/title/tt0120338/goofs/); script scene 20.
+- ti-185: "Suzy Amis as Elizabeth 'Lizzy' Calvert, Rose's granddaughter, who accompanies her when she visits Lovett on the ship". https://en.wikipedia.org/wiki/Titanic_(1997_film)
+- ti-186: "Cal joins a lifeboat by pretending to be a child's father." https://en.wikipedia.org/wiki/Titanic_(1997_film)
+- ti-187: "Cal unwittingly wraps his coat, containing the necklace, around her"; the script has him put it "in the pocket of his overcoat". https://en.wikipedia.org/wiki/Titanic_(1997_film)
+- ti-188: "Jack teaches Rose how to spit like a man". https://www.gradesaver.com/titanic/study-guide/summary-part-2
+- ti-189: the 3D re-release "entered general release on April 4, 2012". https://en.wikipedia.org/wiki/Titanic_(1997_film)
+- ti-190: VHS, 1 September 1998: "There are two separate cassettes on this release, as the film is divided into two parts." https://en.wikipedia.org/wiki/Titanic_(1997_film)
+- ti-191: born in "Kapuskasing, Ontario, Canada". https://en.wikipedia.org/wiki/James_Cameron
+- ti-192: Winslet won a BAFTA "for playing Marianne Dashwood in Sense and Sensibility (1995)". https://en.wikipedia.org/wiki/Kate_Winslet
+- ti-193: Royal Film Performance, 18 November 1997, Empire, Leicester Square, attended by Charles, Prince of Wales. https://en.wikipedia.org/wiki/Royal_Film_Performance
+- ti-194: the Dion version "is also played over the ending credits of the film". https://en.wikipedia.org/wiki/My_Heart_Will_Go_On
+- ti-195: "Passed '12'", cinema, classified 14/11/1997; UK release 23 January 1998. https://www.bbfc.co.uk/release/titanic-q29sbgvjdglvbjpwwc0zmdu3oty
+- ti-196: Jack: "I decided to go to Paris and see what the real artists were doing" (script); Rose is surprised "that he has been to Paris". https://www.gradesaver.com/titanic/study-guide/summary-part-2
+- ti-197: "Ioan Gruffudd as Fifth Officer Harold Lowe"; Gruffudd is a Welsh actor known for Hornblower (1998–2003). https://en.wikipedia.org/wiki/Ioan_Gruffudd
+- ti-198: Mamma Mia! passed Titanic's £69,025,646 in December 2008. https://www.screendaily.com/mamma-miaovertakes-titanic-as-uks-highest-grossing-movie/4042395.article
+- ti-199: "Billy Zane as Caledon 'Cal' Hockley". https://en.wikipedia.org/wiki/Titanic_(1997_film)
+- ti-200: "Gloria Stuart as the modern-day Rose Dawson Calvert". https://en.wikipedia.org/wiki/Titanic_(1997_film)
+- ti-201: Suzy Amis, spouse James Cameron, married 2000; she played Lizzy Calvert. Goldstein, Fisher and Rochelle Rose were also in the cast. https://en.wikipedia.org/wiki/Suzy_Amis_Cameron
+- ti-202: "David Warner as Spicer Lovejoy". Hyde played Ismay and Bernard Fox played Colonel Gracie. https://en.wikipedia.org/wiki/Titanic_(1997_film)
+- ti-203: Jack "states that he and his father would go ice fishing on Lake Wissota". https://en.wikipedia.org/wiki/Lake_Wissota
+- ti-204: Jack worked on "the pier in Santa Monica"; Rose: "Say we'll go there, sometime... to that pier". Jack: "Alright, we're going." Script; also https://en.wikipedia.org/wiki/Santa_Monica_Pier
+- ti-205: Rose: "Do you know of Dr. Freud, Mr. Ismay?" https://en.wikiquote.org/wiki/Titanic_(1997_film)
+- ti-206: Rose is "from Philadelphia"; Ruth is "a queenlike figure in Philadelphia society". Cal's money is from Pittsburgh. https://en.wikipedia.org/wiki/Titanic_(1997_film)
+- ti-207: Lovett: "Louis the Sixteenth wore a fabulous stone"; Cal: "It was once worn by Louis the Sixteenth." Script; Wikiquote has Lovett's "old Louis lost everything from the neck up".
+- ti-208: "The TWO SWEDES continue their sullen argument, in Swedish" (Olaf and Sven). Script, poker scene.
+- ti-209: fragments of the song are sung in Titanic "by the character Jack to Rose". https://en.wikipedia.org/wiki/Come_Josephine_in_My_Flying_Machine
+- ti-210: "premiered at the Tokyo International Film Festival on November 1, 1997". https://en.wikipedia.org/wiki/Titanic_(1997_film)
+- ti-211: fourteen nominations "tied All About Eve (1950) for the record". https://en.wikipedia.org/wiki/Titanic_(1997_film)
+
+Dropped or changed:
+
+- "Near, far, wherever you are" lyric: no source page quoted the lyric, so unconfirmed.
+- Kathy Bates's Oscar for Misery: lint flagged it as mirroring of-77 in the-office-us.json; replaced by ti-193.
+- Molly Brown's cutlery advice and the butterfly hair comb: only in the draft script or a single weak source.
+- Who played Jack, and anything answered by DiCaprio: mirrors film.json #77.
+- Who lends Jack the dinner suit: the answer is Molly Brown, already the answer to ti-19 and ti-45.
+- Best Director at the Oscars: too close to ti-78.
+- ti-204 first said "Californian" (the answer to ti-25) and ti-208 said "lose" (the answer to ti-169); both reworded.
+- ti-210 first had London as a wrong option, which sat badly beside ti-193's London premiere; now Toronto.
+
+Not written at all, as asked: the drawing scene, the car scene, deaths, and what cast members are doing now.
+
+Lint after the additions: 211 questions, 34/45/21, none of ti-161 to ti-211 in a giveaway, near-duplicate or may-date line.
