@@ -1489,18 +1489,6 @@
  },
  {
   "c": "xmas",
-  "d": 3,
-  "q": "Which Shipping Forecast area was renamed FitzRoy in 2002?",
-  "a": [
-   "Dogger",
-   "Finisterre",
-   "German Bight",
-   "Sole"
-  ],
-  "k": 1
- },
- {
-  "c": "xmas",
   "d": 1,
   "q": "Which of these coins was traditionally hidden in the pudding at Christmas dinner?",
   "a": [

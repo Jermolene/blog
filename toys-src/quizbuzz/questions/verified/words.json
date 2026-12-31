@@ -1310,18 +1310,6 @@
  {
   "c": "words",
   "d": 2,
-  "q": "What is Inspector Morse's first name?",
-  "a": [
-   "Endeavour",
-   "Ernest",
-   "Engelbert",
-   "Edward"
-  ],
-  "k": 0
- },
- {
-  "c": "words",
-  "d": 2,
   "q": "Bathsheba Everdene is the heroine of which Hardy novel?",
   "a": [
    "The Mayor of Casterbridge",
