@@ -267,6 +267,20 @@
 		"screenshot": "/screenshots/toys/lozengineer.webp"
 	},
 	{
+		"title": "Toys/lustre",
+		"caption": "Lustre",
+		"description": "Rainbow light through cut glass: prismatic flashes, sunlight thrown on a wall and ribbons of colour across a table. Drag to move the light, randomise the cut, or explore eight variations at a time",
+		"route": "toys/lustre",
+		"section": "toys",
+		"url": "/toys/lustre/",
+		"tags": "toy",
+		"text": "",
+		"category": "trifles",
+		"tagline": "Rainbow light through cut glass, thrown on walls, tables and letters",
+		"theme-color": "#131918",
+		"screenshot": "/screenshots/toys/lustre.webp"
+	},
+	{
 		"title": "Toys/marble-flick",
 		"caption": "Marble Flick",
 		"description": "Flick marbles into the rings and knock your rivals into the hole, watched over by some very opinionated cats. For up to four players and computer opponents around one screen",
@@ -433,6 +447,20 @@
 		"tagline": "Persian and Anatolian rugs, generated knot by knot from the grammar of real carpets",
 		"theme-color": "#e8ebe3",
 		"screenshot": "/screenshots/toys/rug-addict.webp"
+	},
+	{
+		"title": "Toys/scratching-post",
+		"caption": "Scratching Post",
+		"description": "Animals take turns to scratch their backs on a tree in the wood, squashing and stretching as they go: pick from 21 beasts, drag one to scratch it yourself, or explore eight odder builds at a time",
+		"route": "toys/scratching-post",
+		"section": "toys",
+		"url": "/toys/scratching-post/",
+		"tags": "toy",
+		"text": "",
+		"category": "trifles",
+		"tagline": "An endless cartoon of animals scratching their backs on a tree",
+		"theme-color": "#1f2019",
+		"screenshot": "/screenshots/toys/scratching-post.webp"
 	},
 	{
 		"title": "Toys/spotty-sphericle",

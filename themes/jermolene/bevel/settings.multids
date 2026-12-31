@@ -1,0 +1,20 @@
+title: $:/themes/jermolene/bevel/settings/
+
+sch: 0
+con: 1
+grad: 0
+dith: 1
+font: 1
+emb: 1
+bev: 2
+th: 18
+sb: 16
+bw: 75
+bh: 23
+gap: 8
+fs: 12.5
+ring: 1
+focus: 1
+paper: 1
+taskbar: 1
+k: 1

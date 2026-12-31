@@ -1,0 +1,11 @@
+title: $:/themes/jermolene/bevel/readme
+
+A TiddlyWiki theme after the 1995 desktop: two-pixel bevels, navy title bars, property-sheet tabs, chunky dithered scroll bars, a tree view with folders for tables of contents, and a taskbar with a Start menu.
+
+* Switch to it in $:/ControlPanel → Appearance → Theme. It selects its own palette (Bevel) while active, so core elements follow the colour scheme.
+* Adjust it in $:/ControlPanel → Appearance → Bevel, where you can also randomise it, or explore eight variations at a time. The colour schemes follow the 1995 Display Properties schemes.
+* The taskbar lists the open tiddlers; Start opens a menu of common actions.
+* The `.bv-*` classes also work inside tiddlers, for example `<span class="bv-tip">Click here to begin.</span>`.
+
+!! Credits
+Font: W95FA by Alina Sava (FontsArena), licensed under the SIL Open Font License 1.1 (scripts.sil.org/OFL). Icons are original pixel drawings.

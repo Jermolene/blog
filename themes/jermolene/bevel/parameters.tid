@@ -1,0 +1,21 @@
+title: $:/themes/jermolene/bevel/parameters
+type: application/x-tiddler-dictionary
+
+sch: 0 12 1 choice Colours
+con: 0 1 0.01 number Colours
+grad: 0 1 0.01 number Colours
+dith: 0 1 1 choice Details
+font: 0 1 1 choice Details
+emb: 0 1 1 choice Details
+bev: 1 4 1 number Sizes
+th: 14 32 1 number Sizes
+sb: 12 32 1 number Sizes
+bw: 40 110 1 number Sizes
+bh: 16 36 1 number Sizes
+gap: 4 16 1 number Sizes
+fs: 11 16 0.5 number Sizes
+ring: 0 2 1 number Details
+focus: 0 1 1 choice Details
+paper: 0 1 1 fixed
+taskbar: 0 1 1 fixed
+k: 1 3 0.5 fixed

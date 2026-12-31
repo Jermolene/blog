@@ -1,0 +1,21 @@
+title: $:/themes/jermolene/bevel/taskbar
+tags: $:/tags/PageTemplate
+
+\whitespace trim
+<div class="bevel"><div class="bv-taskbar">
+<$button popup="$:/state/bevel/start" class="bv-start" selectedClass="on"><span class="bv-sico"/><b>Start</b></$button>
+<span class="bv-tasksep"/>
+<div class="bv-tasks"><$list filter="[list[$:/StoryList]]" counter="n"><$button to=<<currentTiddler>> class={{{ [<n-first>match[yes]then[bv-task on]else[bv-task]] }}} tooltip=<<currentTiddler>>><span class="bv-tico"/><$text text=<<currentTiddler>>/></$button></$list></div>
+<span class="bv-tray"><<now "0hh:0mm">></span>
+</div>
+<$reveal state="$:/state/bevel/start" type="popup" position="above" tag="div" class="bv-pop bv-startmenu">
+<div class="bv-banner"><b>Tiddly</b>Wiki</div>
+<div class="bv-smitems">
+<$button class="bv-mi" message="tm-new-tiddler"><span class="bv-mico"/>New tiddler</$button>
+<$button class="bv-mi" to="TableOfContents"><span class="bv-mico ico-open"/>Contents</$button>
+<$button class="bv-mi" to="$:/ControlPanel"><span class="bv-mico ico-comp"/>Control Panel</$button>
+<$button class="bv-mi" message="tm-save-wiki"><span class="bv-mico ico-folder"/>Save</$button>
+<div class="bv-sep"/>
+<$button class="bv-mi" message="tm-close-all-tiddlers"><span class="bv-mico ico-comp"/>Shut Down…</$button>
+</div>
+</$reveal></div>

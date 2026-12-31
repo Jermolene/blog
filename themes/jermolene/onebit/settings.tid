@@ -1,0 +1,28 @@
+title: $:/themes/jermolene/onebit/settings
+caption: Onebit
+tags: $:/tags/ControlPanel/Appearance
+
+Settings for the Onebit theme. Changes apply immediately.
+
+{{$:/themes/jermolene/onebit/explorer}}
+
+|ob-settings|k
+|Ink colour |<$edit-text tiddler="$:/themes/jermolene/onebit/settings/ink" tag="input" type="color"/> ||
+|Paper colour |<$edit-text tiddler="$:/themes/jermolene/onebit/settings/paper" tag="input" type="color"/> ||
+|Pixel size |<$range tiddler="$:/themes/jermolene/onebit/settings/px" min="1" max="4" increment="1"/> |{{$:/themes/jermolene/onebit/settings/px}} |
+|Button corners |<$range tiddler="$:/themes/jermolene/onebit/settings/round" min="0" max="8" increment="1"/> |{{$:/themes/jermolene/onebit/settings/round}} |
+|Default ring |<$range tiddler="$:/themes/jermolene/onebit/settings/ring" min="1" max="3" increment="1"/> |{{$:/themes/jermolene/onebit/settings/ring}} |
+|Window border |<$range tiddler="$:/themes/jermolene/onebit/settings/border" min="1" max="3" increment="1"/> |{{$:/themes/jermolene/onebit/settings/border}} |
+|Shadow |<$range tiddler="$:/themes/jermolene/onebit/settings/shadow" min="0" max="4" increment="1"/> |{{$:/themes/jermolene/onebit/settings/shadow}} |
+|Title stripes |<$range tiddler="$:/themes/jermolene/onebit/settings/stripes" min="0" max="3" increment="1"/> |{{$:/themes/jermolene/onebit/settings/stripes}} |
+|Desktop pattern |<$select tiddler="$:/themes/jermolene/onebit/settings/desk"><$list filter="[[$:/themes/jermolene/onebit/patterns]indexes[]]" variable="i"><option value=<<i>>><$text text={{{ [[$:/themes/jermolene/onebit/patterns]getindex<i>] }}}/></option></$list></$select> ||
+|Scroll pattern |<$select tiddler="$:/themes/jermolene/onebit/settings/track"><$list filter="[[$:/themes/jermolene/onebit/patterns]indexes[]]" variable="i"><option value=<<i>>><$text text={{{ [[$:/themes/jermolene/onebit/patterns]getindex<i>] }}}/></option></$list></$select> ||
+|Check mark |<$checkbox tiddler="$:/themes/jermolene/onebit/settings/check" field="text" checked="1" unchecked="0"> Tick instead of cross</$checkbox> ||
+|System font |<$select tiddler="$:/themes/jermolene/onebit/settings/bold"><option value="0">Plain</option><option value="1">Bold</option><option value="2">Chicago Kare</option></$select> ||
+
+<$button>Swap ink and paper<$action-setfield $tiddler="$:/themes/jermolene/onebit/settings/ink" text={{$:/themes/jermolene/onebit/settings/paper}}/><$action-setfield $tiddler="$:/themes/jermolene/onebit/settings/paper" text={{$:/themes/jermolene/onebit/settings/ink}}/></$button>
+
+!!! Preview
+<$button>Cancel</$button> <$button class="tc-btn-big-green">OK</$button> <$checkbox tiddler="$:/temp/onebit/demo" field="a" checked="yes" unchecked="no" default="yes"> Check box</$checkbox> <$radio tiddler="$:/temp/onebit/demo" field="r" value="1" default="1"> One</$radio> <$radio tiddler="$:/temp/onebit/demo" field="r" value="2" default="1"> Two</$radio>
+
+<$select tiddler="$:/temp/onebit/demo" field="s" default="Medium"><option>Small</option><option>Medium</option><option>Large</option></$select> <$edit-text tiddler="$:/temp/onebit/demo" field="t" tag="input" placeholder="Text field"/> <$range tiddler="$:/temp/onebit/demo" field="v" min="0" max="100" default="40"/>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" fill="#a9b36b"/>
+<path d="M0 400Q256 372 512 400V512H0Z" fill="#6b7440"/>
+<path d="M318 0H420Q408 200 432 424H300Q326 200 318 0Z" fill="#5a4330" stroke="#1f2019" stroke-width="12"/>
+<path d="M352 60q8 60 0 110M386 130q-8 70 2 130M350 250q8 60 -2 120" fill="none" stroke="#1f2019" stroke-width="8" stroke-linecap="round"/>
+<g stroke="#1f2019" stroke-width="12" stroke-linejoin="round" stroke-linecap="round">
+<path d="M322 210Q338 330 306 424H258L244 396L228 424H168Q176 372 164 330Q142 220 210 186Z" fill="#7a5236"/>
+<path d="M186 262Q140 250 120 214" fill="none" stroke-width="52"/><path d="M186 262Q140 250 120 214" fill="none" stroke="#7a5236" stroke-width="30"/>
+<circle cx="170" cy="108" r="24" fill="#7a5236"/><circle cx="270" cy="100" r="24" fill="#7a5236"/>
+<ellipse cx="222" cy="154" rx="72" ry="62" fill="#7a5236"/>
+<ellipse cx="190" cy="176" rx="36" ry="26" fill="#d8b48a"/>
+<path d="M190 138q10 -12 20 0M238 138q10 -12 20 0" fill="none" stroke-width="9"/>
+<path d="M176 188q14 12 30 0" fill="none" stroke-width="8"/></g>
+<ellipse cx="180" cy="166" rx="13" ry="9" fill="#1f2019"/>
+</svg>

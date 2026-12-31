@@ -1,0 +1,12 @@
+{
+	"title": "$:/themes/jermolene/bevel",
+	"name": "Bevel",
+	"description": "1995 desktop: bevels, title bars, chunky scroll bars",
+	"author": "JeremyRuston",
+	"version": "0.2.0",
+	"core-version": ">=5.3.2",
+	"plugin-type": "theme",
+	"dependents": "$:/themes/tiddlywiki/vanilla",
+	"list": "readme settings",
+	"source": "https://github.com/Jermolene/blog/tree/master/themes/jermolene/bevel"
+}

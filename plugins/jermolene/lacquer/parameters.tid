@@ -1,0 +1,16 @@
+title: $:/plugins/jermolene/lacquer/parameters
+type: application/x-tiddler-dictionary
+
+hue: 0 360 1 hue Colour
+sat: 0 100 1 number Colour
+light: 30 75 1 number Colour
+depth: 0 1 0.01 number Gel
+gloss: 0 1 0.01 number Gel
+bevel: 0 1 0.01 number Gel
+round: 0 1 0.01 number Shape
+size: 0.8 1.3 0.01 number Shape
+pin: 0 1 0.01 number Windows
+metal: 0 1 0.01 number Windows
+shadow: 0 1 0.01 number Windows
+glass: 0 1 0.01 number Windows
+pulse: 0 1 0.01 number Gel

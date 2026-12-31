@@ -1,0 +1,12 @@
+title: Welcome
+tags: Demo
+
+Some ''text'' with a [[link|Another]], a [[missing link]] and `code`.
+
+|!Name |!Size |
+|Soup |1KB |
+|Bread |3KB |
+
+<$button>A button</$button> <$checkbox tiddler="$:/temp/demo" field="a" checked="yes" unchecked="no"> Tick me</$checkbox> <$select tiddler="$:/temp/demo" field="s" default="One"><option>One</option><option>Two</option></$select> <$edit-text tiddler="$:/temp/demo" field="t" tag="input" placeholder="Text"/>
+
+> A quotation

@@ -36,13 +36,14 @@ Most toys are edited in place, so their folder in `static-assets` is their sourc
 
 ## TiddlyWiki Plugin Library
 
-The plugins in `plugins/jermolene` are published as a library that can be added to any TiddlyWiki, and are documented on the `TiddlyWiki` page (`/tiddlywiki`):
+The plugins in `plugins/jermolene` and the themes in `themes/jermolene` are published as a library that can be added to any TiddlyWiki, and are documented on the `TiddlyWiki` page (`/tiddlywiki`):
 
-* Each plugin is a folder, `plugins/jermolene/<name>`, with a `plugin.info` file giving its title (`$:/plugins/jermolene/<name>`), name, description and version, and a `readme` tiddler, which is shown in the library. `dummy` is a minimal example that proves the library works
-* `plugin-library` is a wiki with no content of its own that builds the library with TiddlyWiki's `pluginlibrary` plugin. It includes every plugin whose title starts with `$:/plugins/jermolene/`, found through the `TIDDLYWIKI_PLUGIN_PATH` set by `bld.sh`, which copies the result to `site/tiddlywiki/library`
+* Each plugin is a folder, `plugins/jermolene/<name>`, with a `plugin.info` file giving its title (`$:/plugins/jermolene/<name>`), name, description and version, and a `readme` tiddler, which is shown in the library. Themes are the same, in `themes/jermolene/<name>` with titles starting `$:/themes/jermolene/`
+* Lacquer, Onebit and Bevel share an explorer that is generated into each of them. Their notes, generator and tests are in `toys-src/retro-ui-themes`
+* `plugin-library` is a wiki with no content of its own that builds the library with TiddlyWiki's `pluginlibrary` plugin. It includes every plugin and theme whose title starts with `$:/plugins/jermolene/` or `$:/themes/jermolene/`, found through the `TIDDLYWIKI_PLUGIN_PATH` and `TIDDLYWIKI_THEME_PATH` set by `bld.sh`, which copies the result to `site/tiddlywiki/library`
 * `$:/config/JermolenePluginLibrary` in the main wiki is the tiddler that points a wiki at the library. The build saves it as `/tiddlywiki/library/jermolene-plugin-library.json` for visitors to import, and it also makes the library available in the wiki at `/wiki/`
 
-To add a plugin, create its folder and describe it in `main-wiki/tiddlers/pages/TiddlyWiki.tid`. To release a change to a plugin, increase the version in its `plugin.info`, so that wikis with the old version are offered the upgrade.
+To add a plugin or theme, create its folder and describe it in `main-wiki/tiddlers/pages/TiddlyWiki.tid`. To release a change to a plugin, increase the version in its `plugin.info`, so that wikis with the old version are offered the upgrade.
 
 ## Progressive Web Apps
 
@@ -85,6 +86,7 @@ This repository contains the following top level folders:
 * **main-wiki**: the content of the main wiki comprising the blog
 * **plugin-library**: the wiki that builds the TiddlyWiki plugin library
 * **plugins**: TiddlyWiki plugins: the ones published in the plugin library in `jermolene`, and Cecily, used by the talkytalky wiki, in `tiddlywiki`
+* **themes**: TiddlyWiki themes, published in the plugin library
 * **social**: the close-ups that the social media cards are drawn from
 * **main-wiki-server**: an indirected version of the main wiki suitable for using in the client-server configuration. Its `$:/config/FileSystemPaths` files the tiddlers it saves into `main-wiki/tiddlers`: posts in `posts`, pages in `pages`, images in `images`, system tiddlers in `system` and anything else at the top level, while drafts and the story list go in `new`, which is not committed
 * **static-assets**: static assets to be copied unchanged to the output

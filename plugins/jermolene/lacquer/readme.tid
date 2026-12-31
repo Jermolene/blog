@@ -1,0 +1,32 @@
+title: $:/plugins/jermolene/lacquer/readme
+
+Aqua-style gel controls (Mac OS X, c. 2001), with a randomiser and an explorer that shows eight variations at a time.
+
+!! Whole-wiki styling
+By default Lacquer restyles TiddlyWiki itself: tiddlers become pinstriped windows with working traffic lights (close, fold, open in new window), the sidebar becomes a drawer, and buttons, tabs, menus, inputs, checkboxes, selects, tags and scrollbars become gel. It is built on the Vanilla theme with the default palette; switch it off in the //settings// tab to use the controls alone.
+
+The look is set by 13 parameters under `$:/config/plugins/jermolene/lacquer/`; adjust them in the //settings// tab (also in $:/ControlPanel → Settings → Lacquer), where you can also randomise them or explore eight variations at a time.
+
+!! Usage
+Every procedure renders its own `.aqua` wrapper, so controls can be used anywhere. Windows use a custom widget:
+
+```
+<$aqua.window title="Preferences">
+
+<<aqua-button "Cancel">> <<aqua-button "OK" default:"yes">>
+
+</$aqua.window>
+```
+
+|!Procedure |!Parameters |
+|`aqua-button` |label, actions, default (yes/no), tooltip |
+|`aqua-checkbox` |tiddler, field, label, checked, unchecked, default |
+|`aqua-radio` |tiddler, field, value, label, default |
+|`aqua-segmented` |tiddler, field, options (title list), default |
+|`aqua-select` |tiddler, field, options (title list), default |
+|`aqua-slider` |tiddler, field, min, max, step, default |
+|`aqua-progress` |value (0–100), indeterminate (yes/no) |
+|`aqua-field` |tiddler, field, placeholder, search (yes/no) |
+|`<$aqua.window>` |title; content goes inside |
+
+The raw classes (`btn gel def`, `prog`, `menu` …) can also be used directly in HTML inside any `.aqua` element. Requires TiddlyWiki 5.3.2 or later.

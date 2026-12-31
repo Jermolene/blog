@@ -1,0 +1,6 @@
+{
+	"description": "Demonstration and test wiki for Lacquer, Onebit and Bevel",
+	"plugins": ["jermolene/lacquer"],
+	"themes": ["tiddlywiki/vanilla", "tiddlywiki/snowwhite", "jermolene/onebit", "jermolene/bevel"],
+	"build": {"index": ["--render", "$:/core/save/all", "index.html", "text/plain"]}
+}

@@ -9,6 +9,7 @@
 # Use the plugins vendored in this repo (tiddlywiki/blog and tiddlywiki/cecily
 # were removed from the TiddlyWiki5 core repo)
 export TIDDLYWIKI_PLUGIN_PATH="$(dirname "$0")/plugins"
+export TIDDLYWIKI_THEME_PATH="$(dirname "$0")/themes"
 
 rm -Rf main-wiki/output/*
 rm -Rf talkytalky-wiki/output/*
@@ -30,7 +31,8 @@ node "$(dirname "$0")/build-social.js"
 
 tiddlywiki main-wiki --verbose --build || exit 1
 
-# The library of the TiddlyWiki plugins in plugins/jermolene
+# The library of the TiddlyWiki plugins and themes in plugins/jermolene and
+# themes/jermolene
 tiddlywiki plugin-library --verbose --build library || exit 1
 
 # The save command writes .meta sidecar files for binary tiddlers; they are

@@ -1,11 +1,11 @@
 caption: ~TiddlyWiki
-description: A library of plugins for TiddlyWiki, and how to install them
+description: A library of plugins and themes for TiddlyWiki, and how to install them
 tags: page
 title: TiddlyWiki
 
 \procedure literal(text) <code style="white-space:pre-wrap;overflow-wrap:anywhere;"><$text text=<<text>>/></code>
 
-//Plugins for [[TiddlyWiki|https://tiddlywiki.com/]], the non-linear personal web notebook, which you can install from the library here//
+//Plugins and themes for [[TiddlyWiki|https://tiddlywiki.com/]], the non-linear personal web notebook, which you can install from the library here//
 
 !! Adding the library to your wiki
 
@@ -23,17 +23,37 @@ The file contains a single tiddler. If you'd rather create it by hand, make a ne
 
 # Open the control panel (the cog icon), choose the ''Plugins'' tab and click ''Get more plugins''
 # Choose the ''Jermolene'' tab and click ''open plugin library''
-# Click ''install'' beside the plugin you want
+# Lacquer is in the ''Plugins'' tab, and Onebit and Bevel are in the ''Themes'' tab. Click ''install'' beside the one you want
 # Save your wiki, and reload it if ~TiddlyWiki asks you to
 
 Your wiki needs to be online to open the library. The plugins you install are saved inside your wiki, so they carry on working offline.
 
-!! Plugins
+!! The looks
 
-!!! Dummy
+These three make the whole of ~TiddlyWiki look like an old desktop. Each has its own settings, where you can adjust every detail, randomise the lot, or explore eight variations at a time: choose one you like and it is applied to your wiki, with eight more like it to choose from.
 
-This plugin does nothing useful: it is here to show that the library works. Once it is installed, typing `<<dummy-greeting>>` in a tiddler displays "Hello from the dummy plugin!"
+Use one at a time. Lacquer restyles the wiki as soon as it is installed, so switch off "Apply Lacquer to the whole wiki" in its settings before choosing Onebit or Bevel.
 
-|!Title |<<literal "$:/plugins/jermolene/dummy">> |
-|!Requires |~TiddlyWiki 5.3.0 or later |
-|!Source |[[plugins/jermolene/dummy|https://github.com/Jermolene/blog/tree/master/plugins/jermolene/dummy]] on ~GitHub |
+!!! Lacquer
+
+Shiny gel buttons, pinstripes and traffic lights, after Mac OS X in 2001. It also provides matching controls, such as buttons, sliders and progress bars, to use in your own tiddlers. Its settings are in the control panel, under ''Settings'', then ''Lacquer''.
+
+|!Title |<<literal "$:/plugins/jermolene/lacquer">> |
+|!Requires |~TiddlyWiki 5.3.2 or later |
+|!Source |[[plugins/jermolene/lacquer|https://github.com/Jermolene/blog/tree/master/plugins/jermolene/lacquer]] on ~GitHub |
+
+!!! Onebit
+
+One ink, one paper and square pixels, after the Macintosh of 1985, with its own pixel fonts. Choose it in the control panel, under ''Appearance'', then ''Theme''. Its settings are under ''Appearance'', then ''Onebit''.
+
+|!Title |<<literal "$:/themes/jermolene/onebit">> |
+|!Requires |~TiddlyWiki 5.3.2 or later |
+|!Source |[[themes/jermolene/onebit|https://github.com/Jermolene/blog/tree/master/themes/jermolene/onebit]] on ~GitHub |
+
+!!! Bevel
+
+Two-pixel bevels, navy title bars and a taskbar with a Start menu, after Windows 95, in 13 colour schemes. Choose it in the control panel, under ''Appearance'', then ''Theme''. Its settings are under ''Appearance'', then ''Bevel''.
+
+|!Title |<<literal "$:/themes/jermolene/bevel">> |
+|!Requires |~TiddlyWiki 5.3.2 or later |
+|!Source |[[themes/jermolene/bevel|https://github.com/Jermolene/blog/tree/master/themes/jermolene/bevel]] on ~GitHub |

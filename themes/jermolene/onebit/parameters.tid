@@ -1,0 +1,15 @@
+title: $:/themes/jermolene/onebit/parameters
+type: application/x-tiddler-dictionary
+
+ink: 1 1 1 colour Colours
+paper: 2 2 1 colour Colours
+px: 1 4 1 fixed
+round: 0 8 1 number Shapes
+ring: 1 3 1 number Shapes
+border: 1 3 1 number Shapes
+shadow: 0 4 1 number Shapes
+stripes: 0 3 1 number Patterns
+desk: 0 9 1 choice Patterns
+track: 0 9 1 choice Patterns
+check: 0 1 1 choice Details
+bold: 0 2 1 choice Details

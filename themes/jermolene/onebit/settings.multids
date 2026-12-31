@@ -1,0 +1,14 @@
+title: $:/themes/jermolene/onebit/settings/
+
+ink: #000000
+paper: #ffffff
+px: 2
+round: 6
+ring: 3
+border: 1
+shadow: 1
+stripes: 1
+desk: 0
+track: 0
+check: 0
+bold: 2

@@ -1,0 +1,203 @@
+title: @BASE@/explorer
+
+\whitespace trim
+\define x-settings() @SETTINGS@
+\define x-params() @BASE@/parameters
+\define x-temp() $:/temp/jermolene/@NAME@/
+\define x-state() $:/state/jermolene/@NAME@/
+
+\function x.rnd(salt) [<seed>addsuffix<salt>sha256[24]search-replace:g:regexp[\D],[]addprefix[0.]]
+\function x.gauss(salt) [<salt>addsuffix[a]] [<salt>addsuffix[b]] [<salt>addsuffix[c]] :map[x.rnd<currentTiddler>] =[[0]] +[sum[]subtract[1.5]multiply[2]]
+\function x.quantise(step) [divide<step>round[]multiply<step>fixed[2]multiply[1]]
+
+\procedure x-for-each-new-value(source,mode,salt,actions)
+<!-- Runs the actions with the variables k and new set to each setting and its new value. All the values are worked out before any action is performed, so it doesn't matter that the actions overwrite the source -->
+<$list filter="[<x-params>indexes[]]" variable="k">
+<$let
+	spec={{{ [<x-params>getindex<k>] }}}
+	min={{{ [<spec>split[ ]nth[1]] }}}
+	max={{{ [<spec>split[ ]nth[2]] }}}
+	step={{{ [<spec>split[ ]nth[3]] }}}
+	kind={{{ [<spec>split[ ]nth[4]] }}}
+	group={{{ [<spec>split[ ]nth[5]] }}}
+	span={{{ [<max>subtract<min>] }}}
+	old={{{ [<source>!is[blank]get<k>] ~[<x-settings>addsuffix<k>get[text]] }}}
+	locked={{{ [<kind>match[fixed]then[yes]] ~[<x-state>addsuffix[lock/]addsuffix<group>get[text]] }}}
+	saltk={{{ [<salt>addsuffix[-]addsuffix<k>] }}}
+	saltc={{{ [<salt>addsuffix[-colours]] }}}
+	u={{{ [x.rnd<saltk>] }}}
+	jump={{{ [<mode>match[random]then[yes]] ~[<kind>match[colour]then<saltc>else<saltk>addsuffix[jump]] :map[x.rnd<currentTiddler>compare:number:lt<chance>then[yes]] }}}
+	any={{{ [<kind>match[number]] [<kind>match[hue]] +[limit[1]then<u>multiply<span>add<min>x.quantise<step>] ~[<kind>match[choice]then<span>add[1]multiply<u>trunc[]add<min>] ~[<kind>match[colour]then[@BASE@/colours]indexes[]count[]] }}}
+	pair={{{ [<kind>match[colour]then<saltc>x.rnd<saltc>multiply<any>trunc[]] }}}
+	near={{{ [x.gauss<saltk>multiply<variation>multiply<span>add<old>] }}}
+	new={{{ [<locked>match[yes]then<old>]
+		~[<kind>match[colour]then<jump>match[yes]then[@BASE@/colours]getindex<pair>split[ ]nth<min>]
+		~[<kind>match[colour]then<old>]
+		~[<mode>match[random]then<any>]
+		~[<kind>match[choice]then<jump>match[yes]then<any>]
+		~[<kind>match[choice]then<old>]
+		~[<kind>match[hue]then<near>add[3600]remainder[360]x.quantise<step>]
+		~[<near>max<min>min<max>x.quantise<step>] }}}
+>
+<$transclude $variable="actions"/>
+</$let>
+</$list>
+\end x-for-each-new-value
+
+\procedure x-remember()
+<$action-setmultiplefields $tiddler={{{ [prefix<x-undo>count[]add[1]addprefix<x-undo>] }}} $fields="[<x-params>indexes[]]" $values="[<x-params>indexes[]] :map[<x-settings>addsuffix<currentTiddler>get[text]]"/>
+\end x-remember
+
+\procedure x-write-setting()
+<$list filter="[<kind>!match[fixed]]" variable="ignore">
+<$action-setfield $tiddler={{{ [<x-settings>addsuffix<k>] }}} text=<<new>>/>
+</$list>
+\end x-write-setting
+
+\procedure x-write-neighbour() <$action-setfield $tiddler=<<cell>> $field=<<k>> $value=<<new>>/>
+
+\procedure x-with-seed(actions)
+<$let
+	seed=<<now "YYYY0MM0DD0hh0mm0ss0XXX">>
+	x-undo={{{ [<x-temp>addsuffix[undo/]] }}}
+	variation={{{ [<x-state>addsuffix[variation]get[text]] ~[[0.22]] }}}
+	chance={{{ [<variation>multiply[1.3]] }}}
+>
+<$transclude $variable="actions"/>
+</$let>
+\end x-with-seed
+
+\procedure x-breed(source,mode)
+<$list filter="1 2 3 4 6 7 8 9" variable="i">
+<$let cell={{{ [<x-temp>addsuffix[explore/]addsuffix<i>] }}}>
+<$transclude $variable="x-for-each-new-value" source=<<source>> mode=<<mode>> salt=<<i>> actions=<<x-write-neighbour>>/>
+</$let>
+</$list>
+\end x-breed
+
+\procedure x-neighbours-actions() <$transclude $variable="x-with-seed" actions="<<x-breed>>"/>
+
+\procedure x-explore-actions()
+<$action-setfield $tiddler=<<x-exploring>> text={{{ [<x-exploring>get[text]match[yes]then[no]else[yes]] }}}/>
+<<x-neighbours-actions>>
+\end x-explore-actions
+
+\procedure x-randomise-inner()
+<<x-remember>>
+<$transclude $variable="x-for-each-new-value" mode="random" salt="0" actions=<<x-write-setting>>/>
+<<x-breed mode:"random">>
+\end x-randomise-inner
+
+\procedure x-randomise-actions() <$transclude $variable="x-with-seed" actions=<<x-randomise-inner>>/>
+
+\procedure x-adopt-inner()
+<<x-remember>>
+<$list filter="[<x-params>indexes[]]" variable="k">
+<$action-setfield $tiddler={{{ [<x-settings>addsuffix<k>] }}} text={{{ [<chosen>get<k>] }}}/>
+</$list>
+<$transclude $variable="x-breed" source=<<chosen>>/>
+\end x-adopt-inner
+
+\procedure x-adopt-actions() <$transclude $variable="x-with-seed" actions=<<x-adopt-inner>>/>
+
+\procedure x-undo-inner()
+<$let last={{{ [prefix<x-undo>count[]addprefix<x-undo>] }}}>
+<$list filter="[<x-params>indexes[]]" variable="k">
+<$action-setfield $tiddler={{{ [<x-settings>addsuffix<k>] }}} text={{{ [<last>get<k>] }}}/>
+</$list>
+<$action-deletetiddler $tiddler=<<last>>/>
+</$let>
+\end x-undo-inner
+
+\procedure x-undo-actions() <$transclude $variable="x-with-seed" actions=<<x-undo-inner>>/>
+
+\procedure x-reset-inner()
+<<x-remember>>
+<$list filter="[<x-params>indexes[]]" variable="k">
+<$action-deletetiddler $tiddler={{{ [<x-settings>addsuffix<k>] }}}/>
+</$list>
+\end x-reset-inner
+
+\procedure x-reset-actions() <$transclude $variable="x-with-seed" actions=<<x-reset-inner>>/>
+
+\procedure x-copy-actions()
+<$let export={{{ [<x-temp>addsuffix[export]] }}}>
+<$action-deletetiddler $tiddler=<<export>>/>
+<$action-setmultiplefields $tiddler=<<export>> $indexes="[<x-params>indexes[]]" $values="[<x-params>indexes[]] :map[<x-settings>addsuffix<currentTiddler>get[text]]"/>
+<$action-sendmessage $message="tm-copy-to-clipboard" $param={{{ [<export>get[text]] }}}/>
+</$let>
+\end x-copy-actions
+
+\procedure x-paste-inner()
+<<x-remember>>
+<$list filter="[<x-params>indexes[]]" variable="k">
+<$list filter="[<pasted>get[text]jsonget<k>!is[blank]]" variable="v">
+<$action-setfield $tiddler={{{ [<x-settings>addsuffix<k>] }}} text=<<v>>/>
+</$list>
+</$list>
+<$action-deletetiddler $tiddler=<<pasted>>/>
+\end x-paste-inner
+
+\procedure x-paste-actions() <$transclude $variable="x-with-seed" actions=<<x-paste-inner>>/>
+
+\procedure x-grid()
+<div class="jx-options">
+<label>Variation <$range tiddler={{{ [<x-state>addsuffix[variation]] }}} min="0.03" max="0.6" increment="0.01" default="0.22"/></label>
+<span>Allowed to change:</span>
+<$list filter="[<x-params>indexes[]reverse[]] :map[<x-params>getindex<currentTiddler>split[ ]nth[5]] +[!is[blank]unique[]reverse[]]" variable="group">
+<$checkbox tiddler={{{ [<x-state>addsuffix[lock/]addsuffix<group>] }}} field="text" checked="no" unchecked="yes" default="no">&#32;<$text text=<<group>>/></$checkbox>
+</$list>
+<$button actions=<<x-neighbours-actions>>>New neighbours</$button>
+</div>
+<style>
+<$list filter="1 2 3 4 5 6 7 8 9" variable="i">
+.jx-@NAME@-<$text text=<<i>>/>{<$let cell={{{ [<i>!match[5]addprefix[explore/]addprefix<x-temp>] }}}><$transclude $tiddler="@BASE@/variables"/></$let>}
+</$list>
+</style>
+<div class="jx-scroll">
+<div class="jx-grid">
+<$list filter="1 2 3 4 5 6 7 8 9" variable="i">
+<$let chosen={{{ [<x-temp>addsuffix[explore/]addsuffix<i>] }}}>
+<div class={{{ [<i>match[5]then[jx-cell jx-current]else[jx-cell]] }}}>
+<div class={{{ [[@CLASS@ jx-specimen jx-@NAME@-]addsuffix<i>] }}} inert="inert">
+<$transclude $tiddler="@BASE@/specimen" $mode="block"/>
+</div>
+<%if [<i>match[5]] %>
+<$button class="tc-btn-invisible jx-choose" actions=<<x-explore-actions>> aria-label="Current settings: finish exploring" tooltip="Current settings: finish exploring"/>
+<%else%>
+<$button class="tc-btn-invisible jx-choose" actions=<<x-adopt-actions>> aria-label={{{ [[Choose neighbour ]addsuffix<i>] }}} tooltip="Choose this one and see eight more"/>
+<%endif%>
+</div>
+</$let>
+</$list>
+</div>
+</div>
+
+Choose a neighbour to apply it to the wiki and see eight more like it. Choose the one in the middle, which has the current settings, to finish.
+\end x-grid
+
+<$let
+	x-exploring={{{ [<x-state>addsuffix[exploring]] }}}
+	x-undo={{{ [<x-temp>addsuffix[undo/]] }}}
+	pasted={{{ [<x-temp>addsuffix[paste]] }}}
+>
+<div class="jx-explorer">
+<div class="jx-actions">
+<$button actions=<<x-explore-actions>>><$text text={{{ [<x-exploring>get[text]match[yes]then[Leave explore]else[Explore 8 ways]] }}}/></$button>
+<$button actions=<<x-randomise-actions>>>Randomise</$button>
+<$button actions=<<x-undo-actions>> disabled={{{ [prefix<x-undo>limit[1]then[no]else[yes]] }}}>Undo</$button>
+<$button actions=<<x-reset-actions>>>Reset</$button>
+</div>
+<%if [<x-exploring>get[text]match[yes]] %>
+<<x-grid>>
+<%endif%>
+<details class="jx-share">
+<summary>Copy or paste these settings</summary>
+<div class="jx-actions">
+<$button actions=<<x-copy-actions>>>Copy settings</$button>
+<$edit-text tiddler=<<pasted>> tag="input" default="" placeholder="Paste settings here"/>
+<$button actions=<<x-paste-actions>> disabled={{{ [<pasted>get[text]!is[blank]then[no]else[yes]] }}}>Apply</$button>
+</div>
+</details>
+</div>
+</$let>

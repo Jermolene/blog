@@ -1,6 +1,0 @@
-title: $:/plugins/jermolene/dummy/procedures
-tags: $:/tags/Global
-
-\procedure dummy-greeting()
-Hello from the dummy plugin!
-\end dummy-greeting

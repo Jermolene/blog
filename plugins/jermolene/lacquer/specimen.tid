@@ -1,0 +1,11 @@
+title: $:/plugins/jermolene/lacquer/specimen
+
+<div class="win">
+<div class="tb"><span class="light gel red"/><span class="light gel amb"/><span class="light gel grn"/><span class="tt">Lacquer</span></div>
+<div class="wbody" style="padding:.8em .9em 1em">
+<div class="seg"><button class="gel clear">Day</button><button class="gel clear col">Week</button></div>
+<div class="ck" style="margin:.7em 0"><span class="box gel col"><span class="dot" style="opacity:1"/></span> Show toolbar</div>
+<div class="prog" style="margin:.7em 0"><i class="gel" style="width:62%"/></div>
+<button class="btn gel clear" style="min-width:0">Cancel</button> <button class="btn gel def" style="min-width:0">OK</button>
+</div>
+</div>

@@ -1,0 +1,36 @@
+title: $:/themes/jermolene/bevel/settings
+caption: Bevel
+tags: $:/tags/ControlPanel/Appearance
+
+Settings for the Bevel theme. Changes apply immediately.
+
+{{$:/themes/jermolene/bevel/explorer}}
+
+|bv-settings|k
+|Scheme |<$select tiddler="$:/themes/jermolene/bevel/settings/sch"><option value="0">Standard</option><option value="1">Brick</option><option value="2">Desert</option><option value="3">Eggplant</option><option value="4">Lilac</option><option value="5">Marine</option><option value="6">Plum</option><option value="7">Rainy Day</option><option value="8">Rose</option><option value="9">Slate</option><option value="10">Spruce</option><option value="11">Storm</option><option value="12">Wheat</option></$select> ||
+|Bevel contrast |<$range tiddler="$:/themes/jermolene/bevel/settings/con" min="0" max="1" increment="0.01"/> |{{$:/themes/jermolene/bevel/settings/con}} |
+|Title gradient |<$range tiddler="$:/themes/jermolene/bevel/settings/grad" min="0" max="1" increment="0.01"/> |{{$:/themes/jermolene/bevel/settings/grad}} |
+|Dithered scroll track |<$checkbox tiddler="$:/themes/jermolene/bevel/settings/dith" field="text" checked="1" unchecked="0"> Yes</$checkbox> ||
+|Pixel font |<$checkbox tiddler="$:/themes/jermolene/bevel/settings/font" field="text" checked="1" unchecked="0"> Yes</$checkbox> ||
+|Embossed disabled text |<$checkbox tiddler="$:/themes/jermolene/bevel/settings/emb" field="text" checked="1" unchecked="0"> Yes</$checkbox> ||
+|Bevel width |<$range tiddler="$:/themes/jermolene/bevel/settings/bev" min="1" max="4" increment="1"/> |{{$:/themes/jermolene/bevel/settings/bev}} |
+|Title bar height |<$range tiddler="$:/themes/jermolene/bevel/settings/th" min="14" max="32" increment="1"/> |{{$:/themes/jermolene/bevel/settings/th}} |
+|Scroll bar size |<$range tiddler="$:/themes/jermolene/bevel/settings/sb" min="12" max="32" increment="1"/> |{{$:/themes/jermolene/bevel/settings/sb}} |
+|Button width |<$range tiddler="$:/themes/jermolene/bevel/settings/bw" min="40" max="110" increment="1"/> |{{$:/themes/jermolene/bevel/settings/bw}} |
+|Button height |<$range tiddler="$:/themes/jermolene/bevel/settings/bh" min="16" max="36" increment="1"/> |{{$:/themes/jermolene/bevel/settings/bh}} |
+|Spacing |<$range tiddler="$:/themes/jermolene/bevel/settings/gap" min="4" max="16" increment="1"/> |{{$:/themes/jermolene/bevel/settings/gap}} |
+|Text size |<$range tiddler="$:/themes/jermolene/bevel/settings/fs" min="11" max="16" increment="0.5"/> |{{$:/themes/jermolene/bevel/settings/fs}} |
+|Default ring |<$range tiddler="$:/themes/jermolene/bevel/settings/ring" min="0" max="2" increment="1"/> |{{$:/themes/jermolene/bevel/settings/ring}} |
+|Focus rectangle |<$checkbox tiddler="$:/themes/jermolene/bevel/settings/focus" field="text" checked="1" unchecked="0"> Yes</$checkbox> ||
+|White tiddler bodies |<$checkbox tiddler="$:/themes/jermolene/bevel/settings/paper" field="text" checked="1" unchecked="0"> Yes</$checkbox> ||
+|Taskbar |<$checkbox tiddler="$:/themes/jermolene/bevel/settings/taskbar" field="text" checked="1" unchecked="0"> Yes</$checkbox> ||
+|Pixel scale |<$range tiddler="$:/themes/jermolene/bevel/settings/k" min="1" max="3" increment="0.5"/> |{{$:/themes/jermolene/bevel/settings/k}} |
+
+!! Preview
+<$button>Cancel</$button> <$button class="tc-btn-big-green">OK</$button>
+
+<$checkbox tiddler="$:/temp/bevel/demo" field="a" checked="yes" unchecked="no" default="yes"> Show toolbar</$checkbox> <$radio tiddler="$:/temp/bevel/demo" field="r" value="1" default="1"> Large icons</$radio> <$radio tiddler="$:/temp/bevel/demo" field="r" value="2" default="1"> Small icons</$radio>
+
+<$select tiddler="$:/temp/bevel/demo" field="s" default="Tiddlers"><option>Tiddlers</option><option>Folders</option></$select> <$edit-text tiddler="$:/temp/bevel/demo" field="t" tag="input" placeholder="C:\TIDDLY"/>
+
+<$range tiddler="$:/temp/bevel/demo" field="v" min="0" max="100" default="40"/>

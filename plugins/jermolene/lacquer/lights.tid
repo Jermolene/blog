@@ -1,0 +1,12 @@
+title: $:/plugins/jermolene/lacquer/lights
+tags: $:/tags/ViewTemplate
+list-before: $:/core/ui/ViewTemplate/title
+
+\whitespace trim
+<%if [{$:/config/plugins/jermolene/lacquer/wiki}match[yes]] %>
+<div class="lq-lights">
+<$button class="lq-light lq-red" tooltip="Close"><$action-sendmessage $message="tm-close-tiddler" $param=<<currentTiddler>>/>×</$button>
+<$button class="lq-light lq-amb" tooltip="Fold"><$action-sendmessage $message="tm-fold-tiddler" $param=<<currentTiddler>> foldedState=<<folded-state>>/>−</$button>
+<$button class="lq-light lq-grn" tooltip="Open in new window"><$action-sendmessage $message="tm-open-window" $param=<<currentTiddler>>/>+</$button>
+</div>
+<%endif%>

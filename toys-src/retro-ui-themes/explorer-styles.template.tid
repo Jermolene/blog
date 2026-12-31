@@ -1,0 +1,15 @@
+title: @BASE@/explorer-styles
+tags: $:/tags/Stylesheet
+type: text/vnd.tiddlywiki
+
+\rules only
+.jx-actions,.jx-options{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0}
+.jx-options label{display:inline-flex;align-items:center;gap:6px}
+.jx-share{margin:10px 0}
+.jx-scroll{overflow-x:auto;margin:10px 0}
+.jx-grid{display:grid;grid-template-columns:repeat(3,minmax(200px,1fr));gap:8px;padding:4px}
+.jx-cell{position:relative;min-width:0;overflow:hidden}
+.jx-specimen{height:100%;box-sizing:border-box;overflow:hidden}
+.jx-current{outline:3px solid;outline-offset:1px}
+html body.tc-body .jx-cell button.jx-choose{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;background:none;box-shadow:none;border:0;cursor:pointer}
+html body.tc-body .jx-cell button.jx-choose:is(:hover,:focus-visible){outline:3px solid;outline-offset:-3px}

@@ -1,0 +1,28 @@
+title: $:/plugins/jermolene/lacquer/demo
+
+<$aqua.window title="Aqua controls">
+
+!!!! Push buttons
+<<aqua-button "Cancel">> <<aqua-button "OK" default:"yes">>
+
+!!!! Segmented control
+<<aqua-segmented tiddler:"$:/state/lacquer/demo" field:"view" options:"Day Week Month" default:"Week">>
+
+!!!! Checkboxes and radio buttons
+<<aqua-checkbox tiddler:"$:/state/lacquer/demo" field:"toolbar" label:"Show toolbar" default:"yes">> <<aqua-checkbox tiddler:"$:/state/lacquer/demo" field:"small" label:"Use small icons">>
+
+<<aqua-radio tiddler:"$:/state/lacquer/demo" field:"theme" value:"Aqua" label:"Aqua" default:"Aqua">> <<aqua-radio tiddler:"$:/state/lacquer/demo" field:"theme" value:"Graphite" label:"Graphite" default:"Aqua">>
+
+!!!! Pop-up menu
+<<aqua-select tiddler:"$:/state/lacquer/demo" field:"size" options:"Small Medium Large [[Extra large]]" default:"Medium">>
+
+!!!! Slider and progress
+<<aqua-slider tiddler:"$:/state/lacquer/demo" field:"level" min:"0" max:"100" step:"1" default:"62">>
+
+<$transclude $variable="aqua-progress" value={{{ [[$:/state/lacquer/demo]get[level]else[62]] }}}/>
+<<aqua-progress indeterminate:"yes">>
+
+!!!! Text fields
+<<aqua-field tiddler:"$:/state/lacquer/demo" field:"name" placeholder:"Name">> <<aqua-field tiddler:"$:/state/lacquer/demo" field:"find" placeholder:"Search" search:"yes">>
+
+</$aqua.window>

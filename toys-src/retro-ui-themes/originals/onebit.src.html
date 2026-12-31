@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Onebit — 1985 controls</title>
+<style id="ob-font">
+/* Chicago Kare by Duane King — https://github.com/KingDuane/Chicago-Kare
+Copyright (c) 2024 Duane King
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+(Embedded here with its units-per-em changed from 1024 to 768 so that one font pixel matches the Onebit pixel grid.) */
+@font-face{font-family:"Onebit Sans";font-weight:400;font-display:block;src:url(data:font/ttf;base64,__FONT_R__) format("truetype")}
+@font-face{font-family:"Onebit Sans";font-weight:700;font-display:block;src:url(data:font/ttf;base64,__FONT_B__) format("truetype")}
+@font-face{font-family:"Onebit Sans";font-weight:900;font-display:block;src:url(data:font/ttf;base64,__FONT_C__) format("truetype")}
+@font-face{font-family:"Onebit Symbols";font-weight:100 900;font-display:block;src:url(data:font/ttf;base64,__FONT_B__) format("truetype")}
+</style>
+<style id="page-css">
+/* VOICE: deadpan 1985 system software, crisp and literal
+   IDEA: the desktop itself — patterned backdrop, menu bar with real pull-down menus, striped windows
+   PICTURE: a "Controls" window and an alert dialog, drawn in square pixels from generated bitmaps
+   COLOUR and TYPE: one ink, one paper, optionally tinted; original Chicago/Geneva-style pixel fonts
+   LAYOUT: menu bar; Controls and Parameters windows side by side, wrapping on narrow screens */
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body.onebit{min-height:100vh;background:var(--ob-desk) 0 0/calc(8*var(--u)) calc(8*var(--u)) var(--ob-paper);overflow-x:clip}
+.ob-bar{position:sticky;top:0;z-index:50}
+.ob-bar::before,.ob-bar::after{content:"";position:absolute;top:0;width:calc(5*var(--u));height:calc(5*var(--u));background:var(--ob-corner) 0 0/100% 100%;pointer-events:none}
+.ob-bar::before{left:0}.ob-bar::after{right:0;transform:scaleX(-1)}
+.desk{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:calc(16*var(--u));padding:calc(20*var(--u)) calc(8*var(--u)) calc(30*var(--u))}
+.stagewrap{width:min(100%,calc(344*var(--u)))}
+.panelwrap{width:min(100%,calc(284*var(--u)))}
+.pr{display:grid;grid-template-columns:calc(86*var(--u)) minmax(0,1fr) calc(64*var(--u));align-items:center;gap:calc(6*var(--u));margin-bottom:calc(5*var(--u))}
+.pr output{white-space:nowrap;overflow:hidden}
+.pb{display:flex;justify-content:flex-end;gap:calc(12*var(--u));margin-top:calc(14*var(--u));flex-wrap:wrap}
+.ex{padding:calc(16*var(--u)) calc(10*var(--u)) calc(30*var(--u));max-width:calc(1100*var(--u));margin:0 auto}
+.exbar{margin-bottom:calc(16*var(--u))}
+.exbar .ob-body{display:flex;flex-wrap:wrap;align-items:center;gap:calc(8*var(--u)) calc(16*var(--u))}
+.exbar .pr{grid-template-columns:auto calc(120*var(--u)) calc(30*var(--u));margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(10*var(--u))}
+.cell{position:relative;overflow:hidden;cursor:pointer;outline:var(--u) dotted transparent;outline-offset:calc(2*var(--u))}
+.cell:hover,.cell:focus-visible{outline-color:var(--ob-ink)}
+.cell.me{outline:calc(2*var(--u)) solid var(--ob-ink)}
+.cell>.onebit{position:absolute;top:0;left:0;width:calc(344*var(--u));transform-origin:0 0;pointer-events:none}
+.tag{position:absolute;z-index:3;right:calc(4*var(--u));bottom:calc(4*var(--u));padding:0 calc(4*var(--u));background:var(--ob-ink);color:var(--ob-paper)}
+.modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:calc(12*var(--u))}
+.modal .ob-dialog{width:min(100%,calc(420*var(--u)))}
+#xout{height:calc(160*var(--u));resize:vertical;font:inherit;white-space:pre;overflow:auto}
+.xrow{display:flex;flex-wrap:wrap;gap:calc(4*var(--u)) calc(14*var(--u));margin-bottom:calc(8*var(--u))}
+.xmsg{margin-right:auto;align-self:center}
+.note{text-align:center;padding:0 calc(10*var(--u)) calc(20*var(--u))}
+.note span{background:var(--ob-paper);padding:0 calc(4*var(--u))}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
+</style>
+<style id="ob-css">
+.onebit{--u:calc(var(--k)*1px);font:400 calc(12*var(--u))/calc(16*var(--u)) "Onebit Sans","Onebit Symbols",ui-monospace,monospace;color:var(--ob-ink);-webkit-font-smoothing:none;font-synthesis:none;text-rendering:optimizeSpeed}
+.onebit ::selection,.onebit::selection{background:var(--ob-ink);color:var(--ob-paper)}
+.onebit :focus-visible{outline:var(--u) dotted var(--ob-ink);outline-offset:var(--u)}
+/* windows and dialogs */
+.onebit .ob-win{position:relative;background:var(--ob-paper);color:var(--ob-ink);border:calc(var(--ob-bw)*var(--u)) solid var(--ob-ink);box-shadow:calc(var(--ob-sh)*var(--u)) calc(var(--ob-sh)*var(--u)) 0 var(--ob-ink)}
+.onebit .ob-tb{position:relative;display:flex;justify-content:center;align-items:center;height:calc(19*var(--u));border-bottom:var(--u) solid var(--ob-ink);font-weight:var(--ob-wt)}
+.onebit .ob-tb::before{content:"";position:absolute;inset:calc(3*var(--u)) var(--u);background:var(--ob-stripes) 0 0/var(--u) calc(var(--ob-sth)*var(--u))}
+.onebit .ob-tt{position:relative;padding:0 calc(6*var(--u));background:var(--ob-paper);white-space:nowrap}
+.onebit .ob-close{position:absolute;z-index:1;left:calc(8*var(--u));top:calc(3*var(--u));width:calc(11*var(--u));height:calc(11*var(--u));padding:0;border:var(--u) solid var(--ob-ink);background:var(--ob-paper);box-shadow:0 0 0 var(--u) var(--ob-paper);cursor:pointer}
+.onebit .ob-close:active{background:var(--ob-ink)}
+.onebit .ob-inactive .ob-tb::before,.onebit .ob-inactive .ob-close{display:none}
+.onebit .ob-body{padding:calc(10*var(--u)) calc(12*var(--u)) calc(12*var(--u))}
+.onebit .ob-dialog{background:var(--ob-paper);color:var(--ob-ink);border:calc(2*var(--u)) solid var(--ob-ink);box-shadow:0 0 0 var(--u) var(--ob-paper),0 0 0 calc(2*var(--u)) var(--ob-ink),calc(var(--ob-sh)*var(--u) + 2*var(--u)) calc(var(--ob-sh)*var(--u) + 2*var(--u)) 0 var(--ob-ink);padding:calc(12*var(--u)) calc(14*var(--u))}
+/* push buttons */
+.onebit .ob-btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;min-width:calc(58*var(--u));height:calc(20*var(--u));padding:0 calc(10*var(--u));border:0;background:none;color:var(--ob-ink);font:inherit;font-weight:var(--ob-wt);line-height:calc(16*var(--u));cursor:pointer;vertical-align:middle}
+.onebit .ob-btn::before{content:"";position:absolute;inset:0;z-index:-1;border-style:solid;border-width:calc(var(--ob-s)*var(--u));border-image:var(--ob-btn) var(--ob-s) fill / calc(var(--ob-s)*var(--u))}
+.onebit .ob-btn:active{color:var(--ob-paper)}
+.onebit .ob-btn:active::before{border-image-source:var(--ob-btn-on)}
+.onebit .ob-def{margin:calc(var(--ob-o)*var(--u))}
+.onebit .ob-def::before{inset:calc(var(--ob-o)*var(--u)*-1);border-width:calc(var(--ob-s2)*var(--u));border-image:var(--ob-def) var(--ob-s2) fill / calc(var(--ob-s2)*var(--u))}
+.onebit .ob-def:active::before{border-image-source:var(--ob-def-on)}
+.onebit .ob-btn:disabled{cursor:default}
+.onebit .ob-btn:disabled::before{border-image-source:var(--ob-btn)}
+.onebit .ob-btn:disabled::after{content:"";position:absolute;inset:calc(var(--ob-s)*var(--u)) calc(var(--ob-s)*var(--u)) calc(var(--ob-s)*var(--u)) calc(var(--ob-s)*var(--u));inset-inline:calc(3*var(--u));background:var(--ob-greyp) 0 0/calc(2*var(--u)) calc(2*var(--u))}
+/* check boxes and radio buttons */
+.onebit .ob-ck{display:flex;align-items:center;gap:calc(5*var(--u));cursor:pointer;min-height:calc(16*var(--u))}
+.onebit input.ob-cb,.onebit input.ob-rb{-webkit-appearance:none;appearance:none;flex:none;margin:0;border:0;border-radius:0;width:calc(11*var(--u));height:calc(11*var(--u));background:var(--ob-cb) 0 0/100% 100%;cursor:pointer}
+.onebit input.ob-cb:checked{background-image:var(--ob-cb-on)}
+.onebit input.ob-cb:active{background-image:var(--ob-cb-down)}
+.onebit input.ob-cb:checked:active{background-image:var(--ob-cb-ondown)}
+.onebit input.ob-rb{width:calc(12*var(--u));height:calc(12*var(--u));background-image:var(--ob-rb)}
+.onebit input.ob-rb:checked{background-image:var(--ob-rb-on)}
+.onebit input.ob-rb:active{background-image:var(--ob-rb-down)}
+.onebit input.ob-rb:checked:active{background-image:var(--ob-rb-ondown)}
+/* text */
+.onebit .ob-tf{display:block;width:100%;height:calc(20*var(--u));margin:0;padding:var(--u) calc(3*var(--u));font:inherit;color:var(--ob-ink);background:var(--ob-paper);border:var(--u) solid var(--ob-ink);border-radius:0;outline:none;caret-color:var(--ob-ink)}
+.onebit textarea.ob-tf{height:auto}
+.onebit .ob-dim{color:transparent;background:var(--ob-grey) 0 0/calc(2*var(--u)) calc(2*var(--u));-webkit-background-clip:text;background-clip:text}
+/* menus */
+.onebit .ob-bar{display:flex;align-items:stretch;height:calc(20*var(--u));padding:0 calc(10*var(--u));background:var(--ob-paper);border-bottom:var(--u) solid var(--ob-ink);font-weight:var(--ob-wt);user-select:none}
+.onebit .ob-mt{display:flex;align-items:center;padding:0 calc(9*var(--u));border:0;background:none;font:inherit;color:inherit;cursor:default}
+.onebit .ob-mt.open{background:var(--ob-ink);color:var(--ob-paper)}
+.onebit .ob-menu{position:absolute;z-index:60;min-width:calc(120*var(--u));padding:0;background:var(--ob-paper);color:var(--ob-ink);border:var(--u) solid var(--ob-ink);box-shadow:calc(max(1,var(--ob-sh))*var(--u)) calc(max(1,var(--ob-sh))*var(--u)) 0 var(--ob-ink);font-weight:var(--ob-wt)}
+.onebit .ob-mi{position:relative;display:flex;justify-content:space-between;gap:calc(24*var(--u));padding:0 calc(14*var(--u)) 0 calc(14*var(--u));line-height:calc(16*var(--u));white-space:nowrap;cursor:default;outline:none}
+.onebit .ob-mi .ck{position:absolute;left:calc(3*var(--u))}
+.onebit .ob-mi.hi:not(.ob-off){background:var(--ob-ink);color:var(--ob-paper)}
+.onebit .ob-mi.ob-off{color:transparent;background:var(--ob-grey) 0 0/calc(2*var(--u)) calc(2*var(--u));-webkit-background-clip:text;background-clip:text}
+.onebit .ob-sep{height:calc(16*var(--u));background:var(--ob-grey) 0 calc(7*var(--u))/calc(2*var(--u)) var(--u) repeat-x}
+/* lists, scroll bars, sliders */
+.onebit .ob-list{height:calc(6*16*var(--u) + 2*var(--u));overflow-y:scroll;background:var(--ob-paper);border:var(--u) solid var(--ob-ink)}
+.onebit .ob-list div{padding:0 calc(4*var(--u));white-space:nowrap;cursor:default}
+.onebit .ob-list .on{background:var(--ob-ink);color:var(--ob-paper)}
+.onebit .ob-hs{display:flex;align-items:stretch;height:calc(16*var(--u))}
+.onebit .ob-ab{flex:none;width:calc(16*var(--u));height:calc(16*var(--u));padding:0;border:var(--u) solid var(--ob-ink);background:var(--ob-paper) var(--ob-left) 50% 50%/calc(14*var(--u)) calc(14*var(--u)) no-repeat;cursor:pointer}
+.onebit .ob-ab.r{background-image:var(--ob-right)}
+.onebit .ob-ab:active{background-color:var(--ob-ink)}
+.onebit .ob-hs input{flex:1;margin:0 calc(-1*var(--u))}
+.onebit input[type=range]{-webkit-appearance:none;appearance:none;height:calc(16*var(--u));margin:0;background:none;cursor:pointer}
+.onebit input[type=range]::-webkit-slider-runnable-track{height:calc(16*var(--u));box-sizing:border-box;border:var(--u) solid var(--ob-ink);background:var(--ob-track) 0 0/calc(8*var(--u)) calc(8*var(--u)) var(--ob-paper)}
+.onebit input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;box-sizing:border-box;width:calc(16*var(--u));height:calc(14*var(--u));margin:0;border:0;border-left:var(--u) solid var(--ob-ink);border-right:var(--u) solid var(--ob-ink);border-radius:0;background:var(--ob-paper)}
+.onebit input[type=range]::-moz-range-track{height:calc(14*var(--u));border:var(--u) solid var(--ob-ink);background:var(--ob-track) 0 0/calc(8*var(--u)) calc(8*var(--u)) var(--ob-paper)}
+.onebit input[type=range]::-moz-range-thumb{width:calc(14*var(--u));height:calc(14*var(--u));border:0;border-left:var(--u) solid var(--ob-ink);border-right:var(--u) solid var(--ob-ink);border-radius:0;background:var(--ob-paper)}
+.onebit input[type=range]:focus-visible{outline:var(--u) dotted var(--ob-ink);outline-offset:var(--u)}
+.onebit .ob-therm{height:calc(12*var(--u));border:var(--u) solid var(--ob-ink);background:var(--ob-paper)}
+.onebit .ob-therm i{display:block;height:100%;width:var(--v,40%);background:var(--ob-ink)}
+.onebit .ob-pop{display:inline-flex;align-items:center;height:calc(18*var(--u));padding:0 calc(22*var(--u)) 0 calc(6*var(--u));border:var(--u) solid var(--ob-ink);box-shadow:var(--u) var(--u) 0 var(--ob-ink);background:var(--ob-pop) right calc(5*var(--u)) center/calc(11*var(--u)) calc(6*var(--u)) no-repeat var(--ob-paper);font:inherit;color:var(--ob-ink);border-radius:0;-webkit-appearance:none;appearance:none}
+.onebit .ob-grow{display:block;width:calc(15*var(--u));height:calc(15*var(--u));background:var(--ob-grow) 0 0/100% 100% var(--ob-paper)}
+</style>
+<style id="ob-scroll">
+.onebit ::-webkit-scrollbar,.onebit::-webkit-scrollbar{width:calc(16*var(--u));height:calc(16*var(--u))}
+.onebit ::-webkit-scrollbar-track,.onebit::-webkit-scrollbar-track{background:var(--ob-track) 0 0/calc(8*var(--u)) calc(8*var(--u)) var(--ob-paper)}
+.onebit ::-webkit-scrollbar-track:vertical,.onebit::-webkit-scrollbar-track:vertical{border-left:var(--u) solid var(--ob-ink)}
+.onebit ::-webkit-scrollbar-track:horizontal,.onebit::-webkit-scrollbar-track:horizontal{border-top:var(--u) solid var(--ob-ink)}
+.onebit ::-webkit-scrollbar-thumb,.onebit::-webkit-scrollbar-thumb{background:var(--ob-paper);border:var(--u) solid var(--ob-ink)}
+.onebit ::-webkit-scrollbar-thumb:vertical,.onebit::-webkit-scrollbar-thumb:vertical{min-height:calc(16*var(--u))}
+.onebit ::-webkit-scrollbar-button:single-button,.onebit::-webkit-scrollbar-button:single-button{display:block;width:calc(16*var(--u));height:calc(16*var(--u));background:var(--ob-paper) var(--ob-up) 50% 50%/calc(14*var(--u)) calc(14*var(--u)) no-repeat;border:0 solid var(--ob-ink)}
+.onebit ::-webkit-scrollbar-button:vertical:decrement,.onebit::-webkit-scrollbar-button:vertical:decrement{background-image:var(--ob-up);border-left-width:var(--u);border-bottom-width:var(--u)}
+.onebit ::-webkit-scrollbar-button:vertical:increment,.onebit::-webkit-scrollbar-button:vertical:increment{background-image:var(--ob-down);border-left-width:var(--u);border-top-width:var(--u)}
+.onebit ::-webkit-scrollbar-button:horizontal:decrement,.onebit::-webkit-scrollbar-button:horizontal:decrement{background-image:var(--ob-left);border-top-width:var(--u);border-right-width:var(--u)}
+.onebit ::-webkit-scrollbar-button:horizontal:increment,.onebit::-webkit-scrollbar-button:horizontal:increment{background-image:var(--ob-right);border-top-width:var(--u);border-left-width:var(--u)}
+.onebit ::-webkit-scrollbar-button:vertical:start:increment,.onebit ::-webkit-scrollbar-button:vertical:end:decrement,.onebit ::-webkit-scrollbar-button:horizontal:start:increment,.onebit ::-webkit-scrollbar-button:horizontal:end:decrement,.onebit::-webkit-scrollbar-button:vertical:start:increment,.onebit::-webkit-scrollbar-button:vertical:end:decrement,.onebit::-webkit-scrollbar-button:horizontal:start:increment,.onebit::-webkit-scrollbar-button:horizontal:end:decrement{display:none}
+.onebit ::-webkit-scrollbar-corner,.onebit::-webkit-scrollbar-corner{background:var(--ob-grow) 0 0/100% 100% var(--ob-paper);border-left:var(--u) solid var(--ob-ink);border-top:var(--u) solid var(--ob-ink)}
+</style>
+</head>
+<body class="onebit">
+<nav class="ob-bar" id="mbar" aria-label="Menu bar"></nav>
+
+<main id="edit" class="desk">
+ <div id="stage" class="stagewrap"></div>
+ <div class="panelwrap">
+  <div class="ob-win">
+   <div class="ob-tb"><button class="ob-close" aria-label="Close" tabindex="-1"></button><span class="ob-tt">Parameters</span></div>
+   <div class="ob-body"><div id="params"></div>
+    <div class="pb"><button class="ob-btn" id="pReset">Reset</button><button class="ob-btn ob-def" id="pRand">Randomise</button></div>
+   </div>
+  </div>
+ </div>
+</main>
+
+<main id="explore" class="ex" hidden>
+ <div class="ob-win exbar">
+  <div class="ob-tb"><span class="ob-tt">Explore</span></div>
+  <div class="ob-body">
+   <div class="pr"><label for="spread">Spread</label><div class="ob-hs"><button class="ob-ab" tabindex="-1" aria-label="Less"></button><input type="range" id="spread" min="0.03" max="0.6" step="0.01" value="0.22"><button class="ob-ab r" tabindex="-1" aria-label="More"></button></div><output id="spreadV">0.22</output></div>
+   <button class="ob-btn" id="reroll">New progeny</button>
+   <span>Click a child to step there; click the centre to edit it. Undo and Redo replay the moves.</span>
+  </div>
+ </div>
+ <div class="grid" id="grid"></div>
+</main>
+<p class="note"><span>System font: Chicago Kare by Duane King (MIT). Text fonts are original. Settings are remembered in this browser.</span></p>
+
+<div class="modal" id="modal" hidden>
+ <div class="ob-dialog" role="dialog" aria-modal="true" aria-labelledby="xt">
+  <p id="xt" style="margin:0 0 calc(8*var(--u));font-weight:700">Export</p>
+  <div class="xrow" id="xfmt">
+   <label class="ob-ck"><input type="radio" class="ob-rb" name="xfmt" value="css" checked>CSS</label>
+   <label class="ob-ck"><input type="radio" class="ob-rb" name="xfmt" value="tw">TiddlyWiki theme</label>
+   <label class="ob-ck"><input type="radio" class="ob-rb" name="xfmt" value="json">Settings</label>
+  </div>
+  <p id="xnote" style="margin:0 0 calc(8*var(--u))"></p>
+  <textarea id="xout" class="ob-tf" readonly spellcheck="false" aria-label="Export text"></textarea>
+  <div class="pb"><span class="xmsg" id="xmsg" role="status"></span><button class="ob-btn" id="xclose">Close</button><button class="ob-btn" id="xcopy">Copy</button><button class="ob-btn ob-def" id="xdl" hidden>Download</button></div>
+ </div>
+</div>
+<div class="modal" id="about" hidden>
+ <div class="ob-dialog" role="dialog" aria-modal="true" style="max-width:calc(300*var(--u))">
+  <p style="margin:0 0 calc(8*var(--u))"><b>Onebit</b></p>
+  <p style="margin:0 0 calc(8*var(--u))">Simple controls in the manner of a 1985 desktop: one ink, one paper, square pixels. Every bitmap on this page is generated from the parameters. The text fonts are original pixel designs; the system font is Chicago Kare by Duane King, used under the MIT licence.</p>
+  <div class="pb"><button class="ob-btn ob-def" id="aboutOk">OK</button></div>
+ </div>
+</div>
+
+<script>
+{
+/* ---------- bitmap generator (pure; shared with the TiddlyWiki theme) ---------- */
+function makeGen(){
+ const PAT=[['Grey','aa55aa55aa55aa55'],['Light grey','8800220088002200'],['Dark grey','77dd77dd77dd77dd'],['Diagonal','0102040810204080'],['Bricks','ff808080ff080808'],['Weave','f87422478f172271'],['Checks','f0f0f0f00f0f0f0f'],['Dots','8000000008000000'],['Scales','8080413e080814e3'],['Plain','0000000000000000']];
+ const grid=(w,h)=>Array.from({length:h},()=>Array(w).fill('.'));
+ const svg=g=>{const h=g.length,w=g[0].length,d={i:'',p:''};
+  for(let y=0;y<h;y++){let x=0;while(x<w){const c=g[y][x];let e=x;while(e<w&&g[y][e]===c)e++;if(c!=='.')d[c]+=`M${x} ${y}h${e-x}v1h-${e-x}z`;x=e}}
+  return `<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}' viewBox='0 0 ${w} ${h}' shape-rendering='crispEdges'>${d.p?`<path fill='PAPER' d='${d.p}'/>`:''}${d.i?`<path fill='INK' d='${d.i}'/>`:''}</svg>`};
+ const round=(w,h,r)=>{const ins=y=>{if(y>=h-r)y=h-1-y;if(y>=r)return 0;return r-Math.floor(Math.sqrt(r*r-(r-y-.5)**2)+.5)};
+  return Array.from({length:h},(_,y)=>{const i=ins(y);return Array.from({length:w},(_,x)=>x>=i&&x<w-i)})};
+ const erode=m=>m.map((row,y)=>row.map((v,x)=>v&&y>0&&y<m.length-1&&x>0&&x<row.length-1&&m[y-1][x]&&m[y+1][x]&&row[x-1]&&row[x+1]));
+ const paint=(g,m,c,ox=0,oy=0)=>m.forEach((row,y)=>row.forEach((v,x)=>{if(v)g[y+oy][x+ox]=c}));
+ function button(r,on){const S=r+1,n=2*S+1,g=grid(n,n),m=round(n,n,r);paint(g,m,'i');if(!on)paint(g,erode(m),'p');return g}
+ function deflt(r,t,on){const o=t+1,S2=r+1+o,n=2*S2+1,g=grid(n,n),outer=round(n,n,r+o);let m=outer;for(let i=0;i<t;i++)m=erode(m);
+  paint(g,outer,'i');paint(g,m,'p');const ib=round(n-2*o,n-2*o,r);paint(g,ib,'i',o,o);if(!on)paint(g,erode(ib),'p',o,o);return g}
+ function cbox(style,on,down){const g=grid(11,11);for(let y=0;y<11;y++)for(let x=0;x<11;x++)g[y][x]=(x==0||y==0||x==10||y==10||(down&&(x==1||y==1||x==9||y==9)))?'i':'p';
+  if(on){if(style==0)for(let i=1;i<10;i++){g[i][i]='i';g[i][10-i]='i'}
+   else [[2,5],[3,6],[4,7],[3,5],[4,6],[5,6],[5,5],[6,4],[6,5],[7,3],[7,4],[8,2],[8,3]].forEach(([x,y])=>g[y][x]='i')}
+  return g}
+ function rbox(on,down){const g=grid(12,12),m=round(12,12,6);paint(g,m,'i');let e=erode(m);if(down)e=erode(e);paint(g,e,'p');if(on)paint(g,round(6,6,3),'i',3,3);return g}
+ function stripes(gap){if(!gap){const g=grid(1,1);g[0][0]='p';return g}const g=grid(1,gap+1);g[0][0]='i';for(let y=1;y<=gap;y++)g[y][0]='p';return g}
+ function pattern(i){const hex=PAT[i][1],g=grid(8,8);for(let y=0;y<8;y++){const b=parseInt(hex.substr(y*2,2),16);for(let x=0;x<8;x++)g[y][x]=(b>>(7-x))&1?'i':'p'}return g}
+ function grey(){const g=grid(2,2);g[0][0]='i';g[1][1]='i';return g}
+ function arrow(){const g=grid(14,14);const set=(x,y)=>g[y][x]='i';
+  for(let k=0;k<=6;k++){set(6-k,1+k);set(7+k,1+k)}for(let x=0;x<=3;x++){set(x,7);set(13-x,7)}
+  for(let y=7;y<=12;y++){set(3,y);set(10,y)}for(let x=3;x<=10;x++)set(x,12);
+  for(let y=2;y<12;y++){let a=-1,b=-1;for(let x=0;x<14;x++)if(g[y][x]==='i'){if(a<0)a=x;b=x}if(a>=0)for(let x=a+1;x<b;x++)if(g[y][x]!=='i')g[y][x]='p'}
+  return g}
+ const flipV=g=>g.slice().reverse(),transpose=g=>g[0].map((_,x)=>g.map(r=>r[x]));
+ function grow(){const g=grid(15,15);const box=(a,b,fill)=>{for(let y=a;y<=b;y++)for(let x=a;x<=b;x++)g[y][x]=(x==a||x==b||y==a||y==b)?'i':(fill?'p':g[y][x])};box(2,8,false);box(5,12,true);return g}
+ function pop(){const g=grid(11,6);for(let y=0;y<6;y++)for(let x=y;x<11-y;x++)g[y][x]='i';return g}
+ function corner(){const g=grid(5,5),m=round(10,10,5);for(let y=0;y<5;y++)for(let x=0;x<5;x++)if(!m[y][x])g[y][x]='i';return g}
+ const tag=()=>button(3,false);
+ function templates(){const t={};
+  for(let r=0;r<=8;r++){t['btn-'+r]=svg(button(r,false));t['btnon-'+r]=svg(button(r,true));
+   for(let g=1;g<=3;g++){t[`def-${r}-${g}`]=svg(deflt(r,g,false));t[`defon-${r}-${g}`]=svg(deflt(r,g,true))}}
+  for(const c of [0,1])for(const [s,on,dn] of [['off',0,0],['on',1,0],['down',0,1],['ondown',1,1]])t[`cb-${c}-${s}`]=svg(cbox(c,on,dn));
+  for(const [s,on,dn] of [['off',0,0],['on',1,0],['down',0,1],['ondown',1,1]])t['rb-'+s]=svg(rbox(on,dn));
+  for(let g=0;g<=3;g++)t['st-'+g]=svg(stripes(g));
+  PAT.forEach((_,i)=>t['pat-'+i]=svg(pattern(i)));
+  const a=arrow();Object.assign(t,{greyp:svg(grey().map(r=>r.map(c=>c==='i'?'p':c))),grey:svg(grey()),up:svg(a),down:svg(flipV(a)),left:svg(transpose(a)),right:svg(transpose(a).map(r=>r.slice().reverse())),grow:svg(grow()),pop:svg(pop()),corner:svg(corner()),tag:svg(tag())});
+  return t}
+ return {PAT,templates};
+}
+const GEN=makeGen(),TPL=GEN.templates(),PAT=GEN.PAT;
+
+/* ---------- parameters ---------- */
+const P=[
+ ['round','Button corners',0,8,6,1,'n'],['ring','Default ring',1,3,3,1,'n'],['border','Window border',1,3,1,1,'n'],
+ ['shadow','Shadow',0,4,1,1,'n'],['stripes','Title stripes',0,3,1,1,'n'],['desk','Desktop',0,9,0,1,'pat'],
+ ['track','Scroll pattern',0,9,0,1,'pat'],['check','Check mark',0,1,0,1,'chk'],['bold','System font',0,2,2,1,'font'],
+ ['inkH','Ink hue',0,360,220,1,'n'],['paperH','Paper hue',0,360,45,1,'n'],['tint','Tint',0,1,0,.01,'n'],['invert','Invert',0,1,0,1,'yn']];
+const NAMES={pat:i=>PAT[i][0],chk:i=>['Cross','Tick'][i],font:i=>['Plain','Bold','Chicago Kare'][i],yn:i=>['No','Yes'][i]};
+const D=Object.fromEntries(P.map(p=>[p[0],p[4]]));
+const $=s=>document.querySelector(s);
+const root=document.documentElement,KEY='onebit-v1',RM=matchMedia('(prefers-reduced-motion: reduce)');
+const dur=ms=>RM.matches?0:ms;
+let cur={...D},nb=null,undo=[],redo=[],spread=.22,view='edit',uid=0,busy=false,queued=null,px=innerWidth>=1360?2:1;
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s){for(const p of P)if(typeof s[p[0]]==='number')cur[p[0]]=s[p[0]];if(s.px>=1&&s.px<=4)px=s.px}}catch(e){}
+
+const q=(p,v)=>+(Math.round(v/p[5])*p[5]).toFixed(2);
+const clamp=(p,v)=>/H$/.test(p[0])?((v%360)+360)%360:Math.min(p[3],Math.max(p[2],v));
+const randn=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const mutate=(o,k)=>Object.fromEntries(P.map(p=>[p[0],p[6]==='n'?q(p,clamp(p,o[p[0]]+randn()*k*(p[3]-p[2])))
+ :(Math.random()<k*1.3?p[2]+Math.floor(Math.random()*(p[3]-p[2]+1)):o[p[0]])]));
+const random=()=>Object.fromEntries(P.map(p=>[p[0],p[6]==='n'?q(p,p[2]+Math.random()*(p[3]-p[2])):p[2]+Math.floor(Math.random()*(p[3]-p[2]+1))]));
+
+function hsl2hex(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));
+ return '#'+[f(0),f(8),f(4)].map(x=>Math.round(x*255).toString(16).padStart(2,'0')).join('')}
+function colours(p){const t=p.tint;let ink=hsl2hex(p.inkH,60*t,16*t),paper=hsl2hex(p.paperH,70*t,100-11*t);return p.invert?[paper,ink]:[ink,paper]}
+const url=(key,ink,paper)=>`url("data:image/svg+xml,${encodeURIComponent(TPL[key].replaceAll('INK',ink).replaceAll('PAPER',paper))}")`;
+function vars(p,k){const [ink,paper]=colours(p),u=key=>url(key,ink,paper),c=p.check;
+ return{'--k':k,'--ob-ink':ink,'--ob-paper':paper,'--ob-s':p.round+1,'--ob-o':p.ring+1,'--ob-s2':p.round+p.ring+2,'--ob-bw':p.border,'--ob-sh':p.shadow,
+  '--ob-sth':p.stripes+1,'--ob-wt':[400,700,900][p.bold],
+  '--ob-btn':u('btn-'+p.round),'--ob-btn-on':u('btnon-'+p.round),'--ob-def':u(`def-${p.round}-${p.ring}`),'--ob-def-on':u(`defon-${p.round}-${p.ring}`),
+  '--ob-cb':u(`cb-${c}-off`),'--ob-cb-on':u(`cb-${c}-on`),'--ob-cb-down':u(`cb-${c}-down`),'--ob-cb-ondown':u(`cb-${c}-ondown`),
+  '--ob-rb':u('rb-off'),'--ob-rb-on':u('rb-on'),'--ob-rb-down':u('rb-down'),'--ob-rb-ondown':u('rb-ondown'),
+  '--ob-stripes':u('st-'+p.stripes),'--ob-desk':u('pat-'+p.desk),'--ob-track':u('pat-'+p.track),'--ob-grey':u('grey'),'--ob-greyp':u('greyp'),
+  '--ob-up':u('up'),'--ob-down':u('down'),'--ob-left':u('left'),'--ob-right':u('right'),'--ob-grow':u('grow'),'--ob-pop':u('pop'),'--ob-corner':u('corner'),'--ob-tag':u('tag')}}
+const setVars=(el,v)=>{for(const [k,x] of Object.entries(v))el.style.setProperty(k,x)};
+const styleStr=v=>Object.entries(v).map(([k,x])=>`${k}:${String(x).replaceAll('"','&quot;')}`).join(';');
+
+/* ---------- specimen ---------- */
+const FILES=['Address Book','Budget 85','Chapter 1','Chapter 2','Letter to Bank','MacPaint Doodle','Notes','Recipes','Shopping List','Untitled'];
+function spec(){
+ const n='r'+(++uid);
+ return `<div class="ob-win"><div class="ob-tb"><button class="ob-close" tabindex="-1" aria-label="Close"></button><span class="ob-tt">Controls</span></div>
+ <div class="ob-body" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(10*var(--u)) calc(14*var(--u))">
+  <div style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:calc(8*var(--u));align-items:center"><button class="ob-btn">Cancel</button><button class="ob-btn ob-def">OK</button><button class="ob-btn" disabled>Eject</button></div>
+  <div><label class="ob-ck"><input type="checkbox" class="ob-cb" checked>Show grid</label><label class="ob-ck"><input type="checkbox" class="ob-cb">Fat bits</label></div>
+  <div><label class="ob-ck"><input type="radio" class="ob-rb" name="${n}" checked>Black ink</label><label class="ob-ck"><input type="radio" class="ob-rb" name="${n}">Patterned</label></div>
+  <div style="grid-column:1/-1;display:flex;gap:calc(6*var(--u));align-items:center"><span>Name:</span><input class="ob-tf" value="Untitled" aria-label="Name"></div>
+  <div class="ob-list" tabindex="0">${FILES.map((f,i)=>`<div${i==3?' class="on"':''}>${f}</div>`).join('')}</div>
+  <div style="display:grid;gap:calc(8*var(--u));align-content:start">
+   <div class="ob-hs"><button class="ob-ab" tabindex="-1" aria-label="Left"></button><input type="range" value="40" aria-label="Scroll"><button class="ob-ab r" tabindex="-1" aria-label="Right"></button></div>
+   <div class="ob-therm"><i></i></div>
+   <div><span class="ob-mt open" style="display:inline-flex;font-weight:var(--ob-wt)">Edit</span><div class="ob-menu" style="position:relative;min-width:0">
+    <div class="ob-mi ob-off"><span>Undo</span><span>Z</span></div><div class="ob-sep"></div><div class="ob-mi"><span>Cut</span><span>X</span></div><div class="ob-mi hi"><span>Copy</span><span>C</span></div><div class="ob-mi ob-off"><span>Paste</span><span>V</span></div></div></div>
+  </div>
+ </div></div>
+ <div class="ob-dialog" style="margin:calc(16*var(--u)) calc(14*var(--u)) calc(4*var(--u))">
+  <p style="margin:0 0 calc(10*var(--u))">Save changes to “Untitled” before closing?</p>
+  <div style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:calc(8*var(--u));align-items:center"><button class="ob-btn">No</button><button class="ob-btn">Cancel</button><button class="ob-btn ob-def">Yes</button></div>
+ </div>`}
+
+/* ---------- parameter panel ---------- */
+const hs=(id,min,max,step)=>`<div class="ob-hs"><button class="ob-ab" tabindex="-1" aria-label="Decrease"></button><input type="range" id="${id}" min="${min}" max="${max}" step="${step}"><button class="ob-ab r" tabindex="-1" aria-label="Increase"></button></div>`;
+$('#params').innerHTML=P.map(p=>`<div class="pr"><label for="p-${p[0]}">${p[1]}</label>${hs('p-'+p[0],p[2],p[3],p[5])}<output id="o-${p[0]}"></output></div>`).join('');
+const fmt=(p,v)=>p[6]!=='n'?NAMES[p[6]](v):p[5]>=1?String(Math.round(v)):(+v).toFixed(2);
+function sync(){for(const p of P){$('#p-'+p[0]).value=cur[p[0]];$('#o-'+p[0]).textContent=fmt(p,cur[p[0]])}}
+document.addEventListener('click',e=>{const b=e.target.closest('.ob-hs .ob-ab');if(!b)return;const r=b.parentNode.querySelector('input');if(!r||r.closest('[inert]'))return;
+ b.classList.contains('r')?r.stepUp():r.stepDown();r.dispatchEvent(new Event('input',{bubbles:true}))});
+function apply(){
+ setVars(root,vars(cur,px));sync();
+ try{localStorage.setItem(KEY,JSON.stringify({...cur,px}))}catch(e){}
+}
+const snap=(i=null)=>({p:{...cur},nb:nb&&nb.map(o=>({...o})),i});
+
+/* ---------- explorer grid and animations ---------- */
+const grid=$('#grid');
+function buildGrid(){
+ if(!nb||nb.length!==9)nb=Array.from({length:9},(_,i)=>i===4?{...cur}:mutate(cur,spread));
+ nb[4]={...cur};
+ grid.innerHTML=nb.map((p,i)=>`<div class="cell${i===4?' me':''}" tabindex="0" role="button" data-i="${i}" aria-label="${i===4?'Current: edit':'Child '+(i<4?i+1:i)}"><div class="onebit" inert style="${styleStr(vars(p,1))}">${spec()}</div>${i===4?'<span class="tag">Current</span>':''}</div>`).join('');
+ fitGrid();
+}
+function fitGrid(){for(const c of grid.children){const a=c.firstElementChild;a.style.setProperty('--k',1);a.style.transform='none';
+ const w1=a.offsetWidth,k=Math.max(1,Math.floor(c.clientWidth/w1));a.style.setProperty('--k',k);
+ const s=Math.min(1,c.clientWidth/a.offsetWidth);a.style.transform=s<1?`scale(${s})`:'none';c.style.height=(a.offsetHeight*s)+'px'}}
+const roGrid=new ResizeObserver(()=>{if(view==='explore')fitGrid()});roGrid.observe(grid);
+const EASE='steps(8,end)',OUT='steps(8,end)';
+const cells=()=>[...grid.children],rects=cs=>cs.map(c=>c.getBoundingClientRect());
+function delta(a,b){return[(b.left+b.width/2)-(a.left+a.width/2),(b.top+b.height/2)-(a.top+a.height/2)]}
+const run=(el,kf,o)=>el.animate(kf,{fill:'both',easing:EASE,...o}).finished;
+const glide=(c,dx,dy)=>{c.style.zIndex=5;return run(c,[{transform:'none'},{transform:`translate(${dx}px,${dy}px)`}],{duration:dur(480)})};
+function outFwd(i){const cs=cells(),R=rects(cs),[dx,dy]=delta(R[i],R[4]);
+ return Promise.all(cs.map((c,j)=>j===i?glide(c,dx,dy):j===4?run(c,[{transform:'none',opacity:1},{transform:'scale(.2)',opacity:0}],{duration:dur(400)}):run(c,[{opacity:1},{opacity:0}],{duration:dur(200),easing:'steps(2,end)'})))}
+function inFwd(){const cs=cells(),R=rects(cs);
+ return Promise.all(cs.map((c,j)=>{if(j===4)return;const[dx,dy]=delta(R[j],R[4]);return run(c,[{transform:`translate(${dx}px,${dy}px) scale(.2)`,opacity:0},{transform:'none',opacity:1}],{duration:dur(440),delay:dur(j*30),easing:OUT})}))}
+function outBack(i){const cs=cells(),R=rects(cs),[dx,dy]=delta(R[4],R[i]);
+ return Promise.all(cs.map((c,j)=>{if(j===4)return glide(c,dx,dy);const[ex,ey]=delta(R[j],R[4]);return run(c,[{transform:'none',opacity:1},{transform:`translate(${ex}px,${ey}px) scale(.2)`,opacity:0}],{duration:dur(360)})}))}
+function inBack(i){const cs=cells();
+ return Promise.all(cs.map((c,j)=>j===i?null:j===4?run(c,[{transform:'scale(.2)',opacity:0},{transform:'none',opacity:1}],{duration:dur(400),easing:OUT}):run(c,[{opacity:0},{opacity:1}],{duration:dur(280),delay:dur(120+j*20),easing:'steps(3,end)'})))}
+const fadeOut=()=>Promise.all(cells().map(c=>run(c,[{opacity:1},{opacity:0}],{duration:dur(160),easing:'steps(2,end)'})));
+const fadeIn=()=>Promise.all(cells().map((c,j)=>run(c,[{opacity:0},{opacity:1}],{duration:dur(240),delay:dur(j*20),easing:'steps(3,end)'})));
+async function transition(mode,i,setState){
+ closeMenus();
+ if(view!=='explore'){setState();apply();return}
+ busy=true;
+ try{await (mode==='fwd'?outFwd(i):mode==='back'?outBack(i):fadeOut());setState();apply();buildGrid();await (mode==='fwd'?inFwd():mode==='back'?inBack(i):fadeIn())}
+ finally{busy=false;if(queued){const f=queued;queued=null;f()}}
+}
+function change(next,nbNext=null){if(busy){queued=()=>change(next,nbNext);return}undo.push(snap());redo=[];transition('fade',null,()=>{cur={...next};nb=nbNext})}
+function pick(i){if(busy){queued=()=>pick(i);return}if(i===4){setView('edit');return}
+ const child={...nb[i]};undo.push(snap(i));redo=[];transition('fwd',i,()=>{cur=child;nb=null})}
+function undoStep(){if(busy){queued=undoStep;return}if(!undo.length)return;const e=undo.pop();redo.push(snap(e.i));transition(e.i!=null?'back':'fade',e.i,()=>{cur=e.p;nb=e.nb})}
+function redoStep(){if(busy){queued=redoStep;return}if(!redo.length)return;const r=redo.pop();undo.push(snap(r.i));transition(r.i!=null?'fwd':'fade',r.i,()=>{cur=r.p;nb=r.nb})}
+grid.addEventListener('click',e=>{const c=e.target.closest('.cell');if(c)pick(+c.dataset.i)});
+grid.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('cell')){e.preventDefault();pick(+e.target.dataset.i)}});
+function setView(v){if(busy)return;closeMenus();view=v;$('#edit').hidden=v!=='edit';$('#explore').hidden=v!=='explore';if(v==='explore'){buildGrid();fadeIn()}}
+function setPx(n){px=n;apply();if(view==='explore')fitGrid()}
+
+/* ---------- actions ---------- */
+const doRand=()=>change(random()),doReset=()=>change({...D});
+$('#pRand').onclick=doRand;$('#pReset').onclick=doReset;
+$('#reroll').onclick=()=>change(cur,Array.from({length:9},(_,i)=>i===4?{...cur}:mutate(cur,spread)));
+$('#spread').addEventListener('input',e=>{spread=+e.target.value;$('#spreadV').textContent=spread.toFixed(2)});
+let lastSnap=0;
+$('#params').addEventListener('input',e=>{if(busy)return;const id=e.target.id.slice(2);if(Date.now()-lastSnap>800){undo.push(snap());redo=[]}lastSnap=Date.now();cur[id]=+e.target.value;nb=null;apply()});
+
+/* ---------- menu bar ---------- */
+const MENUS=[
+ {t:'Onebit',items:[{l:'About Onebit…',a:()=>openAbout()}]},
+ {t:'File',items:[{l:'Randomise',k:'R',a:doRand},{l:'Reset',k:'0',a:doReset},'-',{l:'Export…',k:'X',a:()=>openModal()}]},
+ {t:'Edit',items:[{l:'Undo',k:'Z',a:undoStep,en:()=>undo.length>0},{l:'Redo',k:'⇧Z',a:redoStep,en:()=>redo.length>0},'-',{l:'Cut',en:()=>false},{l:'Copy',en:()=>false},{l:'Paste',en:()=>false}]},
+ {t:'View',items:[{l:'Controls',k:'E',a:()=>setView('edit'),ck:()=>view==='edit'},{l:'Explore',k:'E',a:()=>setView('explore'),ck:()=>view==='explore'},'-',
+  ...[1,2,3,4].map(n=>({l:'Pixel size '+n,a:()=>setPx(n),ck:()=>px===n}))]}];
+const bar=$('#mbar');
+bar.innerHTML=MENUS.map((m,i)=>`<button class="ob-mt" data-m="${i}" aria-haspopup="menu" aria-expanded="false">${m.t}</button>`).join('');
+let openIdx=-1,menuEl=null;
+function closeMenus(){if(menuEl){menuEl.remove();menuEl=null}for(const b of bar.children){b.classList.remove('open');b.setAttribute('aria-expanded','false')}openIdx=-1}
+function openMenu(i,focusFirst){
+ closeMenus();openIdx=i;const t=bar.children[i];t.classList.add('open');t.setAttribute('aria-expanded','true');
+ const m=document.createElement('div');m.className='ob-menu';m.setAttribute('role','menu');
+ m.innerHTML=MENUS[i].items.map((it,j)=>it==='-'?'<div class="ob-sep" role="separator"></div>':
+  `<div class="ob-mi${it.en&&!it.en()?' ob-off':''}" role="menuitem" tabindex="-1" data-j="${j}"${it.en&&!it.en()?' aria-disabled="true"':''}>${it.ck&&it.ck()?'<span class="ck">✓</span>':''}<span>${it.l}</span><span>${it.k||''}</span></div>`).join('');
+ document.body.append(m);menuEl=m;
+ const r=t.getBoundingClientRect();m.style.left=Math.round(r.left)+'px';m.style.top=Math.round(r.bottom+scrollY)+'px';m.style.position='absolute';
+ if(focusFirst){const f=m.querySelector('.ob-mi:not(.ob-off)');if(f){f.classList.add('hi');f.focus()}}
+}
+function runItem(j){const it=MENUS[openIdx].items[j];if(!it||it==='-'||(it.en&&!it.en()))return;closeMenus();it.a&&it.a()}
+bar.addEventListener('pointerdown',e=>{const b=e.target.closest('.ob-mt');if(!b)return;e.preventDefault();const i=+b.dataset.m;i===openIdx?closeMenus():openMenu(i,false)});
+bar.addEventListener('pointerover',e=>{const b=e.target.closest('.ob-mt');if(b&&openIdx>=0&&+b.dataset.m!==openIdx)openMenu(+b.dataset.m,false)});
+bar.addEventListener('keydown',e=>{const b=e.target.closest('.ob-mt');if(b&&(e.key==='Enter'||e.key===' '||e.key==='ArrowDown')){e.preventDefault();openMenu(+b.dataset.m,true)}});
+document.addEventListener('pointerover',e=>{if(!menuEl)return;const it=e.target.closest('.ob-mi');if(it&&menuEl.contains(it)){for(const x of menuEl.querySelectorAll('.ob-mi'))x.classList.toggle('hi',x===it)}});
+document.addEventListener('pointerup',e=>{if(!menuEl)return;const it=e.target.closest('.ob-mi');if(it&&menuEl.contains(it))runItem(+it.dataset.j)});
+document.addEventListener('pointerdown',e=>{if(menuEl&&!menuEl.contains(e.target)&&!bar.contains(e.target))closeMenus()});
+
+/* ---------- keyboard ---------- */
+document.addEventListener('keydown',e=>{
+ if(menuEl){const its=[...menuEl.querySelectorAll('.ob-mi:not(.ob-off)')],at=its.findIndex(x=>x.classList.contains('hi'));
+  const go=j=>{its.forEach((x,k)=>x.classList.toggle('hi',k===j));its[j]&&its[j].focus()};
+  if(e.key==='Escape'){e.preventDefault();const b=bar.children[openIdx];closeMenus();b.focus()}
+  else if(e.key==='ArrowDown'){e.preventDefault();go(Math.min(its.length-1,at+1))}
+  else if(e.key==='ArrowUp'){e.preventDefault();go(Math.max(0,at-1))}
+  else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();openMenu((openIdx+(e.key==='ArrowRight'?1:MENUS.length-1))%MENUS.length,true)}
+  else if(e.key==='Enter'||e.key===' '){e.preventDefault();if(at>=0)runItem(+its[at].dataset.j)}
+  return}
+ if(!$('#modal').hidden||!$('#about').hidden){if(e.key==='Escape'){closeModal();closeAbout()}return}
+ const t=e.target,typing=t.tagName==='TEXTAREA'||(t.tagName==='INPUT'&&!/^(range|checkbox|radio)$/.test(t.type));
+ if(typing)return;const k=e.key.toLowerCase();
+ if((e.metaKey||e.ctrlKey)&&k==='z'){e.preventDefault();e.shiftKey?redoStep():undoStep();return}
+ if(e.metaKey||e.ctrlKey||e.altKey)return;
+ if(k==='r')doRand();else if(k==='0')doReset();else if(k==='z')e.shiftKey?redoStep():undoStep();else if(k==='y')redoStep();
+ else if(k==='e')setView(view==='edit'?'explore':'edit');else if(k==='x')openModal();
+});
+
+/* ---------- specimen interactions ---------- */
+const stage=$('#stage');stage.innerHTML=spec();
+stage.addEventListener('click',e=>{const r=e.target.closest('.ob-list div');if(r){for(const d of r.parentNode.children)d.classList.toggle('on',d===r)}});
+stage.addEventListener('pointerover',e=>{const m=e.target.closest('.ob-menu .ob-mi');if(m&&!m.classList.contains('ob-off'))for(const d of m.parentNode.querySelectorAll('.ob-mi'))d.classList.toggle('hi',d===m)});
+const therm=stage.querySelector('.ob-therm i');let tv=0;
+if(!RM.matches)setInterval(()=>{tv=(tv+3)%110;therm.style.setProperty('--v',Math.min(100,tv)+'%')},180);
+
+/* ---------- export ---------- */
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const fontCSS=()=>$('#ob-font').textContent.trim();
+const b64=w=>(fontCSS().match(new RegExp(`"Onebit Sans";font-weight:${w};font-display:block;src:url\\(data:font/ttf;base64,([^)]+)\\)`))||[])[1]||'';
+const ctrlCSS=()=>$('#ob-css').textContent.trim()+'\n'+$('#ob-scroll').textContent.trim();
+function settingsOut(p){const [ink,paper]=colours(p);return{...p,ink,paper,px}}
+const MARKUP=`<div class="onebit">                         put everything inside .onebit (it can be nested)
+  <div class="ob-win"><div class="ob-tb"><button class="ob-close"></button><span class="ob-tt">Title</span></div><div class="ob-body"> … </div></div>
+  <div class="ob-dialog"> … </div>                   modal dialog with the double border
+</div>
+Push buttons    <button class="ob-btn">Cancel</button> <button class="ob-btn ob-def">OK</button>  (disabled dims the label)
+Check box       <label class="ob-ck"><input type="checkbox" class="ob-cb">Label</label>
+Radio button    <label class="ob-ck"><input type="radio" class="ob-rb" name="g">Label</label>
+Text field      <input class="ob-tf">
+List            <div class="ob-list"><div class="on">Selected</div><div>Row</div></div>   (scroll bars are styled automatically)
+Scroll slider   <div class="ob-hs"><button class="ob-ab"></button><input type="range"><button class="ob-ab r"></button></div>
+Thermometer     <div class="ob-therm"><i style="--v:40%"></i></div>
+Pop-up menu     <select class="ob-pop"><option>Item</option></select>
+Menu bar        <nav class="ob-bar"><button class="ob-mt">File</button></nav>   menu: <div class="ob-menu"><div class="ob-mi"><span>Open</span><span>O</span></div><div class="ob-sep"></div><div class="ob-mi ob-off">Dimmed</div></div>
+Dimmed text     <span class="ob-dim">…</span>
+Scale           set --k on .onebit to the pixel size (1, 2, 3 …); everything is drawn in whole pixels.`;
+const cssExport=p=>{const v=vars(p,px);return `/* Onebit — 1985-style controls in square pixels
+   Generated ${today()} · parameters ${JSON.stringify(settingsOut(p))}
+   Self-contained: the bitmaps and the pixel fonts are embedded (Chicago Kare's MIT notice is in the font block). Markup reference at the end. */
+
+${fontCSS()}
+
+.onebit{
+${Object.entries(v).map(([k,x])=>`  ${k}:${x};`).join('\n')}
+}
+.onebit ::-webkit-scrollbar{background:var(--ob-paper)}
+
+${ctrlCSS()}
+
+/* Markup reference
+${MARKUP}
+*/
+`};
+const demoHTML=p=>`<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Onebit controls</title>
+<link rel="stylesheet" href="onebit.css"><style>body{margin:0;padding:30px 16px;background:var(--ob-desk) 0 0/calc(8*var(--u)) calc(8*var(--u)) var(--ob-paper)}</style></head>
+<body class="onebit"><div style="max-width:calc(344*var(--u));margin:0 auto">${spec()}</div></body></html>
+`;
+
+/* ---------- TiddlyWiki theme ---------- */
+const TNS='$:/themes/jermolene/onebit',S=TNS+'/settings/',C='`',F='```';
+const PALETTE=__PALETTE__;
+const KARE_MIT=fontCSS().match(/\/\* ([^]*?) \*\//)[1];
+const TKEYS=[['ink','Ink colour'],['paper','Paper colour'],['px','Pixel size',1,4],['round','Button corners',0,8],['ring','Default ring',1,3],['border','Window border',1,3],['shadow','Shadow',0,4],['stripes','Title stripes',0,3],['desk','Desktop pattern'],['track','Scroll pattern'],['check','Check mark'],['bold','System font']];
+function wikiCSS(){
+ const B='html body.tc-body',U='var(--u)',u=n=>`calc(${n}*var(--u))`;
+ const BTN=`${B} button:not(:where(.tc-btn-invisible,.tc-tiddlylink,.tc-tag-label,.tc-untagged-label,.tc-tab-buttons button,.tc-drop-down button,.tc-block-dropdown button,.tc-editor-toolbar button,.tc-btn-big-green,.ob-closebox,.tc-unfold-banner,.onebit button))`;
+ const TXT=`${B} :is(textarea,input:is([type=text],[type=search],[type=number],[type=password],[type=email],[type=tel],[type=url],:not([type]))):not(.onebit *)`;
+ return `/* Onebit: whole-wiki styling */
+${B}{font:400 ${u(12)}/${u(16)} "Onebit Sans","Onebit Symbols",ui-monospace,monospace;color:var(--ob-ink);background:var(--ob-desk) 0 0/${u(8)} ${u(8)} var(--ob-paper);-webkit-font-smoothing:none;font-synthesis:none;text-rendering:optimizeSpeed}
+html body.tc-body,${B} :is(button,input,select,textarea){font-family:"Onebit Sans","Onebit Symbols",ui-monospace,monospace}
+${B} :not(:is(h1,h1 *,h2,h2 *,.tc-titlebar,.tc-titlebar *,.tc-site-title,.tc-site-title *,svg,svg *,pre,pre *,code,.CodeMirror *)){font-size:${u(12)}!important;line-height:${u(16)}!important}
+${B} :is(button,input,select,textarea){color:inherit}
+${B} :is(h1,.tc-titlebar,.tc-site-title){font-size:${u(24)}!important;line-height:${u(32)}!important;font-weight:var(--ob-wt)}
+${B} h2{font-size:${u(24)}!important;line-height:${u(32)}!important;font-weight:400}
+${B} :is(h3,h4,h5,h6){font-weight:700}
+${B} h3{text-decoration:underline;text-decoration-thickness:${U};text-underline-offset:${u(2)}}
+${B} ::selection{background:var(--ob-ink);color:var(--ob-paper)}
+${B} svg{shape-rendering:crispEdges}
+${B} .tc-site-subtitle,${B} .tc-subtitle{color:var(--ob-ink)}
+${B} a.tc-tiddlylink,${B} a.tc-tiddlylink-external{color:var(--ob-ink);text-decoration:underline;text-decoration-thickness:${U};text-underline-offset:${u(2)}}
+${B} a.tc-tiddlylink-missing{text-decoration-style:dotted;font-style:normal}
+${B} a.tc-tiddlylink:hover,${B} a.tc-tiddlylink-external:hover{background:var(--ob-ink);color:var(--ob-paper);text-decoration:none}
+${B} :is(.tc-sidebar-lists,.tc-tab-content,.tc-drop-down,.tc-block-dropdown) a.tc-tiddlylink{text-decoration:none}
+
+/* tiddlers as windows */
+${B} .tc-story-river{background:transparent}
+${B} .tc-tiddler-frame{background:var(--ob-paper);border:calc(var(--ob-bw)*${U}) solid var(--ob-ink);border-radius:0;box-shadow:calc(var(--ob-sh)*${U}) calc(var(--ob-sh)*${U}) 0 var(--ob-ink);padding-top:${u(33)};margin-bottom:${u(20)}}
+${B} .tc-tiddler-frame::before{content:"";position:absolute;left:0;right:0;top:0;height:${u(19)};box-sizing:border-box;padding:${u(3)} ${U};border-bottom:${U} solid var(--ob-ink);background:var(--ob-stripes) 0 0/${U} calc(var(--ob-sth)*${U}) content-box var(--ob-paper);pointer-events:none}
+${B} .tc-tiddler-frame .tc-tiddler-title .tc-tiddler-controls{position:absolute;top:0;inset-inline-end:${u(8)};height:${u(18)};display:flex;align-items:center;gap:${u(2)};padding:0 ${u(4)};background:var(--ob-paper);float:none;z-index:2}
+${B} .tc-tiddler-frame .tc-tiddler-controls button svg{width:${u(12)};height:${u(12)};fill:var(--ob-ink)}
+${B} .tc-tiddler-frame .tc-tiddler-controls button{margin:0}
+${B} .tc-tiddler-frame .tc-tiddler-title{background:transparent}
+${B} .ob-closebox{position:absolute;z-index:3;left:${u(8)};top:${u(3)};width:${u(11)};height:${u(11)};padding:0;border:${U} solid var(--ob-ink);background:var(--ob-paper);box-shadow:0 0 0 ${U} var(--ob-paper);cursor:pointer}
+${B} .ob-closebox:active{background:var(--ob-ink)}
+${B} .tc-tiddler-info{background:var(--ob-paper);border:0;border-top:${U} solid var(--ob-ink);border-bottom:${U} solid var(--ob-ink)}
+@media (min-width:960px){
+ ${B} .tc-sidebar-scrollable{top:${u(14)};bottom:${u(14)};inset-inline-end:${u(14)};margin:0;padding:${u(31)} ${u(12)} ${u(12)};border:calc(var(--ob-bw)*${U}) solid var(--ob-ink);box-shadow:calc(var(--ob-sh)*${U}) calc(var(--ob-sh)*${U}) 0 var(--ob-ink);
+  background:linear-gradient(var(--ob-ink),var(--ob-ink)) 0 ${u(18)}/100% ${U} no-repeat,linear-gradient(var(--ob-paper),var(--ob-paper)) 0 ${u(15)}/100% 100% no-repeat,linear-gradient(var(--ob-paper),var(--ob-paper)) 0 0/100% ${u(3)} no-repeat,var(--ob-stripes) 0 ${u(3)}/${U} calc(var(--ob-sth)*${U}),var(--ob-paper)}
+ <%if [{$:/themes/tiddlywiki/vanilla/options/sidebarlayout}match[fluid-fixed]] %>${B} .tc-sidebar-scrollable{width:calc({{$:/themes/tiddlywiki/vanilla/metrics/sidebarwidth}} - ${u(28)})}<%endif%>
+}
+@media (max-width:959px){
+ ${B} .tc-story-river{padding:0 ${u(8)}}
+ ${B} .tc-sidebar-header{margin:${u(8)};background:var(--ob-paper);border:${U} solid var(--ob-ink);box-shadow:calc(var(--ob-sh)*${U}) calc(var(--ob-sh)*${U}) 0 var(--ob-ink)}
+}
+
+/* buttons */
+${BTN},${B} .tc-btn-big-green{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:${u(4)};min-height:${u(20)};padding:${u(2)} ${u(10)};background:none;border:0;border-radius:0;color:var(--ob-ink);fill:var(--ob-ink);font-weight:var(--ob-wt);cursor:pointer;vertical-align:middle}
+${BTN}::before,${B} .tc-btn-big-green::before{content:"";position:absolute;inset:0;z-index:-1;border-style:solid;border-width:calc(var(--ob-s)*${U});border-image:var(--ob-btn) var(--ob-s) fill / calc(var(--ob-s)*${U})}
+${BTN}:active,${B} .tc-btn-big-green:active{color:var(--ob-paper);fill:var(--ob-paper)}
+${BTN}:active::before{border-image-source:var(--ob-btn-on)}
+${B} .tc-btn-big-green{margin:calc(var(--ob-o)*${U})}
+${B} .tc-btn-big-green::before{inset:calc(var(--ob-o)*${U}*-1);border-width:calc(var(--ob-s2)*${U});border-image:var(--ob-def) var(--ob-s2) fill / calc(var(--ob-s2)*${U})}
+${B} .tc-btn-big-green:active::before{border-image-source:var(--ob-def-on)}
+${B} .tc-btn-big-green svg{fill:currentColor}
+${B} button.tc-btn-invisible svg{fill:var(--ob-ink)}
+${BTN}:disabled::after{content:"";position:absolute;inset:${u(3)};background:var(--ob-greyp) 0 0/${u(2)} ${u(2)}}
+${B} .tc-editor-toolbar button{border:${U} solid var(--ob-ink);border-radius:0;background:var(--ob-paper);color:var(--ob-ink);padding:0 ${u(3)};margin:0 ${u(2)} ${u(3)} 0}
+${B} .tc-editor-toolbar button svg{fill:var(--ob-ink)}
+${B} .tc-editor-toolbar button:hover,${B} .tc-editor-toolbar button.tc-selected{background:var(--ob-ink);color:var(--ob-paper)}
+${B} .tc-editor-toolbar button:hover svg,${B} .tc-editor-toolbar button.tc-selected svg{fill:var(--ob-paper)}
+${B} :is(button,span).tc-tag-label{position:relative;isolation:isolate;background:none!important;color:var(--ob-ink)!important;fill:var(--ob-ink)!important;border-radius:0;padding:0 ${u(6)}}
+${B} :is(button,span).tc-tag-label::before{content:"";position:absolute;inset:0;z-index:-1;border-style:solid;border-width:${u(4)};border-image:var(--ob-tag) 4 fill / ${u(4)}}
+${B} :is(button,span).tc-tag-label svg{fill:var(--ob-ink)!important}
+
+/* tabs */
+${B} .tc-tab-buttons button{border:${U} solid var(--ob-ink);border-bottom:0;border-radius:0;background:var(--ob-paper);color:var(--ob-ink);margin:0 ${u(2)} 0 0;padding:0 ${u(8)}}
+${B} .tc-tab-buttons button.tc-tab-selected{background:var(--ob-ink);color:var(--ob-paper)}
+${B} .tc-tab-divider{border-top:${U} solid var(--ob-ink)}
+${B} .tc-tab-buttons.tc-vertical button{border:0;text-align:start;padding:0 ${u(6)}}
+${B} .tc-tab-content.tc-vertical{border-inline-start:${U} solid var(--ob-ink)}
+
+/* menus */
+${B} :is(.tc-drop-down,.tc-block-dropdown){background:var(--ob-paper);color:var(--ob-ink);border:${U} solid var(--ob-ink);border-radius:0;box-shadow:calc(max(1,var(--ob-sh))*${U}) calc(max(1,var(--ob-sh))*${U}) 0 var(--ob-ink);padding:0}
+${B} :is(.tc-drop-down,.tc-block-dropdown) :is(a,button){color:var(--ob-ink)}
+${B} :is(.tc-drop-down,.tc-block-dropdown) :is(a,button):hover,${B} .tc-block-dropdown a.tc-list-item-selected{background:var(--ob-ink);color:var(--ob-paper);text-decoration:none}
+${B} :is(.tc-drop-down,.tc-block-dropdown) :is(a,button):hover svg{fill:var(--ob-paper)}
+${B} .tc-modal{background:var(--ob-paper);border:${u(2)} solid var(--ob-ink);border-radius:0;box-shadow:0 0 0 ${U} var(--ob-paper),0 0 0 ${u(2)} var(--ob-ink),calc(var(--ob-sh)*${U} + ${u(2)}) calc(var(--ob-sh)*${U} + ${u(2)}) 0 var(--ob-ink)}
+${B} :is(.tc-modal-header,.tc-modal-footer){border:0;background:var(--ob-paper)}
+${B} .tc-notification{background:var(--ob-paper);border:${U} solid var(--ob-ink);border-radius:0;box-shadow:calc(max(1,var(--ob-sh))*${U}) calc(max(1,var(--ob-sh))*${U}) 0 var(--ob-ink)}
+
+/* form controls */
+${TXT}{border:${U} solid var(--ob-ink);border-radius:0;background:var(--ob-paper);color:var(--ob-ink);padding:${U} ${u(3)};box-shadow:none;caret-color:var(--ob-ink)}
+${TXT}:focus{outline:${U} dotted var(--ob-ink);outline-offset:${U}}
+${B} input:is([type=checkbox],[type=radio]):not(.onebit *){-webkit-appearance:none;appearance:none;flex:none;width:${u(11)};height:${u(11)};margin:0 ${u(5)} 0 0;vertical-align:-${u(1)};border:0;border-radius:0;background:var(--ob-cb) 0 0/100% 100%;cursor:pointer}
+${B} input[type=checkbox]:not(.onebit *):checked{background-image:var(--ob-cb-on)}
+${B} input[type=checkbox]:not(.onebit *):active{background-image:var(--ob-cb-down)}
+${B} input[type=checkbox]:not(.onebit *):checked:active{background-image:var(--ob-cb-ondown)}
+${B} input[type=radio]:not(.onebit *){width:${u(12)};height:${u(12)};background-image:var(--ob-rb)}
+${B} input[type=radio]:not(.onebit *):checked{background-image:var(--ob-rb-on)}
+${B} input[type=radio]:not(.onebit *):active{background-image:var(--ob-rb-down)}
+${B} input[type=radio]:not(.onebit *):checked:active{background-image:var(--ob-rb-ondown)}
+${B} select:not([multiple]):not([size]):not(.onebit *){-webkit-appearance:none;appearance:none;border:${U} solid var(--ob-ink);border-radius:0;box-shadow:${U} ${U} 0 var(--ob-ink);background:var(--ob-pop) right ${u(5)} center/${u(11)} ${u(6)} no-repeat var(--ob-paper);color:var(--ob-ink);padding:0 ${u(22)} 0 ${u(5)};min-height:${u(18)}}
+${$('#ob-css').textContent.match(/\.onebit input\[type=range\][^\n]*/g).join('\n').replaceAll('.onebit input[type=range]',B+' input[type=range]:not(.onebit *)')}
+${B} :is(pre,.tc-tiddler-body pre){background:var(--ob-paper);border:${U} solid var(--ob-ink);border-radius:0}
+${B} code{background:transparent;border:0;color:var(--ob-ink)}
+${B} :is(table,th,td){border-color:var(--ob-ink)}
+${B} blockquote{border-inline-start:${u(2)} solid var(--ob-ink)}
+${B} hr{border:0;height:${U};background:var(--ob-grey) 0 0/${u(2)} ${u(2)}}
+${$('#ob-scroll').textContent.replaceAll('.onebit ::-webkit','html body.tc-body ::-webkit').replaceAll('.onebit::-webkit','html::-webkit')}
+`}
+function twTheme(p){
+ const s=settingsOut(p);
+ const prelude=String.raw`\rules only filteredtranscludeinline transcludeinline macrodef macrocallinline html fnprocdef conditional
+\procedure ob-url(key) url("data:image/svg+xml,<$text text={{{ [[${TNS}/images]getindex<key>search-replace:g[INK],{${S}ink}search-replace:g[PAPER],{${S}paper}encodeuricomponent[]] }}}/>")
+@font-face{font-family:"Onebit Sans";font-weight:400;font-display:block;src:url("<<datauri "${TNS}/fonts/regular">>") format("truetype")}
+@font-face{font-family:"Onebit Sans";font-weight:700;font-display:block;src:url("<<datauri "${TNS}/fonts/bold">>") format("truetype")}
+@font-face{font-family:"Onebit Sans";font-weight:900;font-display:block;src:url("<<datauri "${TNS}/fonts/chicago-kare">>") format("truetype")}
+@font-face{font-family:"Onebit Symbols";font-weight:100 900;font-display:block;src:url("<<datauri "${TNS}/fonts/bold">>") format("truetype")}
+:root{--k:{{${S}px}};--u:calc(var(--k)*1px);--ob-ink:{{${S}ink}};--ob-paper:{{${S}paper}};
+--ob-s:<$text text={{{ [{${S}round}add[1]] }}}/>;--ob-o:<$text text={{{ [{${S}ring}add[1]] }}}/>;--ob-s2:<$text text={{{ [{${S}round}add{${S}ring}add[2]] }}}/>;
+--ob-bw:{{${S}border}};--ob-sh:{{${S}shadow}};--ob-sth:<$text text={{{ [{${S}stripes}add[1]] }}}/>;--ob-wt:<$text text={{{ [{${S}bold}match[2]then[900]] ~[{${S}bold}match[1]then[700]] ~[[400]] }}}/>;
+--ob-btn:<<ob-url key={{{ [[btn-]addsuffix{${S}round}] }}}>>;--ob-btn-on:<<ob-url key={{{ [[btnon-]addsuffix{${S}round}] }}}>>;
+--ob-def:<<ob-url key={{{ [[def-]addsuffix{${S}round}addsuffix[-]addsuffix{${S}ring}] }}}>>;--ob-def-on:<<ob-url key={{{ [[defon-]addsuffix{${S}round}addsuffix[-]addsuffix{${S}ring}] }}}>>;
+--ob-cb:<<ob-url key={{{ [[cb-]addsuffix{${S}check}addsuffix[-off]] }}}>>;--ob-cb-on:<<ob-url key={{{ [[cb-]addsuffix{${S}check}addsuffix[-on]] }}}>>;
+--ob-cb-down:<<ob-url key={{{ [[cb-]addsuffix{${S}check}addsuffix[-down]] }}}>>;--ob-cb-ondown:<<ob-url key={{{ [[cb-]addsuffix{${S}check}addsuffix[-ondown]] }}}>>;
+--ob-rb:<<ob-url key="rb-off">>;--ob-rb-on:<<ob-url key="rb-on">>;--ob-rb-down:<<ob-url key="rb-down">>;--ob-rb-ondown:<<ob-url key="rb-ondown">>;
+--ob-stripes:<<ob-url key={{{ [[st-]addsuffix{${S}stripes}] }}}>>;--ob-desk:<<ob-url key={{{ [[pat-]addsuffix{${S}desk}] }}}>>;--ob-track:<<ob-url key={{{ [[pat-]addsuffix{${S}track}] }}}>>;
+--ob-grey:<<ob-url key="grey">>;--ob-greyp:<<ob-url key="greyp">>;--ob-up:<<ob-url key="up">>;--ob-down:<<ob-url key="down">>;--ob-left:<<ob-url key="left">>;--ob-right:<<ob-url key="right">>;
+--ob-grow:<<ob-url key="grow">>;--ob-pop:<<ob-url key="pop">>;--ob-tag:<<ob-url key="tag">>}
+`;
+ const rows=TKEYS.map(([k,l,a,b])=>{
+  if(k==='ink'||k==='paper')return `|${l} |<$edit-text tiddler="${S}${k}" tag="input" type="color"/> ||`;
+  if(k==='desk'||k==='track')return `|${l} |<$select tiddler="${S}${k}"><$list filter="[[${TNS}/patterns]indexes[]]" variable="i"><option value=<<i>>><$text text={{{ [[${TNS}/patterns]getindex<i>] }}}/></option></$list></$select> ||`;
+  if(k==='check')return `|${l} |<$checkbox tiddler="${S}check" field="text" checked="1" unchecked="0"> Tick instead of cross</$checkbox> ||`;
+  if(k==='bold')return `|${l} |<$select tiddler="${S}bold"><option value="0">Plain</option><option value="1">Bold</option><option value="2">Chicago Kare</option></$select> ||`;
+  return `|${l} |<$range tiddler="${S}${k}" min="${a}" max="${b}" increment="1"/> |{{${S}${k}}} |`}).join('\n');
+ const settings=String.raw`Settings for the Onebit theme. Changes apply immediately.
+
+|ob-settings|k
+${rows}
+
+<$button>Swap ink and paper<$action-setfield $tiddler="${S}ink" text={{${S}paper}}/><$action-setfield $tiddler="${S}paper" text={{${S}ink}}/></$button> <$button>Reset to defaults<$action-deletetiddler $filter="[prefix[${S}]]"/></$button>
+
+!!! Import from the Onebit explorer
+In Onebit choose File → Export… → Settings, copy, and paste here:
+
+<$edit-text tiddler="$:/temp/onebit/import" tag="input" placeholder="Paste settings JSON" class="tc-max-width"/>
+
+<$button class="tc-btn-big-green">Apply settings<$list filter="${TKEYS.map(x=>x[0]).join(' ')}" variable="k"><$list filter="[{$:/temp/onebit/import}jsonget<k>]" variable="v"><$action-setfield $tiddler={{{ [[${S}]addsuffix<k>] }}} text=<<v>>/></$list></$list></$button>
+
+!!! Preview
+<$button>Cancel</$button> <$button class="tc-btn-big-green">OK</$button> <$checkbox tiddler="$:/temp/onebit/demo" field="a" checked="yes" unchecked="no" default="yes"> Check box</$checkbox> <$radio tiddler="$:/temp/onebit/demo" field="r" value="1" default="1"> One</$radio> <$radio tiddler="$:/temp/onebit/demo" field="r" value="2" default="1"> Two</$radio>
+
+<$select tiddler="$:/temp/onebit/demo" field="s" default="Medium"><option>Small</option><option>Medium</option><option>Large</option></$select> <$edit-text tiddler="$:/temp/onebit/demo" field="t" tag="input" placeholder="Text field"/> <$range tiddler="$:/temp/onebit/demo" field="v" min="0" max="100" default="40"/>
+`;
+ const readme=String.raw`A TiddlyWiki theme in the manner of a 1985 desktop: one ink, one paper, square pixels, striped windows, an original Geneva-style pixel font and Duane King's Chicago Kare (MIT) for the system font; see the //license// tab. Exported from the Onebit explorer on ${today()}.
+
+* Switch to it in $:/ControlPanel → Appearance → Theme. It selects its own palette (Onebit) while active.
+* Adjust it in $:/ControlPanel → Appearance → Onebit: pixel size, colours, corners, stripes, patterns and more, or paste settings exported from the explorer.
+* Tiddlers become windows whose close box closes them; the sidebar becomes a window too.
+* The ${C}.onebit${C} classes from the explorer's CSS export also work inside tiddlers, for example ${C}<button class="ob-btn ob-def">OK</button>${C} inside ${C}<div class="onebit">${C}.
+
+Everything is drawn in whole pixels at the chosen pixel size, so text is sharpest at sizes 1–4 on a plain zoom level.
+`;
+ const t={},add=(title,f)=>t[title]={title,...f};
+ add(TNS+'/readme',{text:readme});
+ add(TNS+'/settings',{caption:'Onebit',tags:'$:/tags/ControlPanel/Appearance',text:settings});
+ add(TNS+'/images',{type:'application/json',text:JSON.stringify(TPL)});
+ add(TNS+'/patterns',{type:'application/x-tiddler-dictionary',text:PAT.map((x,i)=>`${i}: ${x[0]}`).join('\n')});
+ add(TNS+'/fonts/regular',{type:'font/ttf',text:b64(400)});
+ add(TNS+'/fonts/bold',{type:'font/ttf',text:b64(700)});
+ add(TNS+'/fonts/chicago-kare',{type:'font/ttf',text:b64(900),license:KARE_MIT});
+ add(TNS+'/license',{text:'The Onebit Sans fonts and all bitmaps are original. The system font is Chicago Kare, used under the MIT licence:\n\n<pre>'+KARE_MIT.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</pre>'});
+ add(TNS+'/styles',{tags:'$:/tags/Stylesheet',type:'text/vnd.tiddlywiki',text:prelude+ctrlCSS()+'\n'+wikiCSS()+'\n.ob-settings{width:100%}.ob-settings td{vertical-align:middle;border:0}.ob-settings td:nth-child(2){width:60%}.ob-settings input[type=range]{width:100%}\n'});
+ add(TNS+'/closebox',{tags:'$:/tags/ViewTemplate','list-before':'$:/core/ui/ViewTemplate/title',text:String.raw`\whitespace trim
+<$button class="ob-closebox" tooltip="Close"><$action-sendmessage $message="tm-close-tiddler" $param=<<currentTiddler>>/></$button>
+`});
+ add('$:/palettes/Onebit',{name:'Onebit',description:'Ink and paper, set by the Onebit theme',tags:'$:/tags/Palette',type:'application/x-tiddler-dictionary','color-scheme':'light',text:PALETTE});
+ add('$:/palette',{text:'$:/palettes/Onebit'});
+ for(const [k] of TKEYS)add(S+k,{text:String(s[k])});
+ return JSON.stringify([{title:TNS,name:'Onebit',description:'1985-style one-bit theme',author:'JeremyRuston',version:'0.1.0','core-version':'>=5.3.0','plugin-type':'theme',type:'application/json',dependents:'$:/themes/tiddlywiki/vanilla',list:'readme settings license',text:JSON.stringify({tiddlers:t})}],null,1);
+}
+
+/* zip writer (stored) */
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=0xFFFFFFFF;for(const x of b)c=CRC[(c^x)&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
+function zip(files){const enc=new TextEncoder(),parts=[],cd=[];let off=0;
+ const put=(dv,spec)=>spec.forEach(([o,v,s])=>s===4?dv.setUint32(o,v,true):dv.setUint16(o,v,true));
+ for(const f of files){const name=enc.encode(f.name),data=enc.encode(f.data),crc=crc32(data);
+  const h=new DataView(new ArrayBuffer(30));put(h,[[0,0x04034b50,4],[4,20,2],[6,0,2],[8,0,2],[10,0,2],[12,33,2],[14,crc,4],[18,data.length,4],[22,data.length,4],[26,name.length,2],[28,0,2]]);
+  const c=new DataView(new ArrayBuffer(46));put(c,[[0,0x02014b50,4],[4,20,2],[6,20,2],[8,0,2],[10,0,2],[12,0,2],[14,33,2],[16,crc,4],[20,data.length,4],[24,data.length,4],[28,name.length,2],[30,0,2],[32,0,2],[34,0,2],[36,0,2],[38,0,4],[42,off,4]]);
+  parts.push(new Uint8Array(h.buffer),name,data);cd.push(new Uint8Array(c.buffer),name);off+=30+name.length+data.length}
+ const size=cd.reduce((a,b)=>a+b.length,0),e=new DataView(new ArrayBuffer(22));put(e,[[0,0x06054b50,4],[4,0,2],[6,0,2],[8,files.length,2],[10,files.length,2],[12,size,4],[16,off,4],[20,0,2]]);
+ return new Blob([...parts,...cd,new Uint8Array(e.buffer)])}
+
+/* export dialog */
+let tab='css',downloads=null,lastFocus=null;
+const NOTES={css:'A self-contained stylesheet: bitmaps and both pixel fonts embedded. Download gives onebit.zip with the CSS and a demo page.',
+ tw:'A TiddlyWiki 5.3+ theme. Drag lacquer-style: drop onebit-theme.json onto your wiki (or paste this text), then choose Onebit in Control Panel → Appearance → Theme.',
+ json:'The current parameters, with the ink and paper colours worked out. Paste into the theme’s settings tab to restyle an installed copy.'};
+NOTES.tw='A TiddlyWiki 5.3+ theme. Drop onebit-theme.json onto your wiki (or paste this text), then choose Onebit in Control Panel → Appearance → Theme.';
+const xtext=()=>tab==='css'?cssExport(cur):tab==='tw'?twTheme(cur):JSON.stringify(settingsOut(cur));
+function renderTab(){$('#xnote').textContent=NOTES[tab];$('#xout').value=xtext();$('#xmsg').textContent='';$('#xdl').textContent=tab==='css'?'Save .zip':'Save .json'}
+function openModal(){closeMenus();lastFocus=document.activeElement;$('#modal').hidden=false;renderTab();$('#xcopy').focus()}
+function closeModal(){if($('#modal').hidden)return;$('#modal').hidden=true;lastFocus?.focus?.()}
+function openAbout(){$('#about').hidden=false;$('#aboutOk').focus()}
+function closeAbout(){$('#about').hidden=true}
+$('#aboutOk').onclick=closeAbout;$('#xclose').onclick=closeModal;
+$('#xfmt').addEventListener('change',e=>{tab=e.target.value;renderTab()});
+$('#xcopy').onclick=()=>{const s=$('#xout').value,ok=()=>{$('#xmsg').textContent='Copied.'},no=()=>{$('#xout').select();$('#xmsg').textContent='Press ⌘C to copy.'};
+ navigator.clipboard?navigator.clipboard.writeText(s).then(ok,no):no()};
+$('#xdl').onclick=async()=>{if(!downloads)return;
+ const req=tab==='css'?{filename:'onebit.zip',data:zip([{name:'onebit.css',data:cssExport(cur)},{name:'onebit-demo.html',data:demoHTML(cur)}])}
+  :tab==='tw'?{filename:'onebit-theme.json',data:twTheme(cur)}:{filename:'onebit-settings.json',data:JSON.stringify(settingsOut(cur))};
+ try{await downloads.save(req);$('#xmsg').textContent='Saved.'}
+ catch(err){$('#xmsg').textContent=err&&err.code==='declined'?'':'Saving is unavailable here; use Copy.';if(err&&err.code!=='declined'&&err.code!=='rate_limited')$('#xdl').hidden=true}};
+if(window.claude&&typeof window.claude.use==='function')window.claude.use('downloads').then(d=>{downloads=d;$('#xdl').hidden=!d}).catch(()=>{});
+window.onebit={cssExport:()=>cssExport(cur),twTheme:()=>twTheme(cur),demoHTML:()=>demoHTML(cur),settings:()=>JSON.stringify(settingsOut(cur))};
+
+apply();
+}
+</script>
+</body>
+</html>

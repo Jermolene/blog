@@ -1,0 +1,4 @@
+title: $:/themes/jermolene/bevel/classes
+tags: $:/tags/ClassFilters/PageTemplate
+
+[[bevel]] [{$:/themes/jermolene/bevel/settings/dith}match[1]then[dith]]

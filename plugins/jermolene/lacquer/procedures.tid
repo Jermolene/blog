@@ -1,0 +1,49 @@
+title: $:/plugins/jermolene/lacquer/procedures
+tags: $:/tags/Global
+
+\procedure aqua-button(label:"OK",actions,default:"no",tooltip)
+<span class="aqua"><$button actions=<<actions>> tooltip=<<tooltip>> class={{{ [<default>match[yes]then[btn gel def]else[btn gel clear]] }}}><<label>></$button></span>
+\end
+
+\procedure aqua-checkbox(tiddler,field:"checked",label,checked:"yes",unchecked:"no",default:"no")
+<span class="aqua"><$checkbox tiddler=<<tiddler>> field=<<field>> checked=<<checked>> unchecked=<<unchecked>> default=<<default>> class="ck"><span class="box gel clear"><svg viewBox="0 0 12 12"><path d="M2 6.6l2.6 2.6L10 2.8" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><<label>></$checkbox></span>
+\end
+
+\procedure aqua-radio(tiddler,field:"text",value,label,default)
+<span class="aqua"><$radio tiddler=<<tiddler>> field=<<field>> value=<<value>> default=<<default>> class="ck"><span class="box rad gel clear"><span class="dot"></span></span><<label>></$radio></span>
+\end
+
+\procedure aqua-segmented(tiddler,field:"text",options,default)
+<span class="aqua"><span class="seg"><$list filter=<<options>> variable="opt"><$button class={{{ [<tiddler>get<field>else<default>match<opt>then[gel clear col]else[gel clear]] }}} actions="""<$action-setfield $tiddler=<<tiddler>> $field=<<field>> $value=<<opt>>/>"""><$text text=<<opt>>/></$button></$list></span></span>
+\end
+
+\procedure aqua-select(tiddler,field:"text",options,default)
+<span class="aqua"><$select tiddler=<<tiddler>> field=<<field>> default=<<default>> class="pop gel clear"><$list filter=<<options>>><option value=<<currentTiddler>>><$text text=<<currentTiddler>>/></option></$list></$select></span>
+\end
+
+\procedure aqua-slider(tiddler,field:"text",min:"0",max:"100",step:"1",default:"50")
+<span class="aqua"><$let span={{{ [<max>subtract<min>] }}} v={{{ [<tiddler>get<field>else<default>] }}}><span class="rng" style={{{ [<v>subtract<min>divide<span>multiply[100]addprefix[--p:]addsuffix[%]] }}}><$range tiddler=<<tiddler>> field=<<field>> min=<<min>> max=<<max>> increment=<<step>> default=<<default>>/></span></$let></span>
+\end
+
+\procedure aqua-progress(value:"50",indeterminate:"no")
+<span class="aqua"><span class={{{ [<indeterminate>match[yes]then[prog ind]else[prog]] }}}><i class="gel" style={{{ [<indeterminate>match[yes]] :then[[width:100%]] :else[<value>addprefix[width:]addsuffix[%]] }}}></i></span></span>
+\end
+
+\procedure aqua-field(tiddler,field:"text",placeholder,search:"no")
+<span class="aqua"><$edit-text tiddler=<<tiddler>> field=<<field>> tag="input" placeholder=<<placeholder>> class={{{ [<search>match[yes]then[tf search]else[tf]] }}}/></span>
+\end
+
+\widget $aqua.window(title:"Untitled")
+<div class="aqua">
+<div class="win">
+<div class="tb">
+<span class="light gel red"></span><span class="light gel amb"></span><span class="light gel grn"></span><span class="tt"><$text text=<<title>>/></span>
+</div>
+<div class="wbody">
+
+<$slot $name="ts-raw"/>
+
+</div>
+</div>
+</div>
+\end

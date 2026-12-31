@@ -1,0 +1,14 @@
+title: $:/themes/jermolene/bevel/specimen
+
+<div class="bv-specimen">
+<div class="bv-win">
+<div class="bv-tb"><span class="bv-tico ico-open"/><span class="bv-tt">Bevel</span><span class="bv-tsp"/><span class="bv-tbtn x"/></div>
+<div style="padding:calc(var(--gap)*var(--p))">
+<label class="bv-ck"><input type="checkbox" class="bv-cb" checked="checked"/>Show toolbar</label>
+<label class="bv-ck dis"><input type="checkbox" class="bv-cb" disabled="disabled"/>Hidden files</label>
+<input type="range" class="bv-track" value="40"/>
+<div class="bv-prog" style="margin:calc(var(--gap)*var(--p)) 0"><i/></div>
+<div style="display:flex;flex-wrap:wrap;gap:calc(var(--gap)*var(--p))"><button class="bv-btn def">OK</button><button class="bv-btn">Cancel</button></div>
+</div>
+</div>
+</div>

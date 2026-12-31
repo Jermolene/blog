@@ -243,6 +243,8 @@ const closeups = {
 	"archive/cecily": {clip: {x: 120, y: 80, width: 640, height: 640}},
 	"talkytalky": {clip: {x: 300, y: 320, width: 330, height: 330}},
 	"games/animal-island": {clip: {x: 300, y: 170, width: 520, height: 520}},
+	"toys/lustre": {clip: {x: 20, y: 300, width: 420, height: 420}},
+	"toys/scratching-post": {clip: {x: 420, y: 100, width: 560, height: 560}},
 	"toys/arterial-britain": {clip: {x: 250, y: 290, width: 420, height: 420}},
 	"toys/bear-beat": {clip: {x: 390, y: 200, width: 420, height: 420}},
 	"games/bear-scare": {clip: {x: 0, y: 0, width: 1200, height: 800}},

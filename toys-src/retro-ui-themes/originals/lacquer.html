@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lacquer — Aqua controls</title>
+<style id="page-css">
+/* VOICE: playful-precise, a period specimen sheet for 2001-era gel UI
+   IDEA: a Mac OS X desktop — menu bar, pinstriped windows, throbbing default button
+   PICTURE: one large specimen window of working Aqua controls; 3×3 progeny grid in Explore
+   COLOUR and TYPE: everything derives from one gel hue; Lucida Grande system stack
+   LAYOUT: menu bar, specimen left, Parameters window right; stacks under 860px */
+:root{color-scheme:light;--dk:1}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--dk:.55}}
+:root[data-theme=dark]{--dk:.55}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;color:#111;font:14px/1.4 "Lucida Grande","Lucida Sans Unicode","Lucida Sans",Geneva,Verdana,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-1;filter:brightness(var(--dk));
+ background:radial-gradient(120% 80% at 85% -10%,hsl(var(--h) 85% 78% / .9),transparent 60%),
+ radial-gradient(90% 70% at -10% 110%,hsl(calc(var(--h) + 28) 70% 48%),transparent 70%),
+ linear-gradient(160deg,hsl(var(--h) 62% 42%),hsl(calc(var(--h) + 14) 70% 20%))}
+.mbar{position:sticky;top:0;z-index:40;display:flex;flex-wrap:wrap;align-items:center;padding:0 .7em;background:rgba(255,255,255,.84);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(0,0,0,.25),0 2px 10px rgba(0,0,0,.18)}
+.mbar .light{margin:0 .55em 0 .2em}.mbar b{margin-right:.8em;font-size:14px}
+.mbar button{min-height:36px;padding:0 .75em;border:0;background:none;font:14px "Lucida Grande","Lucida Sans Unicode",Geneva,Verdana,sans-serif;color:#111;cursor:pointer}
+.mbar button:hover,.mbar button:focus-visible{outline:none;background:var(--sel);color:var(--tx)}
+.mbar button:disabled{color:#aaa;background:none;cursor:default}
+.mbar kbd{font:inherit;opacity:.55;margin-left:.35em;font-size:12px}
+.ed{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;max-width:1240px;margin:0 auto;padding:28px max(3vw,14px) 40px;align-items:start}
+.spec{position:relative;width:100%;max-width:40em;margin:0 auto}
+.pp{padding:.8em 1em 1em}
+.pr{display:grid;grid-template-columns:7.2em minmax(0,1fr) 2.8em;align-items:center;gap:.6em;min-height:32px}
+.pr label{white-space:nowrap}.pr output{text-align:right;font-variant-numeric:tabular-nums;color:#444}
+.pb{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.6em;margin-top:.9em}
+.ex{max-width:1240px;margin:0 auto;padding:22px max(3vw,14px) 40px}
+.exbar{display:flex;flex-wrap:wrap;align-items:center;gap:.6em 1.2em;padding:.7em 1em}
+.exbar .pr{grid-template-columns:auto 10em 2.8em;min-height:0}
+.exbar p{margin:0;flex:1 1 16em;color:#333}
+.exwrap{margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.6vw,18px)}
+.cell{position:relative;overflow:hidden;border-radius:8px;cursor:pointer;outline:3px solid transparent;outline-offset:3px;transition:outline-color .15s}
+.cell:hover,.cell:focus-visible{outline-color:rgba(255,255,255,.75)}
+.cell.me{outline-color:#fff}
+.cell>.aqua{position:absolute;top:0;left:0;width:38em;transform-origin:0 0;pointer-events:none}
+.tag{position:absolute;z-index:3;right:8px;bottom:8px;padding:2px 8px;border-radius:9px;background:rgba(0,0,0,.6);color:#fff;font-size:12px}
+.note{max-width:1240px;margin:0 auto;padding:0 max(3vw,14px) 28px;color:rgba(255,255,255,.85);font-size:13px}
+.popmenu{position:absolute;z-index:30;animation:aqua-pop .12s ease-out}
+.aqua .menu.popmenu div{position:relative;padding:.12em 1.4em .12em 1.7em;outline:none}
+.popmenu .tick{position:absolute;left:.55em}
+@keyframes aqua-pop{from{opacity:0}}
+.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.35)}
+.mwrap{width:min(760px,100%)}
+.mwrap .wbody{display:grid;gap:.7em}
+#xnote{margin:0;color:#333}
+#xout{width:100%;height:min(50vh,440px);resize:vertical;padding:.6em;font:12px/1.45 ui-monospace,Menlo,Consolas,monospace;color:#111;background:#fff;border:1px solid #8d8d8d;border-top-color:#5f5f5f;box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
+.mwrap .pb{margin:0;align-items:center}.mwrap .pb span{margin-right:auto;color:#2a6;font-weight:600}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;padding:.5em 1.1em;border-radius:1em;background:rgba(20,20,20,.85);color:#fff;transition:.25s;pointer-events:none;z-index:80}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+[hidden]{display:none!important}
+@media(max-width:860px){.ed{grid-template-columns:minmax(0,1fr)}.panelwrap{max-width:40em;width:100%;margin:0 auto}}
+@media(max-width:520px){.ed .wb{grid-template-columns:minmax(0,1fr)!important;padding:1em!important}}
+@media(pointer:coarse){.mbar button{min-height:44px}.pr{min-height:44px}.aqua .tf{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
+</style>
+<style id="aqua-css">
+.aqua{--hh:var(--h);--ss:calc(var(--s)*1%);--ll:var(--l);--rad:calc(var(--rd)*.85em + .12em);
+ --pa:calc(min(1,var(--pu)*25)*.8);--pd:calc(2.6s - 2.1s*var(--pu));--tx:hsl(0 0% calc((var(--l) - 46)*-1000%));
+ --c1:hsl(var(--h) calc(var(--s)*1%) calc((var(--l) - var(--dp)*16)*1%));
+ --c2:hsl(var(--h) calc(var(--s)*1%) calc(min(96,var(--l) + var(--dp)*30)*1%));
+ font:calc(13px*var(--z))/1.35 "Lucida Grande","Lucida Sans Unicode","Lucida Sans",Geneva,Verdana,sans-serif}
+.aqua,.aqua .gel{
+ --g1:hsl(var(--hh) var(--ss) calc((var(--ll) - var(--dp)*16)*1%));
+ --g2:hsl(var(--hh) var(--ss) calc(min(96,var(--ll) + var(--dp)*30)*1%));
+ --glow:hsl(var(--hh) var(--ss) calc(min(98,var(--ll) + 38)*1%) / calc(.35 + var(--dp)*.65));
+ --rim:hsl(var(--hh) var(--ss) calc(max(6,var(--ll) - 14 - var(--bv)*34)*1%) / calc(.3 + var(--bv)*.7));
+ --sel:hsl(var(--hh) var(--ss) calc(var(--ll)*1%))}
+.aqua .clear{--hh:var(--h);--ss:5%;--ll:88}
+.aqua .col,.aqua input:checked+.clear,.aqua input:checked+span>.clear{--hh:var(--h);--ss:calc(var(--s)*1%);--ll:var(--l)}
+.aqua .red{--hh:3;--ss:82%;--ll:56}.aqua .amb{--hh:38;--ss:95%;--ll:55}.aqua .grn{--hh:110;--ss:58%;--ll:47}
+.aqua .gel{position:relative;border:0;color:var(--tx);background:linear-gradient(var(--g1),var(--g2));border-radius:var(--rad);
+ box-shadow:inset 0 0 0 1px var(--rim),inset 0 -.25em .45em var(--glow),0 .12em .25em rgba(0,0,0,calc(var(--sh)*.75))}
+.aqua .gel::before{content:"";position:absolute;left:9%;right:9%;top:1px;height:47%;border-radius:var(--rad) var(--rad) 40% 40%;pointer-events:none;
+ background:linear-gradient(rgba(255,255,255,var(--gl)),rgba(255,255,255,calc(var(--gl)*.12)))}
+.aqua .gel.clear{color:#111}
+.aqua .gel.col,.aqua input:checked+.gel,.aqua input:checked+span>.gel{color:var(--tx)}
+/* window */
+.aqua .win{position:relative;border-radius:.55em .55em .4em .4em;overflow:hidden;color:#111;
+ background:repeating-linear-gradient(#f7f7f7 0 2px,hsl(0 0% calc((97 - var(--pin)*13)*1%)) 2px 4px);
+ box-shadow:0 .7em 1.8em rgba(0,0,0,calc(.15 + var(--sh)*.55)),0 0 0 1px rgba(0,0,0,.28)}
+.aqua .win::before{content:"";position:absolute;inset:0;opacity:var(--mt);pointer-events:none;
+ background:repeating-linear-gradient(90deg,rgba(255,255,255,.2) 0 1px,rgba(0,0,0,.05) 1px 3px,rgba(255,255,255,.08) 3px 5px),linear-gradient(#dedede,#aaa 70%,#c2c2c2)}
+.aqua .win>*{position:relative}
+.aqua .tb{display:flex;align-items:center;gap:.45em;height:1.75em;padding:0 .65em;background:linear-gradient(rgba(255,255,255,.65),rgba(0,0,0,.07));border-bottom:1px solid rgba(0,0,0,.22)}
+.aqua .tt{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.aqua .wbody{padding:1em 1.3em 1.2em}
+.aqua .light{display:inline-block;width:.95em;height:.95em;border-radius:50%;flex:none;vertical-align:middle}
+.aqua .light::before,.aqua .help::before{border-radius:50% 50% 45% 45%;left:18%;right:18%}
+/* buttons */
+.aqua .btn{display:inline-flex;align-items:center;justify-content:center;min-width:5.8em;height:1.8em;padding:0 1.3em;font:inherit;cursor:pointer;vertical-align:middle}
+.aqua .btn:active,.aqua .seg button:active,.aqua .help:active{filter:brightness(.82) saturate(1.25)}
+.aqua .btn:focus-visible,.aqua .seg button:focus-visible,.aqua .help:focus-visible,.aqua select.pop:focus-visible{outline:none;box-shadow:inset 0 0 0 1px var(--rim),0 0 0 .2em hsl(var(--h) calc(var(--s)*1%) calc(var(--l)*1%) / .55)}
+.aqua .def::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
+ background:radial-gradient(ellipse 80% 90% at 50% 100%,var(--glow),transparent 75%);animation:aqua-throb var(--pd) ease-in-out infinite alternate}
+@keyframes aqua-throb{to{opacity:var(--pa)}}
+.aqua .help{width:1.7em;height:1.7em;border-radius:50%;padding:0;font:inherit;font-weight:700;cursor:pointer}
+.aqua .seg{display:inline-flex;border-radius:var(--rad);box-shadow:0 .12em .25em rgba(0,0,0,calc(var(--sh)*.75))}
+.aqua .seg button{border-radius:0;height:1.7em;padding:0 1em;font:inherit;cursor:pointer;box-shadow:inset 0 0 0 .5px var(--rim),inset 0 -.25em .45em var(--glow)}
+.aqua .seg button:first-child{border-radius:var(--rad) 0 0 var(--rad)}.aqua .seg button:last-child{border-radius:0 var(--rad) var(--rad) 0}
+.aqua .seg button::before{left:0;right:0}
+/* checkboxes and radios */
+.aqua .ck{display:flex;align-items:center;gap:.5em;margin:.2em 0;cursor:pointer}
+.aqua .ck input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.aqua .ck>span:not(.box){display:inline-flex;align-items:center;gap:.5em}
+.aqua .box{display:inline-grid;place-items:center;width:1.15em;height:1.15em;flex:none;border-radius:calc(var(--rd)*.3em + .15em)}
+.aqua .box.rad{border-radius:50%}
+.aqua .box svg{width:.8em;height:.8em;opacity:0}
+.aqua .box .dot{width:.4em;height:.4em;border-radius:50%;background:currentColor;opacity:0}
+.aqua input:checked+.box svg,.aqua input:checked+.box .dot,.aqua input:checked+span>.box svg,.aqua input:checked+span>.box .dot{opacity:1}
+.aqua .ck input:focus-visible+.box,.aqua .ck input:focus-visible+span>.box{outline:2px solid var(--sel);outline-offset:2px}
+/* pop-up menus */
+.aqua .pop{justify-content:flex-start;padding:0 2.4em 0 1em;min-width:9em;color:#111}
+.aqua .cap{position:absolute;right:0;top:0;bottom:0;width:1.6em;border-radius:0 var(--rad) var(--rad) 0;display:grid;place-items:center}
+.aqua .cap svg{width:.6em;color:#111}
+.aqua select.pop{-webkit-appearance:none;appearance:none;height:1.8em;font:inherit;cursor:pointer;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 12'%3E%3Cpath d='M1 4.5 4 1.5 7 4.5M1 7.5 4 10.5 7 7.5' fill='none' stroke='%23111' stroke-width='1.6'/%3E%3C/svg%3E") right .5em center/.6em auto no-repeat,
+ linear-gradient(rgba(255,255,255,var(--gl)),rgba(255,255,255,calc(var(--gl)*.12)) 46%,transparent 52%),
+ linear-gradient(var(--c1),var(--c2)) right/1.6em 100% no-repeat,linear-gradient(var(--g1),var(--g2))}
+.aqua .menu{min-width:9em;padding:.3em 0;color:#111;border-radius:.35em;background:rgba(255,255,255,calc(1 - var(--gs)*.5));
+ -webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);box-shadow:0 .45em 1.1em rgba(0,0,0,calc(.15 + var(--sh)*.4)),0 0 0 1px rgba(0,0,0,.15)}
+.aqua .menu div{padding:.12em 1.2em;cursor:default;white-space:nowrap}.aqua .menu hr{border:0;border-top:1px solid rgba(0,0,0,.15);margin:.25em 0}
+.aqua .menu .hi{background:linear-gradient(var(--g2),var(--g1));color:var(--tx)}
+.aqua .menu .dim{color:#999}
+/* slider */
+.aqua input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:1.5em;margin:0;background:none;cursor:pointer}
+.aqua input[type=range]::-webkit-slider-runnable-track{height:.38em;border-radius:.2em;background:linear-gradient(90deg,var(--sel) var(--p,0%),transparent var(--p,0%)),linear-gradient(#a6a6a6,#ededed);box-shadow:inset 0 1px 2px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.6)}
+.aqua input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:1.3em;height:1.3em;margin-top:-.46em;border-radius:50%;
+ background:radial-gradient(ellipse 62% 42% at 50% 27%,rgba(255,255,255,var(--gl)),rgba(255,255,255,0)),linear-gradient(var(--g1),var(--g2));
+ box-shadow:inset 0 0 0 1px var(--rim),inset 0 -.2em .35em var(--glow),0 .1em .2em rgba(0,0,0,calc(var(--sh)*.8))}
+.aqua input[type=range]::-moz-range-track{height:.38em;border-radius:.2em;background:linear-gradient(#a6a6a6,#ededed);box-shadow:inset 0 1px 2px rgba(0,0,0,.45)}
+.aqua input[type=range]::-moz-range-progress{height:.38em;border-radius:.2em;background:var(--sel)}
+.aqua input[type=range]::-moz-range-thumb{border:0;width:1.3em;height:1.3em;border-radius:50%;
+ background:radial-gradient(ellipse 62% 42% at 50% 27%,rgba(255,255,255,var(--gl)),rgba(255,255,255,0)),linear-gradient(var(--g1),var(--g2));
+ box-shadow:inset 0 0 0 1px var(--rim),inset 0 -.2em .35em var(--glow),0 .1em .2em rgba(0,0,0,calc(var(--sh)*.8))}
+.aqua input[type=range]:focus-visible{outline:2px solid var(--sel);outline-offset:2px;border-radius:.3em}
+/* progress */
+.aqua .prog{display:block;height:1.05em;margin:.15em 0 .7em;border-radius:var(--rad);background:linear-gradient(#c6c6c6,#f4f4f4);box-shadow:inset 0 1px 2px rgba(0,0,0,.4);overflow:hidden}
+.aqua .prog i{display:block;height:100%;width:var(--v,64%);border-radius:inherit;animation:aqua-stripe 1.1s linear infinite;
+ background:repeating-linear-gradient(-45deg,rgba(255,255,255,.3) 0 .45em,transparent .45em .9em),linear-gradient(var(--g1),var(--g2))}
+.aqua .prog.ind i{width:100%;background:repeating-linear-gradient(-45deg,rgba(255,255,255,.85) 0 .45em,transparent .45em .9em),linear-gradient(var(--g1),var(--g2))}
+@keyframes aqua-stripe{to{background-position:1.273em 0,0 0}}
+/* text fields */
+.aqua input.tf{display:block;width:100%;margin:0 0 .55em;padding:.25em .45em;font:inherit;color:#111;background:#fff;border:1px solid #8d8d8d;border-top-color:#5f5f5f;border-radius:0;box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
+.aqua input.tf.search{border-radius:1em;padding-inline:.9em}
+.aqua input.tf:focus{outline:none;box-shadow:inset 0 1px 2px rgba(0,0,0,.25),0 0 0 .2em hsl(var(--h) calc(var(--s)*1%) calc(var(--l)*1%) / .55)}
+/* list with scrollbar */
+.aqua .list{display:flex;height:7.4em;color:#111;background:#fff;border:1px solid rgba(0,0,0,.4);box-shadow:inset 0 1px 2px rgba(0,0,0,.2)}
+.aqua .rows{flex:1;overflow:hidden}
+.aqua .rows div{padding:.08em .6em;cursor:default;white-space:nowrap}.aqua .rows div:nth-child(even){background:hsl(var(--h) 45% 96%)}
+.aqua .rows .on,.aqua .rows .on:nth-child(even){background:var(--sel);color:var(--tx)}
+.aqua .sb{display:flex;flex-direction:column;width:1.05em;background:linear-gradient(90deg,#cdcdcd,#f6f6f6 45%,#dadada);border-left:1px solid rgba(0,0,0,.3)}
+.aqua .sb .tr{flex:1;display:flex;flex-direction:column;padding:.12em .1em}
+.aqua .sb .th{flex:0 0 42%;margin-top:12%;border-radius:var(--rad)}
+.aqua .sb .th::before{left:12%;right:auto;width:40%;top:6%;height:88%;border-radius:var(--rad);background:linear-gradient(90deg,rgba(255,255,255,var(--gl)),rgba(255,255,255,calc(var(--gl)*.1)))}
+.aqua .sb .ar{height:1.05em;display:grid;place-items:center;border-top:1px solid rgba(0,0,0,.25);font-size:.6em;color:#444}
+</style>
+<style id="spec-css">
+.aqua .wb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1em 1.6em;padding:1.2em 1.4em 1.5em}
+.aqua .wb h3{margin:0 0 .5em;font-size:.85em;font-weight:600;color:#3a3a3a}
+.aqua .wide{grid-column:1/-1}
+.aqua .row{display:flex;flex-wrap:wrap;gap:.6em;align-items:center}
+.aqua .lm{display:flex;align-items:flex-start}
+.aqua .lm .list{flex:1 1 60%}
+.aqua .lm .menu{flex:0 0 10.5em;margin:1.3em 0 0 -3em;position:relative;z-index:2}
+</style>
+</head>
+<body>
+<nav class="mbar aqua" style="--z:1" aria-label="Actions">
+ <span class="light gel" aria-hidden="true"></span><b>Lacquer</b>
+ <button id="mRand">Randomise<kbd>R</kbd></button>
+ <button id="mReset">Reset<kbd>0</kbd></button>
+ <button id="mUndo">Undo<kbd>Z</kbd></button>
+ <button id="mRedo">Redo<kbd>⇧Z</kbd></button>
+ <button id="mView" aria-pressed="false">Explore<kbd>E</kbd></button>
+ <button id="mExport">Export…<kbd>X</kbd></button>
+</nav>
+
+<main id="edit" class="ed">
+ <div id="stage" class="aqua spec"></div>
+ <div class="aqua panelwrap" style="--z:1">
+  <div class="win">
+   <div class="tb"><span class="light gel red"></span><span class="light gel amb"></span><span class="light gel grn"></span><span class="tt">Parameters</span></div>
+   <div class="pp"><div id="params"></div>
+    <div class="pb"><button class="btn gel clear" id="pReset">Reset</button><button class="btn gel def" id="pRand">Randomise</button></div>
+   </div>
+  </div>
+ </div>
+</main>
+
+<main id="explore" class="ex" hidden>
+ <div class="aqua exwrap" style="--z:1"><div class="win exbar">
+  <div class="pr"><label for="spread">Spread</label><input type="range" id="spread" min="0.03" max="0.6" step="0.01" value="0.22"><output id="spreadV">0.22</output></div>
+  <button class="btn gel clear" id="reroll">New progeny</button>
+  <p>Click a child to step there; click the centre to edit it. Undo and Redo replay the moves.</p>
+ </div></div>
+ <div class="grid" id="grid"></div>
+</main>
+<p class="note">Gel colours, rims, gloss and the default button's throb all derive from the parameters. Settings are remembered in this browser.</p>
+
+<div class="modal" id="modal" hidden>
+ <div class="aqua mwrap" style="--z:1">
+  <div class="win" role="dialog" aria-modal="true" aria-labelledby="mt">
+   <div class="tb"><span class="light gel red"></span><span class="light gel amb"></span><span class="light gel grn"></span><span class="tt" id="mt">Export</span></div>
+   <div class="wbody">
+    <div><span class="seg" id="xtabs"><button class="gel clear col" data-t="css">CSS</button><button class="gel clear" data-t="tw">TiddlyWiki plugin</button><button class="gel clear" data-t="json">Settings</button></span></div>
+    <p id="xnote"></p>
+    <textarea id="xout" readonly spellcheck="false" aria-label="Export text"></textarea>
+    <div class="pb"><span id="xmsg" role="status"></span><button class="btn gel clear" id="xclose">Close</button><button class="btn gel clear" id="xcopy">Copy</button><button class="btn gel def" id="xdl" hidden>Download</button></div>
+   </div>
+  </div>
+ </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const P=[
+ ['hue','Hue',0,360,212,1,'h'],['sat','Saturation',0,100,85,1,'s'],['light','Lightness',30,75,54,1,'l'],
+ ['depth','Gel depth',0,1,.6,.01,'dp'],['gloss','Gloss',0,1,.85,.01,'gl'],['bevel','Rim',0,1,.45,.01,'bv'],
+ ['round','Roundness',0,1,1,.01,'rd'],['size','Scale',.8,1.3,1,.01,'z'],['pin','Pinstripe',0,1,.5,.01,'pin'],
+ ['metal','Brushed metal',0,1,0,.01,'mt'],['shadow','Shadow',0,1,.4,.01,'sh'],['glass','Menu glass',0,1,.25,.01,'gs'],
+ ['pulse','Throb',0,1,.55,.01,'pu']];
+const D=Object.fromEntries(P.map(p=>[p[0],p[4]]));
+const $=s=>document.querySelector(s);
+const root=document.documentElement;
+const KEY='lacquer-v1';
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const dur=ms=>RM.matches?0:ms;
+
+/* registered custom properties so undo, redo and randomise morph smoothly */
+const reg=document.createElement('style');
+reg.textContent=P.map(p=>`@property --${p[6]}{syntax:'<number>';inherits:true;initial-value:${p[4]}}`).join('\n')+
+ `\n:root.morph{transition:${P.map(p=>`--${p[6]} .5s ease-in-out`).join(',')}}`;
+document.head.append(reg);
+
+let cur={...D},nb=null,undo=[],redo=[],spread=.22,view='edit',uid=0,busy=false,queued=null;
+try{const s=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('lickable-v1'));if(s)for(const p of P)if(typeof s[p[0]]==='number')cur[p[0]]=s[p[0]]}catch(e){}
+
+const q=(p,v)=>+(Math.round(v/p[5])*p[5]).toFixed(2);
+const clamp=(p,v)=>p[0]==='hue'?((v%360)+360)%360:Math.min(p[3],Math.max(p[2],v));
+const randn=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const mutate=(o,k)=>Object.fromEntries(P.map(p=>[p[0],q(p,clamp(p,o[p[0]]+randn()*k*(p[3]-p[2])))]));
+const random=()=>Object.fromEntries(P.map(p=>[p[0],q(p,p[2]+Math.random()*(p[3]-p[2]))]));
+const setVars=(el,p)=>{for(const x of P)el.style.setProperty('--'+x[6],p[x[0]])};
+const styleStr=p=>P.map(x=>`--${x[6]}:${p[x[0]]}`).join(';');
+
+const CHECK='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.6l2.6 2.6L10 2.8" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ARROWS='<svg viewBox="0 0 8 12" aria-hidden="true"><path d="M1 4.5 4 1.5 7 4.5M1 7.5 4 10.5 7 7.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+const SIZES=['Small','Medium','Large','Extra large'];
+function spec(){
+ const n='r'+(++uid);
+ const ck=(t,c)=>`<label class="ck"><input type="checkbox"${c?' checked':''}><span class="box gel clear">${CHECK}</span>${t}</label>`;
+ const rd=(t,c)=>`<label class="ck"><input type="radio" name="${n}"${c?' checked':''}><span class="box rad gel clear"><span class="dot"></span></span>${t}</label>`;
+ return `<div class="win"><div class="tb"><span class="light gel red"></span><span class="light gel amb"></span><span class="light gel grn"></span><span class="tt">Aqua controls</span></div>
+ <div class="wbody wb">
+  <section><h3>Push buttons</h3><div class="row"><button class="btn gel clear">Cancel</button><button class="btn gel def">OK</button><button class="help gel clear" aria-label="Help">?</button></div></section>
+  <section><h3>Segmented control</h3><div class="seg">${['Day','Week','Month'].map((t,i)=>`<button class="gel clear${i==1?' col':''}">${t}</button>`).join('')}</div></section>
+  <section><h3>Checkboxes</h3>${ck('Show toolbar',1)}${ck('Use small icons',0)}</section>
+  <section><h3>Radio buttons</h3>${rd('Aqua',1)}${rd('Graphite',0)}</section>
+  <section><h3>Pop-up menu</h3><button class="btn gel clear pop" aria-haspopup="listbox" aria-expanded="false"><span class="lbl">Medium</span><span class="cap gel col">${ARROWS}</span></button></section>
+  <section><h3>Slider</h3><input type="range" value="62" aria-label="Sample slider"></section>
+  <section class="wide"><h3>Progress</h3><div class="prog"><i class="gel"></i></div><div class="prog ind"><i class="gel"></i></div></section>
+  <section class="wide"><h3>Text fields</h3><div class="row" style="flex-wrap:nowrap"><input class="tf" value="Untitled 1" aria-label="Name"><input class="tf search" placeholder="Search" aria-label="Search"></div></section>
+  <section class="wide"><h3>List and menu</h3><div class="lm">
+   <div class="list"><div class="rows">${['Applications','Documents','Desktop','Movies','Music','Pictures','Public'].map((t,i)=>`<div${i==1?' class="on"':''}>${t}</div>`).join('')}</div>
+    <div class="sb"><div class="tr"><div class="th gel"></div></div><div class="ar">▲</div><div class="ar">▼</div></div></div>
+   <div class="menu">${['New Window','Open…','Close Window','-','Get Info','Show Original'].map((t,i)=>t=='-'?'<hr>':`<div class="${i==1?'hi':''}${i==5?' dim':''}">${t}</div>`).join('')}</div>
+  </div></section>
+ </div></div>`}
+
+/* ---------- parameter panel ---------- */
+$('#params').innerHTML=P.map(p=>`<div class="pr"><label for="p-${p[0]}">${p[1]}</label><input type="range" id="p-${p[0]}" min="${p[2]}" max="${p[3]}" step="${p[5]}"><output id="o-${p[0]}"></output></div>`).join('');
+const fill=r=>r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%');
+const fmt=(p,v)=>p[5]>=1?String(Math.round(v)):(+v).toFixed(2);
+function sync(){for(const p of P){const r=$('#p-'+p[0]);r.value=cur[p[0]];fill(r);$('#o-'+p[0]).textContent=fmt(p,cur[p[0]])}}
+function apply(){
+ setVars(root,cur);sync();
+ $('#mUndo').disabled=!undo.length;$('#mRedo').disabled=!redo.length;
+ try{localStorage.setItem(KEY,JSON.stringify(cur))}catch(e){}
+}
+function morph(){root.classList.add('morph');clearTimeout(morph.t);morph.t=setTimeout(()=>root.classList.remove('morph'),600)}
+const snap=(i=null)=>({p:{...cur},nb:nb&&nb.map(o=>({...o})),i});
+
+/* ---------- explorer grid and its animations ---------- */
+const grid=$('#grid');
+function buildGrid(){
+ if(!nb||nb.length!==9)nb=Array.from({length:9},(_,i)=>i===4?{...cur}:mutate(cur,spread));
+ nb[4]={...cur};
+ grid.innerHTML=nb.map((p,i)=>`<div class="cell${i===4?' me':''}" tabindex="0" role="button" data-i="${i}" aria-label="${i===4?'Current: edit':'Child '+(i<4?i+1:i)}"><div class="aqua" inert style="${styleStr(p)}">${spec()}</div>${i===4?'<span class="tag">Current</span>':''}</div>`).join('');
+ fitGrid();
+}
+function fitGrid(){for(const c of grid.children){const a=c.firstElementChild,k=c.clientWidth/a.offsetWidth;a.style.transform=`scale(${k})`;c.style.height=(a.offsetHeight*k)+'px'}}
+const roGrid=new ResizeObserver(()=>{if(view==='explore')fitGrid()});roGrid.observe(grid);
+
+const EASE='cubic-bezier(.45,0,.2,1)',OUT='cubic-bezier(.2,.8,.2,1)';
+const cells=()=>[...grid.children];
+const rects=cs=>cs.map(c=>c.getBoundingClientRect());
+function delta(a,b){return[(b.left+b.width/2)-(a.left+a.width/2),(b.top+b.height/2)-(a.top+a.height/2)]}
+const run=(el,kf,o)=>el.animate(kf,{fill:'both',easing:EASE,...o}).finished;
+const glide=(c,dx,dy)=>{c.style.zIndex=5;return run(c,[{transform:'none'},{transform:`translate(${dx}px,${dy}px)`}],{duration:dur(560)})};
+// forward: chosen child glides to the centre while the parent shrinks away
+function outFwd(i){const cs=cells(),R=rects(cs),[dx,dy]=delta(R[i],R[4]);
+ return Promise.all(cs.map((c,j)=>j===i?glide(c,dx,dy):j===4?run(c,[{transform:'none',opacity:1},{transform:'scale(.2)',opacity:0}],{duration:dur(480)}):run(c,[{opacity:1,transform:'none'},{opacity:0,transform:'scale(.88)'}],{duration:dur(260)})))}
+// new progeny burst out of the new centre
+function inFwd(){const cs=cells(),R=rects(cs);
+ return Promise.all(cs.map((c,j)=>{if(j===4)return;const[dx,dy]=delta(R[j],R[4]);return run(c,[{transform:`translate(${dx}px,${dy}px) scale(.2)`,opacity:0},{transform:'none',opacity:1}],{duration:dur(520),delay:dur(j*28),easing:OUT})}))}
+// back: centre glides out to the slot it came from; its progeny collapse into the centre
+function outBack(i){const cs=cells(),R=rects(cs),[dx,dy]=delta(R[4],R[i]);
+ return Promise.all(cs.map((c,j)=>{if(j===4)return glide(c,dx,dy);const[ex,ey]=delta(R[j],R[4]);return run(c,[{transform:'none',opacity:1},{transform:`translate(${ex}px,${ey}px) scale(.2)`,opacity:0}],{duration:dur(400)})}))}
+// the parent grows back in the centre; its other children fade in
+function inBack(i){const cs=cells();
+ return Promise.all(cs.map((c,j)=>j===i?null:j===4?run(c,[{transform:'scale(.2)',opacity:0},{transform:'none',opacity:1}],{duration:dur(480),easing:OUT}):run(c,[{opacity:0,transform:'scale(.9)'},{opacity:1,transform:'none'}],{duration:dur(340),delay:dur(120+j*20),easing:OUT})))}
+const fadeOut=()=>Promise.all(cells().map(c=>run(c,[{opacity:1},{opacity:0}],{duration:dur(180)})));
+const fadeIn=()=>Promise.all(cells().map((c,j)=>run(c,[{opacity:0,transform:'scale(.96)'},{opacity:1,transform:'none'}],{duration:dur(300),delay:dur(j*20),easing:OUT})));
+
+async function transition(mode,i,setState){
+ closePop();
+ if(view!=='explore'){setState();morph();apply();return}
+ busy=true;
+ try{
+  await (mode==='fwd'?outFwd(i):mode==='back'?outBack(i):fadeOut());
+  setState();morph();apply();buildGrid();
+  await (mode==='fwd'?inFwd():mode==='back'?inBack(i):fadeIn());
+ }finally{busy=false;if(queued){const f=queued;queued=null;f()}}
+}
+function change(next,nbNext=null){if(busy){queued=()=>change(next,nbNext);return}undo.push(snap());redo=[];transition('fade',null,()=>{cur={...next};nb=nbNext})}
+function pick(i){
+ if(busy){queued=()=>pick(i);return}
+ if(i===4){setView('edit');return}
+ const child={...nb[i]};undo.push(snap(i));redo=[];
+ transition('fwd',i,()=>{cur=child;nb=null});
+}
+function undoStep(){if(busy){queued=undoStep;return}if(!undo.length)return;const e=undo.pop();redo.push(snap(e.i));
+ transition(e.i!=null?'back':'fade',e.i,()=>{cur=e.p;nb=e.nb})}
+function redoStep(){if(busy){queued=redoStep;return}if(!redo.length)return;const r=redo.pop();undo.push(snap(r.i));
+ transition(r.i!=null?'fwd':'fade',r.i,()=>{cur=r.p;nb=r.nb})}
+
+grid.addEventListener('click',e=>{const c=e.target.closest('.cell');if(c)pick(+c.dataset.i)});
+grid.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('cell')){e.preventDefault();pick(+e.target.dataset.i)}});
+
+function setView(v){
+ if(busy)return;closePop();view=v;
+ $('#edit').hidden=v!=='edit';$('#explore').hidden=v!=='explore';
+ $('#mView').firstChild.textContent=v==='edit'?'Explore':'Edit';$('#mView').setAttribute('aria-pressed',v==='explore');
+ if(v==='explore'){buildGrid();fadeIn()}
+}
+
+/* ---------- actions ---------- */
+const doRand=()=>change(random()),doReset=()=>change({...D});
+$('#mRand').onclick=doRand;$('#pRand').onclick=doRand;$('#mReset').onclick=doReset;$('#pReset').onclick=doReset;
+$('#mUndo').onclick=undoStep;$('#mRedo').onclick=redoStep;
+$('#mView').onclick=()=>setView(view==='edit'?'explore':'edit');
+$('#reroll').onclick=()=>change(cur,Array.from({length:9},(_,i)=>i===4?{...cur}:mutate(cur,spread)));
+$('#spread').addEventListener('input',e=>{spread=+e.target.value;$('#spreadV').textContent=spread.toFixed(2)});
+const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),1600)};
+let lastSnap=0;
+$('#params').addEventListener('input',e=>{
+ if(busy)return;const id=e.target.id.slice(2);
+ if(Date.now()-lastSnap>800){undo.push(snap());redo=[]}
+ lastSnap=Date.now();cur[id]=+e.target.value;nb=null;apply();
+});
+document.addEventListener('input',e=>{if(e.target.type==='range')fill(e.target)});
+document.addEventListener('keydown',e=>{
+ if(!$('#modal').hidden){if(e.key==='Escape')closeModal();return}
+ if(popEl)return;
+ const t=e.target,typing=t.tagName==='TEXTAREA'||(t.tagName==='INPUT'&&!/^(range|checkbox|radio)$/.test(t.type));
+ if(typing)return;
+ const k=e.key.toLowerCase();
+ if((e.metaKey||e.ctrlKey)&&k==='z'){e.preventDefault();e.shiftKey?redoStep():undoStep();return}
+ if(e.metaKey||e.ctrlKey||e.altKey)return;
+ if(k==='r')doRand();else if(k==='0')doReset();else if(k==='z')e.shiftKey?redoStep():undoStep();else if(k==='y')redoStep();
+ else if(k==='e')setView(view==='edit'?'explore':'edit');else if(k==='x')openModal();
+});
+
+/* ---------- specimen interactions, including the pop-up menu ---------- */
+const stage=$('#stage');stage.innerHTML=spec();
+let popEl=null,popBtn=null;
+function closePop(refocus){
+ if(!popEl)return;popEl.remove();popEl=null;
+ popBtn.setAttribute('aria-expanded','false');if(refocus)popBtn.focus();popBtn=null;
+}
+function openPop(btn){
+ closePop();popBtn=btn;btn.setAttribute('aria-expanded','true');
+ const now=btn.querySelector('.lbl').textContent,ci=Math.max(0,SIZES.indexOf(now));
+ const m=document.createElement('div');m.className='menu popmenu';m.setAttribute('role','listbox');
+ m.innerHTML=SIZES.map((s,i)=>`<div role="option" tabindex="-1" data-v="${s}" aria-selected="${i===ci}"${i===ci?' class="hi"':''}><span class="tick">${i===ci?'✓':''}</span>${s}</div>`).join('');
+ stage.append(m);popEl=m;
+ const sr=stage.getBoundingClientRect(),br=btn.getBoundingClientRect(),it=m.children[ci];
+ m.style.minWidth=br.width+'px';
+ m.style.left=(br.left-sr.left)+'px';
+ m.style.top=(br.top-sr.top-it.offsetTop-(it.offsetHeight-br.height)/2)+'px';
+ it.focus();
+ m.addEventListener('click',e=>{const o=e.target.closest('[data-v]');if(o)choose(o.dataset.v)});
+ m.addEventListener('keydown',e=>{
+  e.stopPropagation();
+  const opts=[...m.children],at=opts.findIndex(o=>o.classList.contains('hi'));
+  const go=j=>{opts.forEach((o,k)=>o.classList.toggle('hi',k===j));opts[j].focus()};
+  if(e.key==='ArrowDown'){e.preventDefault();go(Math.min(opts.length-1,at+1))}
+  else if(e.key==='ArrowUp'){e.preventDefault();go(Math.max(0,at-1))}
+  else if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(opts[Math.max(0,at)].dataset.v)}
+  else if(e.key==='Escape'||e.key==='Tab'){e.preventDefault();closePop(true)}
+ });
+}
+function choose(v){popBtn.querySelector('.lbl').textContent=v;closePop(true)}
+document.addEventListener('pointerdown',e=>{if(popEl&&!popEl.contains(e.target)&&!popBtn.contains(e.target))closePop()});
+stage.addEventListener('click',e=>{
+ const pb=e.target.closest('.pop');if(pb){popEl?closePop():openPop(pb);return}
+ const sb=e.target.closest('.seg button');if(sb){for(const b of sb.parentNode.children)b.classList.toggle('col',b===sb)}
+ const r=e.target.closest('.rows div');if(r){for(const d of r.parentNode.children)d.classList.toggle('on',d===r)}
+});
+stage.addEventListener('keydown',e=>{const pb=e.target.closest('.pop');if(pb&&!popEl&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();openPop(pb)}});
+stage.addEventListener('mouseover',e=>{const m=e.target.closest('.menu div:not(.dim)');if(m){for(const d of m.parentNode.querySelectorAll('div'))d.classList.toggle('hi',d===m);if(popEl&&popEl.contains(m))m.focus()}});
+for(const r of document.querySelectorAll('input[type=range]'))fill(r);
+const bar=stage.querySelector('.prog:not(.ind)');let pv=0;
+if(!RM.matches)setInterval(()=>{pv=(pv+.9)%115;bar.style.setProperty('--v',Math.min(100,pv)+'%')},50);
+
+/* ---------- export: CSS, TiddlyWiki plugin, settings ---------- */
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const CSS=()=>$('#aqua-css').textContent.trim();
+const settingsJSON=p=>JSON.stringify(p);
+const varsBlock=p=>`.aqua{\n${P.map(x=>`  --${x[6]}:${p[x[0]]}; /* ${x[1].toLowerCase()} ${x[2]}–${x[3]} */`).join('\n')}\n}`;
+const MARKUP=`<div class="aqua">                      wrap anything in .aqua (it can be nested)
+  <div class="win">
+    <div class="tb"><span class="light gel red"></span><span class="light gel amb"></span><span class="light gel grn"></span><span class="tt">Title</span></div>
+    <div class="wbody"> … </div>
+  </div>
+</div>
+Push buttons   <button class="btn gel clear">Cancel</button> <button class="btn gel def">OK</button>
+Help button    <button class="help gel clear">?</button>
+Segmented      <span class="seg"><button class="gel clear">Day</button><button class="gel clear col">Week</button></span>
+Checkbox       <label class="ck"><input type="checkbox"><span class="box gel clear"><svg viewBox="0 0 12 12"><path d="M2 6.6l2.6 2.6L10 2.8" fill="none" stroke="currentColor" stroke-width="2.3"/></svg></span>Label</label>
+Radio          <label class="ck"><input type="radio" name="g"><span class="box rad gel clear"><span class="dot"></span></span>Label</label>
+Pop-up         <select class="pop gel clear"><option>Medium</option></select>   (native select, styled)
+Slider         <input type="range" style="--p:62%">   (set --p to the filled percentage)
+Progress       <div class="prog"><i class="gel" style="width:60%"></i></div>   <div class="prog ind"><i class="gel"></i></div>
+Text fields    <input class="tf">  <input class="tf search">
+List           <div class="list"><div class="rows"><div class="on">Selected</div><div>Row</div></div><div class="sb"><div class="tr"><div class="th gel"></div></div><div class="ar">▲</div><div class="ar">▼</div></div></div>
+Menu           <div class="menu"><div>Item</div><div class="hi">Highlighted</div><hr><div class="dim">Disabled</div></div>
+Colour roles   .gel = coloured gel, .gel.clear = white gel, .col = force colour inside a .clear, .red/.amb/.grn = window lights`;
+const cssExport=p=>`/* Lacquer — Aqua-style gel controls
+   Generated ${today()} · parameters ${settingsJSON(p)}
+   Self-contained: no images, fonts or scripts. Put class="aqua" on a container;
+   every colour derives from the variables below. Markup reference at the end. */
+
+${varsBlock(p)}
+
+${CSS()}
+
+/* Markup reference
+${MARKUP}
+*/
+`;
+const demoHTML=p=>`<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lacquer Aqua controls</title>
+<link rel="stylesheet" href="lacquer-aqua.css">
+<style>body{margin:0;padding:40px 16px;background:linear-gradient(160deg,hsl(${p.hue} 62% 42%),hsl(${p.hue+14} 70% 20%));min-height:100vh}
+${$('#spec-css').textContent.trim()}</style></head>
+<body><div class="aqua" style="max-width:40em;margin:0 auto">
+${spec().replace(/<button class="btn gel clear pop"[^]*?<\/button>/,'<select class="pop gel clear"><option>Small</option><option selected>Medium</option><option>Large</option></select>').replace(/<input type="range" value="62"/,'<input type="range" value="62" style="--p:62%"')}
+</div></body></html>
+`;
+
+/* TiddlyWiki plugin */
+const NS='$:/plugins/jermolene/lacquer',CFG='$:/config/plugins/jermolene/lacquer/',C='`',F='```';
+const TW_EXTRA=`
+/* TiddlyWiki-specific layout */
+.aqua .tb>p,.aqua .win>p,.aqua .wbody>p:empty{margin:0;display:contents}
+.aqua .wbody>p{margin:.45em 0}
+.aqua .wbody h4{margin:1em 0 .35em;font-size:.85em;font-weight:600;color:#3a3a3a}
+.aqua .wbody h4:first-child{margin-top:0}
+.aqua .rng{display:inline-block;width:14em;max-width:100%;vertical-align:middle}
+.aqua .ck{display:inline-flex;margin-right:1em}
+.aqua input.tf{display:inline-block;width:14em;max-width:100%;margin:0 .5em .3em 0;vertical-align:middle}
+.aqua .wbody .aqua .prog{width:100%}
+.lk-params{border:0;width:100%}.lk-params td{border:0;padding:.15em .5em;vertical-align:middle}
+.lk-params .rng{width:100%}.lk-params td:nth-child(2){width:60%}
+.lk-params td:last-child{text-align:right;font-variant-numeric:tabular-nums;width:3.5em}`;
+/* whole-wiki styling for TiddlyWiki (applied on top of Vanilla) */
+const LIGHTS=String.raw`\whitespace trim
+<%if [{$:/config/plugins/jermolene/lacquer/wiki}match[yes]] %>
+<div class="lq-lights">
+<$button class="lq-light lq-red" tooltip="Close"><$action-sendmessage $message="tm-close-tiddler" $param=<<currentTiddler>>/>×</$button>
+<$button class="lq-light lq-amb" tooltip="Fold"><$action-sendmessage $message="tm-fold-tiddler" $param=<<currentTiddler>> foldedState=<<folded-state>>/>−</$button>
+<$button class="lq-light lq-grn" tooltip="Open in new window"><$action-sendmessage $message="tm-open-window" $param=<<currentTiddler>>/>+</$button>
+</div>
+<%endif%>
+`;
+function wikiCSS(){
+ const css=CSS();
+ const a=css.match(/^\.aqua\{([^}]*)\}/)[1].replace(/font:[^;]*$/,'').replace(/;\s*font:[^;]*/,'');
+ const b=css.match(/\.aqua,\.aqua \.gel\{([^}]*)\}/)[1];
+ const B='html body.tc-body';
+ const CLEAR='background:var(--hl),linear-gradient(var(--k1),var(--k2));border:0;color:#111;box-shadow:inset 0 0 0 1px var(--krim),inset 0 -.25em .45em var(--kglow),0 1px 2px rgba(0,0,0,calc(var(--sh)*.6))';
+ const COL='background:var(--hl),linear-gradient(var(--g1),var(--g2));border:0;color:var(--tx);fill:var(--tx);box-shadow:inset 0 0 0 1px var(--rim),inset 0 -.25em .45em var(--glow),0 1px 2px rgba(0,0,0,calc(var(--sh)*.6))';
+ const BTN=`${B} button:not(:where(.tc-btn-invisible,.gel,.lq-light,.tc-tiddlylink,.tc-tag-label,.tc-untagged-label,.tc-tab-buttons button,.tc-drop-down button,.tc-block-dropdown button,.tc-editor-toolbar button,.tc-btn-big-green,.tc-unfold-banner,.aqua button))`;
+ const TXT=`${B} :is(textarea,input:is([type=text],[type=search],[type=number],[type=password],[type=email],[type=tel],[type=url],:not([type]))):not(.aqua *)`;
+ const BOX=`${B} input:is([type=checkbox],[type=radio]):not(.aqua *)`;
+ const SEL=`${B} select:not([multiple]):not([size]):not(.pop)`;
+ const RNG=`${B} input[type=range]:not(.aqua *)`;
+ const ARROW=`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 12'%3E%3Cpath d='M1 4.5 4 1.5 7 4.5M1 7.5 4 10.5 7 7.5' fill='none' stroke='%23111' stroke-width='1.6'/%3E%3C/svg%3E")`;
+ const TICK=`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.6l2.6 2.6L10 2.8' fill='none' stroke='%23111' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")`;
+ const BAR='linear-gradient(rgba(255,255,255,.75),rgba(255,255,255,.2) 50%,rgba(0,0,0,.06))';
+ const WINSHADOW='0 .6em 1.8em rgba(0,0,0,calc(.15 + var(--sh)*.5)),0 0 0 1px rgba(0,0,0,.3)';
+ const rangeCSS=(css.match(/\.aqua input\[type=range\][^\n]*(\n [^\n]*)*/g)||[]).join('\n').replaceAll('.aqua input[type=range]',RNG);
+ return `/* Lacquer: whole-wiki styling */
+:root{${a};${b};--lqbar:26px;
+ --k1:hsl(var(--h) 5% calc((88 - var(--dp)*16)*1%));--k2:hsl(var(--h) 5% calc(min(96,88 + var(--dp)*30)*1%));
+ --kglow:hsl(var(--h) 5% 98% / calc(.35 + var(--dp)*.65));--krim:hsl(var(--h) 5% calc(max(6,74 - var(--bv)*34)*1%) / calc(.3 + var(--bv)*.7));
+ --hl:linear-gradient(rgba(255,255,255,var(--gl)),rgba(255,255,255,calc(var(--gl)*.15)) 46%,transparent 52%);
+ --halo:0 0 0 3px hsl(var(--h) calc(var(--s)*1%) calc(var(--l)*1%) / .5);
+ --link:hsl(var(--h) calc(var(--s)*.9%) calc(min(var(--l),50)*.8%));
+ --pinbg:repeating-linear-gradient(#f7f7f7 0 2px,hsl(0 0% calc((97 - var(--pin)*13)*1%)) 2px 4px);
+ --metalbg:repeating-linear-gradient(90deg,rgba(255,255,255,calc(var(--mt)*.2)) 0 1px,rgba(0,0,0,calc(var(--mt)*.05)) 1px 3px),linear-gradient(rgba(222,222,222,calc(var(--mt)*.95)),rgba(170,170,170,calc(var(--mt)*.95)) 70%,rgba(194,194,194,calc(var(--mt)*.95)))}
+${B}{background:radial-gradient(120% 80% at 85% -10%,hsl(var(--h) 85% 78% / .9),transparent 60%),radial-gradient(90% 70% at -10% 110%,hsl(calc(var(--h) + 28) 70% 48%),transparent 70%),linear-gradient(160deg,hsl(var(--h) 62% 42%),hsl(calc(var(--h) + 14) 70% 20%));background-attachment:fixed;min-height:100vh}
+${B} .tc-story-river{background:transparent}
+${B} a.tc-tiddlylink:not(.tc-tiddlylink-missing){color:var(--link)}
+
+/* tiddlers as windows */
+${B} .tc-tiddler-frame{border:0;border-radius:9px 9px 7px 7px;background:var(--metalbg),var(--pinbg);box-shadow:${WINSHADOW};padding-top:calc(var(--lqbar) + 20px)}
+${B} .tc-tiddler-frame::before{content:"";position:absolute;left:0;right:0;top:0;height:var(--lqbar);border-radius:9px 9px 0 0;background:${BAR};border-bottom:1px solid rgba(0,0,0,.22);pointer-events:none}
+${B} .tc-tiddler-frame .tc-tiddler-title .tc-tiddler-controls{position:absolute;top:0;inset-inline-end:12px;height:var(--lqbar);display:flex;align-items:center;float:none;padding:0;z-index:2;font-size:18px;line-height:1}
+${B} .tc-tiddler-frame .tc-tiddler-title .tc-tiddler-controls svg{height:14px;width:14px;fill:#555}
+${B} .tc-tiddler-frame .tc-tiddler-title .tc-tiddler-controls button:hover svg{fill:var(--g1)}
+${B} .tc-tiddler-frame .tc-tiddler-title{background:transparent}
+${B} .tc-tiddler-info{background:rgba(0,0,0,.045);border:0;border-radius:.5em;box-shadow:inset 0 1px 3px rgba(0,0,0,.2);margin:.6em 0}
+${B} .lq-lights{position:absolute;top:0;inset-inline-start:12px;height:var(--lqbar);display:flex;align-items:center;gap:7px;z-index:3}
+${B} .lq-lights button.lq-light{--l1:hsl(var(--lh) var(--ls) calc((var(--lll) - var(--dp)*16)*1%));--l2:hsl(var(--lh) var(--ls) calc(min(96,var(--lll) + var(--dp)*30)*1%));
+ width:13px;height:13px;min-height:0;padding:0;border:0;border-radius:50%;display:grid;place-items:center;font:bold 10px/1 "Lucida Grande",Geneva,Verdana,sans-serif;color:transparent;cursor:pointer;
+ background:radial-gradient(ellipse 60% 40% at 50% 28%,rgba(255,255,255,var(--gl)),transparent),linear-gradient(var(--l1),var(--l2));
+ box-shadow:inset 0 0 0 1px hsl(var(--lh) var(--ls) 28% / .7),inset 0 -2px 3px hsl(var(--lh) var(--ls) 85% / .8),0 1px 1px rgba(0,0,0,calc(var(--sh)*.5))}
+${B} .lq-red{--lh:3;--ls:82%;--lll:56}${B} .lq-amb{--lh:38;--ls:95%;--lll:55}${B} .lq-grn{--lh:110;--ls:58%;--lll:47}
+${B} .lq-lights:hover button.lq-light,${B} .lq-lights button.lq-light:focus-visible{color:rgba(0,0,0,.55)}
+
+/* sidebar as a drawer */
+@media (min-width:960px){
+ ${B} .tc-sidebar-scrollable{top:18px;bottom:18px;inset-inline-end:18px;margin:0;padding:calc(var(--lqbar) + 14px) 22px 22px;border-radius:9px;box-shadow:${WINSHADOW};
+  background:${BAR} 0 0/100% var(--lqbar) no-repeat,linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,.22)) 0 var(--lqbar)/100% 1px no-repeat,var(--metalbg),var(--pinbg)}
+}
+@media (max-width:959px){
+ ${B} .tc-story-river{padding:0 10px}
+ ${B} .tc-sidebar-header{margin:14px;border-radius:9px;box-shadow:${WINSHADOW};background:var(--metalbg),var(--pinbg)}
+}
+
+/* buttons */
+${BTN}{${CLEAR};border-radius:calc(var(--rd)*.85em + .12em);padding:.2em 1em;min-height:1.75em;line-height:1.2;cursor:pointer}
+${BTN}:active{filter:brightness(.85)}
+${BTN}:focus-visible{outline:none;box-shadow:inset 0 0 0 1px var(--krim),inset 0 -.25em .45em var(--kglow),var(--halo)}
+${B} .tc-btn-big-green{${COL};position:relative;border-radius:calc(var(--rd)*1em + .2em);padding:.35em 1.2em}
+${B} .tc-btn-big-green::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(ellipse 80% 90% at 50% 100%,var(--glow),transparent 75%);animation:aqua-throb var(--pd) ease-in-out infinite alternate}
+${B} .tc-btn-big-green svg{fill:var(--tx)}
+${B} .tc-editor-toolbar button{${CLEAR};border-radius:.3em;padding:.15em .45em;margin:0 3px 4px 0}
+${B} .tc-editor-toolbar button svg{fill:#333}
+${B} .tc-editor-toolbar button.tc-selected{${COL}}
+${B} :is(button,span).tc-tag-label{background-image:var(--hl),linear-gradient(rgba(255,255,255,.2),rgba(0,0,0,.14));border-radius:1em;padding:.08em .75em;box-shadow:inset 0 0 0 1px rgba(0,0,0,.22),inset 0 -.2em .35em rgba(255,255,255,.35),0 1px 1px rgba(0,0,0,calc(var(--sh)*.5))}
+
+/* tabs: centred segmented control over a recessed box */
+${B} .tc-tab-buttons:not(.tc-vertical){display:flex;flex-wrap:wrap;justify-content:center;padding-top:.6em;margin-bottom:-.95em;position:relative;z-index:2;filter:drop-shadow(0 1px 1px rgba(0,0,0,calc(var(--sh)*.45)))}
+${B} .tc-tab-buttons:not(.tc-vertical) button{${CLEAR};margin:0;padding:.2em 1em;border-radius:0;box-shadow:inset 0 0 0 .5px var(--krim),inset 0 -.25em .45em var(--kglow)}
+${B} .tc-tab-buttons:not(.tc-vertical) button:first-of-type{border-start-start-radius:calc(var(--rd)*.85em + .12em);border-end-start-radius:calc(var(--rd)*.85em + .12em)}
+${B} .tc-tab-buttons:not(.tc-vertical) button:last-of-type{border-start-end-radius:calc(var(--rd)*.85em + .12em);border-end-end-radius:calc(var(--rd)*.85em + .12em)}
+${B} .tc-tab-buttons:not(.tc-vertical) button.tc-tab-selected{${COL};box-shadow:inset 0 0 0 .5px var(--rim),inset 0 -.25em .45em var(--glow)}
+${B} .tc-tab-divider:not(.tc-vertical){display:none}
+${B} .tc-tab-content:not(.tc-vertical){margin-top:0;padding:1.5em 1em 1em;border-radius:.55em;background:rgba(0,0,0,.045);box-shadow:inset 0 1px 3px rgba(0,0,0,.22),0 1px 0 rgba(255,255,255,.7)}
+${B} .tc-tab-buttons.tc-vertical button{background:none;border:0;border-radius:.3em;margin-top:2px;padding:.2em .7em;color:inherit;box-shadow:none}
+${B} .tc-tab-buttons.tc-vertical button.tc-tab-selected{background:linear-gradient(var(--sel),var(--g1));color:var(--tx)}
+${B} .tc-tab-content.tc-vertical{border:0;margin-inline-start:.6em;padding:1em;border-radius:.55em;background:rgba(0,0,0,.045);box-shadow:inset 0 1px 3px rgba(0,0,0,.22)}
+
+/* menus */
+${B} .tc-drop-down,${B} .tc-block-dropdown{border:0;border-radius:.4em;padding:.35em 0;color:#111;background:rgba(255,255,255,calc(1 - var(--gs)*.5));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 .5em 1.4em rgba(0,0,0,calc(.15 + var(--sh)*.45)),0 0 0 1px rgba(0,0,0,.15)}
+${B} .tc-drop-down a:hover,${B} .tc-drop-down button:hover,${B} .tc-block-dropdown a:hover,${B} .tc-block-dropdown .tc-dropdown-item-selected,${B} .tc-block-dropdown a.tc-list-item-selected{background:linear-gradient(var(--g2),var(--g1));color:var(--tx);text-decoration:none}
+${B} .tc-drop-down a:hover svg,${B} .tc-drop-down button:hover svg{fill:var(--tx)}
+${B} .tc-modal{border:0;border-radius:.6em;overflow:hidden;background:var(--metalbg),var(--pinbg);box-shadow:0 1em 3em rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.3)}
+${B} .tc-modal-header{background:${BAR};border-bottom:1px solid rgba(0,0,0,.22);padding:.25em 1em;text-align:center}
+${B} .tc-modal-header h3{font-size:1em;line-height:1.7}
+${B} .tc-modal-footer{background:transparent;border-top:0}
+${B} .tc-notification{border:0;border-radius:.5em;background:rgba(255,255,255,calc(1 - var(--gs)*.5));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 .4em 1.2em rgba(0,0,0,.3),0 0 0 1px rgba(0,0,0,.15)}
+
+/* text fields */
+${TXT}{border:1px solid #8d8d8d;border-top-color:#5f5f5f;border-radius:0;background:#fff;color:#111;box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
+${B} input[type=search]:not(.aqua *){-webkit-appearance:none;appearance:none;border-radius:1em;padding-inline:.9em}
+${TXT}:focus{outline:none;box-shadow:inset 0 1px 2px rgba(0,0,0,.25),var(--halo)}
+
+/* checkboxes, radios, selects, sliders */
+${BOX}{-webkit-appearance:none;appearance:none;flex:none;width:1.05em;height:1.05em;margin:0 .35em 0 0;vertical-align:-.17em;border:0;border-radius:calc(var(--rd)*.3em + .15em);cursor:pointer;${CLEAR}}
+${B} input[type=radio]:not(.aqua *){border-radius:50%}
+${B} input[type=checkbox]:not(.aqua *):checked{${COL};background:${TICK} center/.72em no-repeat,var(--hl),linear-gradient(var(--g1),var(--g2))}
+${B} input[type=radio]:not(.aqua *):checked{${COL};background:radial-gradient(circle,#1a1a1a 0 .17em,transparent .2em),var(--hl),linear-gradient(var(--g1),var(--g2))}
+${BOX}:focus-visible{outline:none;box-shadow:inset 0 0 0 1px var(--krim),var(--halo)}
+${SEL}{-webkit-appearance:none;appearance:none;border:0;border-radius:calc(var(--rd)*.85em + .12em);padding:.2em 2.2em .2em .8em;min-height:1.75em;font:inherit;line-height:1.3;color:#111;cursor:pointer;
+ background:${ARROW} right .5em center/.55em auto no-repeat,var(--hl),linear-gradient(var(--g1),var(--g2)) right/1.6em 100% no-repeat,linear-gradient(var(--k1),var(--k2));
+ box-shadow:inset 0 0 0 1px var(--krim),inset 0 -.25em .45em var(--kglow),0 1px 2px rgba(0,0,0,calc(var(--sh)*.6))}
+${SEL}:focus-visible{outline:none;box-shadow:inset 0 0 0 1px var(--krim),var(--halo)}
+${rangeCSS}
+
+/* scrollbars */
+::-webkit-scrollbar{width:14px;height:14px}
+::-webkit-scrollbar-track{background:linear-gradient(90deg,#d0d0d0,#f4f4f4 40%,#e2e2e2)}
+::-webkit-scrollbar-track:horizontal{background:linear-gradient(#d0d0d0,#f4f4f4 40%,#e2e2e2)}
+::-webkit-scrollbar-thumb{border:2px solid transparent;background-clip:padding-box;border-radius:8px;background-image:linear-gradient(90deg,rgba(255,255,255,var(--gl)) 0 25%,transparent 60%),linear-gradient(90deg,var(--g1),var(--g2));box-shadow:inset 0 0 0 1px var(--rim)}
+::-webkit-scrollbar-thumb:horizontal{background-image:linear-gradient(rgba(255,255,255,var(--gl)) 0 25%,transparent 60%),linear-gradient(var(--g1),var(--g2))}
+::-webkit-scrollbar-corner{background:#e8e8e8}
+@supports not selector(::-webkit-scrollbar){html{scrollbar-color:var(--g1) #e8e8e8}}
+`;
+}
+function twTiddlers(p){
+ const st='$:/state/lacquer/demo';
+ const procedures=String.raw`\procedure aqua-button(label:"OK",actions,default:"no",tooltip)
+<span class="aqua"><$button actions=<<actions>> tooltip=<<tooltip>> class={{{ [<default>match[yes]then[btn gel def]else[btn gel clear]] }}}><<label>></$button></span>
+\end
+
+\procedure aqua-checkbox(tiddler,field:"checked",label,checked:"yes",unchecked:"no",default:"no")
+<span class="aqua"><$checkbox tiddler=<<tiddler>> field=<<field>> checked=<<checked>> unchecked=<<unchecked>> default=<<default>> class="ck"><span class="box gel clear"><svg viewBox="0 0 12 12"><path d="M2 6.6l2.6 2.6L10 2.8" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><<label>></$checkbox></span>
+\end
+
+\procedure aqua-radio(tiddler,field:"text",value,label,default)
+<span class="aqua"><$radio tiddler=<<tiddler>> field=<<field>> value=<<value>> default=<<default>> class="ck"><span class="box rad gel clear"><span class="dot"></span></span><<label>></$radio></span>
+\end
+
+\procedure aqua-segmented(tiddler,field:"text",options,default)
+<span class="aqua"><span class="seg"><$list filter=<<options>> variable="opt"><$button class={{{ [<tiddler>get<field>else<default>match<opt>then[gel clear col]else[gel clear]] }}} actions="""<$action-setfield $tiddler=<<tiddler>> $field=<<field>> $value=<<opt>>/>"""><$text text=<<opt>>/></$button></$list></span></span>
+\end
+
+\procedure aqua-select(tiddler,field:"text",options,default)
+<span class="aqua"><$select tiddler=<<tiddler>> field=<<field>> default=<<default>> class="pop gel clear"><$list filter=<<options>>><option value=<<currentTiddler>>><$text text=<<currentTiddler>>/></option></$list></$select></span>
+\end
+
+\procedure aqua-slider(tiddler,field:"text",min:"0",max:"100",step:"1",default:"50")
+<span class="aqua"><$let span={{{ [<max>subtract<min>] }}} v={{{ [<tiddler>get<field>else<default>] }}}><span class="rng" style={{{ [<v>subtract<min>divide<span>multiply[100]addprefix[--p:]addsuffix[%]] }}}><$range tiddler=<<tiddler>> field=<<field>> min=<<min>> max=<<max>> increment=<<step>> default=<<default>>/></span></$let></span>
+\end
+
+\procedure aqua-progress(value:"50",indeterminate:"no")
+<span class="aqua"><span class={{{ [<indeterminate>match[yes]then[prog ind]else[prog]] }}}><i class="gel" style={{{ [<indeterminate>match[yes]] :then[[width:100%]] :else[<value>addprefix[width:]addsuffix[%]] }}}></i></span></span>
+\end
+
+\procedure aqua-field(tiddler,field:"text",placeholder,search:"no")
+<span class="aqua"><$edit-text tiddler=<<tiddler>> field=<<field>> tag="input" placeholder=<<placeholder>> class={{{ [<search>match[yes]then[tf search]else[tf]] }}}/></span>
+\end
+
+\widget $aqua.window(title:"Untitled")
+<div class="aqua">
+<div class="win">
+<div class="tb">
+<span class="light gel red"></span><span class="light gel amb"></span><span class="light gel grn"></span><span class="tt"><$text text=<<title>>/></span>
+</div>
+<div class="wbody">
+
+<$slot $name="ts-raw"/>
+
+</div>
+</div>
+</div>
+\end
+`;
+ const demo=String.raw`<$aqua.window title="Aqua controls">
+
+!!!! Push buttons
+<<aqua-button "Cancel">> <<aqua-button "OK" default:"yes">>
+
+!!!! Segmented control
+<<aqua-segmented tiddler:"${st}" field:"view" options:"Day Week Month" default:"Week">>
+
+!!!! Checkboxes and radio buttons
+<<aqua-checkbox tiddler:"${st}" field:"toolbar" label:"Show toolbar" default:"yes">> <<aqua-checkbox tiddler:"${st}" field:"small" label:"Use small icons">>
+
+<<aqua-radio tiddler:"${st}" field:"theme" value:"Aqua" label:"Aqua" default:"Aqua">> <<aqua-radio tiddler:"${st}" field:"theme" value:"Graphite" label:"Graphite" default:"Aqua">>
+
+!!!! Pop-up menu
+<<aqua-select tiddler:"${st}" field:"size" options:"Small Medium Large [[Extra large]]" default:"Medium">>
+
+!!!! Slider and progress
+<<aqua-slider tiddler:"${st}" field:"level" min:"0" max:"100" step:"1" default:"62">>
+
+<$transclude $variable="aqua-progress" value={{{ [[${st}]get[level]else[62]] }}}/>
+<<aqua-progress indeterminate:"yes">>
+
+!!!! Text fields
+<<aqua-field tiddler:"${st}" field:"name" placeholder:"Name">> <<aqua-field tiddler:"${st}" field:"find" placeholder:"Search" search:"yes">>
+
+</$aqua.window>
+`;
+ const rows=P.map(x=>`|${x[1]} |<<aqua-slider tiddler:"${CFG}${x[0]}" min:"${x[2]}" max:"${x[3]}" step:"${x[5]}" default:"${p[x[0]]}">> |{{${CFG}${x[0]}}} |`).join('\n');
+ const settings=String.raw`These parameters drive every ${C}.aqua${C} element and, when switched on, the look of the whole wiki. Changes apply immediately.
+
+<$aqua.window title="Parameters">
+
+<<aqua-checkbox tiddler:"${CFG}wiki" field:"text" label:"Apply Lacquer to the whole wiki" default:"yes">>
+
+|lk-params|k
+${rows}
+
+<<aqua-button "Reset to plugin defaults" actions:"""<$action-deletetiddler $filter="[prefix[${CFG}]]"/>""">>
+
+</$aqua.window>
+
+!! Import from the Lacquer explorer
+In Lacquer choose Export… → Settings, copy, and paste here:
+
+<$edit-text tiddler="$:/temp/lacquer/import" tag="input" placeholder="Paste settings JSON" class="tc-max-width"/>
+
+<$button>Apply settings<$list filter="${P.map(x=>x[0]).join(' ')}" variable="k"><$list filter="[{$:/temp/lacquer/import}jsonget<k>]" variable="v"><$action-setfield $tiddler={{{ [[${CFG}]addsuffix<k>] }}} text=<<v>>/></$list></$list></$button>
+
+!! Preview
+{{${NS}/demo}}
+`;
+ const readme=String.raw`Aqua-style gel controls (Mac OS X, c. 2001), exported from the Lacquer explorer on ${today()}.
+
+!! Whole-wiki styling
+By default Lacquer restyles TiddlyWiki itself: tiddlers become pinstriped windows with working traffic lights (close, fold, open in new window), the sidebar becomes a drawer, and buttons, tabs, menus, inputs, checkboxes, selects, tags and scrollbars become gel. It is built on the Vanilla theme with the default palette; switch it off in the //settings// tab to use the controls alone.
+
+The look is set by 13 parameters under ${C}${CFG}${C}; adjust them in the //settings// tab (also in $:/ControlPanel → Settings → Lacquer), or paste settings JSON exported from Lacquer.
+
+!! Usage
+Every procedure renders its own ${C}.aqua${C} wrapper, so controls can be used anywhere. Windows use a custom widget:
+
+${F}
+<$aqua.window title="Preferences">
+
+<<aqua-button "Cancel">> <<aqua-button "OK" default:"yes">>
+
+</$aqua.window>
+${F}
+
+|!Procedure |!Parameters |
+|${C}aqua-button${C} |label, actions, default (yes/no), tooltip |
+|${C}aqua-checkbox${C} |tiddler, field, label, checked, unchecked, default |
+|${C}aqua-radio${C} |tiddler, field, value, label, default |
+|${C}aqua-segmented${C} |tiddler, field, options (title list), default |
+|${C}aqua-select${C} |tiddler, field, options (title list), default |
+|${C}aqua-slider${C} |tiddler, field, min, max, step, default |
+|${C}aqua-progress${C} |value (0–100), indeterminate (yes/no) |
+|${C}aqua-field${C} |tiddler, field, placeholder, search (yes/no) |
+|${C}<$aqua.window>${C} |title; content goes inside |
+
+The raw classes (${C}btn gel def${C}, ${C}prog${C}, ${C}menu${C} …) can also be used directly in HTML inside any ${C}.aqua${C} element. Requires TiddlyWiki 5.3.0 or later.
+`;
+ const styles=`\\rules only filteredtranscludeinline transcludeinline\n:root{${P.map(x=>`--${x[6]}:{{${CFG}${x[0]}}}`).join(';')}}\n${CSS()}\n${TW_EXTRA}\n`;
+ const t={};
+ const add=(title,fields)=>t[title]={title,...fields};
+ add(NS+'/readme',{text:readme});
+ add(NS+'/settings',{caption:'Lacquer',tags:'$:/tags/ControlPanel/SettingsTab',text:settings});
+ add(NS+'/demo',{text:demo});
+ add(NS+'/procedures',{tags:'$:/tags/Global',text:procedures});
+ add(NS+'/styles',{tags:'$:/tags/Stylesheet',type:'text/vnd.tiddlywiki',text:styles});
+ add(NS+'/wiki-styles',{tags:'$:/tags/Stylesheet',type:'text/vnd.tiddlywiki',text:`\\rules only filteredtranscludeinline transcludeinline conditional\n<%if [{${CFG}wiki}match[yes]] %>\n${wikiCSS()}\n<%endif%>\n`});
+ add(NS+'/lights',{tags:'$:/tags/ViewTemplate','list-before':'$:/core/ui/ViewTemplate/title',text:LIGHTS});
+ add(CFG+'wiki',{text:'yes'});
+ for(const x of P)add(CFG+x[0],{text:String(p[x[0]])});
+ return t;
+}
+function twExport(p){
+ return JSON.stringify([{title:NS,name:'Lacquer',description:'Aqua-style gel controls and theme',author:'JeremyRuston',version:'0.2.0','core-version':'>=5.3.0','plugin-type':'plugin',type:'application/json',list:'readme settings demo',
+  text:JSON.stringify({tiddlers:twTiddlers(p)})}],null,1);
+}
+
+/* zip writer (stored, no compression) for the CSS download */
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=0xFFFFFFFF;for(const x of b)c=CRC[(c^x)&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
+function zip(files){
+ const enc=new TextEncoder(),parts=[],cd=[];let off=0;
+ for(const f of files){
+  const name=enc.encode(f.name),data=enc.encode(f.data),crc=crc32(data);
+  const h=new DataView(new ArrayBuffer(30));
+  [[0,0x04034b50,4],[4,20,2],[6,0,2],[8,0,2],[10,0,2],[12,33,2],[14,crc,4],[18,data.length,4],[22,data.length,4],[26,name.length,2],[28,0,2]].forEach(([o,v,s])=>s===4?h.setUint32(o,v,true):h.setUint16(o,v,true));
+  const c=new DataView(new ArrayBuffer(46));
+  [[0,0x02014b50,4],[4,20,2],[6,20,2],[8,0,2],[10,0,2],[12,0,2],[14,33,2],[16,crc,4],[20,data.length,4],[24,data.length,4],[28,name.length,2],[30,0,2],[32,0,2],[34,0,2],[36,0,2],[38,0,4],[42,off,4]].forEach(([o,v,s])=>s===4?c.setUint32(o,v,true):c.setUint16(o,v,true));
+  parts.push(new Uint8Array(h.buffer),name,data);cd.push(new Uint8Array(c.buffer),name);
+  off+=30+name.length+data.length;
+ }
+ const cdSize=cd.reduce((a,b)=>a+b.length,0),e=new DataView(new ArrayBuffer(22));
+ [[0,0x06054b50,4],[4,0,2],[6,0,2],[8,files.length,2],[10,files.length,2],[12,cdSize,4],[16,off,4],[20,0,2]].forEach(([o,v,s])=>s===4?e.setUint32(o,v,true):e.setUint16(o,v,true));
+ return new Blob([...parts,...cd,new Uint8Array(e.buffer)]);
+}
+
+/* export dialog */
+let tab='css',downloads=null,lastFocus=null;
+const NOTES={
+ css:'A self-contained stylesheet with the current parameters baked in. Download gives lacquer-aqua.zip containing the CSS and a demo page.',
+ tw:'A plugin for TiddlyWiki 5.3.0 or later. It restyles the whole wiki (tiddlers become windows with working traffic lights, the sidebar a drawer) and adds aqua-* procedures. Drag the downloaded lacquer-plugin.json onto your wiki, or paste this text into it. Adjust or switch off in Control Panel → Settings → Lacquer.',
+ json:'The current parameters. Paste into the plugin’s settings tab to restyle an installed copy, or keep them to restore this look later.'};
+const xtext=()=>tab==='css'?cssExport(cur):tab==='tw'?twExport(cur):settingsJSON(cur);
+function renderTab(){
+ for(const b of $('#xtabs').children)b.classList.toggle('col',b.dataset.t===tab);
+ $('#xnote').textContent=NOTES[tab];$('#xout').value=xtext();$('#xmsg').textContent='';
+ $('#xdl').textContent=tab==='css'?'Download .zip':'Download .json';
+}
+function openModal(){closePop();lastFocus=document.activeElement;$('#modal').hidden=false;renderTab();$('#xcopy').focus()}
+function closeModal(){$('#modal').hidden=true;lastFocus?.focus?.()}
+$('#mExport').onclick=openModal;$('#xclose').onclick=closeModal;
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+$('#xtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;renderTab()}});
+$('#xcopy').onclick=()=>{
+ const s=$('#xout').value,ok=()=>{$('#xmsg').textContent='Copied'};
+ if(navigator.clipboard)navigator.clipboard.writeText(s).then(ok,()=>{$('#xout').select();$('#xmsg').textContent='Press ⌘C to copy'});
+ else{$('#xout').select();$('#xmsg').textContent='Press ⌘C to copy'}
+};
+$('#xdl').onclick=async()=>{
+ if(!downloads)return;
+ const req=tab==='css'?{filename:'lacquer-aqua.zip',data:zip([{name:'lacquer-aqua.css',data:cssExport(cur)},{name:'lacquer-aqua-demo.html',data:demoHTML(cur)}])}
+  :tab==='tw'?{filename:'lacquer-plugin.json',data:twExport(cur)}:{filename:'lacquer-settings.json',data:settingsJSON(cur)};
+ try{await downloads.save(req);$('#xmsg').textContent='Saved'}
+ catch(err){$('#xmsg').textContent=err&&err.code==='declined'?'':'Download unavailable here — use Copy';if(err&&err.code!=='declined'&&err.code!=='rate_limited')$('#xdl').hidden=true}
+};
+if(window.claude&&typeof window.claude.use==='function'){
+ window.claude.use('downloads').then(d=>{downloads=d;$('#xdl').hidden=!d}).catch(()=>{});
+}
+/* exposed for building the plugin file outside the page */
+window.lacquer={cssExport:()=>cssExport(cur),twExport:()=>twExport(cur),demoHTML:()=>demoHTML(cur)};
+
+apply();
+}
+</script>
+</body>
+</html>

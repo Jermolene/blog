@@ -1,0 +1,16 @@
+title: $:/config/plugins/jermolene/lacquer/
+
+wiki: yes
+hue: 212
+sat: 85
+light: 54
+depth: 0.6
+gloss: 0.85
+bevel: 0.45
+round: 1
+size: 1
+pin: 0.5
+metal: 0
+shadow: 0.4
+glass: 0.25
+pulse: 0.55

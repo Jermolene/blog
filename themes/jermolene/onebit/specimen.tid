@@ -1,0 +1,13 @@
+title: $:/themes/jermolene/onebit/specimen
+
+<div class="ob-specimen">
+<div class="ob-win">
+<div class="ob-tb"><button class="ob-close"/><span class="ob-tt">Onebit</span></div>
+<div class="ob-body">
+<label class="ob-ck"><input type="checkbox" class="ob-cb" checked="checked"/>Show grid</label>
+<label class="ob-ck"><input type="radio" class="ob-rb" checked="checked"/>Black ink</label>
+<div class="ob-hs"><button class="ob-ab"/><input type="range" value="40"/><button class="ob-ab r"/></div>
+<div style="margin-top:calc(10*var(--u))"><button class="ob-btn">Cancel</button> <button class="ob-btn ob-def">OK</button></div>
+</div>
+</div>
+</div>

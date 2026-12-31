@@ -1,0 +1,10 @@
+title: $:/themes/jermolene/onebit/readme
+
+A TiddlyWiki theme in the manner of a 1985 desktop: one ink, one paper, square pixels, striped windows, an original Geneva-style pixel font and Duane King's Chicago Kare (MIT) for the system font; see the //license// tab.
+
+* Switch to it in $:/ControlPanel → Appearance → Theme. It selects its own palette (Onebit) while active.
+* Adjust it in $:/ControlPanel → Appearance → Onebit: pixel size, colours, corners, stripes, patterns and more. You can also randomise it there, or explore eight variations at a time.
+* Tiddlers become windows whose close box closes them; the sidebar becomes a window too.
+* The `.onebit` classes also work inside tiddlers, for example `<button class="ob-btn ob-def">OK</button>` inside `<div class="onebit">`.
+
+Everything is drawn in whole pixels at the chosen pixel size, so text is sharpest at sizes 1–4 on a plain zoom level.
