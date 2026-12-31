@@ -213,3 +213,11 @@ Round the table, the computer bowlers' plans (`aiPlan`, `gauss`) draw from `aiR`
 ## Other animals (2026-12-20)
 
 The lobby's "Your animal" choice swaps the alley mascot, and the table one when a game starts, for one of the other animals (see `toys-src/animals/CLAUDE.md`). `makeBear(length, groundY, animal)` aliases the bear's idle names to the animal's, plays the walk for every gait, and fakes CanonBall (a roll; the wolf howls) and Hit_Sitting_F01 (toppling over) in `update()` through `bear.fx`. Dances keep the routines' turns and hip moves but skip `BearDance`'s bone posing. Each device shows its own choice, so nothing goes over the network.
+
+## Changing animal during a game (2026-12-31)
+
+- **Alley:** the Change animal button above the banner opens the choices (`#animals`, in `#hud`, so they show only during a game). `makeNb()` swaps the mascot where it stands.
+- **Table:** Animal in the pause menu opens `openAnimals()`, and `swapBear()` makes the new one, which takes over the old one's place and destination. Until then the table's animal was made once, so a later change in the lobby never reached it; `enter()` now calls `swapBear()` too, and `closeTable()` brings the alley's up to date.
+- **`bear.retire()`** frees a replaced animal and resolves the reaction it was in the middle of (`bear.release`), because the table's game flow awaits `react()` and would otherwise stop for good. Read `bear` afresh after every `await`.
+- Each device still shows its own choice; nothing goes over the network.
+- Test: `test/animal.mjs`, against the built toy (from `toys-src`: `node bowling-bear/test/animal.mjs`).
