@@ -24,7 +24,7 @@ Each toy's notes are in its `CLAUDE.md` or `HANDOVER.md`. Read them before makin
 | `patternising` | **Built**: `node assemble.mjs` patches the original engine (`base.html`) and splices in the layer files | Sources, notes (`CLAUDE.md`, with its house rules) and `tests/compare.mjs`, which checks each pattern layer against the toy it was ported from |
 | `quadrille` | Edited in place | Handover notes, the sketch sheet its presets were fitted to and the fitting script (`tools/fit_sketch.py`), and a smoke test (`tests/smoke.js`) |
 | `lustre` | Edited in place | Handover notes, reference photos, and `tests/` that check every control changes the picture, render the presets and read back the HDR output |
-| `scratching-post` | Edited in place | Notes and `tools/snap.mjs`, which renders every beast and soaks the animation |
+| `scratching-post` | Edited in place | Notes, `tools/snap.mjs`, which renders every beast and soaks the animation, and `tools/cast.mjs`, which tests the animals in the background |
 | `retro-ui-themes` | Not a toy: the Lacquer plugin and the Onebit and Bevel themes in `plugins/jermolene` and `themes/jermolene` | Notes, the generator of the explorer they share, the original pages, a demonstration wiki and tests |
 | `swelled-rules` | Edited in place | Handover notes, the sketch sheet it reproduces and a smoke test (`tests/smoke.mjs`) |
 | `radialator` | Edited in place | Notes, the reference image it reproduces and its render checks (`tools/`, Python and Playwright) |

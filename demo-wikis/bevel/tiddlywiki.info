@@ -1,0 +1,17 @@
+{
+	"description": "Demonstration of Bevel",
+	"plugins": [],
+	"themes": [
+		"tiddlywiki/vanilla",
+		"tiddlywiki/snowwhite",
+		"jermolene/bevel"
+	],
+	"build": {
+		"index": [
+			"--render",
+			"$:/core/save/all",
+			"index.html",
+			"text/plain"
+		]
+	}
+}

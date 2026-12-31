@@ -1,0 +1,17 @@
+title: Contents
+
+!! Table of contents (expandable)
+
+<div class="tc-table-of-contents">
+
+<<toc-selective-expandable "My Wiki">>
+
+</div>
+
+!! Plain table of contents
+
+<div class="tc-table-of-contents">
+
+<<toc "My Wiki">>
+
+</div>

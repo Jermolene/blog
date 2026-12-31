@@ -26,8 +26,10 @@ button{flex:1 1 auto;min-height:52px;padding:0 4px;border:0;background:none;colo
 button:hover{color:#fff}
 button[aria-pressed=true]{background:var(--lit);color:var(--bark)}
 :focus-visible{outline:3px solid var(--mid);outline-offset:-3px}
+@media(max-width:380px){nav{font-size:16px}}
 #tune{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px 20px;max-width:960px;margin:auto;padding:12px 16px 4px}
-#beasts{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:4px;max-width:960px;max-height:47vh;overflow-y:auto;overscroll-behavior:contain;margin:auto;padding:8px}#beasts button{padding:3px 0 5px;font-size:15px}#beasts canvas{width:100%;max-width:84px;aspect-ratio:1;margin:0 auto 3px}#tune button{min-height:44px;text-align:left;padding:0}
+#beasts{max-width:960px;margin:auto}#who{display:flex;flex-wrap:wrap;gap:4px;padding:8px 8px 0}#who button{min-height:44px;padding:0 12px;font-size:16px;border:1px solid var(--mid)}#who small{display:block;font-size:13px;opacity:.75}
+#zoo{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:4px;max-height:40vh;overflow-y:auto;overscroll-behavior:contain;padding:8px}#zoo button{padding:3px 0 5px;font-size:15px}#zoo canvas{width:100%;max-width:84px;aspect-ratio:1;margin:0 auto 3px}#tune button{min-height:44px;text-align:left;padding:0}
 [hidden]{display:none!important}
 label{display:block;font-size:16px}
 input{display:block;width:100%;height:30px;margin:0;accent-color:var(--mid);cursor:pointer}
@@ -35,12 +37,12 @@ input{display:block;width:100%;height:30px;margin:0;accent-color:var(--mid);curs
 #g{flex:1;width:100%;min-height:0;touch-action:manipulation;cursor:pointer}
 #grid div{display:flex;max-width:760px;width:100%;margin:auto}
 </style></head><body>
-<canvas id="c" role="img" aria-label="A cartoon animal rubbing its back on a tree in a wood while another uses a tree behind"></canvas>
+<canvas id="c" role="img" aria-label="A cartoon animal rubbing its back on a tree in a wood while others use the trees behind"></canvas>
 <h1>Scratching Post<small><span id="now">Bear</span>, then <span id="nxt">Badger</span></small></h1>
 <div id="ui">
  <div id="tune" hidden></div>
- <div id="beasts" hidden></div>
- <nav><button id="bst" aria-pressed="false">Beasts</button><button id="rnd">Randomise</button><button id="exp">Explore</button><button id="tun" aria-pressed="false">Tune</button><button id="snd" aria-pressed="false">Sound</button><button id="pau" aria-pressed="false">Pause</button></nav>
+ <div id="beasts" hidden><div id="who" role="group" aria-label="Whose place to fill"></div><div id="zoo"></div></div>
+ <nav><button id="bst" aria-pressed="false">Beasts</button><button id="rnd">Randomise</button><button id="exp">Explore</button><button id="tun" aria-pressed="false">Parameters</button><button id="snd" aria-pressed="false">Sound</button><button id="pau" aria-pressed="false">Pause</button></nav>
 </div>
 <div id="grid" hidden><canvas id="g" role="img" aria-label="Nine animals: the current one in the centre, eight variations around it. Keys 1 to 9 choose one."></canvas>
  <div><button id="more">Other eight</button><button id="done">Done</button></div></div>
@@ -134,7 +136,7 @@ class Beast{
   if(n=='exit')this.onexit?.();if(n=='enter'){this.onenter?.();this.build()}}
  next(){const a=this.act,hard=!['stare','sit','recline','hide'].includes(a);
   const seq={exit:'away',away:'enter',enter:'sniff',sniff:'rise'}[a];if(seq)return this.start(seq);if(a=='rise'){this.count=0;return this.start('rub')}
-  if(!this.resident&&this.count>11&&hard)return this.start('exit');
+  if(!this.resident&&this.count>11&&hard&&(this.ready?.()??true))return this.start('exit');
   const bag=[...(this.d.shell&&this.act!='hide'?['hide','hide','hide']:[]),'rub','rub','big','big','bliss','shimmy','reach','paddle','fling','hug','hug'].concat(hard?['stare','stare','sit','recline']:[]).filter(x=>x!=a);this.start(bag[floor(random()*bag.length)])}
  target(dt){
   const p=this.p,d0=this.d,q=this.base(),t=this.t+=dt,I=p.itch,G=p.gusto,{H,L,U}=this,f=2*PI,sit=this.rs[0]*.95,low=lerp(H,sit+3,min(1,G*.92));let end=2;
@@ -167,7 +169,7 @@ class Beast{
     Object.assign(q,{c:0,quad:1,hy:this.qh()+3.5*cos(b),ln:1+.07*sin(b),tilt:1.46,nk:1.0,pitch:-.1+.07*sin(b),turn:this.dir*PI/2,yaw:this.dir*REST,lid:.2});
     if(out){if(t<.05)this.x=this.hip?.[0]??30;if(t<.42)Object.assign(q,{quad:0,tilt:-.05,hy:t<.16?H*.75:H+8,ln:t<.16?.82:1.3,a1:2.2,a2:2,lid:0,brow:1});else if(t>.72&&!this.hit)this.land();if(t>1.05)q.walk=1;if(this.x>this.edge+200)end=0}
     else{q.walk=1;if(t<=dt*1.5){this.x=this.edge+200;this.s.c=0;this.s.turn=-PI/2;this.s.yaw=-REST;this.tail=[]}if(this.x<this.stop())end=0}break}
-   case'away':end=1.2+this.r;Object.assign(q,{c:0,quad:1,tilt:1.46,nk:1.1});break;
+   case'away':end=this.wait?.()?99:1.2+this.r;Object.assign(q,{c:0,quad:1,tilt:1.46,nk:1.1});break;
    case'sniff':end=2;Object.assign(q,{c:0,quad:1,hy:this.qh(),tilt:1.46,nk:.9+.2*sin(t*5),pitch:.1+.35*sin(t*2.4),ln:1+.04*sin(t*16),turn:-PI/2,yaw:t>1.2&&t<1.85?-.05:-REST,lid:t>1.2?.42:.1});break;
    case'rise':{end=2.3;const u=antic((t-.1)/.75),uc=clamp(u,0,1),w=ease((t-1.15)/.6),x=ease((t-.3)/.6);
     Object.assign(q,{c:w,quad:1-ease(t/.5),hy:lerp(this.qh(),H,u),ln:t<.2?.8:lerp(1.25,1,ease((t-.6)/.4)),tilt:lerp(1.46,lerp(.1,-.1,w),u),nk:lerp(1,.12,uc),pitch:.4*uc,turn:lerp(-PI/2,PI/2,w),yaw:lerp(-REST,REST,ease((t-1.05)/.55)),a1:1.5,a2:1.3,brow:1});
@@ -357,8 +359,8 @@ function build(){
  for(let i=0;i<260;i++){const u=r(),sd=r()<.65,px=sd?lerp(ox+125*s,ox+330*s,u**1.2)+(r()-.3)*30*s:lerp(ox+70*s,ox-150*s,u)-r()*22*s,py=lerp(hz,oy+190*s,u**1.7);x.globalAlpha=.35+.4*r();x.strokeStyle=r()<.7?C.moss:C.leaf;x.lineWidth=(1+u*1.6)*s;x.beginPath();x.moveTo(px,py);x.lineTo(px+(r()-.5)*5*s,py-(3+u*9)*s);x.stroke()}
  x.globalAlpha=1;
  for(const[px,d,w]of[[-95,-48,19],[-160,-60,14],[-215,-30,24],[-300,-52,15],[-390,-25,24],[-480,-50,18],[-570,-30,26],[235,-55,10],[275,-38,13],[330,-50,11],[372,-18,18],[430,-44,14],[500,-30,20],[590,-40,18]]){
-  const X=ox+px*s,Y=oy+d*s;if(X<-40*s||X>Wd+40*s)continue;x.globalAlpha=.35;x.fillStyle=C.near;x.beginPath();x.ellipse(X+6*s,Y,w*1.3*s,3.5*s,0,0,7);x.fill();x.globalAlpha=1;
-  stick(x,r,X,Y,w*s,Y+20,(r()-.5)*(px>0?.2:.05),px>0?C.bark:C.trunk,C.bark,C.lichen,px>0?7:3)}
+  const X=ox+px*s,Y=oy+d*s;if(X<-40*s||X>Wd+40*s)continue;x.save();if(shown().some(p=>abs(p.at[0]-6-px)<20)){x.beginPath();x.rect(0,0,0,0);x.clip()}x.globalAlpha=.35;x.fillStyle=C.near;x.beginPath();x.ellipse(X+6*s,Y,w*1.3*s,3.5*s,0,0,7);x.fill();x.globalAlpha=1;
+  stick(x,r,X,Y,w*s,Y+20,(r()-.5)*(px>0?.2:.05),px>0?C.bark:C.trunk,C.bark,C.lichen,px>0?7:3);x.restore()}
  [c,x]=layer();front=c;const R=Wd/s>560;
  {const w=(R?74:46)*s,X=R?ox-min(330*s,ox*.78):4*s,Y=oy+(R?66:74)*s;stick(x,r,X,Y,w,Y+20,-.01,C.bark,C.near,C.lichen,0);
   for(let i=0;i<60;i++){x.globalAlpha=.2+.4*r();x.fillStyle=r()<.6?C.lichen:C.moss;x.beginPath();x.ellipse(X+(r()-.5)*w*.75,r()*Y,w*(.03+r()*.08),w*(.03+r()*.13),0,0,7);x.fill()}
@@ -374,18 +376,39 @@ function tree(g,C,sway,top,seed=0,who){ // the scratching tree: right face at x=
  g.strokeStyle=C.moss;g.lineWidth=2.4;for(let i=0;i<22;i++){const x=-w-8+i*2.4;g.beginPath();g.moveTo(x,2);g.lineTo(x+hash(i)*4,-5-abs(hash(i+2))*15);g.stroke()}g.globalAlpha=1}
 function size(){
  Wd=innerWidth;Hd=innerHeight;dpr=min(2,devicePixelRatio||1);cv.width=Wd*dpr;cv.height=Hd*dpr;
- const ui=$('ui').offsetHeight,av=Hd-ui,s=min(Wd/330,av/400);V={s,ui,ox:Wd/2-34*s,oy:av-min(av*.2,90*s)};bear.edge=(Wd-V.ox)/s;pal.edge=(Wd-V.ox-PX*s)/(s*PS);build()}
+ const ui=$('ui').offsetHeight,av=Hd-ui,s=min(Wd/330,av/400);V={s,ui,ox:Wd/2-34*s,oy:av-min(av*.2,90*s)};bear.edge=(Wd-V.ox)/s;place();build()}
 
 /* ---------- main loop ---------- */
-let bear=new Beast(P),pal=new Beast(defaults(P.sp=='dinosaur'?other(P.sp):'dinosaur')),nextUp=pal.sp,bits=[],sway=0,sv=0,shake=0,paused=matchMedia('(prefers-reduced-motion:reduce)').matches,clock=0,last=0,exploring=false,cells=[],dirty=false;
-const PS=.36,PX=112,PY=-58; // the queue: whoever is at the far tree comes to the near one next
-pal.hurry=1.7;pal.count=2;bear.onexit=()=>{nextUp=pal.sp;if(!['exit','away','enter'].includes(pal.act))pal.start('exit')};
+let bear=new Beast(P),pals=[],nextUp=null,mover=null,turn=0,sel=0,bits=[],sway=0,sv=0,shake=0,paused=matchMedia('(prefers-reduced-motion:reduce)').matches,clock=0,last=0,exploring=false,cells=[],dirty=false;
+// Trees in the wood, [x, y, scale], in the order they fill up. A narrow screen has room for the first three.
+const SPOTS=[[112,-58,.36],[-82,-63,.31],[160,-44,.38],[-142,-50,.34],[226,-52,.37]];
+const FAR='scratching-post-far',busy=p=>['exit','away','enter'].includes(p.act),shown=()=>pals.filter(p=>p.at);
+// Measured as if no tray were open, so that opening one doesn't make room for more
+const fits=([x])=>{const z=min(Wd/330,(Hd-$('bst').offsetHeight)/400);return x+38<Wd/2/z+34&&x-20>61-Wd/2/z},room=()=>SPOTS.filter(fits).length;
+// p.fixed: chosen in the Beasts tray, so it takes turns with the front one and the cast stays the same; otherwise newcomers wander through
+function join(sp){const p=new Beast(defaults(sp||other(bear.sp,...pals.map(q=>q.sp))));p.hurry=1.7;p.count=2+pals.length*3;p.fixed=p.resident=!!sp;
+ p.onenter=()=>{p.sp=p.heir||(p.fixed?p.sp:other(bear.sp,nextUp,...pals.map(q=>q.sp)));p.heir=null;if(mover==p)mover=null;keep();label()};pals.push(p);return p}
+const keep=()=>{try{localStorage.setItem(FAR,JSON.stringify(pals.map(p=>p.fixed?p.heir||p.sp:null)))}catch{}};
+function place(){const free=SPOTS.filter(fits);for(const p of pals){const i=free.indexOf(p.at);if(i<0)p.at=null;else free.splice(i,1)}
+ for(const p of pals){p.at??=free.shift()||null;if(p.at)p.edge=(Wd-V.ox-p.at[0]*V.s)/(V.s*p.at[2])}}
+const due=()=>{const a=shown();for(let i=0;i<a.length;i++){const p=a[(turn+i)%a.length];if(!busy(p))return p}return a[turn%a.length]};
+{let far;try{far=JSON.parse(localStorage.getItem(FAR))}catch{}if(!Array.isArray(far)||!far.length)far=[null];
+ for(const sp of far.slice(0,SPOTS.length))join(BEASTS[sp]?sp:null)}
+// the queue: when the front one leaves, the next from the wood comes round to take its place
+bear.ready=()=>shown().some(p=>!busy(p));bear.wait=()=>mover?.act=='exit';
+bear.onexit=()=>{const p=due();nextUp=p.heir||p.sp;turn=(shown().indexOf(p)+1)%shown().length;if(busy(p))return;mover=p;p.heir=p.fixed?bear.sp:other(bear.sp,...pals.map(q=>q.sp));p.start('exit')};
 const puff=(x,y,n=7,big=1)=>{for(let i=0;i<n;i++)bits.push({k:'d',x:x+rnd(-26,26)*big,y:y+rnd(0,8)*big,vx:rnd(-60,60)*big,vy:rnd(8,55)*big,a:0,w:0,l:rnd(.4,.75),s:rnd(7,13)*big})};
 bear.puff=(x,y)=>puff(x,y);
-const label=()=>{$('now').textContent=BEASTS[bear.sp].n;$('nxt').textContent=BEASTS[pal.sp].n;for(const b of $('beasts').children)b.setAttribute('aria-pressed',b.dataset.sp==bear.sp)};
-bear.onenter=()=>{P.sp=bear.sp=nextUp;save();label()};pal.onenter=()=>{pal.sp=other(bear.sp,nextUp);label()};
+function label(){const p=due();$('now').textContent=BEASTS[bear.sp].n;$('nxt').textContent=BEASTS[nextUp||p.heir||p.sp].n;
+ const a=[bear,...shown()];sel=min(sel,a.length-1);const w=$('who'),html=a.map((_,i)=>`<button data-i="${i}"><small>${i?'Behind':'In front'}</small><span></span></button>`).join('')+(shown().length<room()?'<button data-add>Add another</button>':'')+(sel&&a.length>2?'<button data-del>Remove</button>':'');
+ if(w._h!=html){w._h=html;w.innerHTML=html}
+ a.forEach((q,i)=>{const b=w.children[i];b.lastChild.textContent=i&&!q.fixed?'Anyone':BEASTS[q.sp].n;b.setAttribute('aria-pressed',i==sel)});
+ const now=sel&&!a[sel].fixed?'':a[sel].sp;for(const b of $('zoo').children){b.setAttribute('aria-pressed',b.dataset.sp==now);if(!b.dataset.sp)b.hidden=!sel}}
+bear.onenter=()=>{P.sp=bear.sp=nextUp||bear.sp;nextUp=null;save();label()};
+// put a beast at one of the far trees at once; no species means anyone
+function settle(p,sp){p.fixed=p.resident=!!sp;p.sp=sp||other(bear.sp,...pals.map(q=>q.sp));p.heir=null;if(mover==p)mover=null;p.tail=[];p.ohd=null;p.build();p.start('rub');Object.assign(p.s,{c:1,quad:0,turn:PI/2,yaw:REST,tilt:-.1});p.count=2;p.v.ln=4;if(paused)p.step(1/60);keep();label()}
 function sim(dt){
- bear.step(dt);pal.step(dt);const rub=bear.s.c>.8?abs(bear.vy):0;shake=lerp(shake,rub,.08);
+ bear.step(dt);for(const p of shown())p.step(dt);const rub=bear.s.c>.8?abs(bear.vy):0;shake=lerp(shake,rub,.08);
  sv+=((-rub*.05*Math.sign(bear.vy))*90-sway*90-sv*4)*dt;sway+=sv*dt;
  if(rub>60&&random()<dt*rub*.07)bits.push({k:random()<.55&&!bear.d.toes?'h':'b',x:rnd(0,5),y:bear.sh[1]-rnd(0,80),vx:rnd(-12,34),vy:rnd(-10,45),a:rnd(0,6),w:rnd(-5,5),l:rnd(1.4,2.6)});
  if(random()<dt*(.12+shake*.006))bits.push({k:'l',x:rnd(-150,190),y:(V.oy/V.s)+10,vx:0,vy:-30,a:rnd(0,6),w:rnd(-2,2),l:14,p:rnd(0,6)});
@@ -394,7 +417,7 @@ function sim(dt){
  bits=bits.filter(b=>b.l>0).slice(-160)}
 function draw(){
  const{s,ox,oy}=V;g.setTransform(1,0,0,1,0,0);g.drawImage(back,0,0);g.lineCap=g.lineJoin='round';
- g.setTransform(dpr*s*PS,0,0,dpr*s*PS,dpr*(ox+PX*s),dpr*(oy+PY*s));g.globalAlpha=.35;g.fillStyle=C.near;g.beginPath();g.ellipse(20,0,80,10,0,0,7);g.fill();g.globalAlpha=1;tree(g,C,0,(oy+PY*s)/(s*PS)+20,7,pal);pal.draw(g,C);
+ for(const p of shown().sort((a,b)=>a.at[1]-b.at[1])){const[px,py,k]=p.at;g.setTransform(dpr*s*k,0,0,dpr*s*k,dpr*(ox+px*s),dpr*(oy+py*s));g.globalAlpha=.35;g.fillStyle=C.near;g.beginPath();g.ellipse(20,0,80,10,0,0,7);g.fill();g.globalAlpha=1;tree(g,C,0,(oy+py*s)/(s*k)+20,7+px,p);p.draw(g,C)}
  g.setTransform(dpr*s,0,0,dpr*s,dpr*ox,dpr*oy);
  g.globalAlpha=.4;g.fillStyle=C.near;g.beginPath();g.ellipse(-14,3,32,6,0,0,7);g.fill();if(bear.act!='away'){const q=bear.s.quad>.5,xs=[bear.hip[0],bear.foot[0][0],bear.foot[1][0],q?bear.hand[0][0]:bear.hip[0]],a=min(...xs),b=max(...xs);g.beginPath();g.ellipse((a+b)/2+5,0,abs(b-a)/2+24,7,0,0,7);g.fill()}g.globalAlpha=1;
  tree(g,C,sway,oy/s+40,0,bear);
@@ -419,23 +442,26 @@ $('exp').onclick=()=>explore(true);$('done').onclick=()=>explore(false);$('more'
 
 /* ---------- controls ---------- */
 $('tune').innerHTML=KEYS.map(k=>`<label for="p-${k}">${DEF[k][0]}<input id="p-${k}" type="range" min="${DEF[k][1]}" max="${DEF[k][2]}" step="any"></label>`).join('')+'<button id="rst">Reset sliders</button>';
-function apply(swap){bear.p=P;if(swap&&bear.sp!=P.sp||swap=='force'){bear.sp=P.sp;bear.tail=[];bear.build();bear.ohd=null;if(bear.s.c>.5)puff(45,90,16,1.9);else{const n=nextUp;bear.start('rub');Object.assign(bear.s,{c:1,quad:0,turn:PI/2,yaw:REST,tilt:-.1});nextUp=n}bear.count=min(bear.count,3);bear.v.ln=4}if(pal.sp==bear.sp){pal.sp=nextUp=other(bear.sp);pal.tail=[];pal.ohd=null;pal.build()}bear.build();for(const k of KEYS)$('p-'+k).value=P[k];dirty=true;save();label();if(paused)bear.step(1/60)}
-$('beasts').innerHTML=[...NAMES].sort().map(n=>`<button data-sp="${n}" aria-pressed="false"><canvas width="168" height="168"></canvas>${BEASTS[n].n}</button>`).join('');
+function apply(swap){bear.p=P;if(swap&&bear.sp!=P.sp||swap=='force'){bear.sp=P.sp;bear.tail=[];bear.build();bear.ohd=null;if(bear.s.c>.5){puff(45,90,16,1.9);if(mover?.fixed)mover.heir=P.sp}else{if(mover?.fixed)mover.heir=nextUp;nextUp=null;bear.start('rub');Object.assign(bear.s,{c:1,quad:0,turn:PI/2,yaw:REST,tilt:-.1})}bear.count=min(bear.count,3);bear.v.ln=4}for(const p of pals)if(!p.fixed&&p.sp==bear.sp&&p!=mover)settle(p);bear.build();for(const k of KEYS)$('p-'+k).value=P[k];dirty=true;save();label();if(paused)bear.step(1/60)}
+$('zoo').innerHTML=['',...[...NAMES].sort()].map(n=>`<button data-sp="${n}" aria-pressed="false"><canvas width="168" height="168"></canvas>${n?BEASTS[n].n:'Anyone'}</button>`).join('');
 // each thumbnail is the real rig, posed mid-scratch and framed from hips to crown
-let drawn=false;function thumbs(){if(drawn)return;drawn=true;const pal=palette(.333);for(const b of $('beasts').children){const c=b.firstChild,x=c.getContext('2d'),n=b.dataset.sp,B=new Beast(defaults(n),true);
+let drawn=false;function thumbs(){if(drawn)return;drawn=true;const pal=palette(.333);for(const b of $('zoo').children){const c=b.firstChild,x=c.getContext('2d'),n=b.dataset.sp;if(!n){x.fillStyle=pal.deep;x.fillRect(0,0,168,168);x.fillStyle=pal.glow;x.font='900 120px "Londrina Solid","Arial Narrow",sans-serif';x.textAlign='center';x.fillText('?',84,126);continue}const B=new Beast(defaults(n),true);
  B.start('stare');B.r2=1;for(let i=0;i<50;i++){B.t=.1;B.blink=3;B.step(1/60)}B.s.yaw=.62;B.s.lid=min(B.s.lid,.2);B.s.brow=.4;
  const d=B.d,top=B.hd[1]+B.R*(d.ear=='long'?2.5:d.horn?1.75:d.ear=='tri'?1.6:1.3),bot=B.hip[1]*.62,k=160/max(top-bot,150),G=x.createLinearGradient(0,0,0,168);G.addColorStop(0,pal.leaf);G.addColorStop(1,pal.glow);x.fillStyle=G;x.fillRect(0,0,168,168);
  x.translate(84-B.hd[0]*k*.8-6,164+bot*k);x.scale(k,k);x.lineCap=x.lineJoin='round';tree(x,pal,0,top+60,3,B);B.draw(x,pal)}}
-$('beasts').onclick=e=>{const n=e.target.closest('button')?.dataset.sp;if(n){P={...P,sp:n};apply('force')}};
+$('zoo').onclick=e=>{const n=e.target.closest('button')?.dataset.sp;if(n==null)return;if(sel)settle(shown()[sel-1],n);else{P={...P,sp:n};apply('force')}};
+const regroup=()=>{turn=0;place();build();keep();label();size()};
+$('who').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('add'in b.dataset){const p=join(null);regroup();sel=shown().indexOf(p)+1}
+ else if('del'in b.dataset){const p=shown()[sel-1];if(mover==p)mover=null;pals.splice(pals.indexOf(p),1);sel--;regroup()}else sel=+b.dataset.i;label();$('who').children[sel].focus();size()};
 for(const k of KEYS)$('p-'+k).oninput=e=>{P[k]=+e.target.value;apply()};
 $('rnd').onclick=()=>{P=randomP();apply(true)};$('rst').onclick=()=>{P=defaults(P.sp);apply()};
-const panel=(b,p)=>$(b).onclick=()=>{const open=$(p).hidden;for(const[x,y]of[['tun','tune'],['bst','beasts']]){const on=y==p&&open;$(y).hidden=!on;if(on&&y=='beasts'){thumbs();$('beasts').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'})}$(x).setAttribute('aria-pressed',on)}size()};panel('tun','tune');panel('bst','beasts');
+const panel=(b,p)=>$(b).onclick=e=>{const open=$(p).hidden||e.keep;for(const[x,y]of[['tun','tune'],['bst','beasts']]){const on=y==p&&open;$(y).hidden=!on;if(on&&y=='beasts'){thumbs();$('zoo').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'})}$(x).setAttribute('aria-pressed',on)}size()};panel('tun','tune');panel('bst','beasts');
 const setPause=v=>{paused=v;$('pau').textContent=v?'Play':'Pause';$('pau').setAttribute('aria-pressed',v)};$('pau').onclick=()=>setPause(!paused);setPause(paused);
 addEventListener('keydown',e=>{if(exploring){if(e.key=='Escape')explore(false);else if(e.key>='1'&&e.key<='9')pick(e.key-1)}});
 // drag the bear to do the scratching yourself
-const inBear=e=>{const x=(e.clientX-V.ox)/V.s,y=(V.oy-e.clientY)/V.s;return bear.s.c>.9&&x>-25&&x<120&&y>-15&&y<280};let g0=0,gh=0;
-cv.onpointerdown=e=>{if(inBear(e)){cv.setPointerCapture(e.pointerId);g0=e.clientY;gh=bear.s.hy;bear.grab=gh;cv.style.cursor='grabbing';if(paused)setPause(false)}};
-cv.onpointermove=e=>{if(bear.grab!=null)bear.grab=gh-(e.clientY-g0)/V.s;else cv.style.cursor=inBear(e)?'grab':''};
+const inBear=e=>{const x=(e.clientX-V.ox)/V.s,y=(V.oy-e.clientY)/V.s;return bear.s.c>.9&&x>-25&&x<120&&y>-15&&y<280};const inWood=e=>shown().findIndex(p=>{const k=V.s*p.at[2],x=(e.clientX-V.ox-p.at[0]*V.s)/k,y=(V.oy+p.at[1]*V.s-e.clientY)/k;return p.s.c>.5&&x>-40&&x<110&&y>-10&&y<260})+1;let g0=0,gh=0;
+cv.onpointerdown=e=>{if(inBear(e)){cv.setPointerCapture(e.pointerId);g0=e.clientY;gh=bear.s.hy;bear.grab=gh;cv.style.cursor='grabbing';if(paused)setPause(false)}else if(inWood(e)){sel=inWood(e);label();$('bst').onclick({keep:true})}};
+cv.onpointermove=e=>{if(bear.grab!=null)bear.grab=gh-(e.clientY-g0)/V.s;else cv.style.cursor=inBear(e)?'grab':inWood(e)?'pointer':''};
 cv.onpointerup=cv.onpointercancel=()=>{if(bear.grab!=null){bear.grab=null;bear.start('stare');cv.style.cursor=''}};
 
 /* ---------- sound: breeze, bark rasp, the odd bird ---------- */
@@ -450,9 +476,9 @@ function noise(dt){if(!ac)return;const v=paused||exploring||bear.s.c<.8?0:abs(be
 
 function advance(dt){clock+=dt;tick=floor(clock*8);for(let n=Math.ceil(dt*120-1e-6),i=0;i<n;i++){if(exploring)cells.forEach(c=>c.b.step(dt/n));else sim(dt/n)}}
 function frame(now){const dt=min(.05,(now-last)/1000||0);last=now;if(dirty){dirty=false;build()}if(!paused)advance(dt);noise(dt);exploring?draw9():draw();requestAnimationFrame(frame)}
-addEventListener('resize',size);size();apply();
+addEventListener('resize',()=>{size();label()});size();apply();
 for(let i=0;i<40;i++)sim(1/60);
 requestAnimationFrame(frame);
-if(location.hash=='#test')window.T={bear,pal,advance,draw,set:p=>{Object.assign(P,p);apply();build()},go:a=>bear.start(a),pick:n=>{P={...P,sp:n};apply('force');bits=[]},NAMES,next:n=>{nextUp=n},step:n=>{for(let i=0;i<n;i++)advance(1/60)},explore,setPause};
+if(location.hash=='#test')window.T={bear,get pal(){return pals[0]},get pals(){return pals},settle,shown,advance,draw,set:p=>{Object.assign(P,p);apply();build()},go:a=>bear.start(a),pick:n=>{P={...P,sp:n};apply('force');bits=[]},NAMES,next:n=>{nextUp=n},step:n=>{for(let i=0;i<n;i++)advance(1/60)},explore,setPause};
 }
 </script></body></html>

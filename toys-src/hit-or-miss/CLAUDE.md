@@ -16,6 +16,7 @@ It came as a handover from a claude.ai artifact on 2026-12-30 and is now publish
 - `tools/fetch_natural_earth.sh` — downloads the source layers into `tools/ne/` (about 50 MB; gitignored).
 - `tests/table.mjs` — whole games for 1 to 4 players round one device, opened from disk.
 - `tests/options.mjs` — the time limit, a map that stays put, scoring, looking round the scoring screen, ending early.
+- `tests/asked.mjs` — no place comes twice until its set runs out, across reloads, and the button that forgets them.
 - `tests/lan.mjs` — a whole game over real WebRTC: a host sharing its device, two phones and a latecomer.
   `shared/test/lan.mjs hit-or-miss` covers joining, reconnecting and wrong codes.
 
@@ -51,6 +52,11 @@ itself, a one-player copy, or (`lan`) this device's picture of the host's game.
   `limit` (seconds a pin, or 0), `swing`, `list` (indices into `PLACES`), `r` (round), `order`, `turn`, `pins`
   (null: out of time), `pts`, `wins`, `km`, `shots`, `played` (rounds scored), `scored`.
   Set-up choices persist in `localStorage['hit-or-miss.setup']`.
+- **Places asked** `asked` (names, so that editing `PLACES` does no harm) is kept in `localStorage['hit-or-miss.asked']`,
+  as Quizbuzz keeps its questions. A place joins it when its round starts, not when it is drawn. `draw()` deals unasked
+  places first; when too few are left for a game it uses them all, forgets the rest of the set and deals from those.
+  The set-up and host cards show how many of the chosen set have gone, with a "Forget asked places" button, which
+  forgets both sets. With a phone each, only the host's device remembers.
 - **Seats** `seats(n)`: 1 player upright at the bottom edge; 2 at the short ends (left/right in landscape,
   bottom/top in portrait); 3-4 at corners (BL, TL, TR, BR), facing in at 45 degrees. Each seat is `{x,y,a}`
   where `a` is the clockwise rotation that puts north away from that player.

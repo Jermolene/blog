@@ -45,3 +45,5 @@ node dropdowns.mjs       # pictures of the main dropdowns, to check by eye
 ## Fonts
 
 All free: Onebit Sans is original, Chicago Kare is by Duane King (MIT, with its units per em changed to 768), and W95FA is by Alina Sava (SIL OFL 1.1, in `licences/`).
+
+The published demonstration wikis are separate: `demo-wikis/{lacquer,onebit,bevel}` in the repo root, built by `bld.sh`. The wiki in this folder holds all three looks and is only for the tests.

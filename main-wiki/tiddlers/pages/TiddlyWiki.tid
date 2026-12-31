@@ -30,11 +30,15 @@ Your wiki needs to be online to open the library. The plugins you install are sa
 
 !! The looks
 
-These three make the whole of ~TiddlyWiki look like an old desktop. Each has its own settings, where you can adjust every detail, randomise the lot, or explore eight variations at a time: choose one you like and it is applied to your wiki, with eight more like it to choose from.
+These three make the whole of ~TiddlyWiki look like an old desktop. Each has a demo wiki to try, and its own settings, where you can adjust every detail, randomise the lot, or explore eight variations at a time: choose one you like and it is applied to your wiki, with eight more like it to choose from.
 
 Use one at a time. Lacquer restyles the wiki as soon as it is installed, so switch off "Apply Lacquer to the whole wiki" in its settings before choosing Onebit or Bevel.
 
 !!! Lacquer
+
+<<screenshot-link "/tiddlywiki/lacquer/" "A TiddlyWiki with pinstriped windows, traffic lights and blue gel buttons">>
+
+[ext[Try the Lacquer demo|/tiddlywiki/lacquer/]]
 
 Shiny gel buttons, pinstripes and traffic lights, after Mac OS X in 2001. It also provides matching controls, such as buttons, sliders and progress bars, to use in your own tiddlers. Its settings are in the control panel, under ''Settings'', then ''Lacquer''.
 
@@ -44,6 +48,10 @@ Shiny gel buttons, pinstripes and traffic lights, after Mac OS X in 2001. It als
 
 !!! Onebit
 
+<<screenshot-link "/tiddlywiki/onebit/" "A TiddlyWiki in black and white pixels, with striped title bars">>
+
+[ext[Try the Onebit demo|/tiddlywiki/onebit/]]
+
 One ink, one paper and square pixels, after the Macintosh of 1985, with its own pixel fonts. Choose it in the control panel, under ''Appearance'', then ''Theme''. Its settings are under ''Appearance'', then ''Onebit''.
 
 |!Title |<<literal "$:/themes/jermolene/onebit">> |
@@ -51,6 +59,10 @@ One ink, one paper and square pixels, after the Macintosh of 1985, with its own 
 |!Source |[[themes/jermolene/onebit|https://github.com/Jermolene/blog/tree/master/themes/jermolene/onebit]] on ~GitHub |
 
 !!! Bevel
+
+<<screenshot-link "/tiddlywiki/bevel/" "A TiddlyWiki with grey bevelled windows, navy title bars and a taskbar">>
+
+[ext[Try the Bevel demo|/tiddlywiki/bevel/]]
 
 Two-pixel bevels, navy title bars and a taskbar with a Start menu, after Windows 95, in 13 colour schemes. Choose it in the control panel, under ''Appearance'', then ''Theme''. Its settings are under ''Appearance'', then ''Bevel''.
 

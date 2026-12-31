@@ -6,13 +6,14 @@ The published file is `static-assets/toys/scratching-post/index.html`, edited in
 
 ## What it does
 
-- Front animal scratches on the near tree; a second animal (drawn at 0.36 scale) scratches on a far tree. When the front one leaves, the back one walks round and takes its place, and a new animal arrives at the back. Header shows "X, then Y".
+- Front animal scratches on the near tree; up to five smaller ones scratch on far trees (three on a phone). When the front one leaves, the next from the back walks round and takes its place. Header shows "X, then Y".
 - 21 species on one rig: bear, badger, cat, dog, fox, hare, lizard, otter, boar, raccoon, hedgehog, tiger, squirrel, panda, crocodile, dinosaur (biped T. rex), turtle (rigid shell, can hide), hippo, giraffe (long neck), camel (two humps), mouse.
 - Actions: `rub big bliss shimmy reach paddle fling hug sit recline stare`, turtle-only `hide`, and the cycle `exit → away → enter → sniff → rise → rub`.
 - Drag the front animal up and down to scratch it yourself.
-- UI bar: Beasts (thumbnail tray), Randomise, Explore (3×3: current + 8 mutations, alternate cells switch species; tap to adopt, keys 1–9), Tune (sliders + Reset sliders), Sound (Web Audio: breeze, bark rasp following rub speed, birds), Pause/Play.
+- The Beasts tray starts with a row of places: In front, then one Behind for each far tree, with Add another and Remove. Pick a place, then a beast. "Anyone" in a place behind lets newcomers wander through it. Tapping an animal in the wood opens the tray at its place.
+- UI bar: Beasts (places and thumbnails), Randomise, Explore (3×3: current + 8 mutations, alternate cells switch species; tap to adopt, keys 1–9), Parameters (sliders + Reset sliders), Sound (Web Audio: breeze, bark rasp following rub speed, birds), Pause/Play.
 - Sliders: itch, gusto, squash and stretch, looseness, heft, lankiness, head, ears, snout, tail, time of day (dawn → day → autumn dusk → greyscale night-vision with glowing eyes).
-- State saved to `localStorage['scratching-post-2']` (species + slider values).
+- State saved to `localStorage['scratching-post-2']` (front species + slider values) and `localStorage['scratching-post-far']` (the places behind, in order: a species, or null for anyone).
 
 Keep these: randomise, reset, and an 8-way explorer of parameter space (modelled on Spotty Sphericle on jermolene.com).
 
@@ -26,7 +27,7 @@ Keep these: randomise, reset, and an 8-way explorer of parameter space (modelled
 | `cel drawing` | `smooth()` Catmull-Rom with radii, `tube()` capsule chain into a Path2D, `cel()` = ink union then fill (this is how outlines stay clean at joints). `wave()` hold-and-whip timing, `antic()` anticipation/overshoot easing |
 | `class Beast` | `target(dt)`: per-action pose targets (big `switch` on `this.act`). `step(dt)`: springs every pose channel to its target, then builds spine, neck, head position, limb IK, tail chain. Squash: `ln` channel with volume preservation (`width = ln^-0.85`), head has its own `hs` squash driven by acceleration. Ears/whiskers lag via `drag`. `draw()` → tail, far limbs, torso (+belly, markings, shell, humps), near limbs, `head()` (fake-3D sphere projection via `pt()`/`sph()`; yaw/pitch/roll) |
 | `the wood` | `build()` paints static back/front layers to offscreen canvases (rebuilt on resize or light change); `tree()` draws a trunk that bows under the rubbing animal (`Beast.face(y)`) |
-| `main loop` | `sim()` steps both animals, tree sway, debris (`bits`: hair, bark, leaves, dust puffs); `draw()`; queue wiring (`onexit/onenter`, `nextUp`) |
+| `main loop` | `SPOTS` are the far trees; `place()` gives them to `pals`, and any pal without a tree (`at`) on a narrow screen waits unseen. `join()` adds a pal, `settle()` changes one at once. A chosen pal is `fixed`: it only leaves its tree to go to the front, and the one it replaces comes back to its place (`heir`), so the cast stays the same. `sim()` steps all the animals, tree sway, debris (`bits`: hair, bark, leaves, dust puffs); `draw()`; queue wiring (`due`, `mover`, `nextUp`, `onexit/onenter`) |
 | `8-way explorer`, `controls`, `sound` | as named. Thumbnails: `thumbs()` poses each species with the real rig once, on first opening the tray |
 
 Coordinates: world units, y up, trunk face at x=0, ground y=0; `V.s` maps to screen. Sim runs at a fixed ~120 Hz substep inside `advance()`.
@@ -38,6 +39,8 @@ Style note: the code is dense (short names, long lines) because it was written f
 `node tools/snap.mjs` renders a still of every species plus a 5-minute NaN soak; `node tools/snap.mjs turtle hide recline` renders chosen actions. The `#test` URL hash exposes `window.T` (`pick, go, step, advance, draw, set, next, setPause, explore, NAMES, bear, pal`). Look at the PNGs — most regressions are visual (limbs through trunk, seams, marks escaping the body).
 
 Last soak: no NaNs over 7 simulated minutes, ~5 ms per frame (sim + draw) in headless Chromium.
+
+`node tools/cast.mjs` checks the places behind: choosing, adding, removing, taking turns, reloading and narrow screens.
 
 ## Known gaps / next steps
 

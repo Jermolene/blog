@@ -49,6 +49,7 @@ The sixth photo, which "Rainbow on a letter" was tuned against, shows a handwrit
 - The surface shader `fsl` lights a procedural surface with the accumulated light. `mat` selects it: 0 paper, 1 letter (a canvas texture of lines from Newton's *Opticks* set in Pinyon Script, tiled), 2 paper with a mahogany edge, 3 mahogany, 4 satin, 5 the user's picture.
 - `fsc` adds depth of field (a golden-angle disc blur, with radius taken from depth relative to the `focus` line).
 - The user's picture is not persisted across reloads.
+- The picture gets six times the ambient light of the other surfaces, or it is nearly black away from the rainbow. `picture()` opens files with `createImageBitmap`, then as an `<img>`; Chrome can do neither with HEIC, and says so in `#picmsg` beside the button.
 
 ## Render pipeline (`frame(tiles, alpha, K)`)
 
@@ -95,6 +96,7 @@ Browser support: Chrome 129+, and Safari 26 (iOS/iPadOS/macOS 26) for HDR WebGPU
 ```
 cd toys-src/lustre/tests       # Playwright is installed in toys-src
 node interactions.mjs          # every control must change the picture; flags anything under 3
+node picture.mjs               # Your picture: shown, replaced, and a clear message when a file won't open
 node render-presets.mjs 4 640  # converged stills of all presets + 4 random → tests/out/
 (cd ../../../static-assets && npx http-server -p 8123 -s) & node hdr.mjs   # HDR canvas values + PQ PNG decode
 ```

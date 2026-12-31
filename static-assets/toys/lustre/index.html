@@ -59,6 +59,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--blue
 .chips button{background:var(--pane2);font-size:15px}
 .chips button[aria-pressed=true]{background:var(--ink);color:#fff}
 #code{width:100%;height:44px;border:1.5px solid var(--ink);background:#fff;padding:0 10px;border-radius:0}
+#picmsg{margin:6px 0;font-size:15px}#picmsg:empty{display:none}
 #msg{margin:6px 0;font-size:15px;color:var(--soft);min-height:1.4em}
 #bar{grid-area:bar;background:var(--pane);border-top:1.5px solid var(--ink);padding-bottom:env(safe-area-inset-bottom,0px)}
 #bar div{display:flex;justify-content:space-between;max-width:640px;margin:auto}
@@ -191,6 +192,7 @@ void main(){
     vec2 q=M*115.;float b=ns(q)+.6*ns(q*2.1)-ns(q+vec2(.7,.5))-.6*ns(q*2.1+vec2(.7,.5));
     vec3 al=vec3(.9,.88,.86);
     if(m>.5){al=texture(I,M*vec2(.3,-.3)+.5).rgb;al*=al;}
+    if(m>4.5)amb*=6.; // your picture is lit well enough to be seen away from the rainbow
     c=al*(amb*(1.+b*.35*fine)+E*max(0.,1.+b*1.1*fine));
   }else if(m<3.5){
     float g1=ns(vec2(M.x*46.+2.*ns(M*vec2(3.,.6)),M.y*1.6)),g2=ns(vec2(M.x*150.,M.y*7.)),g3=ns(vec2(M.x*310.,M.y*24.));
@@ -333,7 +335,9 @@ function letter(){const N=2048,q=document.createElement('canvas');q.width=q.heig
   g.fillStyle=g.strokeStyle='#0d0c10';g.lineWidth=6.5;g.lineJoin='round';L.forEach((t,i)=>{let z=178;g.font=z+'px "Pinyon Script",cursive';z*=Math.min(1,1980/g.measureText(t).width);g.font=z+'px "Pinyon Script",cursive';const x=[0,130,420,0,240,60,0,-60][i];for(const o of[-N,0,N]){g.fillText(t,x+o,i*256+180);g.strokeText(t,x+o,i*256+180)}});
   upload(tex[0],q);if(!own)upload(tex[1],q)}
 let own=false;letter();document.fonts?.load('80px "Pinyon Script"').then(()=>{letter();still=-1;dirty=true}).catch(()=>{});
-window.lustrePicture=async f=>{const b=await createImageBitmap(f),k=Math.min(1,2048/Math.max(b.width,b.height)),q=document.createElement('canvas');q.width=q.height=2048;const g=q.getContext('2d');const z=2048/Math.min(b.width,b.height);g.drawImage(b,(2048-b.width*z)/2,(2048-b.height*z)/2,b.width*z,b.height*z);upload(tex[1],q);own=true;still=-1;dirty=true};
+// Some files open as an <img> but not as an ImageBitmap (HEIC photos in some versions of Safari, SVGs)
+const picture=async f=>{try{return await createImageBitmap(f)}catch(e){const u=URL.createObjectURL(f),i=new Image();try{i.src=u;await i.decode();const w=i.naturalWidth||1024,h=i.naturalHeight||1024,q=document.createElement('canvas'),z=Math.min(1,4096/Math.max(w,h));q.width=Math.max(1,w*z);q.height=Math.max(1,h*z);q.getContext('2d').drawImage(i,0,0,q.width,q.height);return q}finally{URL.revokeObjectURL(u)}}};
+window.lustrePicture=async f=>{const b=await picture(f),q=document.createElement('canvas');q.width=q.height=2048;const g=q.getContext('2d');const z=2048/Math.min(b.width,b.height);g.drawImage(b,(2048-b.width*z)/2,(2048-b.height*z)/2,b.width*z,b.height*z);upload(tex[1],q);own=true;still=-1;dirty=true};
 
 // Wavelength to linear RGB (CIE fit by Wyman et al.), t=0 red to 1 violet. Negative values are kept: the buffers are float.
 function wl(t){const l=655-t*215,g=(m,a,b)=>Math.exp(-.5*((l-m)*(l<m?a:b))**2);
@@ -491,7 +495,7 @@ function randomise(){const names=Object.keys(PRE),r=Math.random,view=[0,0,1,2,2]
 const groups=[...new Set(DEF.map(d=>d[2]))];
 $('panel').innerHTML=`<h2>Start from</h2><div class="chips">${Object.keys(PRE).map(n=>`<button data-pre="${n}">${n}</button>`).join('')}</div>
 <h2>View</h2><div class="chips"><button data-wall="0">Into the glass</button><button data-wall="1">On the wall</button><button data-wall="2">On the table</button><button id="auto" aria-pressed="false">Drift the light</button></div>`+
-groups.map(g=>`<div data-g="${g}"><h2>${g}</h2>${g==='The glass'?`<div class="chips">${CUTS.map((c,i)=>`<button data-cut="${i}">${c}</button>`).join('')}<button class="recut">Recut</button></div>`:g==='The table'?`<div class="chips">${MATS.map((c,i)=>`<button data-mat="${i}">${c}</button>`).join('')}</div><input type="file" id="pic" accept="image/*" hidden>`:g==='The ribbon'?`<div class="chips"><button class="recut">Recast</button></div>`:''}${DEF.filter(d=>d[2]===g).map(([k,l,,a,b])=>`<div class="row" data-r="${k}"><label for="p-${k}">${l}</label><input type="range" id="p-${k}" data-k="${k}" min="${a}" max="${b}" step="${INT[k]?1:(b-a)/400}"></div>`).join('')}</div>`).join('')+
+groups.map(g=>`<div data-g="${g}"><h2>${g}</h2>${g==='The glass'?`<div class="chips">${CUTS.map((c,i)=>`<button data-cut="${i}">${c}</button>`).join('')}<button class="recut">Recut</button></div>`:g==='The table'?`<div class="chips">${MATS.map((c,i)=>`<button data-mat="${i}">${c}</button>`).join('')}</div><input type="file" id="pic" accept="image/*" hidden><p id="picmsg" role="status"></p>`:g==='The ribbon'?`<div class="chips"><button class="recut">Recast</button></div>`:''}${DEF.filter(d=>d[2]===g).map(([k,l,,a,b])=>`<div class="row" data-r="${k}"><label for="p-${k}">${l}</label><input type="range" id="p-${k}" data-k="${k}" min="${a}" max="${b}" step="${INT[k]?1:(b-a)/400}"></div>`).join('')}</div>`).join('')+
 `<h2>Keep</h2><div class="chips"><button id="png" hidden>Save image</button><button id="pngh" hidden>Save HDR image</button><button id="copy">Copy settings</button></div><label for="code" style="font-size:15px;color:var(--soft)">Paste settings to load them</label><input id="code" autocomplete="off" spellcheck="false"><p id="msg" role="status"></p>`;
 function sync(){for(const[k]of DEF){const e=$('p-'+k);if(e&&document.activeElement!==e||anim)e.value=P[k]}
   document.querySelectorAll('[data-wall]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.wall===P.wall));
@@ -500,7 +504,8 @@ function sync(){for(const[k]of DEF){const e=$('p-'+k);if(e&&document.activeEleme
   for(const g in IN)document.querySelector(`[data-g="${g}"]`).hidden=!IN[g].includes(P.wall);document.querySelector('[data-r="space"]').hidden=P.wall===2}
 const change=o=>{const n={...(anim?anim.b:P),...o};push();go(n)};
 $('panel').addEventListener('click',e=>{const d=e.target.dataset;if(d.pre)change({...BASE,...PRE[d.pre]});else if(d.wall){const wl=+d.wall;if(wl!==P.wall)change(wl===2?{...PRE['Ribbon on paper'],lx:P.lx*.5,ly:P.ly*.5}:wl?{wall:1,sun:.03,expo:.8,space:2.2,bulge:1,dist:.8,tilt:Math.max(P.tilt,.3),curve:Math.min(P.curve,.4)}:{wall:0,sun:.2,expo:1.9,space:1.7})}else if(d.cut)change({cut:+d.cut});else if(d.mat==='5')$('pic').click();else if(d.mat)change({mat:+d.mat});else if(e.target.className==='recut')change({seed:Math.random()*1e5|0})});
-$('pic').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{await lustrePicture(f);change({mat:5})}catch(x){$('msg').textContent='That picture could not be opened.'}e.target.value=''};
+$('pic').onchange=async e=>{const f=e.target.files[0];if(!f)return;const m=$('picmsg');m.textContent='Opening the picture…';try{await lustrePicture(f);change({mat:5});m.textContent=''}
+  catch(x){m.textContent=/\.hei[cf]$/i.test(f.name)||/hei[cf]/.test(f.type)?'This browser cannot open HEIC photos. Save it as a JPEG and choose that, or use Safari.':'This browser cannot open that file. Try a JPEG or PNG.';m.scrollIntoView({block:'nearest'})}e.target.value=''};
 $('panel').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;if(anim){P={...anim.b};anim=null}if(!e.target._on){push();e.target._on=1}P[k]=+e.target.value;if(exploring)spread();dirty=true});
 $('panel').addEventListener('change',e=>{e.target._on=0;if(e.target.dataset.k)save()});
 $('auto').onclick=()=>{auto=!auto;$('auto').setAttribute('aria-pressed',auto)};

@@ -1,0 +1,28 @@
+title: Welcome to Bevel
+
+This wiki is styled after the 1995 desktop: bevelled windows, navy title bars, property-sheet tabs, chunky dithered scroll bars, a tree view with folders for the table of contents, and a taskbar with a Start menu.
+
+!! Controls
+
+<$button>Cancel</$button> <$button class="tc-btn-big-green">OK</$button> <button disabled>Apply</button>
+
+<$checkbox tiddler="$:/temp/bv" field="a" checked="yes" unchecked="no" default="yes"> Show toolbar</$checkbox> &nbsp; <$radio tiddler="$:/temp/bv" field="r" value="1" default="1"> Large icons</$radio> <$radio tiddler="$:/temp/bv" field="r" value="2" default="1"> Small icons</$radio>
+
+<$select tiddler="$:/temp/bv" field="s" default="Tiddlers"><option>Tiddlers</option><option>Folders</option></$select> <$edit-text tiddler="$:/temp/bv" field="t" tag="input" placeholder="C:\TIDDLY\WIKI"/>
+
+<$range tiddler="$:/temp/bv" field="v" min="0" max="100" default="40"/>
+
+!! Text
+
+* A [[link to the theme|$:/themes/jermolene/bevel]] and a [[missing link]], in help-file green
+* <span class="bv-tip">Click here to begin.</span>
+
+|!Name |!Size |!Type |
+|Soup |1KB |Tiddler |
+|Bread |3KB |Tiddler |
+
+<<tabs "[[$:/themes/jermolene/bevel/readme]] [[$:/themes/jermolene/bevel/settings]]" "$:/themes/jermolene/bevel/readme">>
+
+Everything about it can be adjusted in the [[control panel|$:/ControlPanel]], under ''Appearance'', then ''Bevel''.
+
+To use it in your own wiki, add it from the [[plugin library|https://jermolene.com/tiddlywiki]].

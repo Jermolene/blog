@@ -1,0 +1,17 @@
+{
+	"description": "Demonstration of Onebit",
+	"plugins": [],
+	"themes": [
+		"tiddlywiki/vanilla",
+		"tiddlywiki/snowwhite",
+		"jermolene/onebit"
+	],
+	"build": {
+		"index": [
+			"--render",
+			"$:/core/save/all",
+			"index.html",
+			"text/plain"
+		]
+	}
+}

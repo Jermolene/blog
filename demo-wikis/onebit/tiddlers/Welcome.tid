@@ -1,0 +1,20 @@
+title: Welcome to Onebit
+
+This wiki is wearing ''Onebit'': TiddlyWiki as a 1985 desktop. One ink, one paper, square pixels. Every tiddler is a striped window — the close box on the left closes it — and the sidebar is a window too.
+
+!! Controls
+
+<$button>Cancel</$button> <$button class="tc-btn-big-green">OK</$button> <$button disabled="yes">Eject</$button>
+
+<$checkbox tiddler="$:/temp/ob" field="a" checked="yes" unchecked="no" default="yes"> Show grid</$checkbox> &nbsp; <$checkbox tiddler="$:/temp/ob" field="b" checked="yes" unchecked="no" default="no"> Fat bits</$checkbox> &nbsp; <$radio tiddler="$:/temp/ob" field="r" value="1" default="1"> Black ink</$radio> <$radio tiddler="$:/temp/ob" field="r" value="2" default="1"> Patterned</$radio>
+
+<$select tiddler="$:/temp/ob" field="s" default="Medium"><option>Small</option><option>Medium</option><option>Large</option></$select> <$edit-text tiddler="$:/temp/ob" field="t" tag="input" placeholder="Name"/> <$range tiddler="$:/temp/ob" field="v" min="0" max="100" default="40"/>
+
+!! Text
+The quick brown fox jumps over the lazy dog. ''Bold text'' comes from a QuickDraw-style smear of the regular font, exactly as it did in 1985. Here is a [[link to the theme|$:/themes/jermolene/onebit]] and a [[missing link]].
+
+<<tabs "[[$:/themes/jermolene/onebit/readme]] [[$:/core/ui/ControlPanel/Basics]]" "$:/themes/jermolene/onebit/readme">>
+
+Everything about it can be adjusted in the [[control panel|$:/ControlPanel]], under ''Appearance'', then ''Onebit''.
+
+To use it in your own wiki, add it from the [[plugin library|https://jermolene.com/tiddlywiki]].

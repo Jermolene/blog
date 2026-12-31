@@ -80,7 +80,11 @@ function withTimeout(promise,ms,what) {
 // recapture (defaults to `dir`)
 const extraTargets = [
 	{path: "archive/cecily", dir: "static-assets/archive/cecily"},
-	{path: "talkytalky", dir: "talkytalky-wiki/output", source: "talkytalky-wiki"}
+	{path: "talkytalky", dir: "talkytalky-wiki/output", source: "talkytalky-wiki"},
+	// `shared` makes a changed plugin or theme retake the picture too
+	{path: "tiddlywiki/lacquer", dir: "demo-wikis/lacquer/output", source: "demo-wikis/lacquer", shared: ["plugins/jermolene/lacquer"]},
+	{path: "tiddlywiki/onebit", dir: "demo-wikis/onebit/output", source: "demo-wikis/onebit", shared: ["themes/jermolene/onebit"]},
+	{path: "tiddlywiki/bevel", dir: "demo-wikis/bevel/output", source: "demo-wikis/bevel", shared: ["themes/jermolene/bevel"]}
 ];
 
 // Preparation before capture, keyed by target path. A recipe is an async
