@@ -444,6 +444,7 @@ function drawQR(canvas,text,px=560){
 }
 const qrDataURL=(text,px)=>drawQR(document.createElement('canvas'),text,px).toDataURL();
 
+const late=(p,ms)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error('timed out')),ms))]);
 // a camera that reads QR codes continuously into onText; returns stop()
 function reader(video,facing,onText,onError){
   let alive=true,stream=null;
@@ -453,14 +454,16 @@ function reader(video,facing,onText,onError){
     if(!alive){stream.getTracks().forEach(t=>t.stop());return}
     video.muted=true;video.playsInline=true;video.setAttribute('playsinline','');video.style.transform=facing==='user'?'scaleX(-1)':'';
     video.srcObject=stream;try{await video.play()}catch(e){}
-    let det=null;try{if('BarcodeDetector' in window&&(await BarcodeDetector.getSupportedFormats()).includes('qr_code'))det=new BarcodeDetector({formats:['qr_code']})}catch(e){}
+    // The browser's own reader is quicker, but on Android it belongs to Google Play services and can fail, hang or find
+    // nothing: so it is dropped if it fails twice running, and jsQR has a look at every third frame that it finds empty
+    let det=null,bad=0,n=0;try{if('BarcodeDetector' in window&&(await late(BarcodeDetector.getSupportedFormats(),1500)).includes('qr_code'))det=new BarcodeDetector({formats:['qr_code']})}catch(e){}
     const cv=document.createElement('canvas'),g=cv.getContext('2d',{willReadFrequently:true});
     const tick=async()=>{
       if(!alive)return;
       if(video.readyState>=2&&video.videoWidth){let t=null;
-        try{if(det){const r=await det.detect(video);if(r[0])t=r[0].rawValue}
-          else{const w=Math.min(720,video.videoWidth),h=Math.round(video.videoHeight*w/video.videoWidth);cv.width=w;cv.height=h;g.drawImage(video,0,0,w,h);
-            const r=jsQR(g.getImageData(0,0,w,h).data,w,h,{inversionAttempts:'dontInvert'});if(r)t=r.data}}catch(e){}
+        if(det)try{const r=await late(det.detect(video),1500);bad=0;if(r[0])t=r[0].rawValue}catch(e){if(++bad>1)det=null}
+        if(alive&&!t&&(!det||bad||++n%3===0))try{const w=Math.min(720,video.videoWidth),h=Math.round(video.videoHeight*w/video.videoWidth);cv.width=w;cv.height=h;g.drawImage(video,0,0,w,h);
+          const r=jsQR(g.getImageData(0,0,w,h).data,w,h,{inversionAttempts:'dontInvert'});if(r)t=r.data}catch(e){}
         if(t&&alive)onText(t)}
       setTimeout(tick,120);
     };
@@ -504,8 +507,34 @@ function waitIce(pc){return new Promise(res=>{
   const t=setTimeout(res,3000);
   pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState==='complete'){clearTimeout(t);res()}});
 })}
-async function primeCamera(){ // Safari only offers LAN candidates once the page has camera permission
-  try{const s=await navigator.mediaDevices.getUserMedia({video:true});s.getTracks().forEach(t=>t.stop())}catch(e){}
+// Browsers only offer a device's real address on the Wi-Fi once the page has camera permission; without it they give a
+// made-up .local name, which the other device may not be able to look up (Android's Chrome can't), or nothing at all.
+// Resolves with '' or what went wrong: 'none' for no camera, 'refused' for anything else
+async function primeCamera(){
+  try{const s=await navigator.mediaDevices.getUserMedia({video:true});s.getTracks().forEach(t=>t.stop());return ''}
+  catch(e){return e&&e.name==='NotFoundError'?'none':'refused'}
+}
+const plainAddress=sdp=>[...sdp.matchAll(/^a=candidate:\S+ 1 udp \d+ (\S+) \d+ typ host/gim)].some(m=>!/\.local$/i.test(m[1]));
+// Says so on the screen, over whichever game it is, if that has left this device's address hidden
+let noteUI=null;
+function addressNote(cam,sdp,hosting){
+  const show=!!cam&&!plainAddress(sdp);
+  if(!show){if(noteUI)noteUI.hidden=true;return}
+  if(noteUI&&noteUI.dismissed)return;
+  if(!noteUI){
+    const st=document.createElement('style');
+    st.textContent='.lan-note{position:fixed;z-index:2147482000;left:50%;top:calc(8px + env(safe-area-inset-top));transform:translateX(-50%);width:min(520px,calc(100vw - 16px));box-sizing:border-box;display:flex;gap:12px;align-items:center;padding:10px 12px 10px 16px;border-radius:12px;background:#111;color:#fff;font:15px/1.35 system-ui,sans-serif;text-align:left;box-shadow:0 0 0 2px #f5b83d,0 6px 24px rgba(0,0,0,.4)}.lan-note[hidden]{display:none}.lan-note.low{top:auto;bottom:calc(8px + env(safe-area-inset-bottom))}'
+      +'.lan-note button{font:600 15px/1 system-ui,sans-serif;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:#f5b83d;color:#111;flex:none}';
+    document.head.appendChild(st);
+    noteUI=document.createElement('div');noteUI.className='lan-note';noteUI.setAttribute('role','alert');
+    noteUI.innerHTML='<span></span><button type="button">OK</button>';
+    noteUI.lastChild.onclick=()=>{noteUI.hidden=noteUI.dismissed=true};
+    document.body.appendChild(noteUI);
+  }
+  noteUI.firstChild.textContent=cam==='none'
+    ?'This device has no camera, so the browser may hide it from others on the Wi-Fi. If '+(hosting?'phones can’t connect, host on a device with a camera.':'it can’t connect, try one with a camera.')
+    :'Camera access is off, so the browser may hide this device from others on the Wi-Fi. If '+(hosting?'phones can’t connect, allow the camera for this site, then reload.':'it can’t connect, allow the camera for this site, then join again.');
+  noteUI.classList.toggle('low',!hosting);noteUI.hidden=false; // clear of a phone's reply code, or the host's buttons
 }
 function keepAwake(){ // the screen stays on while this device is in a game
   if(keepAwake.on||!('wakeLock' in navigator))return;keepAwake.on=true;let lock=null;
@@ -533,7 +562,7 @@ function takeHash(keep=''){
 // onLost(pid) when a phone's link drops, and onGone(pid) if it isn't back within GRACE
 function host(game,cb={}){
   const peers=new Map(),spares=new Map(),grace=new Map(),last=new Map(),used=new Set();
-  let pending=null,n=0,cam=null,camVideo=null,errText='',errAt=0;
+  let pending=null,n=0,noCam='',cam=null,camVideo=null,errText='',errAt=0;
   let facing=/environment/.test(store.get(game.store+'.cam'))?'environment':'user'; // Quizbuzz stores it as JSON
   const api={url:'',code:'',get facing(){return facing}};
   const status=(t,err)=>call(cb,'onStatus',t||'',!!err);
@@ -581,9 +610,10 @@ function host(game,cb={}){
   async function invite(){
     if(pending){pending.dead=true;try{pending.pc.close()}catch(x){}}
     const e=line(null);pending=e;api.url=api.code='';call(cb,'onInvite','');
-    e.dc.addEventListener('open',()=>{if(pending===e){pending=null;status('');invite()}});
+    e.dc.addEventListener('open',()=>{if(noteUI)noteUI.hidden=noteUI.dismissed=true;if(pending===e){pending=null;status('');invite()}});
     try{await e.pc.setLocalDescription(await e.pc.createOffer());await waitIce(e.pc);
       if(pending!==e)return;
+      addressNote(noCam,e.pc.localDescription.sdp,true);
       api.code=pack(game,'O',e.pc.localDescription.sdp);api.url=location.origin+location.pathname+location.search+'#'+api.code;
       call(cb,'onInvite',api.url)}
     catch(err){if(pending===e)status('This device can’t make join codes: '+err.message,true)}
@@ -601,7 +631,7 @@ function host(game,cb={}){
     cam=reader(video,facing,t=>{if(looksLikeCode(t))api.accept(t)},err=>status(err,true))};
   api.unwatch=()=>{if(cam){cam();cam=null}};
   api.flip=()=>{facing=facing==='user'?'environment':'user';store.set(game.store+'.cam',JSON.stringify(facing));if(cam)api.watch(camVideo);return facing};
-  api.start=async()=>{await primeCamera();return invite()};
+  api.start=async()=>{noCam=await primeCamera();return invite()};
   api.invite=invite;
   api.send=(pid,m)=>sendOn(peers.get(pid),m);
   api.broadcast=(m,except)=>{const s=JSON.stringify(m);for(const[pid,e]of peers)if(pid!==except)sendOn(e,s)};
@@ -625,6 +655,7 @@ function guest(game,cb={}){
       dc.onopen=()=>{
         if(live&&live!==line){try{live.pc.close()}catch(x){}}
         for(const s of spares)if(s!==line)try{s.pc.close()}catch(x){}
+        if(noteUI)noteUI.hidden=true; // it got through
         live=line;spares=[];opens++;heard=now();clearTimeout(tryT);const back=rescuing;rescuing=false;
         sendOn(line,{lan:'hello',pid,info:call(cb,'hello')||{}});
         if(!ping){keepAwake();
@@ -667,10 +698,11 @@ function guest(game,cb={}){
   // join with the host's code (a link, a scan or a paste); resolves with the reply code, which onReply also gets
   api.join=async text=>{
     const{sdp}=unpack(game,text,'O');
-    await primeCamera();
+    const noCam=await primeCamera();
     const line={pc:new RTCPeerConnection({iceServers:[]}),first:true};wire(line);
     await line.pc.setRemoteDescription({type:'offer',sdp});
     await line.pc.setLocalDescription(await line.pc.createAnswer());await waitIce(line.pc);
+    addressNote(noCam,line.pc.localDescription.sdp,false);
     api.reply=pack(game,'A',line.pc.localDescription.sdp);call(cb,'onReply',api.reply);
     return api.reply;
   };
