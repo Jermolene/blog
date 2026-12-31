@@ -1,7 +1,8 @@
 // Hit or Miss with a phone each: a whole game over real WebRTC between separate Chromium processes. The host shares its
 // device with a second player; Ann and Bob join by link; Cat joins part way through. Checks that everyone pins at once,
 // that no pin reaches another device before the reveal, that every device agrees on the scores, that a pin
-// sent as the link drops still counts, that the host can stop waiting for somebody, and playing again.
+// sent as the link drops still counts, that the host can stop waiting for somebody, playing again,
+// leaving, stopping, and the time limit.
 // (Joining, reconnecting and wrong codes in general are covered by shared/test/lan.mjs hit-or-miss.)
 //   node hit-or-miss/tests/lan.mjs [folder for screenshots]      (from toys-src, after node build.mjs hit-or-miss)
 import assert from 'node:assert/strict';
@@ -69,18 +70,32 @@ try{
   for(const pg of [host,ann,bob,cat])assert.deepEqual(await wins(pg),{Hal:0,Lou:0,Ann:2,Bob:0,Cat:1},pg.label);
   await next();
 
-  // rounds 4 and 5: Bob twice. Ann is ahead of him at two each: her average miss is smaller
+  // rounds 4 and 5: Bob twice. he and Ann have two each, and she has more points
   for(let r=3;r<5;r++){
     await Promise.all([pin(cat,1.2),pin(ann,.11),pin(bob,.1),(async()=>{await pin(host,.5);await pin(host,.7)})()]);
     await revealed([host,ann,bob,cat]);await next();
   }
   for(const pg of [host,ann,bob,cat]){
     await pg.waitForSelector('#final:not([hidden])');
-    assert.match(await pg.innerText('#finalHead'),/ann wins on distance/i,pg.label);
+    assert.match(await pg.innerText('#finalHead'),/ann wins/i,pg.label);
     assert.equal(await pg.locator('#again').isVisible(),pg===host);
   }
   assert.ok(await ann.evaluate(()=>$('final').scrollHeight<=$('final').clientHeight),'the standings are cut off on a phone');
   await ann.waitForTimeout(shots?1000:0);await shot(ann,'final');
   await host.click('#again');await Promise.all([host,ann,bob,cat].map(p=>p.waitForFunction(()=>S.phase==='aim'&&S.r===0&&S.wins.every(w=>!w))));
+
+  // Bob leaves for good and nobody waits for him; then the host stops, and starts again against the clock
+  assert.equal(new Set(await Promise.all([host,ann,cat].map(p=>p.evaluate(()=>S.pts.join())))).size,1);
+  await bob.click('#bEnd');await bob.click('#bQuit');await host.waitForFunction(()=>net.G.players.find(p=>p.name==='Bob').gone);
+  await bob.waitForSelector('#home:not([hidden])');assert.equal(await host.locator('#note').isVisible(),false);
+  await host.click('#bEnd');await host.click('#bQuit');await ann.waitForSelector('#wait:not([hidden])');
+  await host.click('#segL2 [data-v="10"]');await host.click('#bStart');
+  await pin(ann,.1);await pin(host,.5);await pin(host,.7); // Cat has no pin when the time runs out
+  await cat.waitForFunction(()=>S.phase==='aim'&&clock);await cat.evaluate(()=>{clock=1});
+  await revealed([host,ann,cat]);await shot(ann,'timed-reveal');
+  for(const pg of [host,ann,cat])assert.deepEqual(await wins(pg),{Hal:0,Lou:0,Ann:1,Cat:0},pg.label);
+  // a phone that has gone quiet is not waited for once the time is well past
+  await next();await pin(ann,.1);await pin(host,.5);await pin(host,.7);await host.evaluate(()=>{net.G.due=1});await revealed([host,ann,cat]);
+  await host.click('#bEnd');await host.click('#bStandings');await cat.waitForSelector('#final:not([hidden])');
   assert.deepEqual(errs,[]);console.log('all passed');
 }finally{await Promise.all(browsers.map(b=>b.close()));srv.close()}

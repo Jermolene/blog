@@ -2,7 +2,7 @@
 
 Geography game for 1-4 players sharing one iPad or phone, or for a phone each on the same Wi-Fi. Everyone pins the
 same named city or town on a blank map of Great Britain (coast, rivers and lochs only); the
-closest pin takes the round. Formerly titled "Pinpoint Britain".
+nearer the pin the more points, with a bonus for the closest. Formerly titled "Pinpoint Britain".
 
 It came as a handover from a claude.ai artifact on 2026-12-30 and is now published at `games/hit-or-miss`.
 
@@ -15,6 +15,7 @@ It came as a handover from a claude.ai artifact on 2026-12-30 and is now publish
 - `tools/build_map.py` — regenerates `src/map-data.js` from Natural Earth 1:10m (needs `shapely`).
 - `tools/fetch_natural_earth.sh` — downloads the source layers into `tools/ne/` (about 50 MB; gitignored).
 - `tests/table.mjs` — whole games for 1 to 4 players round one device, opened from disk.
+- `tests/options.mjs` — the time limit, a map that stays put, scoring, looking round the scoring screen, ending early.
 - `tests/lan.mjs` — a whole game over real WebRTC: a host sharing its device, two phones and a latecomer.
   `shared/test/lan.mjs hit-or-miss` covers joining, reconnecting and wrong codes.
 
@@ -31,20 +32,24 @@ itself, a one-player copy, or (`lan`) this device's picture of the host's game.
 - Everyone pins at once, each on an upright map with one plate. The host plays too, and can add players who share its
   device; they pin one after another.
 - The host keeps the game in `net.G` and sends its public state to everyone after every change (`push`):
-  `{seq, phase: lobby|aim|reveal|final, r, rounds, place, players, locked, pins}`. `pins` is empty until the reveal, so
+  `{seq, phase: lobby|aim|reveal|final, r, rounds, limit, played, place, players, locked, pins}`. `pins` is empty until the reveal, so
   no phone holds anyone else's pin before then. `seq` goes up with each new phase, and `apply(v)` starts a phase afresh
-  only when it changes. Phones send one message, `{t:'lock', q:seq, lon, lat}`.
+  only when it changes. Phones send `{t:'lock', q:seq, lon, lat}` (or `none:true` when time ran out with no pin down)
+  and `{t:'leave'}`, after which nobody waits for them.
+- With a time limit each device runs its own clock; the host also reveals the round 5 s after everyone should have
+  finished (`G.due`), in case a phone has gone quiet.
 - The round is revealed when every player still here has locked in, or when the host presses Don't wait. Only the host
   scores and goes on to the next place.
 - A pin locked in while the link is down is sent again when the next state shows the host hasn't had it.
 - A new phone can join at any time (the host's Invite button) and comes straight in. Someone who missed a round has no
-  distance for it, so ties are broken by average miss rather than total.
+  distance for it, so `shots` counts the rounds each player had a pin in, for the average miss.
 - `COLORS` has eight; a ninth player shares the first one's.
 
 ## How it works (round one device)
 
 - **State** `S` is plain JSON: `phase` (`setup | aim | hold | reveal | final`), `n`, `names`, `tier`, `rounds`,
-  `list` (indices into `PLACES`), `r` (round), `order`, `turn`, `pins`, `wins`, `km`, `scored`.
+  `limit` (seconds a pin, or 0), `swing`, `list` (indices into `PLACES`), `r` (round), `order`, `turn`, `pins`
+  (null: out of time), `pts`, `wins`, `km`, `shots`, `played` (rounds scored), `scored`.
   Set-up choices persist in `localStorage['hit-or-miss.setup']`.
 - **Seats** `seats(n)`: 1 player upright at the bottom edge; 2 at the short ends (left/right in landscape,
   bottom/top in portrait); 3-4 at corners (BL, TL, TR, BR), facing in at 45 degrees. Each seat is `{x,y,a}`
@@ -52,14 +57,21 @@ itself, a one-player copy, or (`lan`) this device's picture of the host's game.
 - **View** `{s,cx,cy,a}`: scale (px per map unit), map centre, rotation about the screen centre.
   `toScr` / `toMap` convert; `home(seat)` gives the reset view for a seat; `flyTo` animates, turning the short way.
   Projection is equirectangular scaled by cos(55 deg): `proj(lon,lat)`.
+- **Map stays put** (`swing` 0): one upright seat for everybody, drawn by `soloPlate()`, which phones use too.
+- **Clock** `tick()`, every frame: starts once the map has settled, and waits while the end-the-game card is up (not
+  with a phone each). At zero `lockPin()` locks whatever is there.
 - **Plates**: one DOM `.plate` per seat, anchored at the seat point and rotated to face it. `plates()` re-renders
   them all from state; buttons use `data-act="lock" | "next"` with one delegated click handler.
 - **Gestures** (canvas pointer events): one-finger drag pans, two-finger pinch zooms about its midpoint,
   wheel zooms, a tap under 9 px of movement and 600 ms drops the pin. Disabled while the view is animating.
+  On the scoring screen two fingers (or shift and the wheel) also turn the map, and it flies back to `rev.view` `REST`
+  ms after the last touch.
 - **Turn flow**: `newGame → startRound → startTurn` (map flies to that seat's home) → tap → Lock in → pin fades,
   next `startTurn`; after the last player `startReveal` turns the map to the closest player, frames answer + pins,
   shows pins furthest first. `finish()` shows standings, rotated to the winner.
-- **Scoring**: closest pin +1; final ties broken by lower total km. Solo: a hit is within `SOLO_HIT_KM` (30).
+- **Scoring** `score()`: 100 within 5 km, falling off exponentially (30 km 78, 100 km 39, 300 km 5), and `CLOSEST` (20)
+  more for the closest of several. Ties: rounds won, then average miss. Solo: a hit is within `SOLO_HIT_KM` (30).
+- **Leaderboard**: totals on the plate the map faces after each round, and the final card.
 - **Drawing**: one canvas, redrawn only when `dirty` or before `animEnd`. Map paths are `Path2D` in map units.
 
 ## Known gaps
@@ -72,7 +84,7 @@ itself, a one-player copy, or (`lan`) this device's picture of the host's game.
   `build_map.py` (`M=[…]`, lat,lon pairs) because Natural Earth lacks them; they look angular when zoomed.
   OS Open Rivers would be the proper source.
 - Taps are visible to everyone at the table; only locked pins are hidden.
-- No way to abandon a game mid-round except reloading. No sound.
+- No sound. Four corner plates overlap on a phone.
 - Corner plates cover part of the map at the home view on small screens.
 
 ## Conventions
