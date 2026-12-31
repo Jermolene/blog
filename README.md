@@ -1,6 +1,6 @@
-# http://jermolene.com
+# https://jermolene.com
 
-This is the source code for my blog which you will find at http://jermolene.com.
+This is the source code for my blog which you will find at https://jermolene.com.
 
 It is created using TiddlyWiki running under Node.js, generating static HTML files that are hosted on GitHub Pages (for a while the site was generated via Xememex and hosted on Amazon S3).
 
@@ -77,8 +77,8 @@ This repository contains the following top level folders:
 * **static-assets**: static assets to be copied unchanged to the output
 * **toys-src**: source, build scripts, tests and working notes for the toys that need more than their published files
 * **local** (not committed): private material that must never be published, such as the original cat photographs read by `build-cat-sprites.sh`. Back it up separately
-* **talkytalky-wiki**: the content of the wiki making up http://jermolene.com/talkytalky
-* **talkytalky-wiki-server**: an indirected version of the wiki making up http://jermolene.com/talkytalky suitable for using in the client-server configuration
+* **talkytalky-wiki**: the content of the wiki making up https://jermolene.com/talkytalky
+* **talkytalky-wiki-server**: an indirected version of the wiki making up https://jermolene.com/talkytalky suitable for using in the client-server configuration
 
 ## Setting up a new machine
 

@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Hit or Miss</title>
-<meta name="description" content="A geography game for one to four players round one tablet or phone, or for a phone each. Everyone pins the same city or town on a blank map of Great Britain, with only the coast, rivers and lochs to go by, and the map turns to face whoever's go it is. The closest pin takes the round. Or play on phones on the same Wi-Fi, with no server: they join by scanning each other's QR codes, and everyone pins at once">
+<meta name="description" content="A geography game for one to four players round one tablet or phone, or for a phone each. Everyone pins the same city or town on a blank map of Great Britain, with only the coast, rivers and lochs to go by, and the map turns to face whoever's go it is. The nearer the pin, the more points, with a bonus for the closest. Or play on phones on the same Wi-Fi, with no server: they join by scanning each other's QR codes, and everyone pins at once">
 <meta name="toy-tagline" content="Pin the town on a blank map of Britain: closest wins">
 <meta name="toy-category" content="games">
 <meta name="theme-color" content="#9fc6cc">
@@ -43,10 +43,11 @@ button,input{font:inherit;color:inherit}
 <canvas id="map" aria-label="Blank map of Great Britain"></canvas>
 
 <style>
+#plates{position:fixed;left:0;top:0;isolation:isolate} /* the plates' z-index is among themselves: cards go over them all */
 /* one plate per seat, anchored at that seat's edge or corner and turned to face it */
 .plate{position:fixed;width:var(--pw);transform-origin:0 0;background:var(--paper);border:2px solid var(--ink);border-radius:6px;
   overflow:hidden;opacity:.72;transition:opacity .25s, box-shadow .25s;animation:plateIn .3s ease-out both}
-.plate.on{opacity:1;box-shadow:0 0 0 4px var(--c)}
+.plate.on{opacity:1;z-index:1;box-shadow:0 0 0 4px var(--c)}
 @keyframes plateIn{from{opacity:0}}
 .ph{display:flex;justify-content:space-between;align-items:baseline;gap:8px;background:var(--c);color:#fff;padding:4px 9px 3px;
   font:700 19px/1.1 var(--display);letter-spacing:.03em;text-transform:uppercase}
@@ -73,7 +74,7 @@ button,input{font:inherit;color:inherit}
   background:rgba(21,48,58,.34);overflow:hidden}
 .card{width:min(420px,100%,88vmin);max-height:min(100%,92vmin);overflow:auto;background:var(--paper);border:2px solid var(--ink);border-radius:6px;
   padding:16px 18px 18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 6px 0 rgba(21,48,58,.3);animation:cardIn .3s ease-out both}
-.card:not(#final),#final.up{width:min(420px,100%);max-height:100%} /* only the final card turns, so only that one has to fit either way round */
+.card:not(.turned){width:min(420px,100%);max-height:100%} /* a card turned to face a player has to fit either way round */
 @keyframes cardIn{from{opacity:0;scale:.96}}
 .card h2{font:700 38px/.95 var(--display);text-transform:uppercase;margin:0;text-wrap:balance}
 .card p{margin:0;color:var(--ink-soft)}
@@ -118,21 +119,31 @@ textarea.txt{height:64px;font:12px/1.3 ui-monospace,Menlo,monospace;resize:verti
 .roster{list-style:none;margin:0;padding:0;font:600 20px/1.45 var(--display)}
 .roster i{display:inline-block;width:14px;height:14px;border-radius:50%;border:1.5px solid var(--ink);vertical-align:-1px;margin-right:8px}
 .roster small{font:500 12px/1 var(--body);color:var(--ink-soft);margin-left:7px}
-.res{display:grid;grid-template-columns:auto 1fr auto;gap:1px 6px;align-items:center;color:var(--ink)}
+.res{display:grid;grid-template-columns:auto minmax(0,1fr) repeat(var(--cols,1),auto);gap:1px 7px;align-items:center;color:var(--ink)}
+.res em{text-align:right;white-space:nowrap}
+.res em.t{font-weight:600}
+.plate.wide{width:min(280px,74vmin)}
+.tm{display:flex;align-items:center;gap:7px;font:700 18px/1 var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
+.tm span{min-width:1.2em;text-align:right}
+.tm div{flex:1;height:7px;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.tm i{display:block;height:100%;width:100%;background:var(--ink)}
+.tm.low{color:#b3340f}.tm.low i{background:var(--signal)}
 .res i{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ink)}
 .res span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .res em{font-style:normal;font-variant-numeric:tabular-nums}
 .res .w{font-weight:600;color:#b3340f}
 .plate .btn.ghost{background:var(--paper);color:var(--ink)}
+#bEnd{position:fixed;width:42px;height:42px;padding:0;font-size:22px;border-radius:50%}
 #bPhones{position:fixed;right:max(10px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top))}
 #note{position:fixed;left:50%;top:max(10px,env(safe-area-inset-top));translate:-50% 0;z-index:5;max-width:70vw;background:var(--ink);color:var(--paper);border-radius:4px;padding:7px 12px;font-size:14px;text-align:center}
 </style>
 <button class="btn ghost small" id="bPhones" type="button" hidden>Invite</button>
+<button class="btn ghost" id="bEnd" type="button" aria-label="End the game" title="End the game" hidden>✕</button>
 <div id="note" role="status" hidden></div>
 <div id="veil">
   <section class="card" id="home">
     <h2>Hit or Miss</h2>
-    <p>Everyone pins the same place on a blank map of Britain. Closest pin takes the round. Play round one device, or on phones on the same Wi-Fi: there is no server, they connect by scanning each other’s QR codes.</p>
+    <p>Everyone pins the same place on a blank map of Britain. The nearer your pin, the more points, with a bonus for the closest. Play round one device, or on phones on the same Wi-Fi: there is no server, they connect by scanning each other’s QR codes.</p>
     <label class="field"><span class="eyebrow">Your name</span><input class="txt" id="name" maxlength="14" autocomplete="off" spellcheck="false"></label>
     <div class="stack">
       <button class="btn" id="bTable" type="button">Play round this device</button>
@@ -155,6 +166,11 @@ textarea.txt{height:64px;font:12px/1.3 ui-monospace,Menlo,monospace;resize:verti
     <div class="field"><div class="eyebrow">Rounds</div>
       <div class="seg" id="segR2">
         <button type="button" data-v="5">5</button><button type="button" data-v="10">10</button><button type="button" data-v="15">15</button>
+      </div>
+    </div>
+    <div class="field"><div class="eyebrow">Time for each pin</div>
+      <div class="seg" id="segL2">
+        <button type="button" data-v="0">No limit</button><button type="button" data-v="10">10 s</button><button type="button" data-v="20">20 s</button><button type="button" data-v="40">40 s</button>
       </div>
     </div>
     <button class="btn" id="bStart" type="button">Start</button>
@@ -205,7 +221,7 @@ textarea.txt{height:64px;font:12px/1.3 ui-monospace,Menlo,monospace;resize:verti
 
   <section class="card" id="setup" hidden>
     <h2>Round this device</h2>
-    <p>Everyone pins the same place on a blank map. The map turns to face whoever's go it is. Closest pin takes the round.</p>
+    <p>Everyone pins the same place on a blank map. The nearer your pin, the more points, with a bonus for the closest.</p>
     <div class="field"><div class="eyebrow">Players</div>
       <div class="seg" id="segN"></div>
       <div id="who"><svg id="seatmap" aria-hidden="true"></svg><div id="names"></div></div>
@@ -221,6 +237,16 @@ textarea.txt{height:64px;font:12px/1.3 ui-monospace,Menlo,monospace;resize:verti
         <button type="button" data-v="5">5</button><button type="button" data-v="10">10</button><button type="button" data-v="15">15</button>
       </div>
     </div>
+    <div class="field"><div class="eyebrow">Time for each pin</div>
+      <div class="seg" id="segL">
+        <button type="button" data-v="0">No limit</button><button type="button" data-v="10">10 s</button><button type="button" data-v="20">20 s</button><button type="button" data-v="40">40 s</button>
+      </div>
+    </div>
+    <div class="field" id="swingField"><div class="eyebrow">Map</div>
+      <div class="seg" id="segS">
+        <button type="button" data-v="1">Swings round</button><button type="button" data-v="0">Stays put</button>
+      </div>
+    </div>
     <button class="btn" id="start" type="button">Start</button>
     <button class="btn link" id="bSetupBack" type="button">Other ways to play</button>
   </section>
@@ -228,10 +254,17 @@ textarea.txt{height:64px;font:12px/1.3 ui-monospace,Menlo,monospace;resize:verti
   <section class="card" id="final" hidden>
     <div class="eyebrow">Final standings</div>
     <h2 id="finalHead"></h2>
-    <table><thead><tr><th>Player</th><th class="n" id="thWins">Rounds won</th><th class="n">Average miss</th></tr></thead><tbody id="finalRows"></tbody></table>
+    <table><thead><tr><th>Player</th><th class="n">Points</th><th class="n" id="thWins">Rounds won</th><th class="n">Average miss</th></tr></thead><tbody id="finalRows"></tbody></table>
     <button class="btn" id="again" type="button">Play again</button>
     <button class="btn ghost" id="change" type="button">Change players</button>
     <p class="status" id="overWait"></p>
+  </section>
+
+  <section class="card" id="quit" hidden>
+    <h2 id="quitHead"></h2>
+    <button class="btn" id="bKeep" type="button">Keep playing</button>
+    <button class="btn ghost" id="bStandings" type="button">End with the standings so far</button>
+    <button class="btn ghost" id="bQuit" type="button"></button>
   </section>
 </div>
 
@@ -639,16 +672,19 @@ const PLACES=[
 const COLORS=['#c8321f','#1c63c4','#1f8a4c','#7a45b8','#b86a00','#0d7f86','#b02a72','#59616b'];
 const color=i=>COLORS[i%COLORS.length];
 const SOLO_HIT_KM=30;
+// ---------- scoring: 100 for a pin within 5 km, falling away with distance (30 km 78, 100 km 39, 300 km 5); the closest gets 20 more ----------
+const CLOSEST=20;
+const score=(d,closest)=>Math.round(100*Math.exp(-Math.max(0,d-5)/100))+(closest?CLOSEST:0);
 
 // ---------- state ----------
 // T is the game round this device, and its set-up is remembered. S is the game being played: T itself, a solo practice,
 // or, with a phone each, this device's picture of the host's game (see the end of the script)
-const T={phase:'setup',n:2,names:['','','',''],tier:1,rounds:10,
-  list:[],r:0,order:[],turn:0,pins:{},wins:[],km:[],scored:false};
+const T={phase:'setup',n:2,names:['','','',''],tier:1,rounds:10,limit:0,swing:1, // limit: seconds for each pin, or 0; swing: the map turns to face each player
+  list:[],r:0,order:[],turn:0,pins:{},pts:[],wins:[],km:[],shots:[],played:0,scored:false};
 let S=T,mode='table'; // mode: table | solo | lan
 try{const o=JSON.parse(localStorage.getItem('hit-or-miss.setup')||'null');
-  if(o){T.n=Math.min(4,Math.max(1,o.n||2));T.names=(o.names||T.names).slice(0,4);while(T.names.length<4)T.names.push('');T.tier=o.tier||1;T.rounds=o.rounds||10}}catch(e){}
-const saveSetup=()=>{try{localStorage.setItem('hit-or-miss.setup',JSON.stringify({n:T.n,names:T.names,tier:T.tier,rounds:T.rounds}))}catch(e){}};
+  if(o){T.n=Math.min(4,Math.max(1,o.n||2));T.names=(o.names||T.names).slice(0,4);while(T.names.length<4)T.names.push('');T.tier=o.tier||1;T.rounds=o.rounds||10;T.limit=o.limit||0;T.swing=o.swing===0?0:1}}catch(e){}
+const saveSetup=()=>{try{localStorage.setItem('hit-or-miss.setup',JSON.stringify({n:T.n,names:T.names,tier:T.tier,rounds:T.rounds,limit:T.limit,swing:T.swing}))}catch(e){}};
 const $=id=>document.getElementById(id);
 const pname=i=>(S.names[i]||'').trim()||('Player '+(i+1));
 const pmark=i=>((S.names[i]||'').trim()[0]||String(i+1)).toUpperCase(); // on the pin: an initial, or the player's number
@@ -665,7 +701,8 @@ function seats(n){
   if(n===2)return W>=H?[{x:0,y:H/2,a:Math.PI/2},{x:W,y:H/2,a:-Math.PI/2}]:[{x:W/2,y:H,a:0},{x:W/2,y:0,a:Math.PI}];
   return[{x:0,y:H,a:q,c:1},{x:0,y:0,a:3*q,c:1},{x:W,y:0,a:-3*q,c:1},{x:W,y:H,a:-q,c:1}].slice(0,n);
 }
-const seat=i=>SEATS[i]||SEATS[0]; // with a phone each there is only the one
+const seat=i=>SEATS[i]||SEATS[0]; // there is only the one with a phone each, or when the map stays put
+const onePlate=()=>mode==='lan'||SEATS.length<S.n;
 const plateW=()=>Math.min(204,Math.min(W,H)*.46);
 const plateGap=s=>s.c?plateW()/2+8:10;
 
@@ -704,7 +741,10 @@ function km(lon1,lat1,lon2,lat2){
 function measure(){
   DPR=Math.min(window.devicePixelRatio||1,3);W=innerWidth;H=innerHeight;
   cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
-  SEATS=seats(mode==='lan'?1:S.n);dirty=true;
+  SEATS=seats(mode==='lan'||!S.swing?1:S.n);dirty=true;
+  // the end button keeps clear of the plates: a corner, or the middle of a long side when the corners are taken
+  const e=$('bEnd').style,c=SEATS[0].c;
+  e.left=c&&W>=H?W/2-21+'px':'max(10px,env(safe-area-inset-left))';e.top=c&&W<H?H/2-21+'px':'max(10px,env(safe-area-inset-top))';
 }
 
 // ---------- map drawing ----------
@@ -749,7 +789,10 @@ const back=u=>{const c=1.9;return 1+(c+1)*(u-1)**3+c*(u-1)**2};
 // ---------- gestures: drag pans, pinch or wheel zooms, a tap drops the pin ----------
 let aim=null,aimT0=0,pinOut=null;   // current pin; its entry time; a pin that is leaving
 const ptrs=new Map();let tap=null,pinch=null;
-const canTouch=()=>(S.phase==='aim'||S.phase==='reveal')&&!vTo;
+// On the scoring screen two fingers (or shift and the wheel) turn the map too, and it goes back by itself after a pause.
+const REST=4000,TWIST=.14; // ms; radians before a pinch starts to turn the map
+const canTouch=()=>S.phase==='reveal'&&!!rev&&!rev.out||S.phase==='aim'&&!vTo;
+function handled(){if(S.phase==='reveal'&&rev){vTo=null;rev.touched=performance.now()}}
 function clampView(){
   view.s=Math.max(homeS*.7,Math.min(homeS*14,view.s));
   view.cx=Math.max(HB.x0-1.5,Math.min(HB.x1+1.5,view.cx));view.cy=Math.max(HB.y0-1.5,Math.min(HB.y1+1.5,view.cy));
@@ -761,21 +804,24 @@ function anchor(m,x,y){ // move the view so map point m sits under screen point 
 }
 const pos=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
 cv.addEventListener('pointerdown',e=>{
-  if(!canTouch())return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}
+  if(!canTouch())return;e.preventDefault();handled();try{cv.setPointerCapture(e.pointerId)}catch(_){}
   const p=pos(e);ptrs.set(e.pointerId,p);
   if(ptrs.size===1)tap={x:p.x,y:p.y,t:performance.now(),m:toMap(p.x,p.y),ok:true};
   else{if(tap)tap.ok=false;startPinch()}
 });
-function startPinch(){const [a,b]=[...ptrs.values()];const mx=(a.x+b.x)/2,my=(a.y+b.y)/2;pinch={d:Math.hypot(a.x-b.x,a.y-b.y)||1,s:view.s,m:toMap(mx,my)}}
+function startPinch(){const [a,b]=[...ptrs.values()];const mx=(a.x+b.x)/2,my=(a.y+b.y)/2;pinch={d:Math.hypot(a.x-b.x,a.y-b.y)||1,s:view.s,m:toMap(mx,my),t:Math.atan2(b.y-a.y,b.x-a.x),turn:false}}
 cv.addEventListener('pointermove',e=>{
-  if(!ptrs.has(e.pointerId))return;e.preventDefault();
+  if(!ptrs.has(e.pointerId))return;e.preventDefault();handled();
   const p=pos(e);ptrs.set(e.pointerId,p);
   if(ptrs.size>=2&&pinch){const [a,b]=[...ptrs.values()];
-    view.s=pinch.s*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d;clampView();anchor(pinch.m,(a.x+b.x)/2,(a.y+b.y)/2)}
+    view.s=pinch.s*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d;
+    if(S.phase==='reveal'){const t=Math.atan2(b.y-a.y,b.x-a.x),d=Math.atan2(Math.sin(t-pinch.t),Math.cos(t-pinch.t));
+      if(pinch.turn)view.a+=d;if(pinch.turn||Math.abs(d)>TWIST){pinch.turn=true;pinch.t=t}}
+    clampView();anchor(pinch.m,(a.x+b.x)/2,(a.y+b.y)/2)}
   else if(tap){if(Math.hypot(p.x-tap.x,p.y-tap.y)>9)tap.ok=false;if(!tap.ok)anchor(tap.m,p.x,p.y)}
 });
 function up(e){
-  if(!ptrs.has(e.pointerId))return;const p=ptrs.get(e.pointerId);ptrs.delete(e.pointerId);
+  if(!ptrs.has(e.pointerId))return;const p=ptrs.get(e.pointerId);ptrs.delete(e.pointerId);handled();
   if(ptrs.size===1){pinch=null;const q=[...ptrs.values()][0];tap={x:q.x,y:q.y,t:0,m:toMap(q.x,q.y),ok:false}}
   if(ptrs.size===0){
     if(tap&&tap.ok&&e.type==='pointerup'&&performance.now()-tap.t<600&&S.phase==='aim'&&cur()>=0){
@@ -783,28 +829,36 @@ function up(e){
     tap=null;pinch=null}
 }
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-cv.addEventListener('wheel',e=>{if(!canTouch())return;e.preventDefault();const p=pos(e);zoomAt(p.x,p.y,Math.exp(-e.deltaY*.0018))},{passive:false});
+cv.addEventListener('wheel',e=>{if(!canTouch())return;e.preventDefault();handled();const p=pos(e);
+  if(e.shiftKey&&S.phase==='reveal'){const m=toMap(p.x,p.y);view.a+=(e.deltaX||e.deltaY)*.003;anchor(m,p.x,p.y)}
+  else zoomAt(p.x,p.y,Math.exp(-e.deltaY*.0018))},{passive:false});
+const letGo=()=>{ptrs.clear();tap=pinch=null}; // a new view is coming: forget any fingers still down
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 
 // ---------- reveal ----------
-let rev=null; // {t0, items:[{i,lon,lat,d,win,at,shown}], end, done, out}
+let rev=null; // {t0, items:[{i,lon,lat,d,win,at,pts,shown}], best, end, done, out, view, touched}
 const fmtKm=d=>d<10?d.toFixed(1)+' km':Math.round(d)+' km';
 function startReveal(){
   const p=place(),solo=S.n===1;
-  const items=S.order.map(i=>({i,lon:S.pins[i].lon,lat:S.pins[i].lat,d:km(S.pins[i].lon,S.pins[i].lat,p[2],p[1])}));
+  const items=S.order.filter(i=>S.pins[i]).map(i=>({i,lon:S.pins[i].lon,lat:S.pins[i].lat,d:km(S.pins[i].lon,S.pins[i].lat,p[2],p[1])})); // somebody may have run out of time
   items.sort((a,b)=>b.d-a.d);
   const best=items[items.length-1];
-  items.forEach((it,k)=>{it.win=solo?it.d<=SOLO_HIT_KM:it===best;it.at=reduced?0:1300+k*500});
-  if(!S.scored){for(const it of items){S.km[it.i]+=it.d;if(it.win)S.wins[it.i]++}S.scored=true}
-  rev={t0:performance.now(),items,best:best.i,end:best.at+(reduced?0:500),done:false,out:0};
-  S.phase='reveal';aim=null;
-  // turn to face the closest player and frame the answer with every pin
-  const a=seat(best.i).a,pts=[proj(p[2],p[1]),...items.map(it=>proj(it.lon,it.lat))];
-  let v;
-  if(mode==='lan'){ // clear of the plate, which lists everyone
-    const P=Math.min(H*.5,170+21*items.length);v=fitPts(pts,0,Math.min(110,W*.2),1.2,P);v.s=Math.min(v.s,homeS*6);v.cy+=P/(2*v.s);
-  }else{v=fitPts(pts,a,Math.min(190,Math.min(W,H)*.3),1.2);v.s=Math.min(v.s,homeS*6)}
-  flyTo(v,900);plates();animate(rev.end+400);
+  items.forEach((it,k)=>{it.win=solo?it.d<=SOLO_HIT_KM:it===best;it.pts=score(it.d,!solo&&it===best);it.at=reduced?0:1300+k*500});
+  if(!S.scored){for(const it of items){S.km[it.i]+=it.d;S.shots[it.i]++;S.pts[it.i]+=it.pts;if(it.win)S.wins[it.i]++}S.played++;S.scored=true}
+  rev={t0:performance.now(),items,best:best?best.i:S.order[0]||0,end:(best?best.at:reduced?0:1300)+(reduced?0:500),done:false,out:0,touched:0};
+  S.phase='reveal';aim=null;letGo();
+  rev.view=revealView();flyTo(rev.view,900);plates();animate(rev.end+400);
+}
+function revealView(){ // turned to face the closest player, framing the answer and every pin
+  const p=place(),t=seat(rev.best),pts=[proj(p[2],p[1]),...rev.items.map(it=>proj(it.lon,it.lat))];let v;
+  if(t.c)v=fitPts(pts,t.a,Math.min(250,Math.min(W,H)*.3),1.2);
+  else{ // in that player's own frame: clear of their plate, which has the leaderboard, and of anybody's opposite
+    const side=Math.abs(Math.sin(t.a))>.5,fw=side?H:W,fh=side?W:H,P=Math.min(fh*.5,170+21*S.n),Q=SEATS.length>1?Math.min(150,fh*.2):0;
+    const m=Math.min(110,fw*.2,(fh-P-Q)*.25),xs=pts.map(q=>q[0]),ys=pts.map(q=>q[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+    const s=Math.min(homeS*6,(fw-2*m)/Math.max(1.2,x1-x0),(fh-P-Q-2*m)/Math.max(1.2,y1-y0));
+    v={s,cx:(x0+x1)/2,cy:(y0+y1)/2,a:t.a};v.cy+=(P-Q)/(2*s);
+  }
+  v.s=Math.min(v.s,homeS*6);return v;
 }
 function drawReveal(now){
   const p=place(),e=now-rev.t0,[tx,ty]=llScr(p[2],p[1]);
@@ -842,7 +896,22 @@ function drawReveal(now){
 let dirty=true,animEnd=0,barKey='';
 const animate=ms=>{animEnd=Math.max(animEnd,performance.now()+ms);dirty=true};
 const active=()=>S.phase==='aim'?cur():S.phase==='reveal'&&rev&&rev.done?rev.best:-1;
+// ---------- the clock, when there is a time limit: it starts once the map has settled ----------
+let clock=0,lastT=0,quitting=false; // clock: when time runs out, or 0; quitting: the end-the-game card is up
+function tick(now){
+  const dt=now-lastT,G=net.G;lastT=now;
+  if(S.phase!=='aim'||!S.limit||cur()<0)clock=0;
+  else if(!clock){if(!vTo&&!quitting)clock=now+S.limit*1000}
+  else if(quitting&&mode!=='lan'||net.inviting)clock+=dt;
+  else if(now>=clock)lockPin();
+  if(G&&G.phase==='aim'&&G.due){if(net.inviting)G.due+=dt;else if(now>G.due)hostReveal()} // a phone that has gone quiet
+  const el=$('tm');if(!el)return;
+  const left=clock?Math.max(0,clock-now)/1000:S.limit;
+  $('tmS').textContent=Math.ceil(left);$('tmBar').style.width=100*left/S.limit+'%';el.classList.toggle('low',left<=5);
+}
 function frame(now){
+  tick(now);
+  if(rev&&S.phase==='reveal'&&rev.touched&&!ptrs.size&&!rev.out&&now-rev.touched>REST){rev.touched=0;flyTo(rev.view)}
   if(vTo){const u=Math.min(1,(now-vT0)/vDur),k=u<.5?4*u*u*u:1-(-2*u+2)**3/2,L=q=>vFrom[q]+(vTo[q]-vFrom[q])*k;
     view={s:L('s'),cx:L('cx'),cy:L('cy'),a:L('a')};if(u>=1)vTo=null;dirty=true}
   if(now<animEnd)dirty=true;
@@ -852,7 +921,7 @@ function frame(now){
     drawMap();wedges();
     if(S.phase==='aim'&&aim){const [x,y]=llScr(aim.lon,aim.lat),i=cur(),u=reduced?1:Math.min(1,(now-aimT0)/240);
       pinGlyph(x,y,color(i),pmark(i),.4+.6*back(u),Math.min(1,u*2.5))}
-    if(mode==='lan'&&S.phase==='aim'&&cur()<0)for(const id in net.pins){const i=S.ids.indexOf(id),q=net.pins[id],[x,y]=llScr(q.lon,q.lat);pinGlyph(x,y,color(i),pmark(i),1,.75)}
+    if(mode==='lan'&&S.phase==='aim'&&cur()<0)for(const id in net.pins){const i=S.ids.indexOf(id),q=net.pins[id];if(!q)continue;const [x,y]=llScr(q.lon,q.lat);pinGlyph(x,y,color(i),pmark(i),1,.75)}
     if(pinOut){const u=Math.min(1,(now-pinOut.t0)/200);if(u<1){const [x,y]=llScr(pinOut.lon,pinOut.lat);pinGlyph(x,y,pinOut.c,pinOut.l,1-.5*u,1-u)}else pinOut=null}
     if(S.phase==='reveal'&&rev)drawReveal(now);
     scaleBar();
@@ -867,49 +936,62 @@ function scaleBar(){ // a scale bar on the active plate, kept in step with the z
 
 // ---------- plates & flow ----------
 function plates(){
-  barKey='';
+  barKey='';$('bEnd').hidden=S.phase==='setup'||S.phase==='final';
   if(S.phase==='setup'||S.phase==='final'){$('plates').innerHTML='';return}
-  if(mode==='lan')return lanPlate();
+  if(onePlate())return soloPlate();
   const p=place(),act=active(),solo=S.n===1;
   const html=SEATS.map((t,i)=>{
     let f='';
     if(S.phase==='aim'){
-      if(i===act)f=(aim?`<button class="btn" data-act="lock" type="button">Lock in pin</button>`:`<span>Tap the map to drop your pin. Drag to pan, pinch to zoom.</span>`)+scale();
-      else f=S.pins[i]?'<span>Pin locked in</span>':'<span>Waiting for a go</span>';
+      if(i===act)f=aiming();
+      else f=i in S.pins&&!S.pins[i]?'<span>Out of time</span>':S.pins[i]?'<span>Pin locked in</span>':'<span>Waiting for a go</span>';
     }else if(rev){
       const it=rev.items.find(q=>q.i===i);
-      if(it.shown)f=`<span><b>${fmtKm(it.d)}</b>${rev.done&&it.win?`<span class="best">${solo?'Hit':'Closest +1'}</span>`:rev.done&&solo?'<span class="best">Miss</span>':''}</span>`;
-      if(rev.done&&i===act)f+=`<button class="btn" data-act="next" type="button">${S.r+1>=S.list.length?'Final standings':'Next place'}</button>`+scale();
+      if(it&&it.shown)f=`<span><b>${fmtKm(it.d)}</b>${rev.done?`<span class="best">${solo?it.win?'Hit ':'Miss ':it.win?'Closest ':''}+${it.pts}</span>`:''}</span>`;
+      else if(!it&&rev.done)f='<span>No pin in time</span>';
+      if(rev.done&&i===act)f+=(solo?'':leaderboard())+`<button class="btn" data-act="next" type="button">${S.r+1>=S.list.length?'Final standings':'Next place'}</button>`+scale();
     }
     return `<div class="plate${i===act?' on':''}" style="--c:${COLORS[i]};left:${t.x}px;top:${t.y}px;transform:rotate(${t.a}rad) translate(-50%,calc(-100% - ${plateGap(t)}px))">
-      <div class="ph"><span class="pn">${esc(pname(i))}</span><span class="ps">${wins(i)}</span></div>
+      <div class="ph"><span class="pn">${esc(pname(i))}</span><span class="ps">${total(i)}</span></div>
       <div class="pb"><div class="pr"><span>Where is</span><span>Round ${S.r+1} of ${S.list.length}</span></div><div class="pc">${esc(p[0])}</div><div class="pf">${f}</div></div></div>`;
   }).join('');
   const box=$('plates'),had=box.children.length===SEATS.length;
   box.innerHTML=html;if(had)for(const el of box.children)el.style.animation='none';
   dirty=true;
 }
-const wins=i=>S.wins[i]-(S.phase==='reveal'&&rev&&!rev.done&&rev.items.some(q=>q.i===i&&q.win)?1:0); // no giving it away early
+const item=i=>rev&&rev.items.find(q=>q.i===i);
+const total=i=>S.pts[i]-(S.phase==='reveal'&&rev&&!rev.done&&item(i)?item(i).pts:0); // no giving it away early
+const miss=i=>S.shots[i]?S.km[i]/S.shots[i]:Infinity; // on average, over the rounds they had a pin in
+const ranking=()=>Array.from({length:S.n},(_,i)=>i).sort((a,b)=>S.pts[b]-S.pts[a]||S.wins[b]-S.wins[a]||(miss(a)<miss(b)?-1:miss(a)>miss(b)?1:0));
+const dot=i=>`<i style="background:${color(i)}"></i>`;
+// everybody's total, best first; with the round's distances and points as well where there is only one plate to show them
+const leaderboard=full=>`<div class="res board" style="--cols:${full?3:1}">${ranking().map(i=>{const q=item(i),w=q&&q.win?' w':'';
+  return `${dot(i)}<span class="${w}">${esc(pname(i))}</span>${full?`<em class="${w}">${q?fmtKm(q.d):'no pin'}</em><em class="${w}">+${q?q.pts:0}</em>`:''}<em class="t">${S.pts[i]}</em>`}).join('')}</div>`;
+const aiming=()=>(aim?'<button class="btn" data-act="lock" type="button">Lock in pin</button>':'<span>Tap the map to drop your pin. Drag to pan, pinch to zoom.</span>')+
+  (S.limit?'<div class="tm" id="tm"><div><i id="tmBar"></i></div><span id="tmS"></span></div>':'')+scale();
 const scale=()=>`<div><div class="barL" id="barL"></div><div class="bar" id="bar"></div></div>`;
 $('plates').addEventListener('click',e=>{
-  const b=e.target.closest('[data-act]');if(!b||vTo)return;
+  const b=e.target.closest('[data-act]');if(!b||vTo&&S.phase!=='reveal')return;
+  if(b.dataset.act==='lock'){if(aim&&S.phase==='aim'&&cur()>=0)lockPin();return}
   if(mode==='lan')return lanAct(b.dataset.act);
-  if(b.dataset.act==='lock'&&aim&&S.phase==='aim'){
-    const i=cur();S.pins[i]={lon:aim.lon,lat:aim.lat};
-    pinOut={lon:aim.lon,lat:aim.lat,c:COLORS[i],l:pmark(i),t0:performance.now()};aim=null;animate(260);
-    S.phase='hold';plates();
-    setTimeout(()=>{if(++S.turn<S.n)startTurn();else startReveal()},reduced?0:240);
-  }else if(b.dataset.act==='next'&&rev&&rev.done&&!rev.out){
-    rev.out=performance.now();animate(260);
-    setTimeout(()=>{if(S.r+1<S.list.length){S.r++;startRound()}else finish()},reduced?0:220);
+  if(b.dataset.act==='next'&&rev&&rev.done&&!rev.out){
+    const was=rev;rev.out=performance.now();animate(260);
+    setTimeout(()=>{if(rev!==was)return;if(S.r+1<S.list.length){S.r++;startRound()}else finish()},reduced?0:220);
   }
 });
+function lockPin(){ // or, when time runs out with no pin down, go without one
+  clock=0;if(mode==='lan')return lanLock();
+  const i=cur(),g=S,pins=S.pins;pins[i]=aim&&{lon:aim.lon,lat:aim.lat};
+  if(aim){pinOut={lon:aim.lon,lat:aim.lat,c:COLORS[i],l:pmark(i),t0:performance.now()};aim=null;animate(260)}
+  S.phase='hold';plates();
+  setTimeout(()=>{if(S!==g||S.pins!==pins||S.phase!=='hold')return;if(++S.turn<S.n)startTurn();else startReveal()},reduced?0:240);
+}
 const cards=[...document.querySelectorAll('#veil>.card')],shown=()=>(cards.find(c=>!c.hidden&&!$('veil').hidden)||{}).id;
 function show(id){for(const c of cards)c.hidden=c.id!==id;$('veil').hidden=!id}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const draw=(tier,rounds)=>shuffle(PLACES.map((p,i)=>i).filter(i=>tier===3||PLACES[i][3]===tier)).slice(0,rounds);
 function newGame(){
-  S.list=draw(S.tier,S.rounds);S.r=0;S.wins=Array(S.n).fill(0);S.km=Array(S.n).fill(0);
+  S.list=draw(S.tier,S.rounds);S.r=0;S.played=0;for(const k of ['pts','wins','km','shots'])S[k]=Array(S.n).fill(0);
   measure();show(null);startRound();
 }
 function startRound(){
@@ -917,25 +999,38 @@ function startRound(){
   startTurn();
 }
 function startTurn(){ // the map resets and turns to face the next player
-  aim=null;S.phase='aim';const v=home(SEATS[cur()]);homeS=v.s;flyTo(v);plates();
+  aim=null;clock=0;letGo();S.phase='aim';const v=home(seat(cur()));homeS=v.s;flyTo(v);plates();
 }
 function finish(){
-  S.phase='final';rev=null;plates();
-  const solo=S.n===1,R=S.list.length;
-  const miss=i=>S.km[i]/(S.shots?S.shots[i]:R); // S.shots: with a phone each, somebody may have missed a round
-  const rank=Array.from({length:S.n},(_,i)=>i).sort((a,b)=>S.wins[b]-S.wins[a]||(miss(a)||1e9)-(miss(b)||1e9));
-  const top=rank[0],tie=S.n>1&&S.wins[rank[1]]===S.wins[top];
+  S.phase='final';rev=null;aim=null;plates();
+  const solo=S.n===1,R=S.played,rank=ranking();
+  const top=rank[0],tie=S.n>1&&S.pts[rank[1]]===S.pts[top];
   const v=home(seat(top));homeS=v.s;flyTo(v);
-  $('finalHead').textContent=solo?`${S.wins[0]} of ${R} within ${SOLO_HIT_KM} km`:`${pname(top)} wins`+(tie?' on distance':'');
-  $('thWins').textContent=solo?'Hits':'Rounds won';
-  $('finalRows').innerHTML=rank.map((i,k)=>`<tr class="${k?'':'first'}"><td><i style="background:${color(i)}"></i>${esc(pname(i))}</td><td class="n">${S.wins[i]}</td><td class="n">${isNaN(miss(i))?'–':Math.round(miss(i))+' km'}</td></tr>`).join('');
-  $('final').style.rotate=seat(top).a+'rad';$('final').classList.toggle('up',!seat(top).a);
+  $('finalHead').textContent=solo?`${S.pts[0]} out of ${R*100}`:`${pname(top)} wins`+(tie?' on a tie-break':'');
+  $('thWins').textContent=solo?`Within ${SOLO_HIT_KM} km`:'Rounds won';
+  $('finalRows').innerHTML=rank.map((i,k)=>`<tr class="${k?'':'first'}"><td><i style="background:${color(i)}"></i>${esc(pname(i))}</td><td class="n">${S.pts[i]}</td><td class="n">${S.wins[i]}</td><td class="n">${miss(i)===Infinity?'–':Math.round(miss(i))+' km'}</td></tr>`).join('');
+  face('final',seat(top));
   const guest=mode==='lan'&&!net.G;$('again').hidden=$('change').hidden=guest;$('overWait').textContent=guest?'Waiting for the host to start another game.':'';
   $('change').textContent=mode==='solo'?'Other ways to play':'Change players';show('final');
 }
 $('again').onclick=()=>mode==='lan'?hostStart():newGame();
 $('change').onclick=()=>mode==='lan'?hostLobby():toCard(mode==='solo'?'home':'setup');
+function face(id,t){$(id).style.rotate=t.a+'rad';$(id).classList.toggle('turned',!!t.a)}
+$('bEnd').onclick=()=>{ // ask first: it is easily pressed by mistake with several people round the device
+  const guest=mode==='lan'&&!net.G;quitting=true;
+  $('quitHead').textContent=guest?'Leave the game?':'End the game?';
+  $('bStandings').hidden=guest||!S.played;$('bQuit').textContent=guest?'Leave the game':mode==='lan'?'Stop and go back to the players':'Stop without the standings';
+  face('quit',seat(S.phase==='reveal'&&rev?rev.best:cur()));show('quit');
+};
+$('bKeep').onclick=()=>{quitting=false;show(null)};
+$('bStandings').onclick=()=>{quitting=false;if(mode==='lan')hostFinal();else finish()};
+$('bQuit').onclick=()=>{
+  if(mode!=='lan')return toCard(mode==='solo'?'home':'setup');
+  quitting=false;if(net.G)return hostLobby();
+  net.guest.send({t:'leave'});setTimeout(()=>location.replace(location.href.split('#')[0]),200); // a fresh page drops the link
+};
 function toCard(id){ // out of any game, with a card over the whole map
+  quitting=false;clock=0;letGo();
   S=T;mode='table';S.phase='setup';rev=null;aim=null;measure();plates();show(id);const v=home({a:0});homeS=v.s;flyTo(v);
 }
 
@@ -946,16 +1041,21 @@ function seg(id,get,set){
 }
 $('segN').innerHTML=[1,2,3,4].map(n=>`<button type="button" data-v="${n}">${n}</button>`).join('');
 function who(){
-  $('names').innerHTML=Array.from({length:T.n},(_,i)=>`<label class="nm"><i style="background:${COLORS[i]}">${i+1}</i><input id="name${i}" maxlength="14" autocomplete="off" placeholder="Player ${i+1}" value="${esc(T.names[i]||'')}" aria-label="Name of player ${i+1}"></label>`).join('');
+  // only when the number changes: a resize, such as the on-screen keyboard makes, must leave the box being typed in alone
+  if($('names').children.length!==T.n)$('names').innerHTML=Array.from({length:T.n},(_,i)=>`<label class="nm"><i style="background:${COLORS[i]}">${i+1}</i><input id="seat${i}" maxlength="14" autocomplete="off" enterkeyhint="${i<T.n-1?'next':'done'}" placeholder="Player ${i+1}" value="${esc(T.names[i]||'')}" aria-label="Name of player ${i+1}"></label>`).join('');
   // a little plan of the device showing where each player sits
-  const w=100,h=Math.max(45,Math.min(180,100*H/W)),pad=14,st=seats(T.n);
+  const w=100,h=Math.max(45,Math.min(180,100*H/W)),pad=14,st=T.swing?seats(T.n):Array.from({length:T.n},(_,i)=>({x:W*(i+.5)/T.n,y:H}));
+  $('swingField').hidden=T.n===1;
   $('seatmap').setAttribute('viewBox',`${-pad} ${-pad} ${w+2*pad} ${h+2*pad}`);
   $('seatmap').innerHTML=`<rect x="0" y="0" width="${w}" height="${h}" rx="6" fill="#9fc6cc" stroke="#15303a" stroke-width="2.5"/>`+
     st.map((t,i)=>{const x=t.x/W*w,y=t.y/H*h;return `<circle cx="${x}" cy="${y}" r="11" fill="${COLORS[i]}" stroke="#15303a" stroke-width="2"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="13" fill="#fff">${i+1}</text>`}).join('');
-  $('seatNote').textContent=T.n===1?'Hold it the usual way up':T.n===2?'Sit at the two short ends':'Sit at the corners';
+  $('seatNote').textContent=T.n===1?'Hold it the usual way up':!T.swing?'Sit side by side, or pass it round':T.n===2?'Sit at the two short ends':'Sit at the corners';
 }
 $('names').addEventListener('input',e=>{const i=+e.target.id.slice(4);T.names[i]=e.target.value;saveSetup()});
+$('names').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing)return;e.preventDefault(); // return goes on to the next name, as tab does
+  const n=$('seat'+(+e.target.id.slice(4)+1));if(n){n.focus();n.select()}else e.target.blur()});
 seg('segN',()=>T.n,v=>{T.n=v;measure();who()});const paintT=seg('segT',()=>T.tier,v=>T.tier=v);const paintR=seg('segR',()=>T.rounds,v=>T.rounds=v);
+const paintL=seg('segL',()=>T.limit,v=>T.limit=v);seg('segS',()=>T.swing,v=>{T.swing=v;measure();who()});
 $('start').onclick=()=>{S=T;mode='table';newGame()};
 
 // ---------- a phone each: LAN play over WebRTC and QR codes (toys-src/shared/lan.js) ----------
@@ -963,47 +1063,50 @@ $('start').onclick=()=>{S=T;mode='table';newGame()};
 // included, turns that into its own S and draws it. Everyone pins at once. Pins go to the host alone, and are only
 // sent round at the reveal.
 const HM=LAN.game({id:'HM',name:'Hit or Miss',channel:'hit-or-miss',store:'hit-or-miss'});
-const net={G:null,lan:null,guest:null,mine:new Set(),pins:{},v:null,inviting:false,localN:0}; // mine: the ids of the players on this device; pins: theirs this round; v: the last state
+const net={G:null,lan:null,guest:null,mine:new Set(),pins:{},v:null,inviting:false,localN:0,left:new Set()}; // mine: the ids of the players on this device; pins: theirs this round; v: the last state; left: the phones that said goodbye
 const myName=()=>$('name').value.trim().slice(0,14);
 const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
 function setStatus(id,t,err){$(id).textContent=t||'';$(id).classList.toggle('err',!!err)}
 function note(t){$('note').textContent=t||'';$('note').hidden=!t}
 
 // the host's side
-const newPlayer=(id,name)=>({id,name:String(name||'').trim().slice(0,14),wins:0,km:0,shots:0,gone:false});
+const newPlayer=(id,name)=>({id,name:String(name||'').trim().slice(0,14),pts:0,wins:0,km:0,shots:0,gone:false});
 function becomeHost(){
   LAN.keepAwake();mode='lan';net.mine=new Set(['h']);net.v=null;
-  net.G={seq:0,phase:'lobby',r:0,list:[],players:[newPlayer('h',myName())],pins:{}};paintT2();paintR2();push();
+  net.G={seq:0,phase:'lobby',r:0,list:[],players:[newPlayer('h',myName())],pins:{}};paintT2();paintR2();paintL2();push();
 }
 function push(){
   const G=net.G,open=G.phase==='reveal';
-  const v={seq:G.seq,phase:G.phase,r:G.r,rounds:G.list.length,place:G.list[G.r],players:G.players,locked:Object.keys(G.pins),pins:open?G.pins:{}};
+  const v={seq:G.seq,phase:G.phase,r:G.r,rounds:G.list.length,limit:G.limit,played:G.played,place:G.list[G.r],players:G.players,locked:Object.keys(G.pins),pins:open?Object.fromEntries(Object.entries(G.pins).filter(e=>e[1])):{}};
   if(net.lan)net.lan.broadcast({t:'state',v});
   apply(JSON.parse(JSON.stringify(v)));
 }
 function hostStart(){
-  const G=net.G;G.players=G.players.filter(p=>!p.gone);for(const p of G.players)Object.assign(p,{wins:0,km:0,shots:0});
-  G.list=draw(T.tier,T.rounds);G.r=0;hostRound();
+  const G=net.G;G.players=G.players.filter(p=>!p.gone);for(const p of G.players)Object.assign(p,{pts:0,wins:0,km:0,shots:0});
+  G.list=draw(T.tier,T.rounds);G.limit=T.limit;G.played=0;G.r=0;hostRound();
 }
-function hostRound(){const G=net.G;G.phase='aim';G.pins={};G.seq++;push()}
+function hostRound(){const G=net.G;G.phase='aim';G.pins={};G.seq++;hostDue(net.mine.size);push()}
+function hostDue(n){const G=net.G;G.due=G.limit?Math.max(G.phase==='aim'&&G.due||0,performance.now()+n*(G.limit+1)*1000+5000):0} // when to stop waiting for n pins one after another
+function hostFinal(){const G=net.G;G.phase='final';G.seq++;push()}
 function hostLobby(){const G=net.G;G.phase='lobby';G.players=G.players.filter(p=>!p.gone);G.pins={};G.seq++;push()}
 function hostLock(id,m){
   const G=net.G,p=G.players.find(q=>q.id===id);
-  if(!p||G.phase!=='aim'||m.q!==G.seq||G.pins[id]||!(Math.abs(m.lat)<=90&&Math.abs(m.lon)<=180))return;
-  G.pins[id]={lon:+m.lon,lat:+m.lat};if(!revealIfReady())push();
+  if(!p||G.phase!=='aim'||m.q!==G.seq||id in G.pins||!m.none&&!(Math.abs(m.lat)<=90&&Math.abs(m.lon)<=180))return;
+  G.pins[id]=m.none?null:{lon:+m.lon,lat:+m.lat};if(!revealIfReady())push();
 }
-function revealIfReady(){const G=net.G;if(G.phase!=='aim'||!G.players.every(p=>p.gone||G.pins[p.id])||!Object.keys(G.pins).length)return false;hostReveal();return true}
+function revealIfReady(){const G=net.G;if(G.phase!=='aim'||!G.players.every(p=>p.gone||p.id in G.pins)||!Object.keys(G.pins).length)return false;hostReveal();return true}
 function hostReveal(){
   const G=net.G,p=PLACES[G.list[G.r]],d=G.players.filter(q=>G.pins[q.id]).map(q=>({q,d:km(G.pins[q.id].lon,G.pins[q.id].lat,p[2],p[1])})).sort((a,b)=>a.d-b.d);
-  for(const x of d){x.q.km+=x.d;x.q.shots++}
-  if(G.players.length>1||d[0].d<=SOLO_HIT_KM)d[0].q.wins++;
+  const solo=G.players.length===1;G.played++;
+  d.forEach((x,k)=>{x.q.km+=x.d;x.q.shots++;x.q.pts+=score(x.d,!solo&&!k)});
+  if(d.length&&(!solo||d[0].d<=SOLO_HIT_KM))d[0].q.wins++;
   G.phase='reveal';G.seq++;push();
 }
-function hostNext(){const G=net.G;if(G.r+1<G.list.length){G.r++;hostRound()}else{G.phase='final';G.seq++;push()}}
+function hostNext(){const G=net.G;if(G.r+1<G.list.length){G.r++;hostRound()}else hostFinal()}
 function hostJoin(id,info){ // a new phone comes straight in, even part way through a game; one that was here before keeps its score
   const G=net.G;let p=G.players.find(q=>q.id===id);
   if(!p)G.players.push(p=newPlayer(id,info.name));
-  p.gone=false;hostNote();push();
+  p.gone=false;net.left.delete(id);if(G.phase==='aim')hostDue(1);hostNote();push();
   setStatus('inviteStatus',nameOf(p)+' is in. The next phone can scan now.');
 }
 function hostGone(id){ // not back within the shared code's grace time
@@ -1012,7 +1115,7 @@ function hostGone(id){ // not back within the shared code's grace time
   if(!revealIfReady())push();
 }
 const nameOf=p=>p.name||'Player '+(net.G.players.indexOf(p)+1);
-function hostNote(){const n=net.lan.away().map(id=>net.G.players.find(p=>p.id===id)).filter(Boolean).map(nameOf);
+function hostNote(){const n=net.lan.away().filter(id=>!net.left.has(id)).map(id=>net.G.players.find(p=>p.id===id)).filter(Boolean).map(nameOf);
   note(n.length?list(n)+(n.length>1?' have':' has')+' lost the connection. Keeping '+(n.length>1?'their places':'their place')+'…':'')}
 function openInvite(){
   net.inviting=true;show('invite');
@@ -1020,7 +1123,7 @@ function openInvite(){
     net.lan=HM.host({
       onInvite:url=>{const c=$('qrOffer');if(url){LAN.drawQR(c,url);if($('inviteStatus').textContent==='Preparing a code…')setStatus('inviteStatus','')}else c.getContext('2d').clearRect(0,0,c.width,c.height)},
       onStatus:(t,err)=>setStatus('inviteStatus',t,err),
-      onJoin:hostJoin,onMessage:(id,m)=>{if(m&&m.t==='lock')hostLock(id,m)},onLost:hostNote,onGone:hostGone});
+      onJoin:hostJoin,onMessage:(id,m)=>{if(m&&m.t==='lock')hostLock(id,m);else if(m&&m.t==='leave'){net.left.add(id);hostGone(id)}},onLost:hostNote,onGone:hostGone});
     setStatus('inviteStatus','Preparing a code…');net.lan.start();
   }
   net.lan.watch($('camVideo'));flipText();
@@ -1047,12 +1150,12 @@ async function joinWith(code){
 // every device: the host's state becomes this device's S
 function apply(v){
   const old=net.v,fresh=!old||old.seq!==v.seq,ps=v.players;net.v=v;mode='lan';
-  if(fresh)S={phase:'setup'};
+  if(fresh)S={phase:'setup'};if(v.phase==='lobby'||v.phase==='final')quitting=false;
   const at=id=>ps.findIndex(p=>p.id===id),places=Array(v.rounds);places[v.r]=v.place;
-  Object.assign(S,{phase:v.phase==='lobby'?'setup':v.phase,n:ps.length,ids:ps.map(p=>p.id),names:ps.map(p=>p.name),wins:ps.map(p=>p.wins),km:ps.map(p=>p.km),shots:ps.map(p=>p.shots),
+  Object.assign(S,{phase:v.phase==='lobby'?'setup':v.phase,n:ps.length,ids:ps.map(p=>p.id),names:ps.map(p=>p.name),limit:v.limit,played:v.played,pts:ps.map(p=>p.pts),wins:ps.map(p=>p.wins),km:ps.map(p=>p.km),shots:ps.map(p=>p.shots),
     list:places,r:v.r,order:Object.keys(v.pins).map(at),pins:Object.fromEntries(Object.entries(v.pins).map(([id,q])=>[at(id),q])),scored:true,turn:0});
   if(fresh){
-    aim=null;pinOut=null;net.pins={};if(v.phase!=='reveal')rev=null;measure();
+    aim=null;pinOut=null;clock=0;letGo();net.pins={};if(v.phase!=='reveal')rev=null;measure();
     if(v.phase==='reveal')startReveal();
     else if(v.phase==='final')finish();
     else{const h=home(SEATS[0]);homeS=h.s;flyTo(h)}
@@ -1063,33 +1166,35 @@ function lanCard(){ // the card that goes with the state, unless the host is inv
   const p=net.v.phase,host=!!net.G;
   const li=net.v.players.map((q,i)=>`<li><i style="background:${color(i)}"></i>${esc(pname(i))}${net.mine.has(q.id)?'<small>this device</small>':''}</li>`).join('');
   $('roster').innerHTML=$('roster2').innerHTML=li;
-  show(net.inviting?'invite':p==='lobby'?(host?'host':'wait'):p==='final'?'final':null);
+  show(net.inviting?'invite':quitting?'quit':p==='lobby'?(host?'host':'wait'):p==='final'?'final':null);
   $('bPhones').hidden=!host||net.inviting||p==='lobby'||p==='final';
 }
-const lanCur=()=>net.v&&net.v.phase==='aim'?net.v.players.findIndex(p=>net.mine.has(p.id)&&!net.pins[p.id]&&!net.v.locked.includes(p.id)):-1;
-function sendLock(id){const m={t:'lock',q:net.v.seq,...net.pins[id]};if(net.G)hostLock(id,m);else net.guest.send(m)}
+const lanCur=()=>net.v&&net.v.phase==='aim'?net.v.players.findIndex(p=>net.mine.has(p.id)&&!(p.id in net.pins)&&!net.v.locked.includes(p.id)):-1;
+function sendLock(id){const m={t:'lock',q:net.v.seq,...(net.pins[id]||{none:true})};if(net.G)hostLock(id,m);else net.guest.send(m)}
+function lanLock(){
+  const i=cur(),id=S.ids[i];net.pins[id]=aim;aim=null;dirty=true;
+  if(cur()>=0){const v=home(SEATS[0]);homeS=v.s;flyTo(v)} // someone else shares this device
+  plates();sendLock(id);
+}
 function lanAct(act){
-  if(act==='lock'&&aim&&cur()>=0){
-    const i=cur();net.pins[S.ids[i]]=aim;aim=null;dirty=true;
-    if(cur()>=0){const v=home(SEATS[0]);homeS=v.s;flyTo(v)} // someone else shares this device
-    plates();sendLock(S.ids[i]);
-  }else if(net.G&&act==='force'&&S.phase==='aim'&&Object.keys(net.G.pins).length)hostReveal();
+  if(net.G&&act==='force'&&S.phase==='aim'&&Object.keys(net.G.pins).length)hostReveal();
   else if(net.G&&act==='next'&&S.phase==='reveal'&&rev&&rev.done)hostNext();
 }
-function lanPlate(){
-  const c=cur(),me=c>=0?c:Math.max(0,S.ids.findIndex(id=>net.mine.has(id))),v=net.v,host=!!net.G;let f='';
-  if(S.phase==='aim'){
-    if(c>=0)f=(aim?'<button class="btn" data-act="lock" type="button">Lock in pin</button>':'<span>Tap the map to drop your pin. Drag to pan, pinch to zoom.</span>')+scale();
-    else{const w=S.ids.map((id,i)=>i).filter(i=>!v.players[i].gone&&!v.locked.includes(S.ids[i])&&!net.pins[S.ids[i]]);
-      f=`<span>Pin locked in.${w.length?` Waiting for ${esc(list(w.map(pname)))}.`:''}</span>`+(host&&w.length?'<button class="btn ghost" data-act="force" type="button">Don’t wait</button>':'')}
+function soloPlate(){ // a phone each, or a map that stays put: one plate for whoever's go it is, and everybody's results
+  const lan=mode==='lan',c=cur(),v=net.v,host=!lan||!!net.G;let f='';
+  const me=S.phase==='reveal'&&!lan?rev.best:c>=0?c:Math.max(0,S.ids.findIndex(id=>net.mine.has(id)));
+  if(S.phase==='hold')f='<span>Pin locked in</span>';
+  else if(S.phase==='aim'){
+    if(c>=0)f=aiming();
+    else{const w=S.ids.map((id,i)=>i).filter(i=>!v.players[i].gone&&!v.locked.includes(S.ids[i])&&!(S.ids[i] in net.pins));
+      f=`<span>${net.pins[S.ids[me]]===null?'Out of time':'Pin locked in'}.${w.length?` Waiting for ${esc(list(w.map(pname)))}.`:''}</span>`+(host&&w.length?'<button class="btn ghost" data-act="force" type="button">Don’t wait</button>':'')}
   }else if(rev){
-    const it=rev.items.filter(q=>q.shown).reverse(),solo=S.n===1;
-    f=`<div class="res">${it.map(q=>`<i style="background:${color(q.i)}"></i><span${rev.done&&q.win?' class="w"':''}>${esc(pname(q.i))}</span><em${rev.done&&q.win?' class="w"':''}>${fmtKm(q.d)}${rev.done?q.win?(solo?' · hit':' +1'):solo?' · miss':'':''}</em>`).join('')}</div>`;
-    if(rev.done)f+=host?`<button class="btn" data-act="next" type="button">${S.r+1>=S.list.length?'Final standings':'Next place'}</button>`:`<span>Waiting for the host to go on.</span>`;
+    if(rev.done)f=leaderboard(true)+(host?`<button class="btn" data-act="next" type="button">${S.r+1>=S.list.length?'Final standings':'Next place'}</button>`:'<span>Waiting for the host to go on.</span>');
+    else f=`<div class="res">${rev.items.filter(q=>q.shown).reverse().map(q=>`${dot(q.i)}<span>${esc(pname(q.i))}</span><em>${fmtKm(q.d)}</em>`).join('')}</div>`;
   }
   const t=SEATS[0],box=$('plates'),had=box.children.length===1;
-  box.innerHTML=`<div class="plate on" style="--c:${color(me)};left:${t.x}px;top:${t.y}px;transform:translate(-50%,calc(-100% - ${plateGap(t)}px))">
-    <div class="ph"><span class="pn">${esc(pname(me))}</span><span class="ps">${wins(me)}</span></div>
+  box.innerHTML=`<div class="plate on${S.phase==='reveal'?' wide':''}" style="--c:${color(me)};left:${t.x}px;top:${t.y}px;transform:translate(-50%,calc(-100% - ${plateGap(t)}px))">
+    <div class="ph"><span class="pn">${esc(pname(me))}</span><span class="ps">${total(me)}</span></div>
     <div class="pb"><div class="pr"><span>Where is</span><span>Round ${S.r+1} of ${S.list.length}</span></div><div class="pc">${esc(place()[0])}</div><div class="pf">${f}</div></div></div>`;
   if(had)box.firstElementChild.style.animation='none';
   dirty=true;
@@ -1099,8 +1204,8 @@ function lanPlate(){
 try{$('name').value=localStorage.getItem('hit-or-miss.name')||''}catch(e){}
 const saveName=()=>{try{localStorage.setItem('hit-or-miss.name',myName())}catch(e){}};
 $('name').onchange=saveName;
-const paintT2=seg('segT2',()=>T.tier,v=>T.tier=v),paintR2=seg('segR2',()=>T.rounds,v=>T.rounds=v);
-$('bTable').onclick=()=>{paintT();paintR();show('setup')};
+const paintT2=seg('segT2',()=>T.tier,v=>T.tier=v),paintR2=seg('segR2',()=>T.rounds,v=>T.rounds=v),paintL2=seg('segL2',()=>T.limit,v=>T.limit=v);
+$('bTable').onclick=()=>{paintT();paintR();paintL();show('setup')};
 $('bSetupBack').onclick=$('bJoinBack').onclick=$('bInvitedBack').onclick=()=>show('home');
 $('bSolo').onclick=()=>{S={...T,n:1,names:[myName()]};mode='solo';newGame()};
 $('bHost').onclick=becomeHost;
@@ -1128,7 +1233,8 @@ function relayout(){
   measure();
   if(S.phase==='setup'){const v=home({a:0});homeS=v.s;view=v;who()}
   else if(S.phase==='final')view=home(SEATS[0]);
-  else{const t=seat(S.phase==='reveal'&&rev?rev.best:cur()),v=home(t);homeS=v.s;if(S.phase!=='reveal'||!rev)view=v;else view.a=t.a}
+  else{const t=seat(S.phase==='reveal'&&rev?rev.best:cur()),v=home(t);homeS=v.s;if(S.phase!=='reveal'||!rev)view=v;else{view=rev.view=revealView();rev.touched=0}}
+  letGo();
   vTo=null;plates();dirty=true;
 }
 addEventListener('resize',relayout);
