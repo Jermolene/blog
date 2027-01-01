@@ -197,6 +197,20 @@
 		"screenshot": "/screenshots/games/hit-or-miss.webp"
 	},
 	{
+		"title": "Toys/jellarbor",
+		"caption": "Jellarbor",
+		"description": "Fractal trees made of jelly, with trumpets, bulbs and beads for leaves. Poke one to make it wobble, regrow it in any shape or colour, or explore eight variations at a time",
+		"route": "toys/jellarbor",
+		"section": "toys",
+		"url": "/toys/jellarbor/",
+		"tags": "toy",
+		"text": "",
+		"category": "trifles",
+		"tagline": "Branching trees made of jelly, which wobble when you poke them",
+		"theme-color": "#b9bcc1",
+		"screenshot": "/screenshots/toys/jellarbor.webp"
+	},
+	{
 		"title": "Toys/jpegged",
 		"caption": "Jpegged",
 		"description": "Turn PNG, WebP, TIFF and other images into JPEGs, cropped and resized alike, one at a time or a whole folder into a ZIP",
@@ -323,6 +337,20 @@
 		"screenshot": "/screenshots/games/meadow-games.webp"
 	},
 	{
+		"title": "Toys/merula",
+		"caption": "Merula",
+		"description": "Reversi on a lawn beside a river at golden hour, where blackbirds swoop down to flip the captured discs with their beaks. Play against a robot, at three levels, or with someone beside you",
+		"route": "games/merula",
+		"section": "games",
+		"url": "/games/merula/",
+		"tags": "toy",
+		"text": "",
+		"category": "games",
+		"tagline": "Reversi in a meadow, with blackbirds to flip the discs",
+		"theme-color": "#f8d2bc",
+		"screenshot": "/screenshots/games/merula.webp"
+	},
+	{
 		"title": "Toys/mimic",
 		"caption": "Mimic",
 		"description": "Feed in any text and dial up the gibberish index to generate new phrases in the same style",
@@ -433,6 +461,20 @@
 		"tagline": "Rings of overlapping shapes flip black and white into dizzying op art rosettes",
 		"theme-color": "#f3f3f1",
 		"screenshot": "/screenshots/toys/radialator.webp"
+	},
+	{
+		"title": "Toys/ridgeweave",
+		"caption": "Ridgeweave",
+		"description": "Ridgeline patterns: rows of overlapping hills like a stack of charts, with bands of colour beneath them. Adjust the rhythm and the palette, explore eight variations at a time, and save the result as a picture or a drawing",
+		"route": "toys/ridgeweave",
+		"section": "toys",
+		"url": "/toys/ridgeweave/",
+		"tags": "toy",
+		"text": "",
+		"category": "trifles",
+		"tagline": "Row upon row of overlapping hills, like the charts on a famous record sleeve",
+		"theme-color": "#1b1b1f",
+		"screenshot": "/screenshots/toys/ridgeweave.webp"
 	},
 	{
 		"title": "Toys/rug-addict",
@@ -575,5 +617,19 @@
 		"tagline": "Trace a photo into a crisp vector drawing, ready to download as SVG or PDF",
 		"theme-color": "#f4f2ec",
 		"screenshot": "/screenshots/tools/vectorious.webp"
+	},
+	{
+		"title": "Toys/webble",
+		"caption": "Webble",
+		"description": "Invented deep space: nebulae, pillars, galaxies and exploding stars, with settings that imitate famous Hubble and Webb pictures. Look through either telescope, dive in, or explore eight variations at a time",
+		"route": "toys/webble",
+		"section": "toys",
+		"url": "/toys/webble/",
+		"tags": "toy",
+		"text": "",
+		"category": "trifles",
+		"tagline": "Nebulae, galaxies and star clusters that no telescope has ever seen",
+		"theme-color": "#0b0b0c",
+		"screenshot": "/screenshots/toys/webble.webp"
 	}
 ]

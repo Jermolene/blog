@@ -13,8 +13,9 @@
 	"games/lala-yala": "f5c783344beb268bd06104a4dffaaaf19e561f0145dda260fbf7fa53c0cd4bf6",
 	"games/marble-flick": "15e1f65e9c4efa84130399906a67ac917e309a31e7c6e6a44d77eaa1cd78440e",
 	"games/meadow-games": "d8d47afeb1719267b2b793647f9993f56a273c8e0c02babdc6c9d3c85d1da5b8",
+	"games/merula": "6fba0bb55381cd8135cccba7184ed984bdb84ee512e23e35a28104044783cdce",
 	"games/plong": "c8e0f48440e70ce5249db3eaca64c5b1fd183497b2e3dd9228de830a2d0b542a",
-	"games/quizbuzz": "a77ddda2ca05d02d0c72787d9cb7a6350f8bc6009b1e2ffa074d39a81c335fdf",
+	"games/quizbuzz": "f6e8ef5682a967ad72a3a8530ff2dbba6b4b6d6a7f83fb9d436b4639a2db1dac",
 	"games/trackaholic": "339fb7b9614737f98b76915a8902062fbd773fa1f00dc6d197442a54bdb4cd4c",
 	"games/trundle-world": "1da920d5ecffa91298b3d8a0c31a462204825b658a7435729aa6a30f470bb63a",
 	"index": "089e890124ffd5346fd7847a8f4f14808aef12c2b97118212036c25144fdb046",
@@ -46,6 +47,7 @@
 	"toys/engravery": "ffcc9111e0ec1ff4a0f1fdb49174223b93b5ae76e9b8460522dad2a25a693ec6",
 	"toys/flowing-field": "94ffad03ee8260eea550ffeed8559a5198f7d6a4e0c734090296fdac6c221cf9",
 	"toys/fractaliser": "faf427757fcc739832c328cc5d6f3df4bda1484d04499b68226372b812518762",
+	"toys/jellarbor": "5bf8677f460b2c5849e7b835e4bf67936037debe609a179835d623bf5c06c7bc",
 	"toys/knottery": "3dd24052b3c5a1128de1df0fd513f4086829c44ba943f4f1dae47d9bdab8973b",
 	"toys/lozengineer": "0a953491273bfeb1139dd600f92893e35476a73639abfa8aa1da7ce7a6cfd001",
 	"toys/lustre": "8f151717c756ed081b4b872cb55dc008e2848fa90c652ffac099bac71adf7c1d",
@@ -54,9 +56,11 @@
 	"toys/patternising": "0fc36912ca08f652bc0054c6205a870919aee358be9aaf552e8004b1551eb639",
 	"toys/quadrille": "3c878b3a499514126171836f85ed227720bf996d41a399c2849888eff171b829",
 	"toys/radialator": "b47dd5e7e43ca13904c26390ae90260d4bf222c40ca8666543c93e12023af256",
+	"toys/ridgeweave": "1850f31ace27073d04eafe2d45e171dec34198bff707a922f11f44a4f4a7f951",
 	"toys/rug-addict": "215c37891f7da48afac7190c0a63d60346d298fb1f2199413c6a4dc1c26ed6b5",
 	"toys/scratching-post": "7870012e6bc63c576057781485d7b9527e25c38f241377e6faed888f600e064d",
 	"toys/spotty-sphericle": "1ad405b81edeb1c50c932d6143f6b8ca6ab3f87b5b5d887bb7951adb3846cae3",
 	"toys/sunthesis": "ef11d9fd96e0afa34b22eec1a4e9286d7486e48133de1e2b3c3c078a4c78a70f",
-	"toys/swelled-rules": "4b87fc6126278adf87971bb8b697a008a2b01f672b5c87c7a3db09d7d65a1ac1"
+	"toys/swelled-rules": "4b87fc6126278adf87971bb8b697a008a2b01f672b5c87c7a3db09d7d65a1ac1",
+	"toys/webble": "1499bd11ee1da024a8d86a9986bb614d80d00c7e34ecdc9a19f712883e4e801a"
 }

@@ -1,0 +1,6 @@
+title: Reading comfort
+tags: Demo
+
+Nothing wobbles unless a tiddler's position or size has actually changed. While you are reading, the river is completely still, and when every slab is at rest the canvas isn't redrawn at all.
+
+The //Frost// setting blurs the image behind the text and tints it with the palette's tiddler background colour.

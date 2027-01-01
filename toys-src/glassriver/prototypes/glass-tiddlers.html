@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Glass tiddlers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #17191e; --ink-soft: #4a4f5a; --link: #1f4fa8; --paper: #20263a;
+    --serif: Newsreader, Georgia, "Times New Roman", serif;
+    --sans: Inter, "Helvetica Neue", Arial, sans-serif;
+    color-scheme: light;
+  }
+  html { background: var(--paper); }
+  body { margin: 0; font-family: var(--serif); color: var(--ink); -webkit-text-size-adjust: 100%; }
+  #gl { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; display: block; z-index: 0; }
+  .wrap {
+    position: relative; z-index: 1; display: grid; gap: 40px; justify-content: center;
+    grid-template-columns: minmax(0, 640px) 280px;
+    padding: calc(40px + env(safe-area-inset-top, 0px)) 24px calc(60vh + env(safe-area-inset-bottom, 0px));
+  }
+  #river { min-width: 0; }
+  .slot { margin-bottom: 18px; }
+  #side {
+    position: sticky; top: calc(40px + env(safe-area-inset-top, 0px)); align-self: start;
+    padding: 22px 22px 18px; font-family: var(--sans); font-size: 13px; line-height: 1.5; color: var(--ink);
+  }
+  #side h1 { font: 600 26px/1.1 var(--serif); margin: 0 0 4px; letter-spacing: -0.01em; }
+  #side .sub { color: var(--ink-soft); margin: 0 0 16px; }
+  #side h2 { font: 600 12px/1 var(--sans); color: var(--ink-soft); margin: 18px 0 8px; }
+  #list a { display: block; padding: 3px 0; color: var(--link); text-decoration: none; font-weight: 500; }
+  #list a:hover { text-decoration: underline; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; }
+  #side button, #side label.btn {
+    font: 500 12px/1 var(--sans); color: var(--ink); background: rgba(255,255,255,.55);
+    border: 1px solid rgba(0,0,0,.18); border-radius: 7px; padding: 8px 10px; cursor: pointer;
+  }
+  #side button:hover, #side label.btn:hover { background: rgba(255,255,255,.8); }
+  #side input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .knob { display: grid; grid-template-columns: 56px 1fr; align-items: center; gap: 8px; margin: 6px 0; }
+  .knob input { width: 100%; }
+  .help { color: var(--ink-soft); margin-top: 14px; font-size: 12px; }
+  :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+  #cards { position: absolute; top: 0; left: 0; width: 0; height: 0; z-index: 2; }
+  .card {
+    position: absolute; left: 0; top: 0; box-sizing: border-box; padding: 18px 26px 22px;
+    transform-origin: 0 0; will-change: transform, opacity;
+  }
+  .card header { display: flex; align-items: baseline; gap: 12px; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .card.held header { cursor: grabbing; }
+  .card h2 { flex: 1; font: 600 27px/1.2 var(--serif); margin: 0 0 10px; letter-spacing: -0.01em; }
+  .card .x {
+    font: 500 20px/1 var(--sans); color: var(--ink-soft); background: none; border: 0; cursor: pointer;
+    width: 32px; height: 32px; border-radius: 16px; flex: none;
+  }
+  .card .x:hover { background: rgba(0,0,0,.07); color: var(--ink); }
+  .card .body { font-size: 18px; line-height: 1.55; }
+  .card .body p { margin: 0 0 .8em; }
+  .card .body p:last-child { margin-bottom: 0; }
+  .card .body ul { margin: 0 0 .8em; padding-left: 1.2em; }
+  .card a.tl { color: var(--link); text-decoration: none; border-bottom: 1px solid rgba(31,79,168,.3); cursor: pointer; }
+  .card a.tl:hover { border-bottom-color: currentColor; }
+  .card code { font: 14px/1 ui-monospace, Menlo, monospace; background: rgba(0,0,0,.06); padding: 2px 5px; border-radius: 4px; }
+
+  @media (max-width: 900px) {
+    .wrap { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-left: 14px; padding-right: 14px; }
+    #side { position: relative; top: 0; order: -1; }
+    .card { padding: 14px 18px 18px; }
+    .card h2 { font-size: 23px; }
+    .card .body { font-size: 17px; }
+  }
+  #err { position: fixed; inset: 0; display: none; place-items: center; font: 500 15px var(--sans); color: #fff; padding: 24px; text-align: center; z-index: 9; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div class="wrap">
+  <main id="river" aria-label="Story river"></main>
+  <aside id="side">
+    <h1>Glass tiddlers</h1>
+    <p class="sub">A prototype of squashy glass cards over an image.</p>
+    <h2>Tiddlers</h2>
+    <nav id="list"></nav>
+    <h2>Background</h2>
+    <div class="row">
+      <button id="shuffle" type="button">New pattern</button>
+      <label class="btn" for="file">Use my image</label>
+      <input id="file" type="file" accept="image/*">
+    </div>
+    <h2>Tuning</h2>
+    <div class="knob"><label for="jelly">Jelly</label><input id="jelly" type="range" min="0" max="2" step="0.05" value="1"></div>
+    <div class="knob"><label for="frost">Frost</label><input id="frost" type="range" min="0" max="1" step="0.05" value="0.8"></div>
+    <p class="help">Click a title to open it. Drag a tiddler by its title to reorder, with several fingers at once if you like. Scroll quickly to see the river stretch.</p>
+  </aside>
+</div>
+<div id="cards"></div>
+<div id="err">This prototype needs WebGL, which isn't available in this browser.</div>
+
+<script>
+(() => {
+/* ================= content ================= */
+const L = (t, label) => `<a class="tl" data-to="${t}">${label || t}</a>`;
+const TIDDLERS = {
+  'Welcome': `<p>Each tiddler here is a slab of glass lying over the background image. At rest it is a plain rectangle with a narrow bevel, so the picture only bends around its edges and the middle stays calm for reading.</p><p>Open ${L('Squash and stretch')} or ${L('The snap')} to see the slabs move. Close this one with the × and watch where it goes.</p>`,
+  'Squash and stretch': `<p>While a slab moves, it stretches along its direction of travel and narrows the other way, keeping its area roughly constant. Its corners swell towards a pill shape and the outline picks up a slow wobble.</p><p>Drag this tiddler by its title and throw it about. Neighbouring slabs neck together when they get close, then separate again once they ${L('The snap', 'settle')}.</p>`,
+  'The snap': `<p>Every shape parameter hangs off an underdamped spring. When a slab arrives, the roundness spring overshoots slightly past square, which reads as a small, satisfying snap.</p><p>The text fades and softens while the glass is moving and sharpens as the slab squares up, which hides the gap between the DOM text and the exact glass shape.</p>`,
+  'Reading comfort': `<p>Nothing wobbles unless a tiddler's position or size has actually changed. While you are reading, the river is completely still.</p><p>The <em>Frost</em> control blurs and lightens the image behind the text. Turn it down for clearer glass, or up for busy photographs.</p>`,
+  'Scrolling': `<p>Fast scrolls make the tiddlers lag a little and stretch vertically, more so the further they are from the middle of the window. When the scroll stops, they catch up and settle.</p><p>Scrolling itself is native, so touch momentum and keyboard scrolling behave as usual.</p>`,
+  'How it is drawn': `<p>One full-window WebGL canvas sits behind the page. Every visible tiddler is a rounded box in a signed distance field, joined to its neighbours with a smooth minimum whose strength rises with how squashy each slab currently is.</p><p>The text is ordinary DOM, positioned from the same springs as the glass, so it stays selectable, searchable and accessible. In TiddlyWiki this would become a storyview module, see ${L('Storyview')}.</p>`,
+  'Storyview': `<p>TiddlyWiki storyviews already own the insert, remove and navigate animations, which is where budding, collapsing and jiggling belong. A startup module would own the canvas.</p><p>Hidden slots in the river do the real layout; the visible cards chase those slots with springs.</p>`,
+  'Background': `<p>The default background is generated on the fly: soft colour fields with a fine line grid, because straight lines make refraction easy to see.</p><p>Use <em>Use my image</em> in the sidebar to try your own. It stays in your browser.</p>`,
+};
+
+/* ================= GL setup ================= */
+const canvas = document.getElementById('gl');
+const gl = canvas.getContext('webgl', { antialias: false });
+if (!gl) { document.getElementById('err').style.display = 'grid'; return; }
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MAXN = 17;
+
+const vs = `attribute vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
+const fs = `
+precision highp float;
+uniform sampler2D uImg, uBlur;
+uniform vec2 uRes;
+uniform float uT, uDpr, uFrost;
+uniform int uN;
+uniform vec4 uA[${MAXN}];   // centre x, centre y, half w, half h  (device px, GL coords)
+uniform vec4 uP[${MAXN}];   // corner radius, roundness, seed, unused
+
+float sdBox(vec2 p, vec2 b, float r){ vec2 q = abs(p) - b + r; return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - r; }
+float smin(float a, float b, float k){ float h = clamp(.5 + .5*(b-a)/k, 0., 1.); return mix(b, a, h) - k*h*(1.-h); }
+
+float scene(vec2 p, out float rho){
+  float d = 1e5, best = 1e5; rho = 0.;
+  for (int i = 0; i < ${MAXN}; i++){
+    if (i >= uN) break;
+    vec4 a = uA[i]; vec4 q = uP[i];
+    if (a.z < .5 || a.w < .5) continue;
+    vec2 lp = p - a.xy;
+    float di = sdBox(lp, a.zw, q.x);
+    float ang = atan(lp.y, lp.x);
+    di += q.y*uDpr*(5.*sin(ang*2. + uT*3.1 + q.z) + 3.*sin(ang*3. - uT*4.3 + q.z*1.7));
+    if (di < best){ best = di; rho = q.y; }
+    float k = (3. + 55.*q.y)*uDpr;
+    d = d > 9e4 ? di : smin(d, di, k);
+  }
+  return d;
+}
+float bevelW(float rho){ return (9. + 34.*clamp(rho, 0., 1.))*uDpr; }
+float hgt(vec2 p){
+  float r; float d = scene(p, r);
+  float t = clamp(-d/bevelW(r), 0., 1.);
+  return sqrt(1. - (1.-t)*(1.-t));
+}
+vec3 img(vec2 p){ return texture2D(uImg, clamp(p/uRes, .001, .999)).rgb; }
+vec3 blr(vec2 p){ return texture2D(uBlur, clamp(p/uRes, .001, .999)).rgb; }
+
+void main(){
+  vec2 p = gl_FragCoord.xy;
+  float rho; float d = scene(p, rho);
+  float m = smoothstep(1., -1., d);
+
+  vec3 bg = img(p);
+  float rs; float ds = scene(p + vec2(0., 14.*uDpr), rs);
+  bg *= 1. - 0.32*smoothstep(30.*uDpr, -14.*uDpr, ds)*(1. - m);
+  vec3 col = bg;
+
+  if (d < 2.){
+    float e = 1.5*uDpr;
+    float hx = hgt(p + vec2(e, 0.)) - hgt(p - vec2(e, 0.));
+    float hy = hgt(p + vec2(0., e)) - hgt(p - vec2(0., e));
+    float bw = bevelW(rho);
+    vec2 g = clamp(vec2(hx, hy)/(2.*e)*bw, -3., 3.);
+    vec3 n = normalize(vec3(-g*0.7, 1.));
+    float rim = 1. - n.z;
+    float h = hgt(p);
+
+    vec2 off = g*(16. + 34.*clamp(rho, 0., 1.))*uDpr;
+    float ca = 0.03 + rim*0.12;
+    vec3 sharp = vec3(img(p + off*(1.-ca)).r, img(p + off).g, img(p + off*(1.+ca)).b);
+    vec3 soft = blr(p + off*0.4);
+    float inner = smoothstep(0.5, 1., h);
+    vec3 gc = mix(sharp, soft, inner*uFrost);
+    gc = mix(gc, vec3(1.), inner*(0.12 + 0.5*uFrost) + 0.06);
+
+    float fr = pow(clamp(rim*1.3, 0., 1.), 1.5);
+    gc = mix(gc, vec3(0.1, 0.12, 0.16), fr*0.25);
+    float ed = -d;
+    gc *= 1. - 0.35*exp(-pow((ed - 1.2*uDpr)/(1.3*uDpr), 2.));
+    gc += 0.30*exp(-pow((ed - 3.5*uDpr)/(1.4*uDpr), 2.));
+
+    vec3 V = vec3(0., 0., 1.);
+    float s1 = max(dot(n, normalize(normalize(vec3(-.5, .6, .65)) + V)), 0.);
+    float s2 = max(dot(n, normalize(normalize(vec3(.55, -.4, .7)) + V)), 0.);
+    gc += pow(s1, 160.)*1.4 + pow(s1, 20.)*0.08 + pow(s2, 90.)*0.35;
+
+    col = mix(bg, gc, m);
+  }
+  gl_FragColor = vec4(col, 1.);
+}`;
+function shader(type, src) {
+  const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+  return s;
+}
+const prog = gl.createProgram();
+gl.attachShader(prog, shader(gl.VERTEX_SHADER, vs));
+gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, fs));
+gl.linkProgram(prog); gl.useProgram(prog);
+gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+const aLoc = gl.getAttribLocation(prog, 'a');
+gl.enableVertexAttribArray(aLoc);
+gl.vertexAttribPointer(aLoc, 2, gl.FLOAT, false, 0, 0);
+const U = n => gl.getUniformLocation(prog, n);
+const u = { res: U('uRes'), t: U('uT'), dpr: U('uDpr'), frost: U('uFrost'), n: U('uN'), a: U('uA[0]'), p: U('uP[0]'), img: U('uImg'), blur: U('uBlur') };
+gl.uniform1i(u.img, 0); gl.uniform1i(u.blur, 1);
+
+function makeTex(unit) {
+  const t = gl.createTexture();
+  gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  return t;
+}
+const texImg = makeTex(0), texBlur = makeTex(1);
+gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+
+/* ================= background ================= */
+let W = 0, H = 0, DPR = 1, seed = 7, userImage = null;
+const bgC = document.createElement('canvas'), blC = document.createElement('canvas');
+function rng(s) { return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+function paintPattern(c, w, h) {
+  const r = rng(seed), S = Math.max(w, h);
+  const palettes = [
+    ['#14213d', '#e76f51', '#2a9d8f', '#e9c46a', '#f4a261'],
+    ['#0b3954', '#bfd7ea', '#ff5a5f', '#c81d25', '#087e8b'],
+    ['#22223b', '#9a8c98', '#f2e9e4', '#4a4e69', '#c9ada7'],
+    ['#003049', '#d62828', '#f77f00', '#fcbf49', '#eae2b7'],
+    ['#1b4332', '#95d5b2', '#d8f3dc', '#40916c', '#f4a261'],
+  ];
+  const pal = palettes[Math.floor(r() * palettes.length)];
+  const g = c.createLinearGradient(0, 0, w * 0.3, h);
+  g.addColorStop(0, pal[0]); g.addColorStop(1, pal[3]);
+  c.fillStyle = g; c.fillRect(0, 0, w, h);
+  c.filter = `blur(${Math.round(S * 0.06)}px)`;
+  for (let i = 0; i < 9; i++) {
+    c.fillStyle = pal[1 + Math.floor(r() * 4)]; c.globalAlpha = 0.55 + r() * 0.4;
+    c.beginPath(); c.arc(r() * w, r() * h, S * (0.1 + r() * 0.25), 0, Math.PI * 2); c.fill();
+  }
+  c.filter = 'none'; c.globalAlpha = 1;
+  // fine grid: straight lines make refraction legible
+  const step = Math.round(34 * DPR);
+  c.strokeStyle = 'rgba(255,255,255,0.22)'; c.lineWidth = Math.max(1, DPR);
+  c.beginPath();
+  for (let x = (w % step) / 2; x < w; x += step) { c.moveTo(x, 0); c.lineTo(x, h); }
+  for (let y = (h % step) / 2; y < h; y += step) { c.moveTo(0, y); c.lineTo(w, y); }
+  c.stroke();
+  // a few crisp rings and bars
+  for (let i = 0; i < 7; i++) {
+    c.strokeStyle = r() < 0.5 ? 'rgba(255,255,255,0.8)' : pal[Math.floor(r() * 5)];
+    c.lineWidth = DPR * (2 + r() * 10);
+    c.beginPath(); c.arc(r() * w, r() * h, S * (0.03 + r() * 0.12), 0, Math.PI * 2); c.stroke();
+  }
+  c.save(); c.translate(w * r(), h * r()); c.rotate(-0.5 + r());
+  for (let i = 0; i < 6; i++) { c.fillStyle = i % 2 ? pal[2] : 'rgba(255,255,255,.85)'; c.fillRect(-S, i * 18 * DPR, S * 2, 9 * DPR); }
+  c.restore();
+}
+
+function buildBackground() {
+  bgC.width = blC.width = W; bgC.height = blC.height = H;
+  const c = bgC.getContext('2d');
+  if (userImage) {
+    const s = Math.max(W / userImage.width, H / userImage.height);
+    const iw = userImage.width * s, ih = userImage.height * s;
+    c.drawImage(userImage, (W - iw) / 2, (H - ih) / 2, iw, ih);
+  } else paintPattern(c, W, H);
+  const b = blC.getContext('2d'), br = Math.round(22 * DPR);
+  b.filter = `blur(${br}px)`;
+  b.drawImage(bgC, -br * 2, -br * 2, W + br * 4, H + br * 4);
+  b.filter = 'none';
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texImg);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, bgC);
+  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, texBlur);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, blC);
+}
+
+function resize() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = Math.round(innerWidth * DPR); H = Math.round(innerHeight * DPR);
+  canvas.width = W; canvas.height = H;
+  gl.viewport(0, 0, W, H);
+  buildBackground();
+}
+let rt = 0;
+addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(resize, 120); });
+
+document.getElementById('shuffle').onclick = () => { userImage = null; seed = (Math.random() * 1e9) | 0; buildBackground(); };
+document.getElementById('file').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { userImage = await createImageBitmap(f); buildBackground(); } catch (_) { alert('That file could not be read as an image.'); }
+};
+const jellyIn = document.getElementById('jelly'), frostIn = document.getElementById('frost');
+
+/* ================= tiddler cards ================= */
+const river = document.getElementById('river'), layer = document.getElementById('cards');
+const list = document.getElementById('list'), side = document.getElementById('side');
+Object.keys(TIDDLERS).forEach(t => {
+  const a = document.createElement('a'); a.href = '#'; a.dataset.to = t; a.textContent = t; list.appendChild(a);
+});
+const cards = [];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+function docCenter(el) {
+  const r = el.getBoundingClientRect();
+  return [r.left + r.width / 2 + scrollX, r.top + r.height / 2 + scrollY];
+}
+
+function openTiddler(title, fromEl, afterCard) {
+  const existing = cards.find(c => c.title === title && !c.leaving);
+  if (existing) {
+    existing.vq += 3.5; existing.vrho += 5;
+    scrollToSlot(existing.slot);
+    return;
+  }
+  const live = cards.filter(c => !c.leaving);
+  if (live.length >= MAXN - 1) closeTiddler(live[live.length - 1]);
+
+  const slot = document.createElement('div'); slot.className = 'slot';
+  if (afterCard && afterCard.slot.isConnected) afterCard.slot.after(slot); else river.prepend(slot);
+
+  const el = document.createElement('article'); el.className = 'card';
+  el.innerHTML = `<header><h2></h2><button class="x" type="button" aria-label="Close ${title}">×</button></header><div class="body">${TIDDLERS[title]}</div>`;
+  el.querySelector('h2').textContent = title;
+  layer.appendChild(el);
+
+  const [x, y] = fromEl ? docCenter(fromEl) : [0, 0];
+  const c = {
+    title, el, slot, x, y, vx: 0, vy: 0, w: 24, h: 24, vw: 0, vh: 0,
+    q: 0, vq: 0, rho: 1, vrho: 0, lag: 0, vlag: 0, W0: 1, H0: 1,
+    tx: x, ty: y, tw: 24, th: 24, leaving: false, held: false, seed: Math.random() * 6.28,
+  };
+  cards.push(c);
+  el.querySelector('.x').onclick = () => closeTiddler(c);
+  el.querySelector('header').addEventListener('pointerdown', e => startDrag(e, c));
+  syncLayout();
+  scrollToSlot(slot);
+}
+
+function closeTiddler(c) {
+  if (c.leaving) return;
+  c.leaving = true; c.held = false;
+  c.slot.remove();
+  c.el.style.pointerEvents = 'none';
+  c.vrho += 4;
+}
+
+function scrollToSlot(slot) {
+  requestAnimationFrame(() => {
+    const r = slot.getBoundingClientRect();
+    if (r.top < 20 || r.top > innerHeight * 0.6) {
+      scrollTo({ top: r.top + scrollY - 24, behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
+  });
+}
+
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[data-to]'); if (!a) return;
+  e.preventDefault();
+  const owner = cards.find(c => c.el.contains(a));
+  openTiddler(a.dataset.to, a, owner);
+});
+
+/* ---------- dragging, one blob per pointer ---------- */
+const drags = new Map();
+function startDrag(e, c) {
+  if (e.target.closest('button') || c.leaving) return;
+  if ([...drags.values()].some(d => d.c === c)) return;
+  e.preventDefault();
+  const px = e.clientX + scrollX, py = e.clientY + scrollY;
+  drags.set(e.pointerId, { c, ox: c.x - px, oy: c.y - py, px, py, cy: e.clientY });
+  try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_) {}
+  c.held = true; c.el.classList.add('held'); c.el.style.zIndex = 5;
+}
+addEventListener('pointermove', e => {
+  const d = drags.get(e.pointerId); if (!d) return;
+  d.px = e.clientX + scrollX; d.py = e.clientY + scrollY; d.cy = e.clientY;
+  reorder(d);
+});
+function endDrag(e) {
+  const d = drags.get(e.pointerId); if (!d) return;
+  drags.delete(e.pointerId);
+  d.c.held = false; d.c.el.classList.remove('held'); d.c.el.style.zIndex = '';
+}
+addEventListener('pointerup', endDrag);
+addEventListener('pointercancel', endDrag);
+
+function reorder(d) {
+  const slots = [...river.children].filter(s => s !== d.c.slot);
+  let idx = slots.length;
+  for (let i = 0; i < slots.length; i++) {
+    const r = slots[i].getBoundingClientRect();
+    if (d.cy < r.top + r.height / 2) { idx = i; break; }
+  }
+  const ref = slots[idx] || null;
+  if (d.c.slot.nextSibling !== ref || (ref === null && river.lastChild !== d.c.slot)) river.insertBefore(d.c.slot, ref);
+}
+
+/* ---------- layout sync: hidden slots do the layout, cards chase them ---------- */
+function syncLayout() {
+  const rw = river.clientWidth;
+  for (const c of cards) {
+    if (c.leaving) continue;
+    if (c.W0 !== rw) { c.el.style.width = rw + 'px'; c.W0 = rw; }
+  }
+  for (const c of cards) {
+    if (c.leaving) continue;
+    const h = c.el.offsetHeight;
+    if (h !== c.H0) { c.H0 = h; c.slot.style.height = h + 'px'; }
+  }
+  for (const c of cards) {
+    if (c.leaving) {
+      const link = list.querySelector(`a[data-to="${CSS.escape(c.title)}"]`);
+      const [lx, ly] = link ? docCenter(link) : [c.x, c.y];
+      c.tx = lx; c.ty = ly;
+      const dist = Math.hypot(c.x - lx, c.y - ly);
+      c.tw = c.th = dist > 50 ? 26 : 0;
+      continue;
+    }
+    const r = c.slot.getBoundingClientRect();
+    c.tx = r.left + r.width / 2 + scrollX; c.ty = r.top + r.height / 2 + scrollY;
+    c.tw = r.width; c.th = r.height;
+  }
+}
+
+/* ================= physics + render ================= */
+function spring(x, v, t, k, z, dt) { const a = k * (t - x) - 2 * z * Math.sqrt(k) * v; v += a * dt; return [x + v * dt, v]; }
+
+let last = performance.now(), T = 0, lastScroll = scrollY, sv = 0;
+const A = new Float32Array(MAXN * 4), P = new Float32Array(MAXN * 4);
+
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now; T += dt;
+  const jelly = reduceMotion ? 0 : +jellyIn.value;
+
+  const ds = scrollY - lastScroll; lastScroll = scrollY;
+  sv += ((dt > 0 ? ds / dt : 0) - sv) * Math.min(1, dt * 12);
+
+  syncLayout();
+  for (const d of drags.values()) { d.c.tx = d.px + d.ox; d.c.ty = d.py + d.oy; }
+
+  const steps = Math.ceil(dt / (1 / 240));
+  const h = dt / steps;
+  for (const c of cards) {
+    const pk = c.held ? 900 : 150, pz = c.held ? 0.85 : 0.55;
+    const qz = reduceMotion ? 1 : 0.16, rz = reduceMotion ? 1 : 0.42;
+    const depth = clamp(Math.abs((c.y - scrollY) / innerHeight - 0.5) * 2, 0, 1.5);
+    const lagT = clamp(sv * 0.035 * (0.5 + 0.7 * depth), -70, 70) * jelly;
+    for (let i = 0; i < steps; i++) {
+      [c.x, c.vx] = spring(c.x, c.vx, c.tx, pk, pz, h);
+      [c.y, c.vy] = spring(c.y, c.vy, c.ty, pk, pz, h);
+      [c.w, c.vw] = spring(c.w, c.vw, c.tw, c.leaving ? 200 : 110, 0.62, h);
+      [c.h, c.vh] = spring(c.h, c.vh, c.th, c.leaving ? 200 : 110, 0.62, h);
+      [c.lag, c.vlag] = spring(c.lag, c.vlag, lagT, 140, 0.4, h);
+      const vy = c.vy + c.vlag;
+      const qT = jelly * (clamp((Math.abs(vy) - Math.abs(c.vx)) * 0.00045, -0.28, 0.28) + clamp(Math.abs(sv) * 0.00012, 0, 0.12));
+      [c.q, c.vq] = spring(c.q, c.vq, qT, 230, qz, h);
+      const speed = Math.hypot(c.vx, vy);
+      const rT = clamp((c.held ? 0.35 : 0) + (c.leaving ? 1 : 0) + jelly * (speed * 0.0011 + Math.abs(c.q) * 1.6), 0, 1);
+      [c.rho, c.vrho] = spring(c.rho, c.vrho, rT, 170, rz, h);
+    }
+  }
+  for (let i = cards.length - 1; i >= 0; i--) {
+    const c = cards[i];
+    if (c.leaving && c.w < 1.5 && c.tw === 0) { c.el.remove(); cards.splice(i, 1); }
+  }
+
+  // uniforms: sidebar slab first, then cards
+  let n = 0;
+  const sr = side.getBoundingClientRect();
+  A.set([(sr.left + sr.width / 2) * DPR, H - (sr.top + sr.height / 2) * DPR, sr.width / 2 * DPR, sr.height / 2 * DPR], 0);
+  P.set([14 * DPR, 0, 0, 0], 0); n = 1;
+
+  for (const c of cards) {
+    const sw = Math.max(0, c.w * Math.exp(-c.q)), sh = Math.max(0, c.h * Math.exp(c.q));
+    const cx = c.x, cy = c.y + c.lag;
+    const rhoC = clamp(c.rho, 0, 1);
+    const rad = Math.min(Math.min(sw, sh) / 2, 12 + (Math.min(sw, sh) / 2 - 12) * rhoC);
+    if (n < MAXN) {
+      A.set([(cx - scrollX) * DPR, H - (cy - scrollY) * DPR, sw / 2 * DPR, sh / 2 * DPR], n * 4);
+      P.set([Math.max(2, rad) * DPR, rhoC * (0.3 + 0.7 * Math.min(1, jelly)), c.seed, 0], n * 4);
+      n++;
+    }
+    const sx = sw / c.W0, sy = sh / c.H0;
+    c.el.style.transform = `translate(${cx - sw / 2}px, ${cy - sh / 2}px) scale(${sx}, ${sy})`;
+    const op = c.leaving ? 0 : clamp(1 - rhoC * 0.85, 0, 1) * clamp((c.w / c.tw - 0.4) * 1.7, 0, 1);
+    c.el.style.opacity = op.toFixed(3);
+    const bl = rhoC > 0.06 ? `blur(${(rhoC * 2.5).toFixed(2)}px)` : 'none';
+    if (c.el.style.filter !== bl) c.el.style.filter = bl;
+  }
+  for (let i = n; i < MAXN; i++) A.set([0, 0, 0, 0], i * 4);
+
+  gl.uniform2f(u.res, W, H); gl.uniform1f(u.t, T); gl.uniform1f(u.dpr, DPR);
+  gl.uniform1f(u.frost, +frostIn.value); gl.uniform1i(u.n, n);
+  gl.uniform4fv(u.a, A); gl.uniform4fv(u.p, P);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  requestAnimationFrame(frame);
+}
+
+resize();
+requestAnimationFrame(frame);
+const firstLink = t => list.querySelector(`a[data-to="${t}"]`);
+setTimeout(() => openTiddler('Welcome', firstLink('Welcome')), 250);
+setTimeout(() => {
+  const w = cards.find(c => c.title === 'Welcome');
+  openTiddler('Squash and stretch', firstLink('Squash and stretch'), w);
+}, 700);
+})();
+</script>
+</body>
+</html>

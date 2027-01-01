@@ -65,7 +65,7 @@ const VIEWPORT = {width: 1200, height: 800},
 // Targets too heavy to capture on the CI runner: with no GPU, Chrome draws
 // WebGL on the CPU, at a frame every 7 to 40 seconds for these, so they run
 // out of time. CI keeps their old screenshots; capture them locally and commit
-const LOCAL_ONLY = ["toys/sunthesis","games/marble-flick","games/trackaholic"];
+const LOCAL_ONLY = ["toys/sunthesis","toys/webble","games/merula","games/marble-flick","games/trackaholic"];
 
 function withTimeout(promise,ms,what) {
 	let timer;
@@ -85,7 +85,8 @@ const extraTargets = [
 	{path: "tiddlywiki/lacquer", dir: "demo-wikis/lacquer/output", source: "demo-wikis/lacquer", shared: ["plugins/jermolene/lacquer"]},
 	{path: "tiddlywiki/onebit", dir: "demo-wikis/onebit/output", source: "demo-wikis/onebit", shared: ["themes/jermolene/onebit"]},
 	{path: "tiddlywiki/bevel", dir: "demo-wikis/bevel/output", source: "demo-wikis/bevel", shared: ["themes/jermolene/bevel"]},
-	{path: "tiddlywiki/lan-sync", dir: "demo-wikis/lan-sync/output", source: "demo-wikis/lan-sync", shared: ["plugins/jermolene/lan-sync"]}
+	{path: "tiddlywiki/lan-sync", dir: "demo-wikis/lan-sync/output", source: "demo-wikis/lan-sync", shared: ["plugins/jermolene/lan-sync"]},
+	{path: "tiddlywiki/glassriver", dir: "demo-wikis/glassriver/output", source: "demo-wikis/glassriver", shared: ["plugins/jermolene/glassriver"]}
 ];
 
 // Preparation before capture, keyed by target path. A recipe is an async
@@ -225,6 +226,20 @@ const recipes = {
 		await page.click("#enter");
 		await page.wait(4000);
 	},
+	"toys/jellarbor": async page => {
+		// Hide the parameters, and give the tree time to appear
+		await page.click("#bPanel");
+		await page.wait(2500);
+	},
+	"toys/webble": async page => {
+		await page.wait(1500);
+	},
+	"games/merula": async page => {
+		// Let the opening discs land, then place one, so that a blackbird is at work on the board
+		await page.wait(6500);
+		await page.evaluate(`(() => { const c = document.getElementById("c"); for(const type of ["pointerdown","pointerup"]) { c.dispatchEvent(new PointerEvent(type,{clientX: 568, clientY: 512, bubbles: true})); } })()`);
+		await page.wait(3150);
+	},
 	"toys/flowing-field": async page => {
 		// Hide the controls, as the H key does, so that only the drawing is shown
 		await page.evaluate(`document.body.classList.add("hideui")`);
@@ -248,6 +263,10 @@ const closeups = {
 	"archive/cecily": {clip: {x: 120, y: 80, width: 640, height: 640}},
 	"talkytalky": {clip: {x: 300, y: 320, width: 330, height: 330}},
 	"games/animal-island": {clip: {x: 300, y: 170, width: 520, height: 520}},
+	"toys/jellarbor": {clip: {x: 330, y: 130, width: 540, height: 540}},
+	"toys/ridgeweave": {clip: {x: 250, y: 200, width: 420, height: 420}},
+	"toys/webble": {clip: {x: 200, y: 60, width: 590, height: 590}},
+	"games/merula": {clip: {x: 440, y: 370, width: 290, height: 290}},
 	"toys/lustre": {clip: {x: 20, y: 300, width: 420, height: 420}},
 	"toys/scratching-post": {clip: {x: 420, y: 100, width: 560, height: 560}},
 	"toys/arterial-britain": {clip: {x: 250, y: 290, width: 420, height: 420}},

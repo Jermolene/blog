@@ -1,0 +1,56 @@
+title: $:/plugins/jermolene/glassriver/styles
+tags: $:/tags/Stylesheet
+
+\rules only filteredtranscludeinline transcludeinline macrodef macrocallinline macrocallblock
+
+html.tc-glass-active {
+	--tc-glass-tint: <<colour tiddler-background>>;
+	background-color: <<colour page-background>>;
+}
+
+html.tc-glass-active body.tc-body {
+	background: transparent;
+}
+
+.tc-glass-canvas {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100vw;
+	height: 100vh;
+	z-index: -1;
+	display: block;
+	pointer-events: none;
+}
+
+html.tc-glass-active .tc-story-river > .tc-tiddler-frame {
+	background-color: transparent;
+	border-color: transparent;
+	box-shadow: none;
+	transform-origin: 0 0;
+}
+
+html.tc-glass-active .tc-story-river > .tc-tiddler-view-frame {
+	cursor: grab;
+}
+
+html.tc-glass-active .tc-story-river > .tc-tiddler-view-frame > * {
+	cursor: auto;
+}
+
+html.tc-glass-active .tc-story-river > .tc-tiddler-view-frame > .tc-tiddler-title a {
+	-webkit-touch-callout: none;
+}
+
+html.tc-glass-dragging,
+html.tc-glass-dragging * {
+	cursor: grabbing !important;
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+@media print {
+	.tc-glass-canvas {
+		display: none;
+	}
+}

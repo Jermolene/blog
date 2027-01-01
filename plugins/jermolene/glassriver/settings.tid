@@ -1,0 +1,49 @@
+title: $:/plugins/jermolene/glassriver/settings
+tags: $:/tags/ControlPanel/SettingsTab
+caption: Glass River
+
+\whitespace trim
+<p>
+<%if [{$:/view}match[glass]] %>
+The glass storyview is active.
+<%else%>
+The glass storyview is not active. <$button set="$:/view" setTo="glass">Use it</$button>
+<%endif%>
+</p>
+
+<table>
+<tbody>
+<tr>
+<td>Jelly</td>
+<td><$range tiddler="$:/config/GlassRiver/Jelly" min="0" max="2" step="0.05" default="1"/> <$text text={{$:/config/GlassRiver/Jelly}}/></td>
+<td>How much slabs squash, wobble and lag. 0 gives rigid slabs</td>
+</tr>
+<tr>
+<td>Frost</td>
+<td><$range tiddler="$:/config/GlassRiver/Frost" min="0" max="1" step="0.05" default="0.8"/> <$text text={{$:/config/GlassRiver/Frost}}/></td>
+<td>How much the image behind the text is blurred and tinted</td>
+</tr>
+<tr>
+<td>Background</td>
+<td>
+<$select tiddler="$:/config/GlassRiver/Background" default="">
+<option value="">Generated pattern</option>
+<$list filter="[all[tiddlers]!is[system]is[image]sort[title]]">
+<option value=<<currentTiddler>>><$text text=<<currentTiddler>>/></option>
+</$list>
+</$select>
+</td>
+<td>Any image tiddler, or a generated pattern</td>
+</tr>
+<tr>
+<td>Pattern</td>
+<td><$button><$action-setfield $tiddler="$:/config/GlassRiver/Seed" text=<<now "0hh0mm0ss0XXX">>/>New pattern</$button></td>
+<td>Generates a different pattern and palette</td>
+</tr>
+<tr>
+<td>Sidebar</td>
+<td><$checkbox tiddler="$:/config/GlassRiver/Sidebar" field="text" checked="yes" unchecked="no" default="yes"> Glass behind the sidebar</$checkbox></td>
+<td>Keeps the sidebar readable over busy images</td>
+</tr>
+</tbody>
+</table>

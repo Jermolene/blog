@@ -1,0 +1,6 @@
+title: The snap
+tags: Demo
+
+Every shape parameter hangs off an underdamped spring. When a slab arrives, the roundness spring overshoots slightly past square, which reads as a small, satisfying snap.
+
+The text fades and softens while the glass is moving and sharpens as the slab squares up. Try the edit button: the slab morphs into the edit frame and back. See also [[Reading comfort]] and [[Scrolling]].

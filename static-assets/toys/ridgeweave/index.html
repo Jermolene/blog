@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ridgeweave</title>
+<meta name="description" content="Ridgeline patterns: rows of overlapping hills like a stack of charts, with bands of colour beneath them. Adjust the rhythm and the palette, explore eight variations at a time, and save the result as a picture or a drawing">
+<meta name="toy-tagline" content="Row upon row of overlapping hills, like the charts on a famous record sleeve">
+<meta name="toy-category" content="trifles">
+<meta name="theme-color" content="#1b1b1f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="../pwa.js" defer></script>
+<style>
+  :root { --ui:#1b1b1f; --ui2:#2a2a31; --tx:#e8e8ec; --mut:#9a9aa6; --acc:#ec6a35; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; background:#d9d6d0; font:13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--tx); overflow:hidden; }
+  #app { display:flex; height:100%; }
+  #stage { flex:1; position:relative; min-width:0; }
+  #main { position:absolute; inset:0; width:100%; height:100%; display:block; }
+  #panel { width:290px; background:var(--ui); overflow-y:auto; padding:12px 14px 40px; flex:none; }
+  h1 { font-size:15px; margin:0 0 10px; letter-spacing:.02em; }
+  .btns { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:12px; }
+  button, select { font:inherit; color:var(--tx); background:var(--ui2); border:1px solid #3a3a44; border-radius:6px; padding:7px 8px; cursor:pointer; }
+  button:hover { border-color:#6a6a78; }
+  button.primary { background:var(--acc); border-color:var(--acc); color:#fff; }
+  .row { margin:8px 0; }
+  .row label { display:flex; justify-content:space-between; color:var(--mut); margin-bottom:2px; }
+  .row label span:last-child { color:var(--tx); font-variant-numeric:tabular-nums; }
+  input[type=range] { width:100%; accent-color:var(--acc); }
+  .sec { margin:16px 0 4px; font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:#6f6f7c; }
+  .chk { display:flex; gap:8px; align-items:center; color:var(--mut); margin:8px 0; }
+  select { width:100%; }
+  #toggle { display:none; position:absolute; right:10px; bottom:10px; z-index:5; }
+  /* explore */
+  #explore { position:fixed; inset:0; background:rgba(20,20,24,.94); display:none; z-index:20; padding:10px; }
+  #explore.on { display:flex; flex-direction:column; }
+  #exbar { display:flex; gap:8px; align-items:center; margin-bottom:8px; color:var(--mut); flex-wrap:wrap; }
+  #exbar input { width:140px; }
+  #grid { flex:1; display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,1fr); gap:8px; min-height:0; }
+  #grid canvas { width:100%; height:100%; display:block; border-radius:4px; cursor:pointer; outline:2px solid transparent; }
+  #grid canvas:hover { outline-color:#888; }
+  #grid canvas.centre { outline:2px solid var(--acc); cursor:default; }
+  @media (max-width:760px) {
+    #app { flex-direction:column; }
+    #panel { width:100%; height:46%; display:none; }
+    #panel.open { display:block; }
+    #toggle { display:block; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="stage"><canvas id="main"></canvas><button id="toggle">Controls</button></div>
+  <div id="panel">
+    <h1>Ridgeweave</h1>
+    <div class="btns">
+      <button class="primary" id="bExplore">Explore 8 ways</button>
+      <button id="bRandom">Randomise</button>
+      <button id="bSeed">New seed</button>
+      <button id="bReset">Reset</button>
+      <button id="bPng">Download PNG</button>
+      <button id="bSvg">Download SVG</button>
+    </div>
+    <div id="controls"></div>
+  </div>
+</div>
+<div id="explore">
+  <div id="exbar">
+    <button id="bExClose">Done</button>
+    <button id="bExShuffle">Reroll neighbours</button>
+    <span>Spread</span><input type="range" id="spread" min="0.02" max="0.6" step="0.01" value="0.18">
+    <span>Tap a neighbour to step to it.</span>
+  </div>
+  <div id="grid"></div>
+</div>
+<script>
+"use strict";
+const PALETTES = {
+  "Original":         { bg:"#ffffff", fill:"#ffffff", line:"#1f1f1f", a:"#2f6fd6", b:"#ec6a35", shade:"#efedea", text:"#666" },
+  "Unknown Pleasures":{ bg:"#000000", fill:"#000000", line:"#f2f2f2", a:"#3a3a3a", b:"#8a8a8a", shade:"#0d0d0d", text:"#888" },
+  "Riso":             { bg:"#f3eee2", fill:"#f3eee2", line:"#22304f", a:"#0078bf", b:"#ff48b0", shade:"#e7e0cf", text:"#6b6150" },
+  "Midnight":         { bg:"#0e1726", fill:"#0e1726", line:"#cfe3ff", a:"#2f8fff", b:"#ffb347", shade:"#132036", text:"#7d8fae" },
+  "Forest":           { bg:"#eef0e6", fill:"#eef0e6", line:"#1f2d2a", a:"#4a7c59", b:"#d4a017", shade:"#e1e4d6", text:"#5d6a5c" },
+  "Ink & Vermilion":  { bg:"#fbf8f1", fill:"#fbf8f1", line:"#111111", a:"#2b2b2b", b:"#d93a1e", shade:"#f0ebe0", text:"#777" },
+  "Candy":            { bg:"#fff6fb", fill:"#fff6fb", line:"#3b1f4a", a:"#7b5cff", b:"#ff5e8a", shade:"#f8e8f2", text:"#7a5b85" },
+  "Solar":            { bg:"#1a1206", fill:"#1a1206", line:"#ffd27a", a:"#c2410c", b:"#fde047", shade:"#241909", text:"#a48a5c" },
+};
+const PNAMES = Object.keys(PALETTES);
+
+const SCHEMA = [
+  { sec:"Structure" },
+  { k:"rows",      label:"Rows",              min:8,     max:220,  step:1,     def:92 },
+  { k:"overlap",   label:"Peak height (rows)",min:0.3,   max:14,   step:0.1,   def:3.4 },
+  { k:"bumps",     label:"Bumps per row",     min:0,     max:18,   step:0.1,   def:4.2 },
+  { k:"width",     label:"Bump width",        min:0.004, max:0.12, step:0.001, def:0.032 },
+  { k:"widthVar",  label:"Width variety",     min:0,     max:1,    step:0.01,  def:0.5 },
+  { k:"peaky",     label:"Height variety",    min:0,     max:1,    step:0.01,  def:0.55 },
+  { k:"cluster",   label:"Clustering",        min:0,     max:1,    step:0.01,  def:0.35 },
+  { sec:"Rhythm" },
+  { k:"winStart",  label:"Active from",       min:0,     max:0.5,  step:0.005, def:0.13 },
+  { k:"winEnd",    label:"Active until",      min:0.5,   max:1,    step:0.005, def:0.78 },
+  { k:"spill",     label:"Spill outside",     min:0,     max:0.6,  step:0.01,  def:0.08 },
+  { k:"busy",      label:"Busyness drift",    min:0,     max:1,    step:0.01,  def:0.55 },
+  { k:"quiet",     label:"Quiet rows",        min:0,     max:0.6,  step:0.01,  def:0.08 },
+  { sec:"Fill" },
+  { k:"fillChance",label:"Fill chance",       min:0,     max:1,    step:0.01,  def:0.55 },
+  { k:"fillShare", label:"Fill depth",        min:0,     max:1,    step:0.01,  def:0.42 },
+  { k:"hot",       label:"Second colour",     min:0,     max:1,    step:0.01,  def:0.35 },
+  { k:"fade",      label:"Fill edge fade",    min:0,     max:1,    step:0.01,  def:0.5 },
+  { sec:"Style" },
+  { k:"lineW",     label:"Line weight",       min:0.2,   max:4,    step:0.05,  def:1.1 },
+  { k:"pad",       label:"Margin",            min:0,     max:0.15, step:0.005, def:0.05 },
+  { k:"palette",   label:"Palette",           options:PNAMES,                  def:"Original" },
+  { k:"shade",     label:"Shade off-hours",   bool:true,                       def:true },
+  { k:"axes",      label:"Axis labels",       bool:true,                       def:true },
+  { k:"seed",      label:"Seed",              min:1,     max:99999, step:1,    def:20261113 },
+];
+const NUM = SCHEMA.filter(s => s.k && s.min !== undefined && s.k !== "seed");
+const DEFAULTS = Object.fromEntries(SCHEMA.filter(s=>s.k).map(s=>[s.k,s.def]));
+let P = loadState() || { ...DEFAULTS };
+
+// ---------- RNG ----------
+function mulberry(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function gauss(r){ let u=0,v=0; while(!u) u=r(); v=r(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }
+function poisson(r, l){ if(l<=0) return 0; if(l>30) return Math.max(0,Math.round(l+Math.sqrt(l)*gauss(r))); const L=Math.exp(-l); let k=0,p=1; do{k++;p*=r();}while(p>L); return k-1; }
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+
+// ---------- Generation ----------
+function generate(p){
+  const rows=[], walkR=mulberry(p.seed*7+1);
+  let v=0;
+  for(let i=0;i<p.rows;i++){
+    v = v*0.85 + gauss(walkR)*0.35;
+    let act = clamp(1 + p.busy*v*1.4, 0.05, 2.2);
+    if (walkR() < p.quiet) act *= 0.08;
+    const r = mulberry((p.seed*131 + i*7919)|0);
+    const n = poisson(r, p.bumps*act);
+    const bumps=[], fills=[];
+    let prev = null;
+    for(let j=0;j<n;j++){
+      const w = p.width * (1 + p.widthVar*(r()*1.8-0.8));
+      let c;
+      if (prev!==null && r()<p.cluster) c = prev + (r()<.5?-1:1)*w*(1.2+r()*1.6);
+      else if (r()<p.spill) c = r()<.5 ? p.winStart - r()*0.12 : p.winEnd + r()*0.12;
+      else c = p.winStart + r()*(p.winEnd-p.winStart);
+      prev = c;
+      const a = (1-p.peaky) * 0.55 + p.peaky * Math.pow(r(),1.6) * 1.1 + 0.05;
+      bumps.push({c,w,a});
+      const fr = r(), fs = r(), fw = r(), fo = r(), fh = r();
+      if (fr < p.fillChance){
+        fills.push({ c:c+(fo-.5)*w*0.8, w:w*(0.45+0.8*fw), a:a*p.fillShare*(0.25+0.75*fs), hot: fh<p.hot });
+      }
+    }
+    rows.push({bumps,fills});
+  }
+  return rows;
+}
+const g=(x,c,w)=>{ const d=(x-c)/w; return Math.exp(-0.5*d*d); };
+function evalRow(row, x){
+  let h=0, b=0, o=0;
+  for(const k of row.bumps) h += k.a*g(x,k.c,k.w);
+  h = h/(1+0.25*h);
+  for(const f of row.fills){ const v=f.a*g(x,f.c,f.w); if(f.hot) o+=v; else b+=v; }
+  b = Math.min(b, h); o = Math.min(b+o, h);
+  return [h,b,o];
+}
+
+// ---------- Drawing (works for canvas ctx or svg builder) ----------
+function layout(p, W, H, small){
+  const pad = p.pad*Math.min(W,H);
+  const axisH = (p.axes && !small) ? 22 : 0;
+  const L = pad + ((p.axes && !small)? 54:0), R = W - pad, T = pad, B = H - pad - axisH;
+  const gap = (B - T) / (p.rows - 1 + p.overlap);
+  return { L,R,T,B,gap, base:i => T + (p.overlap + i)*gap };
+}
+function draw(ctx, W, H, p, rows, small){
+  const pal = PALETTES[p.palette] || PALETTES.Original;
+  const lay = layout(p,W,H,small);
+  const {L,R,T,B,gap} = lay;
+  ctx.fillStyle = pal.bg; ctx.fillRect(0,0,W,H);
+  if (p.shade){
+    ctx.fillStyle = pal.shade;
+    const xs = L + (R-L)*clamp(p.winStart-0.05,0,1), xe = L + (R-L)*clamp(p.winEnd+0.05,0,1);
+    ctx.fillRect(L, T, xs-L, B-T+gap*0.2); ctx.fillRect(xe, T, R-xe, B-T+gap*0.2);
+  }
+  const step = small ? 2 : 1.25;
+  const n = Math.max(20, Math.ceil((R-L)/step)), dx=(R-L)/n;
+  const amp = p.overlap*gap;
+  const hs=new Float32Array(n+1), bs=new Float32Array(n+1), os=new Float32Array(n+1);
+  ctx.lineJoin="round";
+  const lw = Math.max(0.3, p.lineW * (small?0.5:1));
+  const fadeW = p.fade;
+  for(let i=0;i<rows.length;i++){
+    const y0 = lay.base(i), row = rows[i];
+    for(let k=0;k<=n;k++){ const r=evalRow(row,k/n); hs[k]=r[0]; bs[k]=r[1]; os[k]=r[2]; }
+    // occluding fill
+    ctx.beginPath(); ctx.moveTo(L,y0);
+    for(let k=0;k<=n;k++) ctx.lineTo(L+k*dx, y0-hs[k]*amp);
+    ctx.lineTo(R,y0); ctx.closePath();
+    // shade continues under the curve
+    ctx.fillStyle = pal.fill; ctx.fill();
+    if (p.shade && pal.fill===pal.bg){
+      ctx.save(); ctx.clip(); ctx.fillStyle=pal.shade;
+      const xs = L + (R-L)*clamp(p.winStart-0.05,0,1), xe = L + (R-L)*clamp(p.winEnd+0.05,0,1);
+      ctx.fillRect(L, y0-amp*1.5, xs-L, amp*1.5+1); ctx.fillRect(xe, y0-amp*1.5, R-xe, amp*1.5+1);
+      ctx.restore();
+    }
+    if (row.fills.length){
+      bandFill(ctx, L, dx, n, y0, amp, null, bs, pal.a, fadeW);
+      bandFill(ctx, L, dx, n, y0, amp, bs, os, pal.b, fadeW);
+    }
+    ctx.beginPath(); ctx.moveTo(L,y0);
+    for(let k=0;k<=n;k++) ctx.lineTo(L+k*dx, y0-hs[k]*amp);
+    ctx.lineTo(R,y0);
+    ctx.strokeStyle = pal.line; ctx.lineWidth = lw; ctx.stroke();
+  }
+  if (p.axes && !small){
+    ctx.fillStyle = pal.text; ctx.font = "12px system-ui,sans-serif"; ctx.textAlign="center"; ctx.textBaseline="top";
+    const hrs=["4am","8am","12pm","4pm","8pm","12am","4am"];
+    hrs.forEach((h,i)=>ctx.fillText(h, L+(R-L)*i/6, B+gap*0.6+6));
+    ctx.textAlign="right"; ctx.textBaseline="middle";
+    const per = Math.max(1, Math.round(rows.length/4));
+    const months=["Aug","Sep","Oct","Nov","Dec","Jan","Feb","Mar","Apr","May","Jun","Jul"];
+    for(let i=0,m=0;i<rows.length;i+=per,m++) ctx.fillText(months[m%12], L-8, lay.base(i));
+  }
+}
+function bandFill(ctx, L, dx, n, y0, amp, lo, hi, colour, fade){
+  // fill between lo (or baseline) and hi, with alpha fading where band is thin
+  ctx.beginPath();
+  let started=false;
+  ctx.moveTo(L, y0 - (lo?lo[0]:0)*amp);
+  for(let k=0;k<=n;k++) ctx.lineTo(L+k*dx, y0 - hi[k]*amp);
+  for(let k=n;k>=0;k--) ctx.lineTo(L+k*dx, y0 - (lo?lo[k]:0)*amp);
+  ctx.closePath();
+  if (fade>0){
+    // horizontal gradient: alpha follows band thickness
+    const gr = ctx.createLinearGradient(L,0,L+n*dx,0);
+    const S = 48;
+    let mx=1e-6; for(let k=0;k<=n;k++) mx=Math.max(mx, hi[k]-(lo?lo[k]:0));
+    for(let s=0;s<=S;s++){
+      const k=Math.round(s/S*n), t=(hi[k]-(lo?lo[k]:0))/mx;
+      const a = (1-fade) + fade*Math.min(1, Math.pow(t,0.35)*1.4);
+      gr.addColorStop(s/S, withAlpha(colour, a));
+    }
+    ctx.fillStyle = gr;
+  } else ctx.fillStyle = colour;
+  ctx.fill();
+}
+function withAlpha(hex,a){ const v=parseInt(hex.slice(1),16); return `rgba(${v>>16},${v>>8&255},${v&255},${clamp(a,0,1).toFixed(3)})`; }
+
+// ---------- SVG export (simple ctx shim) ----------
+function svgCtx(W,H){
+  const out=[]; let path=[], st={}, clip="", ids=0;
+  const fmt=v=>(+v).toFixed(2);
+  return {
+    out, set fillStyle(v){st.fill=v;}, get fillStyle(){return st.fill;},
+    set strokeStyle(v){st.stroke=v;}, set lineWidth(v){st.lw=v;}, set lineJoin(v){}, set font(v){st.font=v;},
+    set textAlign(v){st.ta=v;}, set textBaseline(v){st.tb=v;},
+    fillRect(x,y,w,h){ out.push(`<rect x="${fmt(x)}" y="${fmt(y)}" width="${fmt(w)}" height="${fmt(h)}" fill="${col(st.fill)}"${clip}/>`); },
+    beginPath(){path=[];}, moveTo(x,y){path.push(`M${fmt(x)} ${fmt(y)}`);}, lineTo(x,y){path.push(`L${fmt(x)} ${fmt(y)}`);}, closePath(){path.push("Z");},
+    fill(){ out.push(`<path d="${path.join("")}" fill="${col(st.fill)}"/>`); },
+    stroke(){ out.push(`<path d="${path.join("")}" fill="none" stroke="${st.stroke}" stroke-width="${st.lw}" stroke-linejoin="round"/>`); },
+    save(){}, restore(){ clip=""; },
+    clip(){ const id="c"+(++ids); out.push(`<clipPath id="${id}"><path d="${path.join("")}"/></clipPath>`); clip=` clip-path="url(#${id})"`; },
+    createLinearGradient(x0,y0,x1,y1){ const stops=[]; return { stops, at:[x0,y0,x1,y1], addColorStop(o,c){stops.push([o,c]);}, isGrad:true }; },
+    fillText(t,x,y){ const anc=st.ta==="center"?"middle":st.ta==="right"?"end":"start"; const db=st.tb==="top"?"hanging":"middle";
+      out.push(`<text x="${fmt(x)}" y="${fmt(y)}" text-anchor="${anc}" dominant-baseline="${db}" font-family="system-ui,sans-serif" font-size="12" fill="${st.fill}">${t}</text>`); },
+  };
+  function col(f){ if(!f||!f.isGrad) return f;
+    const id="g"+(++ids), [x0,y0,x1,y1]=f.at.map(fmt);
+    out.push(`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}">${f.stops.map(([o,c])=>{ const [r,g,b,a]=c.match(/[\d.]+/g); return `<stop offset="${(+o).toFixed(3)}" stop-color="rgb(${r},${g},${b})" stop-opacity="${a}"/>`; }).join("")}</linearGradient>`);
+    return `url(#${id})`; }
+}
+
+// ---------- UI ----------
+const main = document.getElementById("main");
+let rowsCache=null, rowsKey="";
+function genKey(p){ return JSON.stringify(SCHEMA.filter(s=>s.k && !["lineW","pad","palette","shade","axes","fade","overlap"].includes(s.k)).map(s=>p[s.k])); }
+function getRows(p){ const k=genKey(p); if(k!==rowsKey){ rowsCache=generate(p); rowsKey=k; } return rowsCache; }
+function render(){
+  const dpr = Math.min(2, window.devicePixelRatio||1);
+  const W = main.clientWidth, H = main.clientHeight;
+  main.width = W*dpr; main.height = H*dpr;
+  const ctx = main.getContext("2d"); ctx.setTransform(dpr,0,0,dpr,0,0);
+  draw(ctx,W,H,P,getRows(P),false);
+  saveState();
+}
+let raf=0; function schedule(){ cancelAnimationFrame(raf); raf=requestAnimationFrame(render); }
+
+const controls = document.getElementById("controls"); const inputs={};
+for (const s of SCHEMA){
+  if (s.sec){ const d=document.createElement("div"); d.className="sec"; d.textContent=s.sec; controls.appendChild(d); continue; }
+  if (s.bool){
+    const l=document.createElement("label"); l.className="chk";
+    const i=document.createElement("input"); i.type="checkbox";
+    i.onchange=()=>{P[s.k]=i.checked; schedule();};
+    l.append(i, s.label); controls.appendChild(l); inputs[s.k]={set:v=>i.checked=!!v}; continue;
+  }
+  const d=document.createElement("div"); d.className="row";
+  const lab=document.createElement("label"); const a=document.createElement("span"); a.textContent=s.label; const b=document.createElement("span"); lab.append(a,b);
+  let i;
+  if (s.options){ i=document.createElement("select"); s.options.forEach(o=>{const op=document.createElement("option"); op.textContent=o; i.appendChild(op);});
+    i.onchange=()=>{P[s.k]=i.value; schedule();}; inputs[s.k]={set:v=>{i.value=v;}}; b.textContent="";
+  } else {
+    i=document.createElement("input"); i.type="range"; i.min=s.min; i.max=s.max; i.step=s.step;
+    const show=v=>b.textContent = s.step>=1? v : (+v).toFixed(s.step<0.01?3:2);
+    i.oninput=()=>{P[s.k]=+i.value; show(i.value); schedule();};
+    inputs[s.k]={set:v=>{i.value=v; show(v);}};
+  }
+  d.ondblclick=()=>{ P[s.k]=DEFAULTS[s.k]; syncUI(); schedule(); };   // double-click a control to reset it
+  d.append(lab,i); controls.appendChild(d);
+}
+function syncUI(){ for(const k in inputs) inputs[k].set(P[k]); }
+
+function randomParams(seed){
+  const r = mulberry(seed||((Math.random()*1e9)|0)), q={...DEFAULTS};
+  for (const s of NUM){ const u=r(); q[s.k] = quant(s, s.min + (s.max-s.min)*u); }
+  // keep things in the pleasing zone more often
+  q.rows = quant(SCHEMA.find(s=>s.k==="rows"), 20 + Math.pow(r(),0.8)*170);
+  q.overlap = +(0.6 + Math.pow(r(),1.4)*9).toFixed(1);
+  q.width = +(0.006 + Math.pow(r(),1.6)*0.09).toFixed(3);
+  q.lineW = +(0.4 + r()*1.8).toFixed(2);
+  q.pad = +(r()*0.08).toFixed(3);
+  q.palette = PNAMES[Math.floor(r()*PNAMES.length)];
+  q.shade = r()<0.6; q.axes = P.axes; q.seed = 1+Math.floor(r()*99998);
+  return q;
+}
+function quant(s,v){ v=clamp(v,s.min,s.max); const d = s.step; return +(Math.round(v/d)*d).toFixed(4); }
+function mutate(base, spread, r){
+  const q={...base};
+  const n = 2 + Math.floor(r()*3);
+  for(let j=0;j<n;j++){ const s=NUM[Math.floor(r()*NUM.length)]; q[s.k]=quant(s, q[s.k] + gauss(r)*spread*(s.max-s.min)); }
+  if (r()<0.35) q.seed = 1+Math.floor(r()*99998);
+  if (r()<spread*0.4) q.palette = PNAMES[Math.floor(r()*PNAMES.length)];
+  if (r()<spread*0.2) q.shade = !q.shade;
+  if (q.winEnd < q.winStart+0.05) q.winEnd = Math.min(1, q.winStart+0.05);
+  return q;
+}
+
+document.getElementById("bRandom").onclick=()=>{ P=randomParams(); syncUI(); schedule(); };
+document.getElementById("bSeed").onclick=()=>{ P.seed=1+Math.floor(Math.random()*99998); syncUI(); schedule(); };
+document.getElementById("bReset").onclick=()=>{ P={...DEFAULTS}; syncUI(); schedule(); };
+function download(blob, ext){ const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=`ridgeweave-${P.seed}.${ext}`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); }
+document.getElementById("bPng").onclick=()=>main.toBlob(b=>download(b,"png"),"image/png");
+document.getElementById("bSvg").onclick=()=>{
+  const W=main.clientWidth,H=main.clientHeight, c=svgCtx(W,H);
+  draw(c,W,H,P,getRows(P),false);
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${c.out.join("")}</svg>`;
+  download(new Blob([svg],{type:"image/svg+xml"}),"svg");
+};
+document.getElementById("toggle").onclick=()=>{ document.getElementById("panel").classList.toggle("open"); setTimeout(schedule,0); };
+
+// ---------- Explore ----------
+const ex=document.getElementById("explore"), grid=document.getElementById("grid"), spread=document.getElementById("spread");
+let cells=[], exRand=mulberry(Date.now()|0);
+function buildExplore(){
+  grid.innerHTML=""; cells=[];
+  for(let i=0;i<9;i++){
+    const q = i===4 ? {...P} : mutate(P, +spread.value, exRand);
+    const c=document.createElement("canvas"); if(i===4) c.className="centre";
+    c.onclick=()=>{ if(i===4) return; P=q; syncUI(); buildExplore(); render(); };
+    grid.appendChild(c); cells.push([c,q]);
+  }
+  requestAnimationFrame(()=>{
+    const dpr=Math.min(2,window.devicePixelRatio||1);
+    for(const [c,q] of cells){ const W=c.clientWidth,H=c.clientHeight; c.width=W*dpr; c.height=H*dpr; const x=c.getContext("2d"); x.setTransform(dpr,0,0,dpr,0,0); draw(x,W,H,{...q,axes:false},generate(q),true); }
+  });
+}
+document.getElementById("bExplore").onclick=()=>{ ex.classList.add("on"); buildExplore(); };
+document.getElementById("bExClose").onclick=()=>{ ex.classList.remove("on"); schedule(); };
+document.getElementById("bExShuffle").onclick=buildExplore;
+spread.onchange=buildExplore;
+addEventListener("keydown",e=>{ if(e.key==="Escape") ex.classList.remove("on"); if(e.key==="r"&&!e.metaKey&&!e.ctrlKey&&e.target.tagName!=="INPUT"){ P=randomParams(); syncUI(); schedule(); }});
+
+// ---------- state ----------
+// Kept in the address, as the parameters that differ from the defaults, so that a pattern can be shared or bookmarked, and in localStorage for the next visit
+let saveT=0;
+function saveState(){ clearTimeout(saveT); saveT=setTimeout(()=>{
+  const d={}; for(const k in DEFAULTS) if(P[k]!==DEFAULTS[k]) d[k]=P[k];
+  try{ localStorage.setItem("ridgeweave",JSON.stringify(P)); }catch(e){}
+  try{ history.replaceState(null,"",Object.keys(d).length?"#"+encodeURIComponent(JSON.stringify(d)):location.pathname+location.search); }catch(e){}
+},300); }
+// Only known parameters, of the right type and within range, are taken from an address
+function clean(o){ const q={...DEFAULTS}; for(const s of SCHEMA){ if(!s.k||!(s.k in o)) continue; const v=o[s.k];
+  if(s.options){ if(s.options.includes(v)) q[s.k]=v; } else if(s.bool) q[s.k]=!!v; else if(s.k==="seed"){ if(Number.isSafeInteger(v)) q.seed=v; } else if(Number.isFinite(v)) q[s.k]=Math.min(s.max,Math.max(s.min,v)); } return q; }
+function loadState(){
+  try{ if(location.hash.length>1) return clean(JSON.parse(decodeURIComponent(location.hash.slice(1)))); }catch(e){}
+  try{ const t=localStorage.getItem("ridgeweave"); if(t) return clean(JSON.parse(t)); }catch(e){}
+  return null;
+}
+addEventListener("hashchange",()=>{ const q=loadState(); if(q){ P=q; syncUI(); schedule(); } });
+
+addEventListener("resize", schedule);
+syncUI(); render();
+</script>
+</body>
+</html>

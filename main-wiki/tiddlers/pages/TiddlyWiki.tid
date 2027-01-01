@@ -23,7 +23,7 @@ The file contains a single tiddler. If you'd rather create it by hand, make a ne
 
 # Open the control panel (the cog icon), choose the ''Plugins'' tab and click ''Get more plugins''
 # Choose the ''Jermolene'' tab and click ''open plugin library''
-# LAN Sync and Lacquer are in the ''Plugins'' tab, and Onebit and Bevel are in the ''Themes'' tab. Click ''install'' beside the one you want
+# LAN Sync, Glass River and Lacquer are in the ''Plugins'' tab, and Onebit and Bevel are in the ''Themes'' tab. Click ''install'' beside the one you want
 # Save your wiki, and reload it if ~TiddlyWiki asks you to
 
 Your wiki needs to be online to open the library. The plugins you install are saved inside your wiki, so they carry on working offline.
@@ -43,6 +43,20 @@ This is an early version. It has been tested between desktop browsers, but not y
 |!Title |<<literal "$:/plugins/jermolene/lan-sync">> |
 |!Requires |~TiddlyWiki 5.3.2 or later |
 |!Source |[[plugins/jermolene/lan-sync|https://github.com/Jermolene/blog/tree/master/plugins/jermolene/lan-sync]] on ~GitHub |
+
+!! Glass River
+
+<<screenshot-link "/tiddlywiki/glassriver/" "A TiddlyWiki whose tiddlers are slabs of frosted glass over a colourful pattern">>
+
+[ext[Try the Glass River demo|/tiddlywiki/glassriver/]]
+
+Draws each tiddler as a slab of glass over a background picture. The slabs squash, stretch and wobble as tiddlers open, close and move, then snap square when they settle, and you can drag them into a different order. Choose it in the control panel, under ''Appearance'', then ''Story View'', where it is called //glass//. Its settings, including the background, are under ''Settings'', then ''Glass River''.
+
+This is an early version, which has not yet been tried on phones and tablets.
+
+|!Title |<<literal "$:/plugins/jermolene/glassriver">> |
+|!Requires |~TiddlyWiki 5.3.2 or later |
+|!Source |[[plugins/jermolene/glassriver|https://github.com/Jermolene/blog/tree/master/plugins/jermolene/glassriver]] on ~GitHub |
 
 !! The looks
 

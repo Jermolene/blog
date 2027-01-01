@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Webble</title>
+<meta name="description" content="Invented deep space: nebulae, pillars, galaxies and exploding stars, with settings that imitate famous Hubble and Webb pictures. Look through either telescope, dive in, or explore eight variations at a time">
+<meta name="toy-tagline" content="Nebulae, galaxies and star clusters that no telescope has ever seen">
+<meta name="toy-category" content="trifles">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="../pwa.js" defer></script>
+<style>
+:root{--bg:#0b0b0c;--panel:#141416;--line:#26262a;--text:#e9e7e2;--dim:#9a978f;--gold:#e2c07a;--gold2:#b89550;--chip:#1c1c1f}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif}
+body{display:flex;height:100vh;overflow:hidden}
+#stage{flex:1;display:flex;flex-direction:column;min-width:0;padding:16px 16px 10px}
+#view{flex:1;position:relative;display:flex;align-items:center;justify-content:center;min-height:0}
+#main{touch-action:none;cursor:grab;background:#000;max-width:100%;max-height:100%;aspect-ratio:1;width:min(100%,100vh);display:block;border:1px solid var(--line)}
+#grid{display:none;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:8px;aspect-ratio:1;max-width:100%;max-height:100%;width:min(100%,calc(100vh - 70px))}
+#grid canvas{width:100%;height:100%;background:#000;cursor:pointer;border:1px solid var(--line);display:block;min-width:0;min-height:0}
+#grid canvas.centre{border:2px solid var(--gold)}
+#grid canvas:hover{border-color:var(--gold2)}
+body.exploring #main{display:none}
+body.exploring #grid{display:grid}
+#bar{display:flex;justify-content:space-between;align-items:center;padding-top:10px;font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--dim);gap:10px}
+#bar a{color:var(--gold)}
+#side{width:380px;flex:none;background:var(--panel);border-left:1px solid var(--line);overflow-y:auto}
+.pad{padding:18px 18px 8px}
+h1{font-size:20px;margin:0 0 8px}
+p.blurb{color:#c9c6bf;margin:0 0 12px;font-size:13.5px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+button{font:inherit;font-size:13px;font-weight:600;background:var(--chip);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:6px 11px;cursor:pointer}
+button:hover{border-color:#444}
+button.gold{background:var(--gold);color:#1a1408;border-color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.chip{font-size:12px;font-weight:500;padding:3px 10px;border-radius:999px;background:var(--chip);border:1px solid var(--line);color:#cfccc5;cursor:pointer}
+.chip:hover{border-color:#555}
+.chip.on{background:var(--gold);color:#1a1408;border-color:var(--gold)}
+.sub{font:11px ui-monospace,Menlo,monospace;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;margin-top:6px}
+#ref{font-size:12.5px;color:var(--dim);min-height:18px;margin-bottom:6px}
+#ref a{color:var(--gold)}
+#explorebox{display:none;border:1px solid var(--line);border-radius:8px;padding:12px;margin:4px 0 12px;background:#101012}
+body.exploring #explorebox{display:block}
+#explorebox .checks{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;margin:8px 0 10px;font-size:13px}
+#explorebox label{display:flex;gap:6px;align-items:center;cursor:pointer}
+#explorebox .note{font-size:12px;color:var(--dim);margin-top:8px}
+.group{border-top:1px solid var(--line)}
+.ghead{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;cursor:pointer;user-select:none}
+.ghead .t{font:600 11.5px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase}
+.ghead .r{display:flex;gap:8px;align-items:center}
+.ghead .rnd{font:11px ui-monospace,Menlo,monospace;color:var(--dim);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+.ghead .rnd:hover{color:var(--text)}
+.ghead .tog{color:var(--dim);width:12px;text-align:center}
+.gbody{padding:0 18px 14px;display:none}
+.group.open .gbody{display:block}
+.row{margin:8px 0 2px}
+.row .lab{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:3px}
+.row input[type=number]{width:72px;background:#0e0e10;border:1px solid var(--line);color:var(--text);border-radius:4px;font:12px ui-monospace,Menlo,monospace;padding:2px 5px;text-align:right}
+.row input[type=range]{width:100%;accent-color:var(--gold)}
+.row select{width:100%;background:#0e0e10;color:var(--text);border:1px solid var(--line);border-radius:5px;padding:5px;font:inherit}
+.row.col{display:flex;justify-content:space-between;align-items:center}
+.row input[type=color]{width:48px;height:24px;border:1px solid var(--line);background:none;padding:0;border-radius:4px}
+.journey{border:1px solid var(--line);border-radius:8px;padding:10px 12px 6px;margin:0 0 12px;background:#101012}
+.row .v{font:12px ui-monospace,Menlo,monospace;color:var(--dim)}
+.looks{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.keep{font-size:12.5px;color:#c9c6bf;display:flex;gap:6px;align-items:center;margin:6px 0}
+.foot{padding:14px 18px 24px;font-size:12px;color:var(--dim);border-top:1px solid var(--line)}
+.foot a{color:var(--gold)}
+@media (max-width:820px){body{flex-direction:column;height:auto;overflow:auto}#side{width:auto;border-left:0;border-top:1px solid var(--line)}#stage{padding:10px}#main,#grid{width:100%}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="view">
+    <canvas id="main"></canvas>
+    <div id="grid"></div>
+  </div>
+  <div id="bar"><span id="status">—</span><span id="info"></span></div>
+</div>
+<div id="side">
+  <div class="pad">
+    <h1>Webble</h1>
+    <p class="blurb">Procedural deep space, tuned against the Hubble and Webb image releases. Every scene is a set of parameters; the telescope look (diffraction spikes, PSF, palette, stretch) is separate, so any scene can be seen through either instrument.</p>
+    <div class="btns">
+      <button id="bExplore" class="gold">Explore 8 ways</button>
+      <button id="bRandom">Randomise</button>
+      <button id="bReset">Reset</button>
+      <button id="bPng">Download PNG</button>
+    </div>
+    <div class="journey">
+      <div class="btns" style="margin-bottom:6px"><button id="bDive">Dive</button><button id="bHome">Home</button></div>
+      <div class="row"><div class="lab"><span>Dive speed</span><span class="v" id="spdN">0.50</span></div><input type="range" id="spd" min="-1.5" max="1.5" step="0.01" value="0.5"></div>
+      <div class="row"><div class="lab"><span>Change per ×8</span><span class="v" id="dvarN">0.40</span></div><input type="range" id="dvar" min="0" max="1" step="0.01" value="0.4"></div>
+    </div>
+    <div id="explorebox">
+      <div class="row"><div class="lab"><span>Variation</span><input type="number" id="varNum" step="0.01" min="0" max="1" value="0.35"></div><input type="range" id="varRange" min="0" max="1" step="0.01" value="0.35"></div>
+      <div class="sub" style="margin-top:10px">Parameters allowed to change</div>
+      <div class="checks" id="checks"></div>
+      <div class="btns" style="margin:0"><button id="bNew">New neighbours</button><button id="bBack">Back a step</button></div>
+      <div class="note">Tap a neighbour to adopt it and breed eight more. Tap the centre to leave explore with it. Sliders still edit the centre, and the neighbours follow.</div>
+    </div>
+    <div class="sub">Webb</div><div class="chips" id="chipsW"></div>
+    <div class="sub">Hubble</div><div class="chips" id="chipsH"></div>
+    <div id="ref"></div>
+  </div>
+  <div id="groups"></div>
+  <div class="foot">Double-click a control or heading to reset it to the current preset. Scroll or pinch to zoom, drag to pan, double-click to zoom in (shift: out). Zoom is endless: past ×8 the view dissolves into a new scene bred from the one you are in, and zooming out breeds parents the same way. Keys: <b>D</b> dive, <b>H</b> home, <b>E</b> explore, <b>R</b> randomise, <b>1–9</b> pick a neighbour, <b>Backspace</b> back a step. Reference images: ESA/Webb and ESA/Hubble (CC BY 4.0), NASA, CSA, STScI; follow the reference link under the presets to compare.</div>
+</div>
+
+<script>
+"use strict";
+// ---------------------------------------------------------------- parameters
+const GROUPS=[['comp','Composition'],['field','Deep field'],['neb','Nebula'],['dust','Dust & pillars'],['shell','Shell'],['gal','Galaxy'],['stars','Stars'],['tel','Telescope'],['pal','Palette'],['fin','Finish']];
+const LOOK_GROUPS=['tel','pal','fin'];
+// key, group, label, min, max, step, default
+const PDEF=[
+ ['seed','comp','Seed',1,9999,1,1],
+ ['zoom','comp','Zoom',.4,3,.01,1],
+ ['cx','comp','Centre x',-.8,.8,.01,0],
+ ['cy','comp','Centre y',-.8,.8,.01,0],
+ ['rot','comp','Rotation',-180,180,1,0],
+ ['bgGal','field','Background galaxies',0,2000,1,150],
+ ['bgGalSize','field','Galaxy size',.2,3,.01,1],
+ ['bgGalRed','field','Red (distant) fraction',0,1,.01,.4],
+ ['bgGalBright','field','Galaxy brightness',0,3,.01,1],
+ ['clusterGal','field','Cluster ellipticals',0,80,1,0],
+ ['clusterSize','field','Elliptical size',.2,3,.01,1],
+ ['lensRadius','field','Einstein radius',0,.6,.005,0],
+ ['lensStrength','field','Lensing strength',0,1.5,.01,.6],
+ ['neb','neb','Emission',0,1.6,.01,0],
+ ['nebScale','neb','Scale',.3,4,.01,1.2],
+ ['nebDetail','neb','Roughness',.3,.8,.01,.55],
+ ['nebWarp','neb','Turbulence',0,2.5,.01,.8],
+ ['nebFil','neb','Filaments',0,1,.01,.3],
+ ['nebCavity','neb','Central cavity',0,1,.01,.3],
+ ['nebIon','neb','Hot gas share',0,1,.01,.4],
+ ['nebHue','neb','Gas hue shift',-.5,.5,.01,0],
+ ['dust','dust','Dust clouds',0,1.6,.01,0],
+ ['dustScale','dust','Cloud scale',.3,4,.01,1.5],
+ ['cliff','dust','Cliff',0,1.5,.01,0],
+ ['cliffHeight','dust','Cliff height',-.9,.9,.01,-.1],
+ ['cliffRough','dust','Cliff ruggedness',0,1.5,.01,.6],
+ ['pillars','dust','Pillars',0,5,1,0],
+ ['pillarH','dust','Pillar height',.1,1.8,.01,.8],
+ ['pillarW','dust','Pillar width',.02,.3,.005,.1],
+ ['pillarLean','dust','Pillar lean',-.6,.6,.01,0],
+ ['rim','dust','Rim light',0,2.5,.01,1],
+ ['lightAng','dust','Light from',-180,180,1,90],
+ ['shell','shell','Shell',0,1.6,.01,0],
+ ['shellR','shell','Radius',.05,.9,.005,.3],
+ ['shellW','shell','Thickness',.01,.45,.005,.08],
+ ['shellEcc','shell','Ellipticity',0,.8,.01,.2],
+ ['shellFil','shell','Filaments',0,1,.01,.3],
+ ['shellInner','shell','Inner glow',0,1.6,.01,.3],
+ ['shellBipolar','shell','Bipolar lobes',0,1,.01,0],
+ ['shellArc','shell','Arc coverage',.05,1,.01,1],
+ ['shellHue','shell','Hue shift',-.5,.5,.01,0],
+ ['gal','gal','Galaxy',0,1.6,.01,0],
+ ['galR','gal','Radius',.05,1,.005,.35],
+ ['galTilt','gal','Inclination',0,.97,.01,.2],
+ ['galArms','gal','Arms',0,6,1,2],
+ ['galPitch','gal','Arm pitch',.1,.8,.01,.35],
+ ['galArmW','gal','Arm width',.1,1,.01,.5],
+ ['galBulge','gal','Bulge',0,1.6,.01,.5],
+ ['galDust','gal','Dust lanes',0,1.6,.01,.6],
+ ['galKnots','gal','Star-forming knots',0,1.6,.01,.5],
+ ['galRing','gal','Ring',0,1.6,.01,0],
+ ['galFlocc','gal','Flocculence',0,1,.01,.3],
+ ['comp','gal','Companion',0,1.6,.01,0],
+ ['compDist','gal','Companion distance',.1,1,.01,.45],
+ ['compAng','gal','Companion angle',-180,180,1,30],
+ ['compSize','gal','Companion size',.2,1.3,.01,.6],
+ ['stars','stars','Field stars',0,6000,1,600],
+ ['starBright','stars','Brightness',0,2.5,.01,1],
+ ['brightStars','stars','Bright stars',0,40,1,4],
+ ['starWarm','stars','Warmth',0,1,.01,.5],
+ ['clusterN','stars','Cluster stars',0,5000,1,0],
+ ['clusterR','stars','Cluster radius',.02,.6,.005,.12],
+ ['clusterX','stars','Cluster x',-.9,.9,.01,0],
+ ['clusterY','stars','Cluster y',-.9,.9,.01,0],
+ ['spikes','tel','Diffraction spikes',0,8,1,6,[[0,'None'],[4,'4 (Hubble)'],[6,'6 + 2 (Webb)'],[8,'8']]],
+ ['spikeAng','tel','Spike angle',-90,90,1,0],
+ ['spikeLen','tel','Spike length',0,2.5,.01,1.2],
+ ['spikeW','tel','Spike width',.3,3,.01,1],
+ ['spikeAux','tel','Strut spikes',0,1,.01,.45],
+ ['spikeRainbow','tel','Spike colour fringes',0,1,.01,.35],
+ ['halo','tel','Halo',0,1.5,.01,.6],
+ ['psfSize','tel','PSF size',.5,3,.01,1.1],
+ ['irDepth','tel','See through dust',0,1,.01,.75],
+ ['dustGlow','tel','Dust glow (infrared)',0,1.6,.01,.7],
+ ['colBg','pal','Sky','#0a0a0e'],
+ ['colHot','pal','Hot gas','#6aa6e6'],
+ ['colWarm','pal','Warm gas','#e08a4c'],
+ ['colRim','pal','Lit dust edges','#ffd9a6'],
+ ['colDust','pal','Dust','#7a3e22'],
+ ['colCore','pal','Galaxy core','#fff0d8'],
+ ['colArm','pal','Galaxy disc','#9fd0ff'],
+ ['colKnot','pal','Star-forming knots','#ff9a70'],
+ ['exposure','fin','Exposure',-3,3,.01,0],
+ ['stretch','fin','Stretch',0,1,.01,.6],
+ ['black','fin','Black point',0,.25,.005,.02],
+ ['contrast','fin','Contrast',.5,2,.01,1],
+ ['sat','fin','Saturation',0,2,.01,1.2],
+ ['vignette','fin','Vignette',0,1,.01,.15],
+ ['grain','fin','Grain',0,.2,.005,.03],
+];
+const PM={};PDEF.forEach(d=>{const isCol=typeof d[3]==='string';PM[d[0]]={key:d[0],group:d[1],label:d[2],type:isCol?'color':(d[7]?'select':'range'),min:d[3],max:d[4],step:d[5],def:isCol?d[3]:d[6],opts:d[7]}});
+const KEYS=PDEF.map(d=>d[0]);
+const BASE={};KEYS.forEach(k=>BASE[k]=PM[k].def);
+
+const LOOKS={
+ hubble:{name:'Hubble',spikes:4,spikeAng:45,spikeLen:.85,spikeW:1,spikeAux:0,spikeRainbow:0,halo:.35,psfSize:1,irDepth:0,dustGlow:.05,
+  colBg:'#06070b',colHot:'#3f8fd0',colWarm:'#d8743a',colRim:'#f2c290',colDust:'#2a1a12',colCore:'#f4d9a8',colArm:'#b5c8ff',colKnot:'#ff6f9a',
+  exposure:0,stretch:.55,black:.02,contrast:1.05,sat:1.15,vignette:.12,grain:.02},
+ hubbleNat:{name:'Hubble natural',spikes:4,spikeAng:45,spikeLen:.7,spikeW:1,spikeAux:0,spikeRainbow:0,halo:.3,psfSize:1,irDepth:0,dustGlow:.05,
+  colBg:'#050506',colHot:'#8fb0e8',colWarm:'#d99a7a',colRim:'#e8d5bb',colDust:'#4a2e1c',colCore:'#f2dcb5',colArm:'#c6d4ff',colKnot:'#ff7fae',
+  exposure:0,stretch:.55,black:.02,contrast:1.05,sat:.95,vignette:.1,grain:.02},
+ nircam:{name:'Webb NIRCam',spikes:6,spikeAng:0,spikeLen:1.3,spikeW:1,spikeAux:.45,spikeRainbow:.35,halo:.6,psfSize:1.1,irDepth:.75,dustGlow:.7,
+  colBg:'#0a0a0e',colHot:'#6aa6e6',colWarm:'#e08a4c',colRim:'#ffd9a6',colDust:'#7a3e22',colCore:'#fff0d8',colArm:'#9fd0ff',colKnot:'#ff9a70',
+  exposure:0,stretch:.6,black:.02,contrast:1,sat:1.2,vignette:.15,grain:.03},
+ miri:{name:'Webb MIRI',spikes:6,spikeAng:0,spikeLen:.75,spikeW:2.2,spikeAux:.3,spikeRainbow:.15,halo:.9,psfSize:2.2,irDepth:1,dustGlow:1.2,
+  colBg:'#0b0c12',colHot:'#7fa6d8',colWarm:'#d47a5a',colRim:'#ffe6c8',colDust:'#c07a5a',colCore:'#e6f0ff',colArm:'#8cb4ff',colKnot:'#ff8c6a',
+  exposure:0,stretch:.7,black:.03,contrast:1,sat:1,vignette:.15,grain:.03},
+};
+Object.values(LOOKS).forEach(L=>{Object.keys(L).forEach(k=>{if(k!=='name'&&!(k in PM))console.warn('bad look key',k)})});
+
+// scene presets: [ref id, telescope w/h, name, look, scene overrides]
+const PRESETS=[
+ ['','w','Default','nircam',{neb:.9,nebCavity:.35,nebIon:.5,dust:.45,pillars:2,pillarH:.9,pillarLean:.15,rim:1.3,lightAng:75,stars:1200,clusterN:350,clusterR:.1,clusterX:.35,clusterY:.55,brightStars:8,bgGal:300}],
+ ['weic2209a','w',"First Deep Field",'nircam',{bgGal:900,bgGalSize:1.2,bgGalBright:1.4,bgGalRed:.55,clusterGal:25,clusterSize:1.2,lensRadius:.3,lensStrength:.8,stars:60,brightStars:6,starBright:1.2,seed:7}],
+ ['weic2305a','w',"Pandora's Cluster",'nircam',{bgGal:1200,bgGalSize:.9,clusterGal:45,clusterSize:1,lensRadius:.25,lensStrength:.7,stars:120,brightStars:8,cx:.1,cy:-.1,seed:21}],
+ ['weic2429a','w','MACS J1423','nircam',{bgGal:800,clusterGal:20,clusterSize:1.3,lensRadius:.2,lensStrength:.6,stars:40,brightStars:3,seed:33}],
+ ['weic2205a','w','Cosmic Cliffs','nircam',{neb:1,nebScale:1.1,nebDetail:.6,nebWarp:1,nebFil:.35,nebCavity:.2,nebIon:.55,dust:.6,dustScale:1.4,cliff:1,cliffHeight:-.15,cliffRough:.7,rim:1.3,lightAng:90,stars:900,brightStars:10,starWarm:.45,seed:4}],
+ ['weic2216a','w','Pillars of Creation','nircam',{neb:.9,nebScale:1.3,nebIon:.5,nebCavity:.1,dust:.5,pillars:3,pillarH:1.2,pillarW:.12,pillarLean:.25,rim:1.4,lightAng:60,stars:1800,brightStars:6,starWarm:.35,seed:12}],
+ ['weic2212a','w','Tarantula Nebula','nircam',{neb:1.1,nebScale:1.6,nebFil:.6,nebCavity:.6,nebIon:.3,nebHue:.05,dust:.5,dustScale:2,rim:.9,clusterN:600,clusterR:.07,clusterX:-.15,clusterY:.05,cx:-.15,cy:.05,stars:700,seed:8}],
+ ['weic2301a','w','NGC 346','nircam',{neb:.8,nebFil:.7,nebScale:1.8,nebCavity:.4,nebIon:.2,nebHue:.08,dust:.3,clusterN:900,clusterR:.15,stars:1200,starBright:.9,seed:15}],
+ ['weic2411a','w','Horsehead Nebula','nircam',{cliff:1,cliffHeight:-.35,cliffRough:.5,dust:.3,neb:.5,nebIon:.8,nebFil:.5,rim:1.8,lightAng:80,stars:200,brightStars:2,starBright:1.4,bgGal:300,seed:3}],
+ ['weic2407a','w','NGC 604','nircam',{neb:1,nebScale:1.5,nebFil:.55,nebCavity:.5,nebIon:.35,nebHue:.05,dust:.45,dustScale:2.2,clusterN:400,clusterR:.1,stars:600,seed:19}],
+ ['weic2415a','w','Serpens Nebula','nircam',{neb:.9,nebScale:1.2,nebFil:.7,nebWarp:1.4,nebCavity:.2,nebIon:.5,dust:.8,dustScale:1.2,rim:1.1,stars:300,brightStars:5,starBright:1.3,clusterN:80,clusterR:.15,seed:27}],
+ ['weic2316a','w','Rho Ophiuchi','nircam',{neb:.9,nebScale:1,nebFil:.4,nebWarp:1.6,nebIon:.6,dust:.9,dustScale:1.1,rim:1.4,lightAng:120,stars:150,brightStars:4,starBright:1.6,seed:44}],
+ ['weic2513a','w',"Cat's Paw Nebula",'nircam',{neb:1,nebScale:1.4,nebCavity:.7,nebIon:.45,dust:.7,dustScale:1.6,rim:1.6,lightAng:-90,stars:500,shell:.5,shellR:.35,shellW:.15,shellFil:.7,shellInner:.2,seed:5}],
+ ['weic2518a','w','Pismis 24','nircam',{cliff:1,cliffHeight:-.3,cliffRough:.9,pillars:2,pillarH:.5,pillarW:.06,neb:1.1,nebIon:.7,nebCavity:.2,rim:1.5,clusterN:300,clusterR:.15,clusterY:.45,brightStars:12,starBright:1.3,stars:1000,seed:9}],
+ ['weic2619a','w','IC 348','nircam',{neb:.7,nebFil:.5,nebScale:1.3,nebWarp:1.5,nebIon:.2,dust:.6,stars:400,brightStars:10,starBright:1.3,seed:61}],
+ ['weic2320a','w','Ring Nebula','nircam',{shell:1.2,shellR:.38,shellW:.09,shellEcc:.25,shellFil:.6,shellInner:.8,rot:30,stars:120,bgGal:300,seed:2}],
+ ['weic2601a','w','Helix Nebula','nircam',{shell:1,shellR:.6,shellW:.22,shellFil:.9,shellInner:.3,cx:-.1,cy:.05,stars:300,bgGal:400,seed:14}],
+ ['weic2326a','w','Crab Nebula','nircam',{shell:1.2,shellR:.45,shellW:.35,shellEcc:.35,shellFil:1,shellInner:1.2,rot:20,stars:300,seed:6}],
+ ['weic2330a','w','Cassiopeia A','nircam',{shell:1,shellR:.42,shellW:.2,shellEcc:.05,shellFil:.95,shellInner:.6,shellHue:.04,stars:700,starBright:.8,seed:10}],
+ ['weic2208a','w',"Stephan's Quintet",'nircam',{gal:.9,galR:.25,galArms:2,galTilt:.4,galDust:.8,galKnots:.6,galFlocc:.6,cx:-.25,cy:.2,comp:1,compDist:.5,compAng:-60,compSize:.8,bgGal:500,stars:150,seed:17}],
+ ['weic2211a','w','Cartwheel Galaxy','nircam',{gal:1,galR:.4,galTilt:.3,galArms:0,galRing:1.4,galKnots:1.2,galBulge:.6,galDust:.4,comp:.6,compDist:.6,compAng:-160,compSize:.35,bgGal:500,stars:100,seed:23}],
+ ['potm2209a','w','Phantom Galaxy','nircam',{gal:1.2,galR:.75,galTilt:.05,galArms:2,galPitch:.3,galArmW:.35,galDust:1.3,galFlocc:.5,galKnots:.8,galBulge:.7,stars:300,seed:31}],
+ ['weic2427a','w','Sombrero (MIRI)','miri',{gal:1.2,galR:.7,galTilt:.93,galArms:0,galRing:1.2,galBulge:.3,galDust:.9,galFlocc:.4,rot:5,stars:50,bgGal:300,seed:41}],
+ ['weic2425a','w','NGC 602','nircam',{neb:.8,nebFil:.6,nebCavity:.5,nebIon:.3,nebHue:.07,dust:.5,clusterN:700,clusterR:.12,stars:700,bgGal:400,seed:29}],
+ ['heic0406a','h','Ultra Deep Field','hubbleNat',{bgGal:1300,bgGalSize:1.2,bgGalBright:1.8,bgGalRed:.35,stars:15,brightStars:1,seed:11}],
+ ['heic0206a','h','Galaxy wallpaper','hubbleNat',{bgGal:700,gal:.8,galR:.12,galTilt:.5,cx:.3,cy:.3,stars:40,brightStars:2,seed:13}],
+ ['heic0814a','h','Abell 2218','hubbleNat',{bgGal:700,clusterGal:40,clusterSize:1.2,lensRadius:.35,lensStrength:.9,stars:40,seed:18}],
+ ['potw2050a','h','Ring of Relativity','hubbleNat',{clusterGal:3,clusterSize:2,lensRadius:.18,lensStrength:1,bgGal:300,stars:30,shell:.5,shellR:.18,shellW:.02,shellArc:.8,shellFil:.2,shellInner:0,shellEcc:0,seed:24}],
+ ['heic1501a','h','Pillars of Creation','hubble',{pillars:3,pillarH:1.2,pillarW:.13,pillarLean:.25,dust:.3,neb:1,nebIon:.7,nebCavity:.1,rim:1.1,lightAng:60,stars:300,starBright:.8,seed:12}],
+ ['heic1509a','h','Westerlund 2','hubble',{neb:1,nebFil:.6,nebCavity:.5,nebIon:.35,dust:.6,clusterN:1200,clusterR:.1,clusterX:.05,rim:1.2,stars:900,seed:35}],
+ ['heic2007a','h','Tapestry of Starbirth','hubble',{neb:.9,nebFil:.8,nebWarp:1.3,nebIon:.45,nebCavity:.2,dust:.9,dustScale:1.2,rim:.8,stars:200,cx:.2,seed:38}],
+ ['heic1608a','h','Bubble Nebula','hubble',{shell:1.1,shellR:.32,shellW:.04,shellFil:.3,shellInner:.6,neb:.9,nebIon:.6,dust:.5,nebScale:1,cx:.1,cy:.1,stars:40,brightStars:1,starBright:1.5,seed:16}],
+ ['heic1307a','h','Horsehead (infrared)','hubble',{cliff:1,cliffHeight:-.5,pillars:1,pillarH:1.3,pillarW:.2,pillarLean:-.1,neb:.6,nebIon:.3,dust:.4,rim:1.4,lightAng:70,stars:400,bgGal:300,seed:3}],
+ ['heic1007a','h','Mystic Mountain','hubble',{cliff:1,cliffHeight:-.4,cliffRough:.8,pillars:2,pillarH:1,pillarW:.07,pillarLean:.1,neb:1,nebIon:.6,nebCavity:0,dust:.4,rim:1.2,stars:200,seed:20}],
+ ['heic0910e','h','Carina Nebula','hubble',{cliff:1,cliffHeight:-.1,cliffRough:.9,neb:1,nebIon:.9,dust:.4,rim:1.3,stars:400,seed:22}],
+ ['heic0515a','h','Crab Nebula','hubble',{shell:1.1,shellR:.45,shellW:.35,shellEcc:.35,shellFil:1,shellInner:.9,shellHue:.1,stars:500,seed:6}],
+ ['heic1808a','h','Lagoon Nebula','hubble',{neb:1.1,nebFil:.4,nebWarp:1.6,nebIon:.5,dust:.8,dustScale:1.3,rim:1.4,stars:60,brightStars:2,starBright:1.6,seed:28}],
+ ['heic0601a','h','Orion Nebula','hubble',{neb:1.2,nebScale:.9,nebFil:.5,nebCavity:.4,nebIon:.35,nebHue:.06,dust:.5,clusterN:150,clusterR:.12,stars:500,seed:30}],
+ ['heic1105a','h','Tarantula Nebula','hubble',{neb:1,nebScale:1.6,nebFil:.7,nebCavity:.5,dust:.5,clusterN:1000,clusterR:.15,stars:1500,seed:8}],
+ ['heic1310a','h','Ring Nebula','hubble',{shell:1.3,shellR:.3,shellW:.07,shellEcc:.2,shellFil:.5,shellInner:1,stars:20,starBright:.6,seed:2}],
+ ['heic0910h','h','Butterfly Nebula','hubble',{shell:1.1,shellR:.5,shellW:.2,shellBipolar:1,shellFil:.7,shellInner:.6,rot:50,stars:300,seed:26}],
+ ['heic1520a','h','Veil Nebula','hubble',{shell:1,shellR:.8,shellW:.1,shellFil:1,shellArc:.35,shellInner:0,cx:.5,cy:-.3,rot:140,stars:1200,seed:32}],
+ ['heic0506a','h','Whirlpool Galaxy','hubbleNat',{gal:1.2,galR:.55,galArms:2,galPitch:.35,galArmW:.4,galDust:1,galKnots:1,galBulge:.7,comp:.9,compDist:.7,compAng:80,compSize:.45,cx:-.1,cy:-.15,stars:100,seed:34}],
+ ['opo0328a','h','Sombrero Galaxy','hubbleNat',{gal:1.3,galR:.85,galTilt:.9,galArms:0,galRing:.9,galBulge:1.4,galDust:1.4,stars:150,bgGal:200,seed:41}],
+ ['heic0602a','h','Pinwheel Galaxy','hubbleNat',{gal:1.2,galR:.9,galTilt:.05,galArms:4,galPitch:.45,galArmW:.45,galFlocc:.6,galKnots:1.2,galBulge:.5,galDust:.6,stars:200,seed:36}],
+ ['potw1345a','h','Antennae Galaxies','hubble',{gal:1,galR:.4,galArms:2,galFlocc:.8,galKnots:1.4,galDust:1.2,galTilt:.4,comp:1,compDist:.35,compAng:-120,compSize:.8,stars:150,seed:39}],
+ ['heic0910i','h',"Stephan's Quintet",'hubbleNat',{gal:.9,galR:.2,galTilt:.5,galKnots:.4,galDust:.7,cx:-.2,cy:.1,comp:1,compDist:.45,compAng:-40,compSize:.9,bgGal:300,stars:100,seed:17}],
+ ['heic0715a','h','NGC 3603','hubble',{neb:1,nebFil:.6,nebCavity:.5,nebIon:.25,dust:.4,clusterN:1500,clusterR:.08,stars:1500,seed:40}],
+ ['potw1751a','h','Globular cluster','hubbleNat',{clusterN:4000,clusterR:.3,stars:1500,starWarm:.55,bgGal:30,brightStars:6,seed:42}],
+ ['heic1110a','h','Centaurus A','hubbleNat',{gal:1.2,galR:.9,galArms:0,galTilt:.7,galDust:1.5,galFlocc:.9,galKnots:.6,galBulge:.9,rot:-30,stars:900,seed:43}],
+];
+const REF_TITLES={};
+
+// ---------------------------------------------------------------- utils
+const $=s=>document.querySelector(s);
+function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function gauss(r){let u=0;while(!u)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(6.283185*r())}
+const lerp3=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+const hex2rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+const rgb2hex=c=>'#'+c.map(v=>Math.round(Math.max(0,Math.min(1,v))*255).toString(16).padStart(2,'0')).join('');
+function rgb2hsl([r,g,b]){const mx=Math.max(r,g,b),mn=Math.min(r,g,b);let h=0,s=0;const l=(mx+mn)/2;if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h/=6}return[h,s,l]}
+function hsl2rgb([h,s,l]){if(!s)return[l,l,l];const q=l<.5?l*(1+s):l+s-l*s,p=2*l-q;const f=t=>{t=(t%1+1)%1;return t<1/6?p+(q-p)*6*t:t<.5?q:t<2/3?p+(q-p)*(2/3-t)*6:p};return[f(h+1/3),f(h),f(h-1/3)]}
+const clampP=(k,v)=>{const m=PM[k];if(m.type!=='range'&&m.type!=='select')return v;v=Math.min(m.max,Math.max(m.min,v));if(m.step>=1)v=Math.round(v);return v};
+
+// ---------------------------------------------------------------- GL
+const glc=document.createElement('canvas');
+const gl=glc.getContext('webgl2',{antialias:false,preserveDrawingBuffer:true,premultipliedAlpha:false});
+if(!gl){document.body.innerHTML='<p style="padding:30px">This toy needs WebGL2.</p>';throw new Error('no webgl2')}
+const hasFloat=!!gl.getExtension('EXT_color_buffer_float');
+
+const VS_FULL=`#version 300 es
+out vec2 vUv;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2)*2.-1.;vUv=p;gl_Position=vec4(p,0,1);}`;
+
+const NOISE=`
+uniform vec2 uSO;uniform float uSeed,uOct,uSharp;
+vec2 hash2(vec2 p){p=vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)));return -1.+2.*fract(sin(p)*43758.5453123);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);
+ return mix(mix(dot(hash2(i),f),dot(hash2(i+vec2(1,0)),f-vec2(1,0)),u.x),mix(dot(hash2(i+vec2(0,1)),f-vec2(0,1)),dot(hash2(i+vec2(1,1)),f-vec2(1,1)),u.x),u.y);}
+const mat2 M2=mat2(1.6,1.2,-1.2,1.6);
+float fbm(vec2 p,float g){float s=0.,a=.5;for(int i=0;i<11;i++){float w=clamp(uOct-float(i),0.,1.);if(w<=0.)break;s+=a*w*noise(p);p=M2*p;a*=g;}return s;}
+float ridged(vec2 p,float g){float s=0.,a=.5;for(int i=0;i<11;i++){float w=clamp(uOct-float(i),0.,1.);if(w<=0.)break;float n=1.-abs(noise(p)*1.5);s+=a*w*n*n;p=M2*p;a*=g;}return s;}
+mat2 rot2(float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c);}
+vec3 hue(vec3 c,float h){if(h==0.)return c;const mat3 toY=mat3(.299,.596,.211,.587,-.274,-.523,.114,-.322,.312);const mat3 toR=mat3(1.,1.,1.,.956,-.272,-1.106,.621,-.647,1.703);vec3 y=toY*c;y.yz=rot2(h*6.2832)*y.yz;return max(toR*y,0.);}
+`;
+
+const FS_SCENE=`#version 300 es
+precision highp float;
+in vec2 vUv;out vec4 o;
+uniform float uAspect;uniform vec3 uView;
+uniform float u_rot,u_cx,u_cy,u_zoom;
+uniform float u_neb,u_nebScale,u_nebDetail,u_nebWarp,u_nebFil,u_nebCavity,u_nebIon,u_nebHue;
+uniform float u_dust,u_dustScale,u_cliff,u_cliffHeight,u_cliffRough,u_pillars,u_pillarH,u_pillarW,u_pillarLean,u_rim,u_lightAng;
+uniform float u_shell,u_shellR,u_shellW,u_shellEcc,u_shellFil,u_shellInner,u_shellBipolar,u_shellArc,u_shellHue;
+uniform float u_gal,u_galR,u_galTilt,u_galArms,u_galPitch,u_galArmW,u_galBulge,u_galDust,u_galKnots,u_galRing,u_galFlocc,u_comp,u_compDist,u_compAng,u_compSize;
+uniform float u_irDepth,u_dustGlow;
+uniform vec3 u_colHot,u_colWarm,u_colRim,u_colDust,u_colCore,u_colArm,u_colKnot;
+${NOISE}
+float dustD(vec2 p){
+ float d=0.;
+ if(u_dust>0.){float n=fbm(p*u_dustScale+uSO+vec2(31.,17.),.55)+.5;d+=u_dust*smoothstep(.48,.95,n)*1.4;}
+ if(u_cliff>0.){
+  float h=u_cliffHeight+u_cliffRough*(1.1*fbm(vec2(p.x*1.1,3.)+uSO*.3,.55)+.55*fbm(p*vec2(2.,2.6)+uSO+2.,.6));
+  float inside=smoothstep(-.012*uSharp,.03*uSharp,h-p.y);
+  float body=.55+1.1*(fbm(p*3.+uSO+11.,.6)+.5)*.8;
+  d+=u_cliff*inside*body*1.6;
+ }
+ for(int i=0;i<5;i++){
+  if(float(i)>=u_pillars)break;
+  float fi=float(i);float hs=fract(sin(fi*12.9898+uSeed*.1234)*43758.5453);
+  float x0=(fi+.5)/u_pillars*1.5-.75+(hs-.5)*.3;
+  float H=u_pillarH*(.55+.6*hs);
+  float t=clamp((p.y+1.)/H,0.,1.);
+  float xc=x0+u_pillarLean*(.6+.8*fract(hs*3.7))*t*H;
+  float w=u_pillarW*(1.35-.65*t)*(.7+.6*fract(hs*7.1));
+  float nz=fbm(p*vec2(7.,3.5)/(.5+u_pillarW*3.)+uSO+fi*7.3,.58);
+  float dist=abs(p.x-xc)-w*(1.+1.6*nz);
+  float top=p.y-(-1.+H)-w*1.2*nz;
+  vec2 bx=vec2(dist,top)+w*.7;
+  float c=length(max(bx,0.))+min(max(bx.x,bx.y),0.)-w*.7;
+  d+=smoothstep(.012*uSharp,-.02*uSharp,c)*(1.2+.6*nz)*1.5;
+ }
+ return d;
+}
+vec4 galaxy(vec2 p,float R,float tilt,float arms,float pitch,float armW,float bulge,float dust,float knots,float ring,float flocc,vec2 so){
+ float ct=max(1.-tilt,.035);
+ vec2 g=vec2(p.x,p.y/ct);
+ float r=length(g)/R;float th=atan(g.y,g.x);
+ float rb=length(vec2(p.x,p.y/mix(1.,.75,tilt)))/R;
+ float disk=exp(-r*3.2)*smoothstep(1.5,.5,r);
+ float n=fbm(g/R*3.+so,.55);
+ float armI,dustA;
+ if(arms>.5){
+  float ph=arms*(th-log(r+.02)/tan(pitch*1.2+.1))+flocc*3.*n;
+  float k=mix(10.,1.4,armW);
+  armI=pow(.5+.5*cos(ph),k);
+  armI=mix(armI,armI*(.2+1.6*(fbm(g/R*8.+so+3.,.6)+.5)),flocc);
+  dustA=dust*pow(.5+.5*cos(ph+.9),k*1.4)*disk*3.;
+ } else {
+  armI=.7+.9*flocc*n;
+  dustA=dust*disk*smoothstep(.15,.6,n+.5)*flocc*2.;
+ }
+ float hf=fbm(g/R*14.+so+9.,.5)+.5;
+ float knot=knots*smoothstep(.6,.85,hf)*(arms>.5?armI*1.5:.5)*disk*smoothstep(.05,.25,r);
+ float rg=ring*exp(-pow((r-.72)/.075,2.))*mix(1.,.3,tilt);
+ knot+=ring*knots*exp(-pow((r-.72)/.05,2.))*smoothstep(.5,.8,fbm(g/R*10.+so,.5)+.5)*1.5;
+ dustA+=ring*dust*.6*exp(-pow((r-.8)/.05,2.))*(.5+n);
+ float lane=dust*pow(tilt,3.)*exp(-pow((p.y-R*.015)/(R*.05*ct+.004),2.))*smoothstep(1.,.25,abs(p.x)/R)*(.7+.6*n);
+ float bul=bulge*(exp(-rb*14.)*2.+.4*exp(-rb*4.5)+.15*tilt*exp(-rb*2.));
+ vec3 em=u_colArm*disk*(.2+1.3*armI)+u_colKnot*knot*1.6+u_colCore*bul+u_colArm*rg*1.3;
+ return vec4(em,dustA+lane*4.);
+}
+void main(){
+ vec2 p0=uView.xy+vUv*vec2(uAspect,1.)/uView.z;
+ vec2 p=rot2(-radians(u_rot))*(p0-vec2(u_cx,u_cy))/u_zoom;
+ float r=length(p);
+ vec3 gasEm=vec3(0),shellEm=vec3(0),galEm=vec3(0),fgEm=vec3(0);
+ float T=1.;
+ if(u_neb>0.){
+  vec2 q=p*u_nebScale+uSO;
+  vec2 w=vec2(fbm(q+vec2(1.7,9.2),.5),fbm(q+vec2(8.3,2.8),.5));
+  vec2 qw=q+u_nebWarp*w*1.6;
+  float n=fbm(qw,u_nebDetail)+.5;
+  float rg=ridged(qw*1.3+3.,u_nebDetail);
+  float e=mix(pow(smoothstep(.3,1.,n),1.6)*1.4,pow(rg,4.)*1.6,u_nebFil);
+  e*=.45+.9*smoothstep(.15,.85,fbm(q*.45+7.,.5)+.5);
+  float cav=smoothstep(u_nebCavity*.55-.1,u_nebCavity*.55+.35,r+.2*fbm(q*.7,.5));
+  e*=mix(1.,cav,step(.001,u_nebCavity));
+  float hot=clamp(u_nebIon*1.7-r*.6+.8*(n-.5)-.25,0.,1.);
+  vec3 gc=hue(mix(u_colWarm,u_colHot,hot),u_nebHue);
+  gasEm=gc*(e*.5+.03*n)*u_neb;
+ }
+ float D=dustD(p);
+ if(D>.001){
+  vec2 L=vec2(cos(radians(u_lightAng)),sin(radians(u_lightAng)));
+  float Dl=dustD(p+L*.025);
+  float rim=clamp((D-Dl)*1.6,0.,1.);
+  float rimSoft=clamp((D-dustD(p+L*.08))*.8,0.,1.);
+  float tex=.6+.8*(fbm(p*9.+uSO+5.,.6)+.5)*.5;
+  float rimPatch=.25+1.5*smoothstep(.25,.8,fbm(p*2.3+uSO+21.,.5)+.5);
+  float rimDeep=clamp((D-dustD(p+L*.22))*.5,0.,1.);
+  fgEm+=u_colRim*(rim*.45+rimSoft*.2)*u_rim*tex*rimPatch;
+  fgEm+=mix(u_colRim,u_colDust,.5)*rimDeep*u_rim*.25*(.4+.6*u_dustGlow)*tex;
+  fgEm+=u_colDust*min(D,1.6)*u_dustGlow*.22*tex;
+  T*=exp(-D*2.4*(1.-.8*u_irDepth));
+ }
+ if(u_shell>0.){
+  vec2 sp=p;sp.y*=1.+u_shellEcc*1.5;
+  float sr=length(sp);float th=atan(sp.y,sp.x);
+  float R=u_shellR*mix(1.,.3+1.5*pow(abs(cos(th)),3.),u_shellBipolar);
+  R*=1.+.12*fbm(vec2(cos(th),sin(th))*2.+uSO,.5);
+  float d=sr-R;
+  float W=u_shellW*mix(1.,.6+.8*abs(cos(th)),u_shellBipolar);
+  float ring=exp(-d*d/(W*W));
+  float fil=ridged(sp*5./max(u_shellR,.1)+uSO+4.,.55);
+  ring*=mix(1.,pow(fil,3.)*3.2,u_shellFil);
+  float inner=smoothstep(R,R*.15,sr)*u_shellInner*(.7+.6*(fbm(sp*4.+uSO,.5)+.5));
+  inner*=mix(1.,pow(fil,3.)*2.6,u_shellFil*.8);
+  float phi=abs(atan(sp.y,sp.x))/3.14159;
+  float arc=u_shellArc>=.999?1.:smoothstep(u_shellArc+.06,u_shellArc-.06,phi+.08*fbm(vec2(th*3.,1.)+uSO,.5));
+  vec3 cOut=hue(u_colWarm,u_shellHue),cIn=hue(u_colHot,u_shellHue);
+  vec3 rc=mix(cIn*1.2,cOut,smoothstep(-W,W*.6,d));
+  shellEm=(rc*ring*1.4+cIn*inner*.9)*arc*u_shell;
+ }
+ if(u_gal>0.){
+  vec4 G=galaxy(p,u_galR,u_galTilt,u_galArms,u_galPitch,u_galArmW,u_galBulge,u_galDust,u_galKnots,u_galRing,u_galFlocc,uSO);
+  float tg=exp(-G.a*(1.-.7*u_irDepth));
+  galEm+=G.rgb*u_gal*tg;fgEm+=u_colDust*min(G.a,2.)*u_dustGlow*.3*u_gal;
+  T*=mix(1.,tg,min(u_gal,1.));
+ }
+ if(u_comp>0.){
+  float ca=radians(u_compAng);
+  vec2 cp=rot2(-(ca+fract(uSeed*.37)*3.))*(p-vec2(cos(ca),sin(ca))*u_compDist);
+  vec4 G=galaxy(cp,u_galR*u_compSize,.45,u_galArms>.5?2.:0.,u_galPitch,u_galArmW,u_galBulge,u_galDust,u_galKnots,0.,u_galFlocc,uSO+13.);
+  float tg=exp(-G.a*(1.-.7*u_irDepth));
+  galEm=galEm*tg+G.rgb*u_comp*tg;fgEm+=u_colDust*min(G.a,2.)*u_dustGlow*.3*u_comp;
+  T*=mix(1.,tg,min(u_comp,1.));
+ }
+ vec3 col=(gasEm+shellEm)*T+galEm+fgEm;
+ o=vec4(col,T);
+}`;
+
+const VS_SPR=`#version 300 es
+layout(location=0) in vec4 a0;layout(location=1) in vec4 a1;layout(location=2) in vec4 a2;layout(location=3) in vec4 a3;
+uniform float uAspect,uPx,u_spikes,u_spikeLen,u_halo,u_psfSize;uniform vec3 uView;
+out vec2 vQ;flat out vec4 v0;flat out vec4 v1;flat out vec4 v2;flat out vec4 v3;out vec2 vC;flat out float vH;
+void main(){
+ int id=gl_VertexID;vec2 c=vec2((id==1||id==2||id==4)?1.:-1.,(id==2||id==4||id==5)?1.:-1.);
+ float h;vec2 sp=(a0.xy-uView.xy)*uView.z;vec4 b2=vec4(a2.x*uView.z,a2.y*uView.z,a2.z,a2.w/uView.z);
+ if(a1.w<.5){float s=max(.0016*u_psfSize,uPx*.6);float L=u_spikes>0.?u_spikeLen*.08*pow(a0.w,.8):0.;float hr=u_halo*.05*sqrt(a0.w)*u_psfSize;h=max(max(s*5.,L),hr);}
+ else{float a=max(b2.x,uPx*.7);h=a*5.+abs(b2.w)*a*a*30.;}
+ h=max(h,uPx*3.);
+ vQ=c*h;vH=h;vec2 w=sp+vQ;v0=a0;v1=a1;v2=b2;v3=a3;
+ vC=vec2(sp.x/uAspect,sp.y)*.5+.5;
+ gl_Position=(abs(sp.x)>uAspect+h||abs(sp.y)>1.+h)?vec4(9.,9.,9.,1.):vec4(w.x/uAspect,w.y,0,1);
+}`;
+const FS_SPR=`#version 300 es
+precision highp float;
+in vec2 vQ;flat in vec4 v0;flat in vec4 v1;flat in vec4 v2;flat in vec4 v3;in vec2 vC;flat in float vH;out vec4 o;
+uniform sampler2D uScene;uniform float uPx;
+uniform float u_spikes,u_spikeAng,u_spikeLen,u_spikeW,u_spikeAux,u_spikeRainbow,u_halo,u_psfSize,u_irDepth;
+float spike(vec2 q,float ang,float L,float wd,float s){vec2 d=vec2(cos(ang),sin(ang));float al=abs(dot(q,d)),pe=dot(q,vec2(-d.y,d.x));return exp(-pe*pe/(wd*wd))*(s*1.5/(al+s*1.5))*smoothstep(L,0.,al);}
+void main(){
+ vec2 q=vQ;float flux=v0.w;vec3 c=v1.rgb;vec3 outc;
+ float win=smoothstep(1.,.75,length(q)/vH);
+ if(v1.w<.5){
+  float s=max(.0016*u_psfSize,uPx*.6);
+  float rr=dot(q,q);
+  float core=exp(-rr/(2.*s*s));
+  float hs=s*3.;
+  float halo=u_halo*.12*hs*hs/(rr+hs*hs)*win;
+  vec3 spc=vec3(0);
+  if(u_spikes>0.){
+   float L=u_spikeLen*.08*pow(flux,.8);float wd=max(u_spikeW*.0011,uPx*.5);
+   int nl=u_spikes<5.?2:(u_spikes<7.?3:4);
+   float base=radians(u_spikeAng)+(nl==3?1.5708:0.);
+   for(int k=0;k<4;k++){if(k>=nl)break;
+    float ang=base+3.14159*float(k)/float(nl);
+    vec2 d=vec2(cos(ang),sin(ang));float al=abs(dot(q,d));
+    float f=spike(q,ang,L,wd,s);
+    vec3 rb=.5+.5*cos(6.2832*(al/max(L,1e-4)*2.5+vec3(0.,.33,.67)));
+    spc+=f*mix(vec3(1),rb*1.5,u_spikeRainbow);
+   }
+   if(nl==3&&u_spikeAux>0.)spc+=spike(q,radians(u_spikeAng),L*.45,wd*.8,s)*u_spikeAux;
+  }
+  outc=c*flux*(core+halo)+c*flux*spc*.14;
+ } else {
+  float a=max(v2.x,uPx*.7),b=max(v2.y,uPx*.6),ang=v2.z,cv=v2.w;
+  vec2 d=vec2(cos(ang),sin(ang));vec2 l=vec2(dot(q,d),dot(q,vec2(-d.y,d.x)));
+  l.y-=cv*l.x*l.x;
+  float rr=length(vec2(l.x/a,l.y/b));
+  if(rr>5.)discard;
+  outc=c*flux*exp(-3.5*pow(rr,.55))*win;
+ }
+ float T=texture(uScene,vC).a;
+ outc*=mix(1.,mix(T,1.,u_irDepth*.6),v3.x);
+ o=vec4(outc,1.);
+}`;
+
+const FS_COMP=`#version 300 es
+precision highp float;
+in vec2 vUv;out vec4 o;
+uniform sampler2D uS,uSt;uniform vec2 uRes;uniform float uSeed;
+uniform float u_exposure,u_stretch,u_black,u_contrast,u_sat,u_vignette,u_grain;uniform vec3 u_colBg;
+float h12(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}
+void main(){
+ vec2 uv=vUv*.5+.5;
+ vec3 c=texture(uS,uv).rgb+texture(uSt,uv).rgb;
+ c=max(c,0.)*exp2(u_exposure);
+ float k=exp(mix(0.,4.6,u_stretch));
+ c=asinh(c*k)/asinh(k);
+ c=max(c-u_black,0.)/(1.-u_black);
+ c=clamp((c-.5)*u_contrast+.5+(u_contrast-1.)*.1,0.,1.);
+ float l=dot(c,vec3(.2126,.7152,.0722));c=max(mix(vec3(l),c,u_sat),0.);
+ c=1.-(1.-u_colBg)*(1.-c);
+ c*=1.-u_vignette*pow(length(vUv)*.72,2.5);
+ c+=(h12(gl_FragCoord.xy+uSeed*17.)-.5)*u_grain;
+ o=vec4(clamp(c,0.,1.),1.);
+}`;
+
+function compile(vs,fs){
+ const mk=(t,s)=>{const sh=gl.createShader(t);gl.shaderSource(sh,s);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(sh)+'\n'+s.split('\n').map((l,i)=>(i+1)+': '+l).join('\n'));return sh};
+ const p=gl.createProgram();gl.attachShader(p,mk(gl.VERTEX_SHADER,vs));gl.attachShader(p,mk(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);
+ if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));
+ p.loc={};const n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const u=gl.getActiveUniform(p,i);p.loc[u.name]=gl.getUniformLocation(p,u.name)}
+ return p;
+}
+const progScene=compile(VS_FULL,FS_SCENE),progSpr=compile(VS_SPR,FS_SPR),progComp=compile(VS_FULL,FS_COMP);
+const emptyVao=gl.createVertexArray();
+const sprVao=gl.createVertexArray(),sprBuf=gl.createBuffer();
+gl.bindVertexArray(sprVao);gl.bindBuffer(gl.ARRAY_BUFFER,sprBuf);
+for(let i=0;i<4;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,4,gl.FLOAT,false,64,i*16);gl.vertexAttribDivisor(i,1)}
+gl.bindVertexArray(null);
+
+let fbs=null;
+function target(w,h){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
+ gl.texImage2D(gl.TEXTURE_2D,0,hasFloat?gl.RGBA16F:gl.RGBA8,w,h,0,gl.RGBA,hasFloat?gl.HALF_FLOAT:gl.UNSIGNED_BYTE,null);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+ const f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);return{t,f}}
+function ensure(w,h){if(fbs&&fbs.w===w&&fbs.h===h)return;if(fbs){[fbs.a,fbs.b].forEach(x=>{gl.deleteTexture(x.t);gl.deleteFramebuffer(x.f)})}fbs={w,h,a:target(w,h),b:target(w,h)}}
+
+function setU(prog,P,extra){
+ gl.useProgram(prog);const L=prog.loc;
+ for(const k of KEYS){const l=L['u_'+k];if(!l)continue;const m=PM[k];
+  if(m.type==='color')gl.uniform3fv(l,hex2rgb(P[k]));else gl.uniform1f(l,P[k])}
+ const so=[((P.seed*.6180339)%1)*200,((P.seed*.4142136)%1)*200];
+ if(L.uSO)gl.uniform2fv(L.uSO,so);if(L.uSeed)gl.uniform1f(L.uSeed,P.seed);
+ for(const k in extra)if(L[k]){const v=extra[k];if(Array.isArray(v))gl['uniform'+v.length+'fv'](L[k],v);else if(typeof v==='object')gl.uniform1i(L[k],v.unit);else gl.uniform1f(L[k],v)}
+}
+
+// instances
+const INST_KEYS=['seed','bgGal','bgGalSize','bgGalBright','bgGalRed','clusterGal','clusterSize','lensRadius','lensStrength','cx','cy','stars','starBright','brightStars','starWarm','clusterN','clusterR','clusterX','clusterY','colCore'];
+const instCache=new Map();
+function buildInstances(P){
+ const key=INST_KEYS.map(k=>P[k]).join('|');if(instCache.has(key))return instCache.get(key);
+ const r=mulberry(P.seed*7919+13);const out=[];
+ const push=(x,y,flux,c,kind,a=0,b=0,ang=0,curv=0,beh=0)=>out.push(x,y,0,flux,c[0],c[1],c[2],kind,a,b,ang,curv,beh,0,0,0);
+ const starCol=t=>t<.5?lerp3([.62,.74,1],[1,.97,.93],t*2):lerp3([1,.97,.93],[1,.7,.42],(t-.5)*2);
+ const temp=()=>Math.min(1,Math.max(0,r()*.85+(P.starWarm-.5)*.9+.07));
+ for(let i=0;i<P.stars;i++){const u=r();push(r()*2-1,r()*2-1,Math.min(4,P.starBright*.035*Math.pow(1-u*.999,-1.25)),starCol(temp()),0,0,0,0,0,r()<.55?1:0)}
+ for(let i=0;i<P.brightStars;i++)push(r()*1.9-.95,r()*1.9-.95,P.starBright*(2.5+r()*r()*10),starCol(temp()*.85),0);
+ for(let i=0;i<P.clusterN;i++){const rad=P.clusterR*Math.abs(gauss(r))*(r()<.15?2.2:1)*.8,th=r()*6.2832,u=r();
+  push(P.clusterX+rad*Math.cos(th),P.clusterY+rad*Math.sin(th),Math.min(3,P.starBright*.03*Math.pow(1-u*.999,-1.3)),starCol(temp()*.7),0)}
+ const lens=P.lensRadius>.005;
+ const addGal=(x,y,a,b,ang,flux,c)=>{let curv=0;if(lens){const dx=x-P.cx,dy=y-P.cy,rr=Math.hypot(dx,dy)+1e-4;
+   const s=1+P.lensStrength*3*Math.exp(-(((rr-P.lensRadius)/(P.lensRadius*.5))**2));
+   if(s>1.05){ang=Math.atan2(dy,dx)+Math.PI/2;a=Math.min(a*s,.022);b=Math.min(b/s,.004);curv=.5/rr;flux*=Math.sqrt(s)}}
+  push(x,y,flux,c,1,a,b,ang,curv,1)};
+ const galCol=()=>{const q=r();if(q<P.bgGalRed)return lerp3([1,.55,.35],[1,.35,.25],r());if(q<P.bgGalRed+(1-P.bgGalRed)*.5)return lerp3([1,.9,.75],[1,.8,.6],r());return lerp3([.72,.82,1],[.9,.92,1],r())};
+ for(let i=0;i<P.bgGal;i++){const a=Math.min(.05,.0035*P.bgGalSize*Math.pow(1-r()*.995,-.7));addGal(r()*2-1,r()*2-1,a,a*(.3+.7*r()),r()*6.283,P.bgGalBright*(.15+.45*r()*Math.min(1.4,a/.006)),galCol())}
+ if(lens){const n=Math.round(P.bgGal*.012+4);for(let i=0;i<n;i++){const th=r()*6.283,rr=P.lensRadius*(.85+.3*r()),a=.004*P.bgGalSize*(1+r()*2);addGal(P.cx+rr*Math.cos(th),P.cy+rr*Math.sin(th),a,a*(.4+.4*r()),0,.25+.35*r(),galCol())}}
+ const core=hex2rgb(P.colCore);
+ for(let i=0;i<P.clusterGal;i++){const big=i===0,rad=big?0:.3*Math.abs(gauss(r)),th=r()*6.283,a=(big?.06:.012+.03*r()*r())*P.clusterSize;
+  push(P.cx+rad*Math.cos(th),P.cy+rad*Math.sin(th),big?1.6:.5+.7*r(),core,1,a,a*(.6+.4*r()),r()*6.283,0,0)}
+ const data=new Float32Array(out);if(instCache.size>6)instCache.delete(instCache.keys().next().value);instCache.set(key,data);return data;
+}
+
+function renderGL(P,w,h,view){
+ const V=view||{x:0,y:0,z:1},vz=[V.x,V.y,V.z],oct=6+Math.log2(Math.max(V.z,1))*1.1,sharp=1/Math.max(V.z,1);
+ if(glc.width!==w||glc.height!==h){glc.width=w;glc.height=h}
+ ensure(w,h);
+ const aspect=w/h,px=2/h;
+ gl.disable(gl.BLEND);gl.viewport(0,0,w,h);
+ // scene
+ gl.bindFramebuffer(gl.FRAMEBUFFER,fbs.a.f);
+ setU(progScene,P,{uAspect:aspect,uView:vz,uOct:oct,uSharp:sharp});gl.bindVertexArray(emptyVao);gl.drawArrays(gl.TRIANGLES,0,3);
+ // sprites
+ const inst=buildInstances(P);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,fbs.b.f);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+ gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
+ gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,fbs.a.t);
+ setU(progSpr,P,{uAspect:aspect,uPx:px,uScene:{unit:0},uView:vz});
+ gl.bindVertexArray(sprVao);gl.bindBuffer(gl.ARRAY_BUFFER,sprBuf);gl.bufferData(gl.ARRAY_BUFFER,inst,gl.DYNAMIC_DRAW);
+ gl.drawArraysInstanced(gl.TRIANGLES,0,6,inst.length/16);
+ gl.disable(gl.BLEND);
+ // composite
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+ gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,fbs.b.t);
+ setU(progComp,P,{uS:{unit:0},uSt:{unit:1},uRes:[w,h]});
+ gl.bindVertexArray(emptyVao);gl.drawArrays(gl.TRIANGLES,0,3);
+ return glc;
+}
+function renderTo(P,canvas,size,view){
+ const s=Math.max(64,Math.round(size));
+ if(canvas.width!==s||canvas.height!==s){canvas.width=s;canvas.height=s}
+ renderGL(P,s,s,view);canvas.getContext('2d').drawImage(glc,0,0);
+}
+// ---------------------------------------------------------------- infinite zoom
+// Each level is a scene. Zooming past ×F into level i fades in level i+1 (bred from it), anchored where you are;
+// at ×K you are inside level i+1 at ×1. Zooming out below ×1 goes to the parent, breeding one if needed.
+const K=8,F=3;
+let journey=null,diving=false,diveSpeed=.5,diveVar=.4;
+function resetJourney(){journey={levels:[{P,A:null}],i:0,c:[0,0],z:1,depth:0}}
+function makeChild(Q0){const g={};for(const k of KEYS)g[k]={n:gauss(rr),u:rr(),u2:rr(),h:gauss(rr),s:gauss(rr),l:gauss(rr)};
+ const Q=mutate(Q0,g,diveVar,new Set(['comp','field','neb','dust','shell','gal','stars']));Q.seed=1+Math.floor(rr()*9999);for(const k of ['nebHue','shellHue'])Q[k]=clampP(k,Q0[k]+(Q[k]-Q0[k])*.25);return Q}
+function normJ(){
+ const J=journey;
+ for(let guard=0;guard<40;guard++){
+  const L=J.levels[J.i];
+  if(J.z<F)L.A=null;
+  else{if(!L.A)L.A=[J.c[0],J.c[1]];if(!J.levels[J.i+1])J.levels[J.i+1]={P:makeChild(L.P),A:null}}
+  if(J.z>=K){J.c=[(J.c[0]-L.A[0])*K,(J.c[1]-L.A[1])*K];J.z/=K;J.i++;J.depth++;continue}
+  if(J.z<1){if(J.i===0){J.levels.unshift({P:makeChild(L.P),A:null});J.i=1}
+   const Pa=J.levels[J.i-1];if(!Pa.A)Pa.A=[0,0];J.c=[Pa.A[0]+J.c[0]/K,Pa.A[1]+J.c[1]/K];J.z*=K;J.i--;J.depth--;continue}
+  break;
+ }
+ const m=Math.max(0,1-1/J.z);J.c=J.c.map(v=>Math.max(-m,Math.min(m,v)));
+ const Q=J.levels[J.i].P;if(Q!==P){P=Q;REF={...P};if(J.depth!==0)curPreset=curPreset&&J.depth===0?curPreset:null;syncUI()}
+}
+const smooth=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
+function renderJourney(canvas,size){
+ const s=Math.max(64,Math.round(size));
+ if(canvas.width!==s||canvas.height!==s){canvas.width=s;canvas.height=s}
+ const J=journey,L=J.levels[J.i],ch=J.levels[J.i+1],ctx=canvas.getContext('2d');
+ renderGL(L.P,s,s,{x:J.c[0],y:J.c[1],z:J.z});ctx.globalAlpha=1;ctx.drawImage(glc,0,0);
+ if(J.z>=F&&ch&&L.A){const a=smooth((J.z-F)/(K-F));
+  renderGL(ch.P,s,s,{x:(J.c[0]-L.A[0])*K,y:(J.c[1]-L.A[1])*K,z:J.z/K});ctx.globalAlpha=a;ctx.drawImage(glc,0,0);ctx.globalAlpha=1}
+}
+function edited(){journey.levels.length=journey.i+1;draw()}
+let movingAt=0,idleT=0;
+function moved(){movingAt=performance.now();draw();clearTimeout(idleT);idleT=setTimeout(draw,260)}
+function zoomAt(s,f){const J=journey,w=[J.c[0]+s[0]/J.z,J.c[1]+s[1]/J.z];J.z*=f;J.c=[w[0]-s[0]/J.z,w[1]-s[1]/J.z];normJ();moved()}
+function panBy(ds){const J=journey;J.c=[J.c[0]-ds[0]/J.z,J.c[1]-ds[1]/J.z];normJ();moved()}
+function magText(){const m=Math.pow(K,journey.depth)*journey.z;return m>=1000||m<.01?'×'+m.toExponential(1).replace('e+','e'):'×'+(m<10?m.toFixed(2):m.toFixed(1))}
+
+// ---------------------------------------------------------------- state
+let P={...BASE},REF={...BASE},curPreset=null,keepLook=false;
+const mainC=$('#main');
+function mainSize(){const r=mainC.getBoundingClientRect();return Math.min(1600,Math.max(320,r.width*(window.devicePixelRatio||1)))}
+let pending=false;
+function draw(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;
+ if(exploring){renderNeighbours()}else{renderJourney(mainC,mainSize()*(performance.now()-movingAt<240?.55:1))}
+ syncStatus();saveHash()})}
+function syncStatus(){
+ const pr=curPreset;
+ const z=journey&&(journey.depth!==0||journey.z!==1)?` · ${magText()} · depth ${journey.depth}`:'';
+ $('#status').textContent=exploring?`explore · generation ${generation}${histStack.length?'':' · start'}`:(pr&&journey.depth===0?`${pr[2]} · ${lookName()}`:`custom · ${lookName()}`)+z+(diving?' · diving':'');
+}
+function lookName(){for(const [k,L] of Object.entries(LOOKS)){if(Object.keys(L).every(x=>x==='name'||P[x]===L[x]))return L.name+' look'}return 'custom look'}
+
+// ---------------------------------------------------------------- UI build
+const ctrls={};
+function buildUI(){
+ const G=$('#groups');
+ for(const [g,name] of GROUPS){
+  const el=document.createElement('div');el.className='group'+(g==='comp'||g==='tel'?' open':'');
+  el.innerHTML=`<div class="ghead"><span class="t">${name}</span><span class="r"><span class="rnd">randomise</span><span class="tog">${g==='comp'||g==='tel'?'−':'+'}</span></span></div><div class="gbody"></div>`;
+  const head=el.querySelector('.ghead'),body=el.querySelector('.gbody');
+  head.onclick=e=>{if(e.target.classList.contains('rnd')){randomGroup(g);commit();return}el.classList.toggle('open');head.querySelector('.tog').textContent=el.classList.contains('open')?'−':'+'};
+  head.ondblclick=e=>{e.preventDefault();KEYS.filter(k=>PM[k].group===g).forEach(k=>P[k]=REF[k]);commit()};
+  if(g==='tel'){
+   const lk=document.createElement('div');lk.className='looks';
+   for(const [k,L] of Object.entries(LOOKS)){const b=document.createElement('span');b.className='chip';b.textContent=L.name;b.onclick=()=>{applyLook(k);commit()};lk.append(b)}
+   const kp=document.createElement('label');kp.className='keep';kp.innerHTML='<input type="checkbox" id="keepLook"> Keep this look when choosing a scene';
+   body.append(lk,kp);kp.querySelector('input').onchange=e=>keepLook=e.target.checked;
+  }
+  for(const k of KEYS.filter(k=>PM[k].group===g)){
+   const m=PM[k],row=document.createElement('div');
+   if(m.type==='color'){row.className='row col';row.innerHTML=`<span>${m.label}</span><input type="color">`;const i=row.querySelector('input');i.oninput=()=>{P[k]=i.value;edited()};ctrls[k]={set:v=>i.value=v}}
+   else if(m.type==='select'){row.className='row';row.innerHTML=`<div class="lab"><span>${m.label}</span></div><select>${m.opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select>`;const s=row.querySelector('select');s.onchange=()=>{P[k]=+s.value;edited()};ctrls[k]={set:v=>s.value=String(v)}}
+   else{row.className='row';row.innerHTML=`<div class="lab"><span>${m.label}</span><input type="number" min="${m.min}" max="${m.max}" step="${m.step}"></div><input type="range" min="${m.min}" max="${m.max}" step="${m.step}">`;
+    const n=row.querySelector('input[type=number]'),rg=row.querySelector('input[type=range]');
+    const fmt=v=>m.step>=1?String(Math.round(v)):(+v).toFixed(m.step<.01?3:2);
+    rg.oninput=()=>{P[k]=+rg.value;n.value=fmt(rg.value);edited()};
+    n.onchange=()=>{P[k]=clampP(k,+n.value);rg.value=P[k];n.value=fmt(P[k]);edited()};
+    ctrls[k]={set:v=>{rg.value=v;n.value=fmt(v)}}}
+   row.ondblclick=e=>{if(e.target.tagName==='INPUT'&&e.target.type!=='range')return;P[k]=REF[k];ctrls[k].set(P[k]);edited()};
+   body.append(row);
+  }
+  G.append(el);
+ }
+ for(const pr of PRESETS){const c=document.createElement('span');c.className='chip';c.textContent=pr[2];c.title=pr[0]?`Based on ${pr[0]}`:'';c.onclick=()=>{applyPreset(pr);commit()};pr.el=c;(pr[1]==='w'?$('#chipsW'):$('#chipsH')).append(c)}
+ const ch=$('#checks');
+ for(const [g,name] of GROUPS){const l=document.createElement('label');l.innerHTML=`<input type="checkbox" ${g==='comp'?'':'checked'} data-g="${g}"> ${name}`;ch.append(l);l.querySelector('input').onchange=()=>{draw()}}
+}
+function syncUI(){for(const k of KEYS)ctrls[k].set(P[k]);PRESETS.forEach(pr=>pr.el.classList.toggle('on',pr===curPreset));
+ const pr=curPreset;
+ if(pr&&pr[0]){const url=pr[1]==='w'?`https://esawebb.org/images/${pr[0]}/`:`https://esahubble.org/images/${pr[0]}/`;$('#ref').innerHTML=`Reference: <a href="${url}" target="_blank" rel="noopener">${pr[1]==='w'?'ESA/Webb':'ESA/Hubble'} ${pr[0]} ↗</a> — open to compare`}
+ else $('#ref').textContent=pr?'Default scene':'';
+}
+function commit(){syncUI();if(exploring)regenGenomes(false);journey.levels[journey.i].P=P;edited()}
+function applyLook(k){const L=LOOKS[k];for(const x in L)if(x!=='name')P[x]=L[x];for(const x in L)if(x!=='name')REF[x]=L[x]}
+function applyPreset(pr){
+ const look={};LOOK_GROUPS.forEach(g=>KEYS.filter(k=>PM[k].group===g).forEach(k=>look[k]=P[k]));
+ P={...BASE,...pr[4]};
+ if(keepLook)Object.assign(P,look);else{const L=LOOKS[pr[3]];for(const x in L)if(x!=='name')P[x]=L[x]}
+ REF={...P};curPreset=pr;resetJourney();
+}
+
+// ---------------------------------------------------------------- randomise
+const rr=Math.random;
+function randRange(k){const m=PM[k];let v=m.min+rr()*(m.max-m.min);return clampP(k,m.step>=1?Math.round(v):v)}
+function randomGroup(g){
+ for(const k of KEYS.filter(k=>PM[k].group===g)){const m=PM[k];
+  if(m.type==='select')P[k]=m.opts[Math.floor(rr()*m.opts.length)][0];
+  else if(m.type==='color'){const isBg=k==='colBg';const c=hsl2rgb([rr(),isBg?.2+rr()*.3:.35+rr()*.6,isBg?.02+rr()*.04:.42+rr()*.3]);P[k]=rgb2hex(c)}
+  else if(k==='seed')P[k]=1+Math.floor(rr()*9999);
+  else P[k]=randRange(k)}
+ if(g==='comp'){P.zoom=.7+rr()*.8;P.cx=(rr()-.5)*.5;P.cy=(rr()-.5)*.5}
+ if(g==='fin'){P.exposure=(rr()-.5)*1.2;P.black=rr()*.05;P.grain=rr()*.05;P.vignette=rr()*.4}
+ if(g==='stars'){P.stars=Math.floor(rr()*2500);P.clusterN=rr()<.5?0:Math.floor(rr()*2500)}
+ curPreset=null;
+}
+function randomiseAll(){
+ const look={};LOOK_GROUPS.forEach(g=>KEYS.filter(k=>PM[k].group===g).forEach(k=>look[k]=P[k]));
+ P={...BASE};
+ randomGroup('comp');randomGroup('stars');P.brightStars=Math.floor(rr()*14);P.bgGal=Math.floor(rr()*600);
+ const arch=['field','lens','nebula','cliffs','pillars','shell','galaxy','pair','cluster','mixed'][Math.floor(rr()*10)];
+ const on=(g,amt)=>{randomGroup(g);P[amt]=.7+rr()*.7};
+ if(arch==='field'){randomGroup('field');P.bgGal=600+Math.floor(rr()*1400);P.lensRadius=0;P.clusterGal=0;P.stars=Math.floor(rr()*200);P.clusterN=0}
+ if(arch==='lens'){randomGroup('field');P.bgGal=600+Math.floor(rr()*1200);P.clusterGal=10+Math.floor(rr()*50);P.lensRadius=.12+rr()*.3;P.stars=Math.floor(rr()*200);P.clusterN=0}
+ if(arch==='nebula'||arch==='cliffs'||arch==='pillars'||arch==='mixed'){on('neb','neb');randomGroup('dust');P.dust=rr()*1.1;P.cliff=arch==='cliffs'?.8+rr()*.6:0;P.pillars=arch==='pillars'?1+Math.floor(rr()*4):0;if(arch==='mixed'){P.pillars=Math.floor(rr()*3);P.cliff=rr()<.5?0:1}}
+ if(arch==='shell'||(arch==='mixed'&&rr()<.4)){on('shell','shell');P.zoom=1}
+ if(arch==='galaxy'||arch==='pair'){on('gal','gal');P.comp=arch==='pair'?.6+rr()*.8:0;P.neb=0;P.dust=0;P.clusterN=0}
+ if(arch==='cluster'){P.clusterN=1500+Math.floor(rr()*3500);P.clusterR=.1+rr()*.3;P.clusterX=(rr()-.5)*.6;P.clusterY=(rr()-.5)*.6;if(rr()<.5)on('neb','neb')}
+ P.nebHue=(rr()-.5)*.16;P.shellHue=(rr()-.5)*.2;P.cliffHeight=-.65+rr()*.5;P.pillarH=.5+rr()*.8;P.pillarW=.05+rr()*.12;P.shellR=.2+rr()*.45;P.shellArc=rr()<.7?1:.3+rr()*.6;
+ const lk=Object.keys(LOOKS)[Math.floor(rr()*4)];
+ if(keepLook)Object.assign(P,look);else{const L=LOOKS[lk];for(const x in L)if(x!=='name')P[x]=L[x]}
+ REF={...P};curPreset=null;resetJourney();
+}
+
+// ---------------------------------------------------------------- explore 8 ways
+let exploring=false,genomes=[],histStack=[],generation=1;
+const grid=$('#grid'),cells=[];
+for(let i=0;i<9;i++){const c=document.createElement('canvas');if(i===4)c.className='centre';grid.append(c);cells.push(c);c.onclick=()=>pickCell(i)}
+function allowed(){return new Set([...document.querySelectorAll('#checks input')].filter(i=>i.checked).map(i=>i.dataset.g))}
+function variation(){return +$('#varRange').value}
+function regenGenomes(){genomes=[];for(let i=0;i<9;i++){const g={};for(const k of KEYS)g[k]={n:gauss(rr),u:rr(),u2:rr(),h:gauss(rr),s:gauss(rr),l:gauss(rr)};genomes.push(g)}}
+function mutate(base,g,v=variation(),A=allowed()){
+ const Q={...base};
+ for(const k of KEYS){const m=PM[k];if(!A.has(m.group))continue;const x=g[k];
+  if(k==='seed'){if(x.u<v*.6)Q.seed=1+Math.floor(x.u2*9999);continue}
+  if(m.type==='select'){if(x.u<v*.35)Q[k]=m.opts[Math.floor(x.u2*m.opts.length)][0];continue}
+  if(m.type==='color'){const h=rgb2hsl(hex2rgb(base[k]));Q[k]=rgb2hex(hsl2rgb([h[0]+x.h*v*.12,Math.min(1,Math.max(0,h[1]+x.s*v*.2)),Math.min(.9,Math.max(0,h[2]+x.l*v*(k==='colBg'?.02:.12)))]));continue}
+  if(AMOUNTS.has(k)&&base[k]===0&&x.u>=v*.3)continue;
+  let val=base[k]+x.n*v*(m.max-m.min)*.35;
+  if(m.step>=1)val=Math.round(val);
+  Q[k]=clampP(k,val);
+ }
+ return Q;
+}
+const AMOUNTS=new Set(['neb','dust','cliff','pillars','shell','gal','comp','clusterGal','lensRadius','clusterN','galRing','shellBipolar']);
+let nq=[];
+function renderNeighbours(){
+ const sz=Math.min(460,cells[0].getBoundingClientRect().width*(window.devicePixelRatio||1));
+ nq=[4,0,1,2,3,5,6,7,8];
+ const step=()=>{if(!nq.length||!exploring)return;const i=nq.shift();const Q=i===4?P:mutate(P,genomes[i]);cells[i].params=Q;renderTo(Q,cells[i],sz,{x:journey.c[0],y:journey.c[1],z:journey.z});requestAnimationFrame(step)};
+ step();
+}
+function setExplore(on){exploring=on;document.body.classList.toggle('exploring',on);$('#bExplore').textContent=on?'Leave explore':'Explore 8 ways';if(on&&!genomes.length)regenGenomes();draw()}
+function pickCell(i){
+ if(i===4){setExplore(false);return}
+ const Q=cells[i].params;if(!Q)return;
+ histStack.push({...P});P={...Q};REF={...P};curPreset=null;generation++;regenGenomes();syncUI();journey.levels[journey.i].P=P;edited();
+}
+function back(){if(!histStack.length)return;P=histStack.pop();REF={...P};curPreset=null;generation=Math.max(1,generation-1);regenGenomes();syncUI();journey.levels[journey.i].P=P;edited()}
+
+// ---------------------------------------------------------------- wiring
+$('#bExplore').onclick=()=>setExplore(!exploring);
+$('#bRandom').onclick=()=>{randomiseAll();commit()};
+$('#bReset').onclick=()=>{applyPreset(PRESETS[0]);histStack=[];generation=1;commit()};
+$('#bDive').onclick=()=>setDive(!diving);
+let homeAnim=0;
+$('#bHome').onclick=()=>{if(diving)setDive(false);const id=++homeAnim;const J=journey;
+ const lm=()=>J.depth*Math.log(K)+Math.log(J.z);const L0=lm(),c0=J.c.slice();
+ const T=Math.min(4,Math.max(.6,.6+.18*Math.abs(L0)))*1000;let t0=0,cAt0=null;
+ const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+ const step=t=>{if(id!==homeAnim)return;if(!t0)t0=t;const k=Math.min(1,(t-t0)/T),e=ease(k);
+  zoomAt([0,0],Math.exp(L0*(1-e)-lm()));
+  if(J.depth===0){if(!cAt0)cAt0={c:J.c.slice(),k};const r=(k-cAt0.k)/Math.max(1e-6,1-cAt0.k),w=ease(Math.min(1,r));J.c=[cAt0.c[0]*(1-w),cAt0.c[1]*(1-w)];normJ()}
+  if(k<1)requestAnimationFrame(step);else{J.c=[0,0];zoomAt([0,0],Math.exp(-lm()));}};
+ requestAnimationFrame(step)};
+$('#spd').oninput=e=>{diveSpeed=+e.target.value;$('#spdN').textContent=diveSpeed.toFixed(2)};
+$('#dvar').oninput=e=>{diveVar=+e.target.value;$('#dvarN').textContent=diveVar.toFixed(2)};
+function setDive(on){diving=on;$('#bDive').textContent=on?'Stop diving':'Dive';$('#bDive').classList.toggle('gold',on);if(on){if(exploring)setExplore(false);lastT=0;requestAnimationFrame(tick)}draw()}
+let lastT=0;
+function tick(t){if(!diving)return;const dt=lastT?Math.min(.05,(t-lastT)/1000):0;lastT=t;journey.z*=Math.exp(diveSpeed*dt*1.1);normJ();moved();requestAnimationFrame(tick)}
+// pointer: wheel zoom, drag pan, pinch, double-click
+const ptrs=new Map();
+function spt(e){const r=mainC.getBoundingClientRect();return[(e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2]}
+mainC.addEventListener('wheel',e=>{e.preventDefault();homeAnim++;zoomAt(spt(e),Math.exp(-e.deltaY*(e.deltaMode?.05:.0015)))},{passive:false});
+mainC.addEventListener('pointerdown',e=>{homeAnim++;mainC.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,spt(e))});
+mainC.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;const prev=[...ptrs.values()].map(v=>v.slice());const was=ptrs.get(e.pointerId);const now=spt(e);ptrs.set(e.pointerId,now);
+ if(ptrs.size===1){panBy([now[0]-was[0],now[1]-was[1]])}
+ else if(ptrs.size===2){const cur=[...ptrs.values()];const d0=Math.hypot(prev[0][0]-prev[1][0],prev[0][1]-prev[1][1]),d1=Math.hypot(cur[0][0]-cur[1][0],cur[0][1]-cur[1][1]);const m0=[(prev[0][0]+prev[1][0])/2,(prev[0][1]+prev[1][1])/2],m1=[(cur[0][0]+cur[1][0])/2,(cur[0][1]+cur[1][1])/2];const J=journey;J.c=[J.c[0]-(m1[0]-m0[0])/J.z,J.c[1]-(m1[1]-m0[1])/J.z];if(d0>1e-3)zoomAt(m1,d1/d0);else moved()}});
+const ptrUp=e=>ptrs.delete(e.pointerId);mainC.addEventListener('pointerup',ptrUp);mainC.addEventListener('pointercancel',ptrUp);
+mainC.addEventListener('dblclick',e=>{const s=spt(e),f=e.shiftKey?.5:2;let t0=0;const step=t=>{if(!t0)t0=t;const k=Math.min(1,(t-t0)/350),prevK=step.k||0;step.k=k;zoomAt(s,Math.pow(f,k-prevK));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+$('#bNew').onclick=()=>{regenGenomes();draw()};
+$('#bBack').onclick=back;
+$('#varRange').oninput=e=>{$('#varNum').value=(+e.target.value).toFixed(2);draw()};
+$('#varNum').onchange=e=>{$('#varRange').value=e.target.value;draw()};
+$('#bPng').onclick=()=>{
+ const c=document.createElement('canvas');renderJourney(c,2048);
+ const fn=`webble-${(curPreset?curPreset[2]:'custom').replace(/[^\w]+/g,'-').toLowerCase()}-${P.seed}.png`;
+ c.toBlob(b=>{
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},'image/png');
+ draw();
+};
+document.addEventListener('keydown',e=>{
+ if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;
+ if(e.key==='e'||e.key==='E')setExplore(!exploring);
+ else if(e.key==='r'||e.key==='R'){randomiseAll();commit()}
+ else if(e.key==='d'||e.key==='D')setDive(!diving);
+ else if(e.key==='h'||e.key==='H')$('#bHome').click();
+ else if(exploring&&/^[1-9]$/.test(e.key))pickCell(+e.key-1);
+ else if(exploring&&e.key==='Backspace'){e.preventDefault();back()}
+});
+window.addEventListener('resize',()=>draw());
+
+// hash state
+let hashT=0;
+function saveHash(){clearTimeout(hashT);hashT=setTimeout(()=>{try{const d={};for(const k of KEYS)if(P[k]!==BASE[k])d[k]=P[k];if(curPreset)d._p=curPreset[2]+'|'+curPreset[1];history.replaceState(null,'','#'+encodeURIComponent(JSON.stringify(d)))}catch(e){}},400)}
+function loadHash(){try{const h=decodeURIComponent(location.hash.slice(1));if(!h)return false;const d=JSON.parse(h);P={...BASE};for(const k of KEYS)if(k in d)P[k]=d[k];REF={...P};if(d._p){curPreset=PRESETS.find(pr=>pr[2]+'|'+pr[1]===d._p)||null}return true}catch(e){return false}}
+
+buildUI();
+if(!loadHash())applyPreset(PRESETS[0]);
+resetJourney();syncUI();draw();
+window.__webble={P:()=>P,PRESETS,applyPreset,commit,setExplore,renderTo,zoomAt,J:()=>journey,renderJourney};
+</script>
+</body>
+</html>

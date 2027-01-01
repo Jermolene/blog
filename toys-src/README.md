@@ -27,6 +27,11 @@ Each toy's notes are in its `CLAUDE.md` or `HANDOVER.md`. Read them before makin
 | `scratching-post` | Edited in place | Notes, `tools/snap.mjs`, which renders every beast and soaks the animation, and `tools/cast.mjs`, which tests the animals in the background |
 | `retro-ui-themes` | Not a toy: the Lacquer plugin and the Onebit and Bevel themes in `plugins/jermolene` and `themes/jermolene` | Notes, the generator of the explorer they share, the original pages, a demonstration wiki and tests |
 | `lan-sync` | Not a toy: the LAN Sync plugin in `plugins/jermolene/lan-sync` | Handover notes and end-to-end tests of the demonstration wiki. The plugin uses `shared/lan.js` |
+| `jellarbor` | Edited in place | Notes and a smoke test (`tests/smoke.mjs`) |
+| `ridgeweave` | Edited in place | Notes and a smoke test, which compares the saved SVG with the canvas |
+| `webble` | Edited in place | Notes, the list of telescope pictures its presets imitate, and a smoke test that renders every preset |
+| `merula` | Edited in place | Notes and `tests/games.mjs`, which plays whole games by tapping the board |
+| `glassriver` | Not a toy: the Glass River plugin in `plugins/jermolene/glassriver` | Notes, the prototypes it grew from and a smoke test of its demonstration wiki |
 | `swelled-rules` | Edited in place | Handover notes, the sketch sheet it reproduces and a smoke test (`tests/smoke.mjs`) |
 | `radialator` | Edited in place | Notes, the reference image it reproduces and its render checks (`tools/`, Python and Playwright) |
 | `lozengineer` | Edited in place | Handover notes, the reference image it reproduces, the tool that decoded it and its regression test (`tools/`) |

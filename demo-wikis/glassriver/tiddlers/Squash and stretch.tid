@@ -1,0 +1,6 @@
+title: Squash and stretch
+tags: Demo
+
+While a slab moves, it stretches along its direction of travel and narrows the other way, keeping its area roughly constant. Its corners swell towards a pill shape and the outline picks up a slow wobble.
+
+Drag this tiddler by the rim of its glass, the margin around the text, and throw it about. On a touch screen, press and hold the title, then drag. Neighbouring slabs neck together when they get close, then separate again once they [[settle|The snap]].

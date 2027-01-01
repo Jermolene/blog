@@ -1,0 +1,26 @@
+title: $:/plugins/jermolene/glassriver/readme
+
+Glass River is a storyview that draws each tiddler in the story river as a slab of glass lying over a background image.
+
+At rest a slab is a plain rectangle with a narrow bevel, so the image only bends around its edges and the middle stays calm for reading. When a tiddler moves it stretches along its direction of travel, its corners swell, its text softens, and neighbouring slabs neck together. When it arrives it snaps square.
+
+!! Using it
+
+Choose ''glass'' in [[$:/ControlPanel]] under //Appearance// → //Story View//, or <$button set="$:/view" setTo="glass">switch to it now</$button>. The settings are in [[$:/ControlPanel]] under //Settings// → //Glass River//.
+
+* Opening a tiddler buds a droplet from the link you clicked, which travels to its place in the river and snaps square
+* Closing a tiddler shrinks it into a bead at the point you clicked
+* Editing a tiddler morphs its slab into the edit frame and back
+* Reorder the story by dragging tiddlers. With a mouse or pen, drag the rim of the glass (the padding around a tiddler's content) straight away. With any pointer, press and hold the title for a moment, then drag. A quick drag of the title still does TiddlyWiki's usual drag-to-import. Several fingers can drag several tiddlers at once
+* Fast scrolls make the slabs lag and stretch
+
+!! Background
+
+By default the background is a generated pattern of colour fields with a fine line grid. Pick any image tiddler in the settings to use it instead. Images from other sites (via `_canonical_uri`) only work if the server sends CORS headers; otherwise the pattern is used.
+
+!! Notes
+
+* Needs WebGL. Without it the storyview simply shows the river without animation
+* Honours the reduced motion setting of the operating system: slabs still move, but without squash or wobble
+* The glass colour follows the palette's `tiddler-background` colour
+* Up to 16 slabs are drawn at once, counting only those near the window

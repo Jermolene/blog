@@ -1,0 +1,6 @@
+title: Glass River
+tags: Demo
+
+Each tiddler here is a slab of glass lying over the background image. At rest it is a plain rectangle with a narrow bevel, so the picture only bends around its edges and the middle stays calm for reading.
+
+Open [[Squash and stretch]] or [[The snap]] to see the slabs move. Close this one and watch where it goes. The plugin itself is [[$:/plugins/jermolene/glassriver]], and its settings are in [[$:/ControlPanel]] under //Settings//.
