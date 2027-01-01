@@ -29,7 +29,7 @@ Each toy's notes are in its `CLAUDE.md` or `HANDOVER.md`. Read them before makin
 | `lan-sync` | Not a toy: the LAN Sync plugin in `plugins/jermolene/lan-sync` | Handover notes and end-to-end tests of the demonstration wiki. The plugin uses `shared/lan.js` |
 | `jellarbor` | Edited in place | Notes and a smoke test (`tests/smoke.mjs`) |
 | `ridgeweave` | Edited in place | Notes and a smoke test, which compares the saved SVG with the canvas |
-| `webble` | Edited in place | Notes, the list of telescope pictures its presets imitate, and a smoke test that renders every preset |
+| `webble` | Edited in place | Notes, the list of telescope pictures its presets imitate, a smoke test that renders every preset, and `tests/hdr.mjs`, which reads back the HDR display |
 | `merula` | Edited in place | Notes and `tests/games.mjs`, which plays whole games by tapping the board |
 | `glassriver` | Not a toy: the Glass River plugin in `plugins/jermolene/glassriver` | Notes, the prototypes it grew from and a smoke test of its demonstration wiki |
 | `swelled-rules` | Edited in place | Handover notes, the sketch sheet it reproduces and a smoke test (`tests/smoke.mjs`) |

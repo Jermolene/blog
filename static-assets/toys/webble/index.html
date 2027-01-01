@@ -23,6 +23,8 @@ body{display:flex;height:100vh;overflow:hidden}
 #grid canvas{width:100%;height:100%;background:#000;cursor:pointer;border:1px solid var(--line);display:block;min-width:0;min-height:0}
 #grid canvas.centre{border:2px solid var(--gold)}
 #grid canvas:hover{border-color:var(--gold2)}
+canvas.hc{position:absolute;pointer-events:none;display:none}
+body.hdr:not(.exploring) canvas.hc.main,body.hdr.exploring canvas.hc.cell{display:block}
 body.exploring #main{display:none}
 body.exploring #grid{display:grid}
 #bar{display:flex;justify-content:space-between;align-items:center;padding-top:10px;font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--dim);gap:10px}
@@ -89,6 +91,10 @@ body.exploring #explorebox{display:block}
       <button id="bRandom">Randomise</button>
       <button id="bReset">Reset</button>
       <button id="bPng">Download PNG</button>
+    </div>
+    <div class="journey" id="hdrbox" hidden>
+      <label class="keep"><input type="checkbox" id="hdrOn"> HDR: let the brightest light outshine the page</label>
+      <div class="row"><div class="lab"><span>HDR peak (× white)</span><span class="v" id="hdrPeakN"></span></div><input type="range" id="hdrPeak" min="1" max="12" step="0.1"></div>
     </div>
     <div class="journey">
       <div class="btns" style="margin-bottom:6px"><button id="bDive">Dive</button><button id="bHome">Home</button></div>
@@ -511,6 +517,7 @@ const FS_COMP=`#version 300 es
 precision highp float;
 in vec2 vUv;out vec4 o;
 uniform sampler2D uS,uSt;uniform vec2 uRes;uniform float uSeed;
+uniform float uGain,uPeak;
 uniform float u_exposure,u_stretch,u_black,u_contrast,u_sat,u_vignette,u_grain;uniform vec3 u_colBg;
 float h12(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}
 void main(){
@@ -520,10 +527,16 @@ void main(){
  float k=exp(mix(0.,4.6,u_stretch));
  c=asinh(c*k)/asinh(k);
  c=max(c-u_black,0.)/(1.-u_black);
- c=clamp((c-.5)*u_contrast+.5+(u_contrast-1.)*.1,0.,1.);
+ c=max((c-.5)*u_contrast+.5+(u_contrast-1.)*.1,0.);
+ if(uGain<.5)c=min(c,1.);
  float l=dot(c,vec3(.2126,.7152,.0722));c=max(mix(vec3(l),c,u_sat),0.);
  c=1.-(1.-u_colBg)*(1.-c);
  c*=1.-u_vignette*pow(length(vUv)*.72,2.5);
+ if(uGain>.5){
+  // light beyond white: undo the stretch, so 1 is white and the excess is linear, then ease it towards the peak
+  vec3 x=max(sinh(min(c*asinh(k),12.))/k,1.);float pk=max(uPeak-1.,1e-3);
+  o=vec4(log2(1.+pk*(1.-exp(-(x-1.)/pk)))/4.,1.);return;
+ }
  c+=(h12(gl_FragCoord.xy+uSeed*17.)-.5)*u_grain;
  o=vec4(clamp(c,0.,1.),1.);
 }`;
@@ -586,9 +599,10 @@ function buildInstances(P){
  const data=new Float32Array(out);if(instCache.size>6)instCache.delete(instCache.keys().next().value);instCache.set(key,data);return data;
 }
 
-function renderGL(P,w,h,view){
+// With hdr the canvas is twice as tall: the ordinary picture in the bottom half, and above it the brightness beyond white (see presentHdr)
+function renderGL(P,w,h,view,hdr){
  const V=view||{x:0,y:0,z:1},vz=[V.x,V.y,V.z],oct=6+Math.log2(Math.max(V.z,1))*1.1,sharp=1/Math.max(V.z,1);
- if(glc.width!==w||glc.height!==h){glc.width=w;glc.height=h}
+ const ch=hdr?h*2:h;if(glc.width!==w||glc.height!==ch){glc.width=w;glc.height=ch}
  ensure(w,h);
  const aspect=w/h,px=2/h;
  gl.disable(gl.BLEND);gl.viewport(0,0,w,h);
@@ -607,12 +621,59 @@ function renderGL(P,w,h,view){
  // composite
  gl.bindFramebuffer(gl.FRAMEBUFFER,null);
  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,fbs.b.t);
- setU(progComp,P,{uS:{unit:0},uSt:{unit:1},uRes:[w,h]});
+ setU(progComp,P,{uS:{unit:0},uSt:{unit:1},uRes:[w,h],uGain:0});
  gl.bindVertexArray(emptyVao);gl.drawArrays(gl.TRIANGLES,0,3);
+ if(hdr){gl.viewport(0,h,w,h);gl.uniform1f(progComp.loc.uGain,1);gl.uniform1f(progComp.loc.uPeak,hdrPeak);gl.drawArrays(gl.TRIANGLES,0,3)}
  return glc;
+}
+// ---------------------------------------------------------------- HDR
+// WebGL can't show anything brighter than white, but a WebGPU canvas can where the screen and browser allow it. Each
+// visible canvas has a WebGPU one laid over it, which multiplies the ordinary picture by the brightness map that
+// renderGL draws above it. PNGs and browsers without HDR use the ordinary picture alone.
+const WGSL=`@group(0) @binding(0) var T:texture_2d<f32>;
+@vertex fn v(@builtin(vertex_index) i:u32)->@builtin(position) vec4f{return vec4f(f32(i&1u)*4.-1.,f32(i>>1u)*4.-1.,0.,1.);}
+@fragment fn f(@builtin(position) p:vec4f)->@location(0) vec4f{
+ let q=vec2i(p.xy);let h=i32(textureDimensions(T).y/2u);
+ let g=textureLoad(T,q,0).rgb;let b=textureLoad(T,q+vec2i(0,h),0).rgb;
+ let l=select(pow((b+.055)/1.055,vec3f(2.4)),b/12.92,b<=vec3f(.04045))*exp2(g*4.);
+ return vec4f(select(1.055*pow(max(l,vec3f(1e-6)),vec3f(1./2.4))-.055,l*12.92,l<=vec3f(.0031308)),1.);}`;
+const hiRange=matchMedia('(dynamic-range:high)'),overlays=new Map();
+let gpu=null,gpuStarting=false,hdrWanted=true,hdrPeak=6;
+try{const d=JSON.parse(localStorage.getItem('webble-hdr')||'{}');if(d.on===false)hdrWanted=false;if(d.peak>=1&&d.peak<=12)hdrPeak=d.peak}catch(e){}
+const hdrReady=()=>!!gpu&&hiRange.matches,hdrFor=canvas=>hdrReady()&&hdrWanted&&overlays.has(canvas);
+function addOverlay(canvas,cls){const hc=document.createElement('canvas');hc.className='hc '+cls;$('#view').append(hc);overlays.set(canvas,{hc,ctx:null})}
+function syncHdr(){$('#hdrbox').hidden=!hdrReady();$('#hdrOn').checked=hdrWanted;$('#hdrPeak').value=hdrPeak;$('#hdrPeakN').textContent=hdrPeak.toFixed(1);
+ document.body.classList.toggle('hdr',hdrReady()&&hdrWanted);draw()}
+function saveHdr(){try{localStorage.setItem('webble-hdr',JSON.stringify({on:hdrWanted,peak:hdrPeak}))}catch(e){}}
+async function startHdr(){
+ if(gpu||gpuStarting||!hasFloat||!navigator.gpu||!hiRange.matches)return;gpuStarting=true;
+ try{
+  const dev=await(await navigator.gpu.requestAdapter()).requestDevice(),m=dev.createShaderModule({code:WGSL});
+  const blend={srcFactor:'constant',dstFactor:'one-minus-constant',operation:'add'};
+  const pipe=await dev.createRenderPipelineAsync({layout:'auto',vertex:{module:m,entryPoint:'v'},fragment:{module:m,entryPoint:'f',targets:[{format:'rgba16float',blend:{color:blend,alpha:blend}}]},primitive:{topology:'triangle-list'}});
+  for(const o of overlays.values()){o.ctx=o.ctx||o.hc.getContext('webgpu');o.ctx.configure({device:dev,format:'rgba16float',colorSpace:'srgb',toneMapping:{mode:'extended'},alphaMode:'opaque'});
+   const got=o.ctx.getConfiguration?.();if(got&&got.toneMapping?.mode!=='extended')throw new Error('no extended range')}
+  gpu={dev,pipe,tex:null};
+  const off=()=>{if(gpu&&gpu.dev===dev){gpu=null;syncHdr()}};
+  dev.lost.then(off);dev.addEventListener('uncapturederror',e=>{console.warn(e.error.message);off()});
+  syncHdr();
+ }catch(e){console.warn('HDR unavailable:',e.message)}
+ gpuStarting=false;
+}
+// Show what renderGL has just drawn on the canvas's overlay, blended over what is there if alpha is less than 1
+function presentHdr(canvas,w,h,alpha){
+ const{hc,ctx}=overlays.get(canvas),{dev,pipe}=gpu,st=hc.style;
+ if(hc.width!==w||hc.height!==h){hc.width=w;hc.height=h}
+ st.left=canvas.offsetLeft+canvas.clientLeft+'px';st.top=canvas.offsetTop+canvas.clientTop+'px';st.width=canvas.clientWidth+'px';st.height=canvas.clientHeight+'px';
+ if(!gpu.tex||gpu.tex.width!==w||gpu.tex.height!==h*2){gpu.tex?.destroy();gpu.tex=dev.createTexture({size:[w,h*2],format:'rgba8unorm',usage:GPUTextureUsage.COPY_DST|GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.RENDER_ATTACHMENT});
+  gpu.bind=dev.createBindGroup({layout:pipe.getBindGroupLayout(0),entries:[{binding:0,resource:gpu.tex.createView()}]})}
+ dev.queue.copyExternalImageToTexture({source:glc},{texture:gpu.tex},[w,h*2]);
+ const e=dev.createCommandEncoder(),ps=e.beginRenderPass({colorAttachments:[{view:ctx.getCurrentTexture().createView(),loadOp:alpha<1?'load':'clear',storeOp:'store'}]});
+ ps.setPipeline(pipe);ps.setBindGroup(0,gpu.bind);ps.setBlendConstant([alpha,alpha,alpha,alpha]);ps.draw(3);ps.end();dev.queue.submit([e.finish()]);
 }
 function renderTo(P,canvas,size,view){
  const s=Math.max(64,Math.round(size));
+ if(hdrFor(canvas)){renderGL(P,s,s,view,true);presentHdr(canvas,s,s,1);return}
  if(canvas.width!==s||canvas.height!==s){canvas.width=s;canvas.height=s}
  renderGL(P,s,s,view);canvas.getContext('2d').drawImage(glc,0,0);
 }
@@ -640,12 +701,13 @@ function normJ(){
 }
 const smooth=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
 function renderJourney(canvas,size){
- const s=Math.max(64,Math.round(size));
- if(canvas.width!==s||canvas.height!==s){canvas.width=s;canvas.height=s}
+ const s=Math.max(64,Math.round(size)),hdr=hdrFor(canvas);
+ if(!hdr&&(canvas.width!==s||canvas.height!==s)){canvas.width=s;canvas.height=s}
  const J=journey,L=J.levels[J.i],ch=J.levels[J.i+1],ctx=canvas.getContext('2d');
- renderGL(L.P,s,s,{x:J.c[0],y:J.c[1],z:J.z});ctx.globalAlpha=1;ctx.drawImage(glc,0,0);
+ const put=a=>{if(hdr)presentHdr(canvas,s,s,a);else{ctx.globalAlpha=a;ctx.drawImage(glc,0,0);ctx.globalAlpha=1}};
+ renderGL(L.P,s,s,{x:J.c[0],y:J.c[1],z:J.z},hdr);put(1);
  if(J.z>=F&&ch&&L.A){const a=smooth((J.z-F)/(K-F));
-  renderGL(ch.P,s,s,{x:(J.c[0]-L.A[0])*K,y:(J.c[1]-L.A[1])*K,z:J.z/K});ctx.globalAlpha=a;ctx.drawImage(glc,0,0);ctx.globalAlpha=1}
+  renderGL(ch.P,s,s,{x:(J.c[0]-L.A[0])*K,y:(J.c[1]-L.A[1])*K,z:J.z/K},hdr);put(a)}
 }
 function edited(){journey.levels.length=journey.i+1;draw()}
 let movingAt=0,idleT=0;
@@ -843,10 +905,18 @@ let hashT=0;
 function saveHash(){clearTimeout(hashT);hashT=setTimeout(()=>{try{const d={};for(const k of KEYS)if(P[k]!==BASE[k])d[k]=P[k];if(curPreset)d._p=curPreset[2]+'|'+curPreset[1];history.replaceState(null,'','#'+encodeURIComponent(JSON.stringify(d)))}catch(e){}},400)}
 function loadHash(){try{const h=decodeURIComponent(location.hash.slice(1));if(!h)return false;const d=JSON.parse(h);P={...BASE};for(const k of KEYS)if(k in d)P[k]=d[k];REF={...P};if(d._p){curPreset=PRESETS.find(pr=>pr[2]+'|'+pr[1]===d._p)||null}return true}catch(e){return false}}
 
+// HDR controls
+addOverlay(mainC,'main');cells.forEach(c=>addOverlay(c,'cell'));
+$('#hdrOn').onchange=e=>{hdrWanted=e.target.checked;saveHdr();syncHdr()};
+$('#hdrPeak').oninput=e=>{hdrPeak=+e.target.value;saveHdr();syncHdr()};
+$('#hdrPeak').closest('.row').ondblclick=()=>{hdrPeak=6;saveHdr();syncHdr()};
+hiRange.addEventListener('change',()=>{startHdr();syncHdr()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)startHdr()}); // the device can be lost while the page is in the background
+
 buildUI();
 if(!loadHash())applyPreset(PRESETS[0]);
-resetJourney();syncUI();draw();
-window.__webble={P:()=>P,PRESETS,applyPreset,commit,setExplore,renderTo,zoomAt,J:()=>journey,renderJourney};
+resetJourney();syncUI();draw();startHdr();
+window.__webble={hdr:()=>hdrReady()&&hdrWanted,P:()=>P,PRESETS,applyPreset,commit,setExplore,renderTo,zoomAt,J:()=>journey,renderJourney};
 </script>
 </body>
 </html>
