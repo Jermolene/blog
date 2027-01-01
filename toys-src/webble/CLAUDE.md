@@ -56,9 +56,9 @@ Added 2027-01-01, by the same method as Lustre (see `../lustre/HANDOVER.md`), si
 
 - With HDR on, `renderGL` makes its canvas twice as tall. The bottom half is the ordinary picture. The top half, drawn by the composite shader with `uGain` set, is `log2(gain)/4` per channel: where the finished picture would go beyond white, the asinh stretch is undone so that the excess is linear, then eased towards the peak. Light that wasn't clipped has a gain of 1.
 - `presentHdr` copies that into a WebGPU canvas (`rgba16float`, extended tone mapping) laid over the 2D one, and multiplies the halves. The main view and each Explore cell have an overlay (`addOverlay`). The dive's crossfade is a second pass, blended.
-- It is offered only where the screen reports a high dynamic range and WebGPU works, and is on by default there. The switch and the peak (1 to 12 times white, default 6) describe the display, not the picture, so they aren't parameters: Randomise, Explore, presets and the address leave them alone, and they are kept in localStorage as `webble-hdr`.
+- It is offered only where the screen reports a high dynamic range and WebGPU works, and is on by default there. The switch and the peak (1 to 12 times white, default 12: Jeremy liked it best at its highest) describe the display, not the picture, so they aren't parameters: Randomise, Explore, presets and the address leave them alone, and they are kept in localStorage as `webble-hdr`.
 - PNGs are ordinary ones. Lustre's `pqPng` would be the way to add HDR files.
-- `node tests/hdr.mjs` reads the canvas back for every preset (`TABLE=1` lists them). How it looks on a real HDR screen, and its speed on an iPad, are unchecked.
+- `node tests/hdr.mjs` reads the canvas back for every preset (`TABLE=1` lists them). Jeremy has tried it on a real screen (2027-01-01): the dive is no slower with HDR on.
 
 ### Webble's infinite zoom: the part Jeremy didn't like
 

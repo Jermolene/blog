@@ -638,7 +638,7 @@ const WGSL=`@group(0) @binding(0) var T:texture_2d<f32>;
  let l=select(pow((b+.055)/1.055,vec3f(2.4)),b/12.92,b<=vec3f(.04045))*exp2(g*4.);
  return vec4f(select(1.055*pow(max(l,vec3f(1e-6)),vec3f(1./2.4))-.055,l*12.92,l<=vec3f(.0031308)),1.);}`;
 const hiRange=matchMedia('(dynamic-range:high)'),overlays=new Map();
-let gpu=null,gpuStarting=false,hdrWanted=true,hdrPeak=6;
+let gpu=null,gpuStarting=false,hdrWanted=true,hdrPeak=12;
 try{const d=JSON.parse(localStorage.getItem('webble-hdr')||'{}');if(d.on===false)hdrWanted=false;if(d.peak>=1&&d.peak<=12)hdrPeak=d.peak}catch(e){}
 const hdrReady=()=>!!gpu&&hiRange.matches,hdrFor=canvas=>hdrReady()&&hdrWanted&&overlays.has(canvas);
 function addOverlay(canvas,cls){const hc=document.createElement('canvas');hc.className='hc '+cls;$('#view').append(hc);overlays.set(canvas,{hc,ctx:null})}
@@ -909,7 +909,7 @@ function loadHash(){try{const h=decodeURIComponent(location.hash.slice(1));if(!h
 addOverlay(mainC,'main');cells.forEach(c=>addOverlay(c,'cell'));
 $('#hdrOn').onchange=e=>{hdrWanted=e.target.checked;saveHdr();syncHdr()};
 $('#hdrPeak').oninput=e=>{hdrPeak=+e.target.value;saveHdr();syncHdr()};
-$('#hdrPeak').closest('.row').ondblclick=()=>{hdrPeak=6;saveHdr();syncHdr()};
+$('#hdrPeak').closest('.row').ondblclick=()=>{hdrPeak=12;saveHdr();syncHdr()};
 hiRange.addEventListener('change',()=>{startHdr();syncHdr()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)startHdr()}); // the device can be lost while the page is in the background
 

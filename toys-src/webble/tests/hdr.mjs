@@ -50,7 +50,7 @@ for (const r of rows) assert(!r.dark, r.name + ' is darker than the ordinary pic
 const s = rows.map(r => r.over).sort((a, b) => a - b), pk = rows.map(r => r.peak);
 console.log(`${n} presets: peaks ${Math.min(...pk).toFixed(1)} to ${Math.max(...pk).toFixed(1)}x white; brighter than white: median ${s[n >> 1].toFixed(2)}% of the picture, most ${s[n - 1].toFixed(1)}%`);
 if (process.env.TABLE) for (const r of rows.sort((a, b) => b.over - a.over)) console.log(r.name.padEnd(26), r.peak.toFixed(1).padStart(5), r.over.toFixed(2).padStart(6) + '%', r.off.toFixed(3));
-assert(Math.max(...pk) <= 6.1, 'the peak is kept to'); assert(pk.filter(x => x > 1.5).length > n * .8, 'most scenes have light beyond white');
+assert(Math.max(...pk) <= 12.1, 'the peak is kept to'); assert(pk.filter(x => x > 1.5).length > n * .8, 'most scenes have light beyond white');
 
 // the overlay sits exactly on the canvas beneath it, in the main view and in Explore, also after resizing
 const aligned = (a, b, i = 0) => p.evaluate(([a, b, i]) => { const c = document.querySelectorAll(a)[i], h = document.querySelectorAll(b)[i], r = c.getBoundingClientRect(), q = h.getBoundingClientRect(); return [q.left - r.left - c.clientLeft, q.top - r.top - c.clientTop, q.width - c.clientWidth, q.height - c.clientHeight].every(v => Math.abs(v) < 1) && q.width > 50; }, [a, b, i]);
