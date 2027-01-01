@@ -1,6 +1,6 @@
 /* LAN play for the toys (Quizbuzz, Frustraitors, Bowling Bear, Trackaholic, Hit or Miss): devices on the same Wi-Fi talk directly over WebRTC,
    introduced to each other by QR codes, with no server. toys-src/build.mjs inlines this file into each game, after
-   qrcode-generator and jsQR.
+   qrcode-generator and jsQR. The LAN Sync plugin for TiddlyWiki (plugins/jermolene/lan-sync) loads it as a module.
 
    Joining. The host shows a link (…/bowling-bear/#BB4O…*) carrying its offer after the #. A phone's own camera app
    opens it (or the game's Scan button reads it); the phone makes an answer and shows it as a QR code; the host's camera,
@@ -27,7 +27,7 @@
    joins again gets its own place back. */
 const LAN=(()=>{
 'use strict';
-const V=4,GAMES={QB:'Quizbuzz',BB:'Bowling Bear',TA:'Trackaholic',FR:'Frustraitors',HM:'Hit or Miss'};
+const V=4,GAMES={QB:'Quizbuzz',BB:'Bowling Bear',TA:'Trackaholic',FR:'Frustraitors',HM:'Hit or Miss',TW:'TiddlyWiki'};
 const SPARES=4,TRY_MS=20000,GRACE=120000;
 const FAIL='Couldn’t connect. Both devices need to be on the same Wi-Fi, and some guest or office networks block devices from talking to each other.';
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -194,8 +194,10 @@ async function primeCamera(){
 }
 const plainAddress=sdp=>[...sdp.matchAll(/^a=candidate:\S+ 1 udp \d+ (\S+) \d+ typ host/gim)].some(m=>!/\.local$/i.test(m[1]));
 // Says so on the screen, over whichever game it is, if that has left this device's address hidden
-let noteUI=null;
-function addressNote(cam,sdp,hosting){
+let noteUI=null,noteOf=null; // noteOf: the host or phone it is about
+const dropNote=api=>{if(noteUI&&noteOf===api)noteUI.hidden=true};
+function addressNote(cam,sdp,hosting,api){
+  noteOf=api;
   const show=!!cam&&!plainAddress(sdp);
   if(!show){if(noteUI)noteUI.hidden=true;return}
   if(noteUI&&noteUI.dismissed)return;
@@ -240,7 +242,7 @@ function takeHash(keep=''){
 // onLost(pid) when a phone's link drops, and onGone(pid) if it isn't back within GRACE
 function host(game,cb={}){
   const peers=new Map(),spares=new Map(),grace=new Map(),last=new Map(),used=new Set();
-  let pending=null,n=0,noCam='',cam=null,camVideo=null,errText='',errAt=0;
+  let pending=null,n=0,noCam='',cam=null,camVideo=null,errText='',errAt=0,closed=false;
   let facing=/environment/.test(store.get(game.store+'.cam'))?'environment':'user'; // Quizbuzz stores it as JSON
   const api={url:'',code:'',get facing(){return facing}};
   const status=(t,err)=>call(cb,'onStatus',t||'',!!err);
@@ -268,7 +270,7 @@ function host(game,cb={}){
     makeSpares(e);
   }
   function lost(e){
-    if(e.dead||!e.pid||peers.get(e.pid)!==e)return;
+    if(closed||e.dead||!e.pid||peers.get(e.pid)!==e)return;
     e.dead=true;const pid=e.pid;peers.delete(pid);
     if(grace.has(pid))return;
     grace.set(pid,setTimeout(()=>{grace.delete(pid);if(peers.has(pid))return;
@@ -279,6 +281,7 @@ function host(game,cb={}){
     const pid=via.pid;for(const s of spares.get(pid)||[]){s.dead=true;try{s.pc.close()}catch(x){}}
     const list=[];spares.set(pid,list);
     for(let k=0;k<SPARES;k++){
+      if(closed)return;
       const s=line(pid);list.push(s);
       await s.pc.setLocalDescription(await s.pc.createOffer());await waitIce(s.pc);
       if(spares.get(pid)!==list||via.dc.readyState!=='open')return;
@@ -286,12 +289,13 @@ function host(game,cb={}){
     }
   }
   async function invite(){
+    if(closed)return;
     if(pending){pending.dead=true;try{pending.pc.close()}catch(x){}}
     const e=line(null);pending=e;api.url=api.code='';call(cb,'onInvite','');
     e.dc.addEventListener('open',()=>{if(noteUI)noteUI.hidden=noteUI.dismissed=true;if(pending===e){pending=null;status('');invite()}});
     try{await e.pc.setLocalDescription(await e.pc.createOffer());await waitIce(e.pc);
       if(pending!==e)return;
-      addressNote(noCam,e.pc.localDescription.sdp,true);
+      addressNote(noCam,e.pc.localDescription.sdp,true,api);
       api.code=pack(game,'O',e.pc.localDescription.sdp);api.url=location.origin+location.pathname+location.search+'#'+api.code;
       call(cb,'onInvite',api.url)}
     catch(err){if(pending===e)status('This device can’t make join codes: '+err.message,true)}
@@ -310,6 +314,10 @@ function host(game,cb={}){
   api.unwatch=()=>{if(cam){cam();cam=null}};
   api.flip=()=>{facing=facing==='user'?'environment':'user';store.set(game.store+'.cam',JSON.stringify(facing));if(cam)api.watch(camVideo);return facing};
   api.start=async()=>{noCam=await primeCamera();return invite()};
+  // stop hosting without reloading the page, which the games never need but the TiddlyWiki plugin does
+  api.close=()=>{closed=true;api.unwatch();dropNote(api);const shut=e=>{e.dead=true;try{e.pc.close()}catch(x){}};
+    if(pending)shut(pending);pending=null;for(const e of peers.values())shut(e);peers.clear();
+    for(const l of spares.values())l.forEach(shut);spares.clear();for(const t of grace.values())clearTimeout(t);grace.clear();api.url=api.code=''};
   api.invite=invite;
   api.send=(pid,m)=>sendOn(peers.get(pid),m);
   api.broadcast=(m,except)=>{const s=JSON.stringify(m);for(const[pid,e]of peers)if(pid!==except)sendOn(e,s)};
@@ -325,7 +333,7 @@ function host(game,cb={}){
 // onLost() when they are used up; onStatus(text, isError) if the first link fails. pid: to use instead of <store>.pid
 function guest(game,cb={}){
   const pid=cb.pid||myPid(game);
-  let live=null,spares=[],heard=0,rescuing=false,ping=0,tryT=0,opens=0;
+  let live=null,spares=[],heard=0,rescuing=false,ping=0,tryT=0,opens=0,closed=false,firstLine=null;
   const api={reply:'',pid,get connected(){return !!live}};
   api.send=m=>sendOn(live,m);
   function wire(line){
@@ -359,9 +367,9 @@ function guest(game,cb={}){
       sendOn(live,{lan:'spare',n:m.n,sdp:noCands(line.pc.localDescription.sdp)})}
     catch(err){spares=spares.filter(s=>s!==line)}
   }
-  function lostAll(){rescuing=false;live=null;call(cb,'onLost')}
+  function lostAll(){if(closed)return;rescuing=false;live=null;call(cb,'onLost')}
   function rescue(){
-    if(rescuing)return;
+    if(closed||rescuing)return;
     if(!spares.length)return lostAll();
     rescuing=true;call(cb,'onReconnecting');tryNext();
   }
@@ -376,14 +384,17 @@ function guest(game,cb={}){
   // join with the host's code (a link, a scan or a paste); resolves with the reply code, which onReply also gets
   api.join=async text=>{
     const{sdp}=unpack(game,text,'O');
-    const noCam=await primeCamera();
-    const line={pc:new RTCPeerConnection({iceServers:[]}),first:true};wire(line);
+    const noCam=await primeCamera();if(closed)return '';
+    const line={pc:new RTCPeerConnection({iceServers:[]}),first:true};firstLine=line;wire(line);
     await line.pc.setRemoteDescription({type:'offer',sdp});
-    await line.pc.setLocalDescription(await line.pc.createAnswer());await waitIce(line.pc);
-    addressNote(noCam,line.pc.localDescription.sdp,false);
+    await line.pc.setLocalDescription(await line.pc.createAnswer());await waitIce(line.pc);if(closed)return '';
+    addressNote(noCam,line.pc.localDescription.sdp,false,api);
     api.reply=pack(game,'A',line.pc.localDescription.sdp);call(cb,'onReply',api.reply);
     return api.reply;
   };
+  // leave without reloading the page
+  api.close=()=>{closed=true;clearInterval(ping);clearTimeout(tryT);dropNote(api);const l=live;live=null;
+    for(const s of [l,firstLine,...spares])if(s)try{s.pc.close()}catch(x){}spares=[]};
   api.debug=()=>({opens,state:live&&live.pc.connectionState,spares:spares.length,ready:spares.filter(s=>s.pc.localDescription).length,
     kill(){live.pc.close()},mute(){live.dc.onmessage=null}});
   return api;

@@ -23,10 +23,26 @@ The file contains a single tiddler. If you'd rather create it by hand, make a ne
 
 # Open the control panel (the cog icon), choose the ''Plugins'' tab and click ''Get more plugins''
 # Choose the ''Jermolene'' tab and click ''open plugin library''
-# Lacquer is in the ''Plugins'' tab, and Onebit and Bevel are in the ''Themes'' tab. Click ''install'' beside the one you want
+# LAN Sync and Lacquer are in the ''Plugins'' tab, and Onebit and Bevel are in the ''Themes'' tab. Click ''install'' beside the one you want
 # Save your wiki, and reload it if ~TiddlyWiki asks you to
 
 Your wiki needs to be online to open the library. The plugins you install are saved inside your wiki, so they carry on working offline.
+
+!! LAN Sync
+
+<<screenshot-link "/tiddlywiki/lan-sync/" "A TiddlyWiki with a panel for sharing it with other devices">>
+
+[ext[Try the LAN Sync demo|/tiddlywiki/lan-sync/]]
+
+Lets several people on the same Wi-Fi edit a wiki together. One person shares, and the others join by scanning a QR code, as in [[Bowling Bear|https://jermolene.com/games/bowling-bear/]]. The devices then talk directly to each other, with no server, and everyone keeps and saves their own complete copy.
+
+Changes travel when a tiddler is saved. There is no merging: if two people edit the same tiddler, whoever saves last wins. Joining combines the two wikis, so join a copy of the same wiki or an empty one, and save a backup first. The plugin has to be installed in every copy.
+
+This is an early version. It has been tested between desktop browsers, but not yet on phones and tablets.
+
+|!Title |<<literal "$:/plugins/jermolene/lan-sync">> |
+|!Requires |~TiddlyWiki 5.3.2 or later |
+|!Source |[[plugins/jermolene/lan-sync|https://github.com/Jermolene/blog/tree/master/plugins/jermolene/lan-sync]] on ~GitHub |
 
 !! The looks
 

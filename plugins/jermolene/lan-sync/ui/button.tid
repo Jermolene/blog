@@ -1,0 +1,16 @@
+title: $:/plugins/jermolene/lan-sync/ui/button
+tags: $:/tags/PageControls
+caption: {{$:/plugins/jermolene/lan-sync/icon}} LAN sync
+description: Edit this wiki with other people on the same network
+
+\whitespace trim
+<$button to="$:/plugins/jermolene/lan-sync/panel" tooltip="Edit this wiki with other people on the same network" aria-label="LAN sync" class={{{ [<tv-config-toolbar-class>] [[$:/temp/lan-sync/status]get[role]!is[blank]then[lan-sync-active]] +[join[ ]] }}}>
+<%if [<tv-config-toolbar-icons>match[yes]] %>
+{{$:/plugins/jermolene/lan-sync/icon}}
+<%endif%>
+<%if [<tv-config-toolbar-text>match[yes]] %>
+<span class="tc-btn-text">
+<$text text="LAN sync"/>
+</span>
+<%endif%>
+</$button>

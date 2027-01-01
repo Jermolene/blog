@@ -1,0 +1,139 @@
+title: $:/plugins/jermolene/lan-sync/panel
+caption: LAN Sync
+
+\whitespace trim
+
+\procedure status-line()
+<%if [[$:/temp/lan-sync/status]get[text]!is[blank]] %>
+<div class={{{ lan-sync-status [[$:/temp/lan-sync/status]get[error]match[yes]then[lan-sync-error]] +[join[ ]] }}}>
+<$text text={{$:/temp/lan-sync/status}}/>
+</div>
+<%endif%>
+\end
+
+\procedure people()
+<%if [prefix[$:/temp/lan-sync/peers/]limit[1]] %>
+<ul class="lan-sync-people">
+<$list filter="[prefix[$:/temp/lan-sync/peers/]sort[name]]">
+<li class={{{ [{!!away}match[yes]then[lan-sync-away]] }}}>
+<$text text={{!!name}}/>
+<%if [{!!host}match[yes]] %><$text text=" (host)"/><%endif%>
+<%if [{!!away}match[yes]] %><$text text=" (reconnecting…)"/><%endif%>
+<%if [enlist{!!editing}limit[1]] %>
+<$text text=", editing "/>
+<$list filter="[enlist{!!editing}]" join=", "><$link/></$list>
+<%endif%>
+</li>
+</$list>
+</ul>
+<%endif%>
+\end
+
+\procedure join-controls()
+<p>
+<$button message="tm-lan-sync-scan" class="lan-sync-primary">Scan a join code</$button>
+</p>
+<p class="lan-sync-row">
+<$edit-text tiddler="$:/temp/lan-sync/paste" tag="input" default="" placeholder="…or paste a join code"/>
+<$button message="tm-lan-sync-join" param={{$:/temp/lan-sync/paste}}>Join</$button>
+</p>
+\end
+
+<div class="lan-sync-panel">
+
+<%if [[$:/temp/lan-sync/status]get[role]match[host]] %>
+
+<p>
+<%if [[$:/temp/lan-sync/status]get[invite-kind]match[link]] %>
+To join, scan this code with a phone or tablet’s camera: it opens this wiki and shows a reply code. Anyone who already has the wiki open can use “Scan a join code” in their own LAN Sync panel instead.
+<%else%>
+To join, open your own copy of this wiki, go to its LAN Sync panel and choose “Scan a join code”. It then shows a reply code.
+<%endif%>
+<$text text=" Everyone needs to be on the same Wi-Fi."/>
+</p>
+
+<div class="lan-sync-pair">
+<div class="lan-sync-tile">
+<$lan-sync-qr text={{$:/temp/lan-sync/status!!invite}}/>
+<div class="lan-sync-label">Join code</div>
+</div>
+<div class="lan-sync-tile">
+<$lan-sync-camera/>
+<div class="lan-sync-label">
+Hold the reply code up to this camera
+<$text text=" · "/>
+<$button message="tm-lan-sync-flip" class="tc-btn-invisible tc-tiddlylink">switch camera</$button>
+</div>
+</div>
+</div>
+
+<<status-line>>
+
+<<people>>
+
+<details class="lan-sync-manual">
+<summary>No camera? Copy and paste the codes instead</summary>
+<p class="lan-sync-row">
+<$button message="tm-copy-to-clipboard" param={{$:/temp/lan-sync/status!!invite}}>Copy the join code</$button>
+</p>
+<p class="lan-sync-row">
+<$edit-text tiddler="$:/temp/lan-sync/paste" tag="input" default="" placeholder="Paste the reply code"/>
+<$button message="tm-lan-sync-accept" param={{$:/temp/lan-sync/paste}}>Accept</$button>
+</p>
+</details>
+
+<p>
+<$button message="tm-lan-sync-leave">Stop sharing</$button>
+</p>
+
+<%elseif [[$:/temp/lan-sync/status]get[role]match[guest]] %>
+
+<%if [[$:/temp/lan-sync/status]get[reply]!is[blank]] %>
+<div class="lan-sync-pair">
+<div class="lan-sync-tile">
+<$lan-sync-qr text={{$:/temp/lan-sync/status!!reply}}/>
+<div class="lan-sync-label">Reply code</div>
+</div>
+</div>
+<%endif%>
+
+<<status-line>>
+
+<%if [[$:/temp/lan-sync/status]get[reply]!is[blank]] %>
+<p class="lan-sync-row">
+<$button message="tm-copy-to-clipboard" param={{$:/temp/lan-sync/status!!reply}}>Copy the reply code</$button>
+</p>
+<%endif%>
+
+<<people>>
+
+<%if [[$:/temp/lan-sync/status]get[phase]match[lost]] %>
+<<join-controls>>
+<%endif%>
+
+<p>
+<$button message="tm-lan-sync-leave">Leave</$button>
+</p>
+
+<%else%>
+
+<p>
+Edit this wiki together with other people on the same Wi-Fi. One person shares; the others join by scanning a QR code. Changes travel directly between the devices, and everyone keeps and saves their own copy.
+</p>
+
+<p class="lan-sync-row">
+<label><$text text="Your name: "/></label>
+<$edit-text tiddler="$:/status/UserName" tag="input" default="" placeholder="Anonymous"/>
+</p>
+
+<p>
+<$button message="tm-lan-sync-host" class="lan-sync-primary">Share this wiki</$button>
+</p>
+
+<<join-controls>>
+
+<<status-line>>
+
+<%endif%>
+
+</div>

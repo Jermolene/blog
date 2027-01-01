@@ -1,0 +1,29 @@
+title: $:/plugins/jermolene/lan-sync/readme
+
+Lets several people on the same Wi-Fi edit a wiki together. The devices talk directly to each other over WebRTC, introduced by QR codes, with no server: the same handshake as the games at jermolene.com.
+
+Open the [[LAN Sync panel|$:/plugins/jermolene/lan-sync/panel]] (there is also a button in the page toolbar).
+
+!! How it works
+
+* One person chooses ''Share this wiki''. Their screen shows a join code, and their camera watches for replies
+* Each other person opens their own copy of the wiki and chooses ''Scan a join code''. Their screen then shows a reply code, which they hold up to the first person's camera. If the wiki is on the web, the join code is a link, so a phone's ordinary camera app can open it
+* Without a camera, both codes can be copied and pasted as text
+* From then on, creating, changing, renaming and deleting tiddlers on any device shows up on the others. Tiddlers travel when they are saved; drafts stay private, but everyone sees who is editing what
+
+Everyone has a complete copy of the wiki and saves it in their own way: with the saver built into an app such as Quine, or with the ordinary download button.
+
+!! When two copies differ
+
+On joining, the two wikis are compared. Where a tiddler differs, the one modified most recently is kept. A tiddler that only one side has is copied to the other, unless the other side deleted it more recently than it was last changed. To make that possible the plugin keeps a record of deletions in $:/config/lan-sync/tombstones.
+
+During a session, if two people save the same tiddler at the same moment, one of the two versions wins everywhere.
+
+!! Good to know
+
+* Joining merges the two wikis, so join a copy of the same wiki, or an empty one
+* The plugin has to be installed in every copy. Other plugins, themes and system tiddlers are not shared unless the filter in the settings is changed
+* Some guest and office networks stop devices from talking to each other
+* Phones keep their connection through brief interruptions, but after a long sleep they need to scan again; nothing is lost, the wikis are simply compared again
+
+The QR codes are drawn by [[qrcode-generator|https://github.com/kazuhikoarase/qrcode-generator]] (MIT) and read by [[jsQR|https://github.com/cozmo/jsQR]] (Apache 2.0).

@@ -26,6 +26,7 @@ Each toy's notes are in its `CLAUDE.md` or `HANDOVER.md`. Read them before makin
 | `lustre` | Edited in place | Handover notes, reference photos, and `tests/` that check every control changes the picture, render the presets and read back the HDR output |
 | `scratching-post` | Edited in place | Notes, `tools/snap.mjs`, which renders every beast and soaks the animation, and `tools/cast.mjs`, which tests the animals in the background |
 | `retro-ui-themes` | Not a toy: the Lacquer plugin and the Onebit and Bevel themes in `plugins/jermolene` and `themes/jermolene` | Notes, the generator of the explorer they share, the original pages, a demonstration wiki and tests |
+| `lan-sync` | Not a toy: the LAN Sync plugin in `plugins/jermolene/lan-sync` | Handover notes and end-to-end tests of the demonstration wiki. The plugin uses `shared/lan.js` |
 | `swelled-rules` | Edited in place | Handover notes, the sketch sheet it reproduces and a smoke test (`tests/smoke.mjs`) |
 | `radialator` | Edited in place | Notes, the reference image it reproduces and its render checks (`tools/`, Python and Playwright) |
 | `lozengineer` | Edited in place | Handover notes, the reference image it reproduces, the tool that decoded it and its regression test (`tools/`) |
@@ -51,7 +52,7 @@ Each published page is a single file that needs nothing but itself, Google Fonts
 
 A toy can add a `build-hook.mjs` with `before(html)` and `after(html)` for anything else (Quizbuzz's question bank and fonts, and its artifact copies).
 
-**LAN play** is the same in Quizbuzz, Frustraitors, Bowling Bear, Trackaholic and Hit or Miss (Plong still has its own, from its handover): `shared/lan.js`, whose header explains joining, the codes and reconnecting. A game makes `LAN.game({id, name, channel, store})` and uses its `host()` or `guest()` with callbacks for its own messages; the page also gets `LAN.drawQR`, the in-game scanner (`scan`) and `LAN.takeHash` for a code that arrives in the address. Change it there, rebuild all five, and run `node shared/test/lan.mjs`: a host and two phones per game in separate Chromium processes, joining, reconnecting over the spare links, rejoining after a reload and the messages for wrong codes. Codes carry the protocol version (`V`), so bump it when a change means old and new pages can't talk.
+**LAN play** is the same in Quizbuzz, Frustraitors, Bowling Bear, Trackaholic and Hit or Miss (Plong still has its own, from its handover): `shared/lan.js`, whose header explains joining, the codes and reconnecting. A game makes `LAN.game({id, name, channel, store})` and uses its `host()` or `guest()` with callbacks for its own messages; the page also gets `LAN.drawQR`, the in-game scanner (`scan`) and `LAN.takeHash` for a code that arrives in the address. Change it there, rebuild all five, and run `node shared/test/lan.mjs`: a host and two phones per game in separate Chromium processes, joining, reconnecting over the spare links, rejoining after a reload and the messages for wrong codes. The LAN Sync plugin for TiddlyWiki uses the same file, so run its tests too (see `lan-sync/CLAUDE.md`) and increase the version in its `plugin.info`. Codes carry the protocol version (`V`), so bump it when a change means old and new pages can't talk.
 
 ## Setting up
 

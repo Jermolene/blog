@@ -41,6 +41,7 @@ The plugins in `plugins/jermolene` and the themes in `themes/jermolene` are publ
 
 * Each plugin is a folder, `plugins/jermolene/<name>`, with a `plugin.info` file giving its title (`$:/plugins/jermolene/<name>`), name, description and version, and a `readme` tiddler, which is shown in the library. Themes are the same, in `themes/jermolene/<name>` with titles starting `$:/themes/jermolene/`
 * Lacquer, Onebit and Bevel share an explorer that is generated into each of them. Their notes, generator and tests are in `toys-src/retro-ui-themes`
+* LAN Sync loads its transport from `toys-src/shared`, the same files as the multiplayer games, through `plugins/jermolene/lan-sync/transport/tiddlywiki.files`. Its notes and tests are in `toys-src/lan-sync`
 * `plugin-library` is a wiki with no content of its own that builds the library with TiddlyWiki's `pluginlibrary` plugin. It includes every plugin and theme whose title starts with `$:/plugins/jermolene/` or `$:/themes/jermolene/`, found through the `TIDDLYWIKI_PLUGIN_PATH` and `TIDDLYWIKI_THEME_PATH` set by `bld.sh`, which copies the result to `site/tiddlywiki/library`
 * `$:/config/JermolenePluginLibrary` in the main wiki is the tiddler that points a wiki at the library. The build saves it as `/tiddlywiki/library/jermolene-plugin-library.json` for visitors to import, and it also makes the library available in the wiki at `/wiki/`
 * `demo-wikis/<name>` is a wiki that shows off one plugin or theme. `bld.sh` builds every folder in `demo-wikis` and publishes it at `/tiddlywiki/<name>/`

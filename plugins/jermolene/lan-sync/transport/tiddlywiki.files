@@ -1,0 +1,39 @@
+{
+	"tiddlers": [
+		{
+			"file": "../../../../toys-src/shared/lan.js",
+			"fields": {
+				"title": "$:/plugins/jermolene/lan-sync/lan.js",
+				"type": "application/javascript",
+				"module-type": "library"
+			},
+			"prefix": "/* Serverless LAN transport, shared with the games at jermolene.com: toys-src/shared/lan.js in https://github.com/Jermolene/blog */\nvar qrcode = require(\"$:/plugins/jermolene/lan-sync/vendor/qrcode.js\"), jsQR = require(\"$:/plugins/jermolene/lan-sync/vendor/jsQR.js\");\n",
+			"suffix": "\nmodule.exports = LAN;\n"
+		},
+		{
+			"file": "../../../../toys-src/shared/vendor/qrcode.min.js",
+			"fields": {
+				"title": "$:/plugins/jermolene/lan-sync/vendor/qrcode.js",
+				"type": "application/javascript",
+				"module-type": "library"
+			},
+			"prefix": "/* qrcode-generator by Kazuhiko Arase, MIT licence: https://github.com/kazuhikoarase/qrcode-generator */\n"
+		},
+		{
+			"file": "../../../../toys-src/shared/vendor/jsQR.min.js",
+			"fields": {
+				"title": "$:/plugins/jermolene/lan-sync/vendor/jsQR.js",
+				"type": "application/javascript",
+				"module-type": "library"
+			},
+			"prefix": "/* jsQR by Cosmo Wolfe, Apache 2.0 licence: https://github.com/cozmo/jsQR */\n"
+		},
+		{
+			"file": "../../../../toys-src/shared/vendor/LICENSE-jsqr",
+			"fields": {
+				"title": "$:/plugins/jermolene/lan-sync/vendor/jsQR-licence",
+				"type": "text/plain"
+			}
+		}
+	]
+}

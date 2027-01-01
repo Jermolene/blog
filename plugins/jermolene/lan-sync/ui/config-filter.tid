@@ -1,0 +1,3 @@
+title: $:/config/lan-sync/filter
+
+[!is[system]!has[draft.of]]

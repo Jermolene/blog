@@ -1,0 +1,14 @@
+title: $:/plugins/jermolene/lan-sync/ui/edit-banner
+tags: $:/tags/EditTemplate
+list-before: $:/core/ui/EditTemplate/body
+
+\whitespace trim
+<%if [[$:/temp/lan-sync/status]get[role]!is[blank]] %>
+<%if [prefix[$:/temp/lan-sync/peers/]contains:editing{!!draft.of}limit[1]] %>
+<div class="lan-sync-banner">
+<$text text="Also being edited by "/>
+<$list filter="[prefix[$:/temp/lan-sync/peers/]contains:editing{!!draft.of}get[name]]" variable="name" join=", "><$text text=<<name>>/></$list>
+<$text text=". Whoever saves last wins."/>
+</div>
+<%endif%>
+<%endif%>

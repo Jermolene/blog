@@ -1,0 +1,23 @@
+// The same wiki opened from file:// in two Chromium processes (as a stand-in for a local file in an app): bare codes, no link
+import {chromium} from "playwright";import fs from "node:fs";import {fileURLToPath} from "node:url";
+const U=new URL("../../../demo-wikis/lan-sync/output/index.html",import.meta.url).href;
+const SHOTS=fileURLToPath(new URL("shots",import.meta.url));fs.mkdirSync(SHOTS,{recursive:true});
+const ARGS=["--disable-features=WebRtcHideLocalIpsWithMdns","--use-fake-ui-for-media-stream","--use-fake-device-for-media-stream"];
+const mk=async(w,h)=>{const b=await chromium.launch({args:ARGS});const pg=await (await b.newContext({viewport:{width:w,height:h}})).newPage();pg.on("pageerror",e=>console.log("  [err] "+e.message));
+  await pg.goto(U);await pg.waitForFunction(()=>window.$tw&&$tw.lanSync&&$tw.rootWidget);pg.b=b;return pg};
+const st=(pg,f)=>pg.evaluate(f=>$tw.wiki.getTiddler("$:/temp/lan-sync/status")?.fields[f]||"",f);
+const host=await mk(900,900),guest=await mk(900,900);
+await host.evaluate(()=>{const s=new $tw.Story({wiki:$tw.wiki});s.addToStory("$:/plugins/jermolene/lan-sync/panel")});
+await host.waitForTimeout(400);await host.screenshot({path:SHOTS+"/idle.png"});
+await host.evaluate(()=>$tw.rootWidget.dispatchEvent({type:"tm-lan-sync-host"}));
+await host.waitForFunction(()=>$tw.wiki.getTiddler("$:/temp/lan-sync/status").fields.invite,null,{timeout:20000});
+const inv=await st(host,"invite");console.log("secure context:",await host.evaluate(()=>isSecureContext),"invite:",inv.slice(0,12)+"… kind",await st(host,"invite-kind"),"QR modules:",await host.evaluate(()=>(document.querySelector("canvas.lan-sync-qr").width)));
+await guest.evaluate(c=>$tw.rootWidget.dispatchEvent({type:"tm-lan-sync-join",param:c}),inv);
+await guest.waitForFunction(()=>$tw.wiki.getTiddler("$:/temp/lan-sync/status")?.fields.reply,null,{timeout:20000});
+await host.evaluate(c=>$tw.rootWidget.dispatchEvent({type:"tm-lan-sync-accept",param:c}),await st(guest,"reply"));
+await guest.waitForFunction(()=>$tw.wiki.getTiddler("$:/temp/lan-sync/status").fields.phase==="synced",null,{timeout:20000});
+await guest.evaluate(()=>$tw.wiki.addTiddler({title:"Over file",text:"yes"}));
+await host.waitForFunction(()=>$tw.wiki.getTiddlerText("Over file")==="yes",null,{timeout:10000});
+console.log("file:// host and guest synced:",await st(guest,"text"));
+await host.waitForTimeout(500);await host.screenshot({path:SHOTS+"/host-file.png"});
+await host.b.close();await guest.b.close();

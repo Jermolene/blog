@@ -84,7 +84,8 @@ const extraTargets = [
 	// `shared` makes a changed plugin or theme retake the picture too
 	{path: "tiddlywiki/lacquer", dir: "demo-wikis/lacquer/output", source: "demo-wikis/lacquer", shared: ["plugins/jermolene/lacquer"]},
 	{path: "tiddlywiki/onebit", dir: "demo-wikis/onebit/output", source: "demo-wikis/onebit", shared: ["themes/jermolene/onebit"]},
-	{path: "tiddlywiki/bevel", dir: "demo-wikis/bevel/output", source: "demo-wikis/bevel", shared: ["themes/jermolene/bevel"]}
+	{path: "tiddlywiki/bevel", dir: "demo-wikis/bevel/output", source: "demo-wikis/bevel", shared: ["themes/jermolene/bevel"]},
+	{path: "tiddlywiki/lan-sync", dir: "demo-wikis/lan-sync/output", source: "demo-wikis/lan-sync", shared: ["plugins/jermolene/lan-sync"]}
 ];
 
 // Preparation before capture, keyed by target path. A recipe is an async

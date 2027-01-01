@@ -1,0 +1,77 @@
+title: $:/plugins/jermolene/lan-sync/styles
+tags: $:/tags/Stylesheet
+
+.lan-sync-pair {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1em;
+	margin: 1em 0;
+}
+
+.lan-sync-tile {
+	flex: 1 1 14em;
+	max-width: 26em;
+	text-align: center;
+}
+
+.lan-sync-tile canvas.lan-sync-qr, .lan-sync-tile video.lan-sync-camera {
+	display: block;
+	width: 100%;
+	aspect-ratio: 1;
+	border-radius: 6px;
+	background: #fff;
+	image-rendering: pixelated;
+}
+
+.lan-sync-tile video.lan-sync-camera {
+	object-fit: cover;
+	background: #222;
+}
+
+.lan-sync-label {
+	margin-top: 0.4em;
+	font-size: 0.9em;
+	color: <<colour muted-foreground>>;
+}
+
+.lan-sync-status {
+	margin: 1em 0;
+	padding: 0.5em 0.8em;
+	border-left: 4px solid <<colour primary>>;
+	background: <<colour tiddler-info-background>>;
+}
+
+.lan-sync-status.lan-sync-error {
+	border-left-color: <<colour alert-highlight>>;
+}
+
+.lan-sync-row input {
+	width: 16em;
+	max-width: 60%;
+	margin-right: 0.5em;
+}
+
+.lan-sync-panel button.lan-sync-primary {
+	font-size: 1.1em;
+	padding: 0.4em 1em;
+}
+
+.lan-sync-people .lan-sync-away {
+	color: <<colour muted-foreground>>;
+}
+
+.lan-sync-manual {
+	margin: 1em 0;
+}
+
+.lan-sync-banner {
+	margin: 0.5em 0;
+	padding: 0.3em 0.8em;
+	border-left: 4px solid <<colour alert-highlight>>;
+	background: <<colour tiddler-info-background>>;
+	font-size: 0.9em;
+}
+
+button.lan-sync-active svg {
+	fill: <<colour primary>>;
+}

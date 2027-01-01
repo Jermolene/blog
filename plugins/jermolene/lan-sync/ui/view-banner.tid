@@ -1,0 +1,13 @@
+title: $:/plugins/jermolene/lan-sync/ui/view-banner
+tags: $:/tags/ViewTemplate
+list-before: $:/core/ui/ViewTemplate/body
+
+\whitespace trim
+<%if [[$:/temp/lan-sync/status]get[role]!is[blank]] %>
+<%if [prefix[$:/temp/lan-sync/peers/]contains:editing<currentTiddler>limit[1]] %>
+<div class="lan-sync-banner">
+<$text text="Being edited by "/>
+<$list filter="[prefix[$:/temp/lan-sync/peers/]contains:editing<currentTiddler>get[name]]" variable="name" join=", "><$text text=<<name>>/></$list>
+</div>
+<%endif%>
+<%endif%>

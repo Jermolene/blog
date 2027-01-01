@@ -1,0 +1,14 @@
+title: Welcome to LAN Sync
+
+With the ''LAN Sync'' plugin, several people on the same Wi-Fi can edit a ~TiddlyWiki together. Their devices are introduced by QR codes and then talk directly to each other, with no server.
+
+To try it with a second device:
+
+# Choose ''Share this wiki'' in the panel below, and allow the camera when asked
+# Scan the join code with a phone or tablet's camera. This wiki opens there and shows a reply code
+# Hold the reply code up to this device's camera
+# Edit the [[Shared shopping list]] on either device, and see it change on the other when you save the tiddler
+
+Nothing here is saved unless you download the wiki, so experiment freely.
+
+To use it in your own wiki, add it from the [[plugin library|https://jermolene.com/tiddlywiki]]. The [[readme|$:/plugins/jermolene/lan-sync/readme]] explains what happens when two copies differ.

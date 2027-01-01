@@ -1,0 +1,12 @@
+title: $:/plugins/jermolene/lan-sync/settings
+caption: Settings
+
+!! Which tiddlers are shared
+
+When this wiki shares, this filter decides which tiddlers travel, and the wikis that join use it too. It is run on each tiddler by itself, so it can test titles and fields but not other tiddlers. Plugins and JavaScript modules are never sent or accepted.
+
+<$edit-text tiddler="$:/config/lan-sync/filter" tag="input" default="" class="tc-edit-texteditor"/>
+
+!! Saving
+
+<$checkbox tiddler="$:/config/lan-sync/autosave" field="text" checked="yes" unchecked="no" default="yes"> Autosave when changes arrive from other people (if this wiki’s saver supports autosave and autosave is switched on)</$checkbox>
