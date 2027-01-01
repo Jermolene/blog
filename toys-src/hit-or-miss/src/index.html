@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Hit or Miss</title>
-<meta name="description" content="A geography game for one to four players round one tablet or phone, or for a phone each. Everyone pins the same city or town on a blank map of Great Britain, with only the coast, rivers and lochs to go by, and the map turns to face whoever's go it is. The nearer the pin, the more points, with a bonus for the closest. Or play on phones on the same Wi-Fi, with no server: they join by scanning each other's QR codes, and everyone pins at once">
-<meta name="toy-tagline" content="Pin the town on a blank map of Britain: closest wins">
+<meta name="description" content="A geography game for one to four players round one tablet or phone, or for a phone each. Everyone pins the same city on a blank map of the world, a continent or the UK, with as much help as you choose: hills, rivers and borders. A pin inside the city is a hit, and otherwise the nearer the better.">
+<meta name="toy-tagline" content="Pin the city on a blank map, from the UK to the whole world">
 <meta name="toy-category" content="games">
 <meta name="theme-color" content="#9fc6cc">
 <link rel="manifest" href="manifest.webmanifest">
@@ -39,7 +39,7 @@ button,input{font:inherit;color:inherit}
 <style>
 #map{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 </style>
-<canvas id="map" aria-label="Blank map of Great Britain"></canvas>
+<canvas id="map" aria-label="Blank map"></canvas>
 
 <style>
 #plates{position:fixed;left:0;top:0;isolation:isolate} /* the plates' z-index is among themselves: cards go over them all */
@@ -83,6 +83,10 @@ button,input{font:inherit;color:inherit}
 .seg button{background:none;border:0;border-left:2px solid var(--ink);padding:9px 4px 8px;font:600 18px/1 var(--display);
   letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
 .seg button:first-child{border-left:0}
+.seg.four{grid-auto-flow:row;grid-template-columns:repeat(4,1fr)}
+.seg.four button:nth-child(4n+1){border-left:0}.seg.four button:nth-child(n+5){border-top:2px solid var(--ink)}
+.help{font-size:14px;line-height:1.3;color:var(--ink-soft)}
+.credits p{font-size:13px;line-height:1.35}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 #who{display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px;align-items:center}
 #seatmap{width:112px;display:block}
@@ -144,7 +148,7 @@ textarea.txt{height:64px;font:12px/1.3 ui-monospace,Menlo,monospace;resize:verti
 <div id="veil">
   <section class="card" id="home">
     <h2>Hit or Miss</h2>
-    <p>Everyone pins the same place on a blank map of Britain. The nearer your pin, the more points, with a bonus for the closest. Play round one device, or on phones on the same Wi-Fi: there is no server, they connect by scanning each other’s QR codes.</p>
+    <p>Everyone pins the same city on a blank map of the world, a continent or the UK. A pin inside the city is a hit. Otherwise, the nearer your pin the more points, and the closest wins. Play round one device, or on phones on the same Wi-Fi: there is no server, they connect by scanning each other’s QR codes.</p>
     <label class="field"><span class="eyebrow">Your name</span><input class="txt" id="name" maxlength="14" autocomplete="off" spellcheck="false"></label>
     <div class="stack">
       <button class="btn" id="bTable" type="button">Play round this device</button>
@@ -152,6 +156,7 @@ textarea.txt{height:64px;font:12px/1.3 ui-monospace,Menlo,monospace;resize:verti
       <button class="btn ghost" id="bJoin" type="button">Join a game</button>
       <button class="btn link" id="bSolo" type="button">Practise alone</button>
     </div>
+    <details class="credits"><summary>About the maps</summary><p>Cities are as big as their built-up areas, which are approximate outside Great Britain. Maps and urban areas from Natural Earth, heights from Mapzen’s terrain tiles (which draw on ETOPO1, GMTED2010 and SRTM, courtesy of NOAA and the U.S. Geological Survey, and on EU-DEM, produced using Copernicus data and information funded by the European Union), and places from GeoNames (CC BY 4.0). Contains OS data © Crown copyright and database right 2026.</p></details>
   </section>
 
   <section class="card" id="host" hidden>
@@ -159,6 +164,15 @@ textarea.txt{height:64px;font:12px/1.3 ui-monospace,Menlo,monospace;resize:verti
     <ul class="roster" id="roster"></ul>
     <button class="btn ghost" id="bInvite" type="button">Invite phones</button>
     <div class="row"><input class="txt" id="localName" maxlength="14" autocomplete="off" placeholder="Name" aria-label="Name of a player sharing this device"><button class="btn ghost small" id="bAddLocal" type="button">Add on this device</button></div>
+    <div class="field"><div class="eyebrow">Map</div>
+      <div class="seg four" id="segM2"></div>
+    </div>
+    <div class="field"><div class="eyebrow">Difficulty</div>
+      <div class="seg" id="segG2">
+        <button type="button" data-v="3">Easy</button><button type="button" data-v="2">Medium</button><button type="button" data-v="1">Hard</button><button type="button" data-v="0">Expert</button>
+      </div>
+      <div class="help"></div>
+    </div>
     <div class="field"><div class="eyebrow">Places</div>
       <div class="seg" id="segT2">
         <button type="button" data-v="1">Cities</button><button type="button" data-v="3">Mixed</button><button type="button" data-v="2">Towns</button>
@@ -222,12 +236,21 @@ textarea.txt{height:64px;font:12px/1.3 ui-monospace,Menlo,monospace;resize:verti
   </section>
 
   <section class="card" id="setup" hidden>
-    <h2>Round this device</h2>
-    <p>Everyone pins the same place on a blank map. The nearer your pin, the more points, with a bonus for the closest.</p>
-    <div class="field"><div class="eyebrow">Players</div>
+    <h2 id="setupHead">Round this device</h2>
+    <p><span id="setupWho"></span> on a blank map. A pin inside its borders is a hit. Otherwise, the nearer the more points, and the closest wins.</p>
+    <div class="field" id="playersField"><div class="eyebrow">Players</div>
       <div class="seg" id="segN"></div>
       <div id="who"><svg id="seatmap" aria-hidden="true"></svg><div id="names"></div></div>
       <div class="eyebrow" id="seatNote"></div>
+    </div>
+    <div class="field"><div class="eyebrow">Map</div>
+      <div class="seg four" id="segM"></div>
+    </div>
+    <div class="field"><div class="eyebrow">Difficulty</div>
+      <div class="seg" id="segG">
+        <button type="button" data-v="3">Easy</button><button type="button" data-v="2">Medium</button><button type="button" data-v="1">Hard</button><button type="button" data-v="0">Expert</button>
+      </div>
+      <div class="help"></div>
     </div>
     <div class="field"><div class="eyebrow">Places</div>
       <div class="seg" id="segT">
@@ -245,7 +268,7 @@ textarea.txt{height:64px;font:12px/1.3 ui-monospace,Menlo,monospace;resize:verti
         <button type="button" data-v="0">No limit</button><button type="button" data-v="10">10 s</button><button type="button" data-v="20">20 s</button><button type="button" data-v="40">40 s</button>
       </div>
     </div>
-    <div class="field" id="swingField"><div class="eyebrow">Map</div>
+    <div class="field" id="swingField"><div class="eyebrow">Turning the map</div>
       <div class="seg" id="segS">
         <button type="button" data-v="1">Swings round</button><button type="button" data-v="0">Stays put</button>
       </div>
@@ -277,51 +300,34 @@ textarea.txt{height:64px;font:12px/1.3 ui-monospace,Menlo,monospace;resize:verti
 <script data-inline src="map-data.js"></script>
 <script>
 'use strict';
-// ---------- places: [name, lat, lon, tier]  (1 = city, 2 = town) ----------
-const PLACES=[
-['London',51.507,-0.128,1],['Birmingham',52.480,-1.903,1],['Manchester',53.480,-2.243,1],['Glasgow',55.861,-4.250,1],
-['Edinburgh',55.953,-3.189,1],['Liverpool',53.408,-2.991,1],['Leeds',53.800,-1.549,1],['Sheffield',53.381,-1.470,1],
-['Bristol',51.455,-2.588,1],['Newcastle upon Tyne',54.978,-1.618,1],['Cardiff',51.481,-3.179,1],['Nottingham',52.954,-1.158,1],
-['Leicester',52.637,-1.133,1],['Southampton',50.909,-1.404,1],['Portsmouth',50.805,-1.087,1],['Plymouth',50.376,-4.143,1],
-['Aberdeen',57.149,-2.094,1],['Dundee',56.462,-2.971,1],['Inverness',57.478,-4.224,1],['Swansea',51.621,-3.944,1],
-['Oxford',51.752,-1.258,1],['Cambridge',52.205,0.122,1],['Norwich',52.630,1.297,1],['Brighton',50.823,-0.137,1],
-['Hull',53.745,-0.336,1],['York',53.960,-1.083,1],['Exeter',50.722,-3.527,1],['Carlisle',54.892,-2.933,1],
-['Stoke-on-Trent',53.003,-2.180,1],['Coventry',52.407,-1.511,1],['Bath',51.381,-2.359,1],['Dover',51.128,1.313,1],
-['Penzance',50.119,-5.537,2],['Truro',50.263,-5.051,2],['Barnstaple',51.080,-4.058,2],['Taunton',51.015,-3.103,2],
-['Bournemouth',50.720,-1.880,2],['Salisbury',51.068,-1.795,2],['Winchester',51.060,-1.310,2],['Canterbury',51.280,1.079,2],
-['Hastings',50.855,0.573,2],['Ipswich',52.057,1.148,2],['Colchester',51.890,0.903,2],['Peterborough',52.573,-0.241,2],
-['Lincoln',53.231,-0.540,2],["King's Lynn",52.752,0.396,2],['Great Yarmouth',52.607,1.729,2],['Northampton',52.237,-0.895,2],
-['Milton Keynes',52.041,-0.759,2],['Reading',51.455,-0.971,2],['Swindon',51.558,-1.782,2],['Gloucester',51.865,-2.244,2],
-['Worcester',52.193,-2.221,2],['Hereford',52.056,-2.716,2],['Shrewsbury',52.708,-2.754,2],['Derby',52.922,-1.477,2],
-['Chester',53.191,-2.891,2],['Blackpool',53.817,-3.036,2],['Lancaster',54.047,-2.801,2],['Kendal',54.327,-2.746,2],
-['Whitby',54.486,-0.614,2],['Scarborough',54.283,-0.400,2],['Middlesbrough',54.574,-1.235,2],['Durham',54.776,-1.575,2],
-['Sunderland',54.906,-1.381,2],['Berwick-upon-Tweed',55.770,-2.005,2],['Harrogate',53.992,-1.541,2],['Doncaster',53.523,-1.133,2],
-['Grimsby',53.567,-0.081,2],['Beverley',53.845,-0.427,2],['Aberystwyth',52.415,-4.083,2],['Bangor',53.228,-4.129,2],
-['Wrexham',53.046,-2.993,2],['Newport',51.588,-2.998,2],['Pembroke',51.674,-4.915,2],['Holyhead',53.309,-4.633,2],
-['Llandudno',53.324,-3.827,2],['Stirling',56.117,-3.937,2],['Perth',56.396,-3.437,2],['Fort William',56.820,-5.105,2],
-['Oban',56.415,-5.471,2],['Ayr',55.458,-4.629,2],['Dumfries',55.070,-3.605,2],['Stranraer',54.903,-5.027,2],
-['St Andrews',56.340,-2.797,2],['Thurso',58.594,-3.522,2],['Wick',58.439,-3.093,2],['Ullapool',57.895,-5.161,2],
-['Stornoway',58.209,-6.387,2],['Kirkwall',58.981,-2.960,2],['Lerwick',60.155,-1.145,2],['Portree',57.413,-6.196,2],
-['Luton',51.879,-0.417,2],['Southend-on-Sea',51.538,0.711,2],['Cheltenham',51.900,-2.078,2],['Stratford-upon-Avon',52.192,-1.708,2],
-['Skegness',53.144,0.337,2],['Barrow-in-Furness',54.111,-3.227,2],['Whitehaven',54.549,-3.589,2],['Hexham',54.972,-2.101,2],
-['Elgin',57.649,-3.318,2],['Weymouth',50.614,-2.457,2],['Newquay',50.413,-5.076,2],['Bude',50.830,-4.545,2],
-['Margate',51.389,1.386,2],['Aviemore',57.195,-3.826,2]];
+// ---------- places and maps, from map-data.js (tools/build_map.py) ----------
+// [name, lat, lon, {map: tier}, outline]: tier 1 is the cities or the famous places, 2 the towns or the obscure ones.
+// The outline is rings of whole 2000ths of a degree, each point as its difference from the last; here they become
+// flat [lon,lat,lon,lat,…] arrays in degrees
+const undelta=(a,q,x=0,y=0)=>{const o=Array(a.length);let u=0,v=0;for(let i=0;i<a.length;i+=2){o[i]=x+(u+=a[i])*q;o[i+1]=y+(v+=a[i+1])*q}return o};
+const PLACES=window.HIT_OR_MISS.places.map(p=>[p[0],p[1],p[2],p[3],p[4].map(a=>undelta(a,1/2000))]);
+const MAPS=window.HIT_OR_MISS.maps,MAP_IDS=['uk','world','europe','africa','asia','northamerica','southamerica','oceania'];
+const MAP_NAMES={uk:'UK',world:'World',europe:'Europe',africa:'Africa',asia:'Asia',northamerica:'N America',southamerica:'S America',oceania:'Oceania'};
+const HELP=['Only the coastline.','The coastline and hills.','The coastline, hills and rivers.','The coastline, hills, rivers and borders.']; // by grade, each adding to the last
 const COLORS=['#c8321f','#1c63c4','#1f8a4c','#7a45b8','#b86a00','#0d7f86','#b02a72','#59616b'];
 const color=i=>COLORS[i%COLORS.length];
-const SOLO_HIT_KM=30;
-// ---------- scoring: 100 for a pin within 5 km, falling away with distance (30 km 78, 100 km 39, 300 km 5); the closest gets 20 more ----------
+// ---------- scoring: 100 for a pin within the place's outline, falling away with the distance to its edge: on the map of the UK
+// 30 km is 74, 100 km 37 and 300 km 5, and bigger maps are more forgiving (`fall` in the map data). Every hit wins the round,
+// or else the closest pin does, and a win is 20 more ----------
 const CLOSEST=20;
-const score=(d,closest)=>Math.round(100*Math.exp(-Math.max(0,d-5)/100))+(closest?CLOSEST:0);
+const fallOf=map=>MAPS[map].fall,nearOf=map=>fallOf(map)*.3; // alone, a pin this near counts as a win too
+const score=(d,win,map)=>Math.round(100*Math.exp(-d/fallOf(map)))+(win?CLOSEST:0);
+const wins=(d,best,solo,map)=>d===0||(solo?d<=nearOf(map):d===best);
 
 // ---------- state ----------
 // T is the game round this device, and its set-up is remembered. S is the game being played: T itself, a solo practice,
 // or, with a phone each, this device's picture of the host's game (see the end of the script)
-const T={phase:'setup',n:2,names:['','','',''],tier:1,rounds:10,limit:0,swing:1, // limit: seconds for each pin, or 0; swing: the map turns to face each player
+const T={phase:'setup',n:2,names:['','','',''],tier:1,rounds:10,limit:0,swing:1,map:'uk',grade:2, // map: one of MAP_IDS; grade: how much the map shows, an index into HELP; limit: seconds for each pin, or 0; swing: the map turns to face each player
   list:[],r:0,order:[],turn:0,pins:{},pts:[],wins:[],km:[],shots:[],played:0,scored:false};
 let S=T,mode='table'; // mode: table | solo | lan
 try{const o=JSON.parse(localStorage.getItem('hit-or-miss.setup')||'null');
-  if(o){T.n=Math.min(4,Math.max(1,o.n||2));T.names=(o.names||T.names).slice(0,4);while(T.names.length<4)T.names.push('');T.tier=o.tier||1;T.rounds=o.rounds||10;T.limit=o.limit||0;T.swing=o.swing===0?0:1}}catch(e){}
-const saveSetup=()=>{try{localStorage.setItem('hit-or-miss.setup',JSON.stringify({n:T.n,names:T.names,tier:T.tier,rounds:T.rounds,limit:T.limit,swing:T.swing}))}catch(e){}};
+  if(o){T.n=Math.min(4,Math.max(1,o.n||2));T.names=(o.names||T.names).slice(0,4);while(T.names.length<4)T.names.push('');T.tier=o.tier||1;T.rounds=o.rounds||10;T.limit=o.limit||0;T.swing=o.swing===0?0:1;if(MAPS[o.map])T.map=o.map;if(HELP[o.grade])T.grade=o.grade}}catch(e){}
+const saveSetup=()=>{try{localStorage.setItem('hit-or-miss.setup',JSON.stringify({n:T.n,names:T.names,tier:T.tier,rounds:T.rounds,limit:T.limit,swing:T.swing,map:T.map,grade:T.grade}))}catch(e){}};
 const $=id=>document.getElementById(id);
 const pname=i=>(S.names[i]||'').trim()||('Player '+(i+1));
 const pmark=i=>((S.names[i]||'').trim()[0]||String(i+1)).toUpperCase(); // on the pin: an initial, or the player's number
@@ -344,10 +350,24 @@ const plateW=()=>Math.min(204,Math.min(W,H)*.46);
 const plateGap=s=>s.c?plateW()/2+8:10;
 
 // ---------- projection & view (scale, map centre, rotation) ----------
-const K=Math.cos(55*Math.PI/180);
-const proj=(lon,lat)=>[(lon+3.4)*K,55.3-lat];
-const unproj=(x,y)=>[x/K-3.4,55.3-y];
-const HB=(()=>{const a=proj(-8.9,61.0),b=proj(2.2,49.7);return{x0:a[0],y0:a[1],x1:b[0],y1:b[1]}})();
+// Map units are degrees of arc from the map's centre (111.19 km each), y downwards. The UK and the continents are in
+// Lambert's azimuthal equal-area projection and the world is in Equal Earth, exactly as build_map.py draws them
+const RAD=Math.PI/180;
+function laea(lon0,lat0){
+  const s0=Math.sin(lat0*RAD),c0=Math.cos(lat0*RAD);
+  return{proj(lon,lat){const l=(lon-lon0)*RAD,f=lat*RAD,c=Math.cos(f),k=Math.sqrt(2/Math.max(1e-9,1+s0*Math.sin(f)+c0*c*Math.cos(l)))/RAD;
+      return[k*c*Math.sin(l),-k*(c0*Math.sin(f)-s0*c*Math.cos(l))]},
+    unproj(x,y){x*=RAD;y*=-RAD;const r=Math.max(1e-12,Math.hypot(x,y)),c=2*Math.asin(Math.min(1,r/2)),s=Math.sin(c);
+      return[wrap(lon0+Math.atan2(x*s,r*c0*Math.cos(c)-y*s0*s)/RAD),Math.asin(Math.max(-1,Math.min(1,Math.cos(c)*s0+y*s*c0/r)))/RAD]}};
+}
+function equalEarth(lon0){
+  const A=1.340264,B=-.081106,C=.000893,D=.003796,M=Math.sqrt(3)/2,dy=u=>A+3*B*u+u**3*(7*C+9*D*u),yy=(t,u)=>t*(A+B*u+u**3*(C+D*u));
+  return{proj(lon,lat){const t=Math.asin(M*Math.sin(lat*RAD)),u=t*t;return[wrap(lon-lon0)*Math.cos(t)/(M*dy(u)),-yy(t,u)/RAD]},
+    unproj(x,y){const Y=-y*RAD;let t=Y/A;for(let i=0;i<12;i++)t-=(yy(t,t*t)-Y)/dy(t*t);t=Math.max(-1.047,Math.min(1.047,t)); // beyond the edge of the world, the nearest edge
+      return[wrap(lon0+Math.max(-179.99,Math.min(179.99,x*M*dy(t*t)/Math.cos(t)))),Math.asin(Math.max(-1,Math.min(1,Math.sin(t)/M)))/RAD]}};
+}
+const wrap=lon=>((lon+180)%360+360)%360-180;
+let proj,unproj,HB,EXT=1,mapId=''; // for the map in use: its projection, the part the home view shows, and how big that is
 const cv=$('map'),ctx=cv.getContext('2d');
 let view={s:50,cx:0,cy:0,a:0},vFrom=null,vTo=null,vT0=0,vDur=800,homeS=50;
 function fitPts(pts,a,m,minExt,below=0){
@@ -356,6 +376,7 @@ function fitPts(pts,a,m,minExt,below=0){
   const ex=Math.max(x1-x0,minExt||0),ey=Math.max(y1-y0,minExt||0),mx=(x0+x1)/2,my=(y0+y1)/2;
   return{s:Math.min((W-2*m)/ex,(H-below-2*m)/ey),cx:mx*c+my*s,cy:-mx*s+my*c,a};
 }
+const SPAN=()=>EXT*.106,ZOOM=()=>14*Math.sqrt(EXT/11.3); // the least to show at the reveal; how far in the map goes
 function home(seat){
   if(seat.c)return fitPts([[HB.x0,HB.y0],[HB.x1,HB.y0],[HB.x1,HB.y1],[HB.x0,HB.y1]],seat.a,44);
   // in the player's own frame the map is upright: leave room for their plate at the near edge
@@ -375,7 +396,23 @@ function km(lon1,lat1,lon2,lat2){
   const r=Math.PI/180,a=Math.sin((lat2-lat1)*r/2)**2+Math.cos(lat1*r)*Math.cos(lat2*r)*Math.sin((lon2-lon1)*r/2)**2;
   return 12742*Math.asin(Math.sqrt(a));
 }
+// From a pin to the nearest edge of a place's outline: {d: km, 0 inside it; lon, lat: that spot on the edge, or the pin}
+function toPlace(lon,lat,p){
+  let inside=false,far=Infinity,at=null;const ring=p[4];
+  for(const a of ring)for(let i=0;i<a.length;i+=2){const d=km(lon,lat,a[i],a[i+1]);if(d<far){far=d;at=[a[i],a[i+1]]}}
+  if(far<400){ // near enough to call the ground flat, and to go by the edges and not only their corners
+    const kx=111.19*Math.cos(lat*RAD),ky=111.19;let best=Infinity;
+    for(const a of ring)for(let i=0,j=a.length-2;i<a.length;j=i,i+=2){
+      const x1=wrap(a[j]-lon)*kx,y1=(a[j+1]-lat)*ky,x2=wrap(a[i]-lon)*kx,y2=(a[i+1]-lat)*ky,dx=x2-x1,dy=y2-y1;
+      if(y1>0!==y2>0&&x1+dx*(-y1/dy)>0)inside=!inside;
+      const u=Math.max(0,Math.min(1,-(x1*dx+y1*dy)/(dx*dx+dy*dy||1))),x=x1+u*dx,y=y1+u*dy,d=Math.hypot(x,y);
+      if(d<best){best=d;at=[wrap(lon+x/kx),lat+y/ky]}}
+    far=best;
+  }
+  return inside?{d:0,lon,lat}:{d:far,lon:at[0],lat:at[1]};
+}
 function measure(){
+  useMap(S.map);
   DPR=Math.min(window.devicePixelRatio||1,3);W=innerWidth;H=innerHeight;
   cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
   SEATS=seats(mode==='lan'||!S.swing?1:S.n);dirty=true;
@@ -385,24 +422,53 @@ function measure(){
 }
 
 // ---------- map drawing ----------
-let MAP=null;
-function mkPath(arrs,close){
-  const p=new Path2D();
-  for(const a of arrs){for(let i=0;i<a.length;i+=2){const q=proj(a[i],a[i+1]);i?p.lineTo(q[0],q[1]):p.moveTo(q[0],q[1])}if(close)p.closePath()}
-  return p;
+let MAP=null;const drawn={}; // the map in use; each map's paths, made when it is first wanted
+function useMap(id){
+  if(id===mapId)return;mapId=id;const d=MAPS[id],[x0,y0,x1,y1]=d.home;
+  ({proj,unproj}=(id==='world'?equalEarth:laea)(...d.c));HB={x0,y0,x1,y1};EXT=Math.max(x1-x0,y1-y0);
+  const path=(list,close)=>{const p=new Path2D();for(const e of list){const a=undelta(e,d.q,d.o[0],d.o[1]);for(let i=0;i<a.length;i+=2)i?p.lineTo(a[i],a[i+1]):p.moveTo(a[i],a[i+1]);if(close)p.closePath()}return p};
+  if(!drawn[id]){const img=new Image();img.onload=()=>{dirty=true};img.src=d.relief;
+    drawn[id]={land:path(d.land,true),other:path(d.other,true),lakes:path(d.lakes,true),rivers:path(d.rivers),borders:path(d.borders),regions:path(d.regions),relief:img,box:d.box}}
+  MAP=drawn[id];dirty=true;
 }
-function drawMap(){
-  if(!MAP)return;
-  const s=view.s;
-  ctx.save();ctx.translate(W/2,H/2);ctx.rotate(view.a);ctx.scale(s,s);ctx.translate(-view.cx,-view.cy);
-  ctx.lineJoin='round';ctx.lineCap='round';
-  for(const [w,c] of [[.42,'#abcfd3'],[.27,'#bbd9db'],[.13,'#cfe5e4']]){ctx.lineWidth=w;ctx.strokeStyle=c;ctx.stroke(MAP.other);ctx.stroke(MAP.gb)}
-  ctx.fillStyle='#dcdccd';ctx.fill(MAP.other);
-  ctx.lineWidth=.9/s;ctx.strokeStyle='#6f8a8f';ctx.stroke(MAP.other);
-  ctx.fillStyle='#f6f1e1';ctx.fill(MAP.gb);
-  ctx.lineWidth=1.25/s;ctx.strokeStyle='#15303a';ctx.stroke(MAP.gb);
-  ctx.lineWidth=1.5/s;ctx.strokeStyle='#3f86a6';ctx.stroke(MAP.rivers);
-  ctx.fillStyle='#9fc6cc';ctx.fill(MAP.lakes);ctx.lineWidth=.9/s;ctx.stroke(MAP.lakes);
+const outlineOf=p=>{const q=new Path2D();for(const a of p[4]){for(let i=0;i<a.length;i+=2){const m=proj(a[i],a[i+1]);i?q.lineTo(m[0],m[1]):q.moveTo(m[0],m[1])}q.closePath()}return q};
+function mapSpace(ctx){const s=view.s;ctx.translate(W/2,H/2);ctx.rotate(view.a);ctx.scale(s,s);ctx.translate(-view.cx,-view.cy);ctx.lineJoin='round';ctx.lineCap='round'}
+// The map is slow to draw in full, so it is drawn once on a canvas half as big again as the screen, which then moves with the
+// view. It is drawn afresh when the view comes to rest, or sooner if the screen would show past its edge or it is too blurred
+const sheet=document.createElement('canvas'),sctx=sheet.getContext('2d'),SHEET=1.5;let sheetOf=null,wheelT=0;
+const moving=now=>!!vTo||ptrs.size>0||now-wheelT<160;
+const reliefOn=()=>S.grade>0&&MAP.relief.complete&&MAP.relief.naturalWidth>0;
+const sheetKey=()=>[mapId,S.grade,reliefOn(),W,H,DPR].join();
+const atRest=()=>!!sheetOf&&['s','cx','cy','a'].every(k=>Math.abs(sheetOf.v[k]-view[k])<1e-9);
+function drawMap(now){
+  const q=Math.min(DPR,2);
+  const fits=()=>{const v=sheetOf.v,z=v.s/view.s;if(z<.55||z>2)return false;
+    return[[0,0],[W,0],[W,H],[0,H]].every(c=>{const m=toMap(...c),dx=(m[0]-v.cx)*v.s,dy=(m[1]-v.cy)*v.s,n=Math.cos(v.a),t=Math.sin(v.a);return Math.abs(dx*n-dy*t)<=W*SHEET/2&&Math.abs(dx*t+dy*n)<=H*SHEET/2})};
+  if(!sheetOf||sheetOf.key!==sheetKey()||!atRest()&&(!moving(now)||!fits())){
+    const w=Math.round(W*SHEET*q),h=Math.round(H*SHEET*q);if(sheet.width!==w||sheet.height!==h){sheet.width=w;sheet.height=h}
+    sctx.setTransform(1,0,0,1,0,0);sctx.fillStyle='#9fc6cc';sctx.fillRect(0,0,w,h);sctx.setTransform(q,0,0,q,w/2-W/2*q,h/2-H/2*q);
+    paintMap(sctx);sheetOf={key:sheetKey(),v:{...view}};
+  }
+  const v=sheetOf.v,z=view.s/v.s;ctx.save();ctx.translate(W/2,H/2);ctx.rotate(view.a);ctx.translate((v.cx-view.cx)*view.s,(v.cy-view.cy)*view.s);ctx.rotate(-v.a);ctx.scale(z,z);
+  ctx.drawImage(sheet,-W*SHEET/2,-H*SHEET/2,W*SHEET,H*SHEET);ctx.restore();
+}
+function paintMap(ctx){
+  const s=view.s,M=MAP,g=S.grade,ring=EXT/11.3,img=reliefOn();
+  ctx.save();mapSpace(ctx);
+  for(const [w,c] of [[.42,'#abcfd3'],[.27,'#bbd9db'],[.13,'#cfe5e4']]){ctx.lineWidth=w*Math.min(ring,5);ctx.strokeStyle=c;ctx.stroke(M.other);ctx.stroke(M.land)}
+  ctx.fillStyle='#dcdccd';ctx.fill(M.other,'evenodd');
+  ctx.lineWidth=.9/s;ctx.strokeStyle='#6f8a8f';ctx.stroke(M.other);
+  ctx.fillStyle='#f6f1e1';ctx.fill(M.land,'evenodd');
+  if(img){const [x0,y0,x1,y1]=M.box;ctx.save();ctx.clip(M.land,'evenodd');ctx.drawImage(M.relief,x0,y0,x1-x0,y1-y0);ctx.restore()}
+  if(g>1){
+    ctx.lineWidth=(ring>3?1.1:1.5)/s;ctx.strokeStyle='#3f86a6';ctx.stroke(M.rivers);
+    ctx.fillStyle='#9fc6cc';ctx.fill(M.lakes,'evenodd');ctx.lineWidth=.9/s;ctx.stroke(M.lakes);
+  }
+  if(g>2){
+    ctx.strokeStyle='rgba(122,62,48,.45)';ctx.lineWidth=.8/s;ctx.stroke(M.regions);
+    ctx.strokeStyle='#8c3a2b';ctx.lineWidth=1.5/s;ctx.setLineDash([5/s,3.5/s]);ctx.stroke(M.borders);ctx.setLineDash([]);
+  }
+  ctx.lineWidth=(ring>3?1:1.25)/s;ctx.strokeStyle='#15303a';ctx.stroke(M.land);
   ctx.restore();
 }
 function wedges(){ // a coloured corner for each corner seat
@@ -431,8 +497,8 @@ const REST=4000,TWIST=.14; // ms; radians before a pinch starts to turn the map
 const canTouch=()=>S.phase==='reveal'&&!!rev&&!rev.out||S.phase==='aim'&&!vTo;
 function handled(){if(S.phase==='reveal'&&rev){vTo=null;rev.touched=performance.now()}}
 function clampView(){
-  view.s=Math.max(homeS*.7,Math.min(homeS*14,view.s));
-  view.cx=Math.max(HB.x0-1.5,Math.min(HB.x1+1.5,view.cx));view.cy=Math.max(HB.y0-1.5,Math.min(HB.y1+1.5,view.cy));
+  view.s=Math.max(homeS*.7,Math.min(homeS*ZOOM(),view.s));
+  const m=EXT*.13;view.cx=Math.max(HB.x0-m,Math.min(HB.x1+m,view.cx));view.cy=Math.max(HB.y0-m,Math.min(HB.y1+m,view.cy));
 }
 function zoomAt(x,y,f){const m=toMap(x,y);view.s*=f;clampView();anchor(m,x,y)}
 function anchor(m,x,y){ // move the view so map point m sits under screen point x,y
@@ -466,7 +532,7 @@ function up(e){
     tap=null;pinch=null}
 }
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-cv.addEventListener('wheel',e=>{if(!canTouch())return;e.preventDefault();handled();const p=pos(e);
+cv.addEventListener('wheel',e=>{if(!canTouch())return;e.preventDefault();handled();wheelT=performance.now();const p=pos(e);
   if(e.shiftKey&&S.phase==='reveal'){const m=toMap(p.x,p.y);view.a+=(e.deltaX||e.deltaY)*.003;anchor(m,p.x,p.y)}
   else zoomAt(p.x,p.y,Math.exp(-e.deltaY*.0018))},{passive:false});
 const letGo=()=>{ptrs.clear();tap=pinch=null}; // a new view is coming: forget any fingers still down
@@ -474,44 +540,48 @@ cv.addEventListener('contextmenu',e=>e.preventDefault());
 
 // ---------- reveal ----------
 let rev=null; // {t0, items:[{i,lon,lat,d,win,at,pts,shown}], best, end, done, out, view, touched}
-const fmtKm=d=>d<10?d.toFixed(1)+' km':Math.round(d)+' km';
+const fmtKm=d=>d===0?'Hit':d<10?d.toFixed(1)+' km':Math.round(d)+' km';
+const edge=(q,p)=>{const e=toPlace(q.lon,q.lat,p);return{d:e.d,to:[e.lon,e.lat]}}; // to: where its dashed line goes
 function startReveal(){
   const p=place(),solo=S.n===1;
-  const items=S.order.filter(i=>S.pins[i]).map(i=>({i,lon:S.pins[i].lon,lat:S.pins[i].lat,d:km(S.pins[i].lon,S.pins[i].lat,p[2],p[1])})); // somebody may have run out of time
+  const items=S.order.filter(i=>S.pins[i]).map(i=>({i,lon:S.pins[i].lon,lat:S.pins[i].lat,...edge(S.pins[i],p)})); // somebody may have run out of time
   items.sort((a,b)=>b.d-a.d);
   const best=items[items.length-1];
-  items.forEach((it,k)=>{it.win=solo?it.d<=SOLO_HIT_KM:it===best;it.pts=score(it.d,!solo&&it===best);it.at=reduced?0:1300+k*500});
+  items.forEach((it,k)=>{it.win=wins(it.d,best.d,solo,S.map);it.pts=score(it.d,!solo&&it.win,S.map);it.at=reduced?0:1300+k*500});
   if(!S.scored){for(const it of items){S.km[it.i]+=it.d;S.shots[it.i]++;S.pts[it.i]+=it.pts;if(it.win)S.wins[it.i]++}S.played++;S.scored=true}
-  rev={t0:performance.now(),items,best:best?best.i:S.order[0]||0,end:(best?best.at:reduced?0:1300)+(reduced?0:500),done:false,out:0,touched:0};
+  rev={t0:performance.now(),items,shape:outlineOf(p),best:best?best.i:S.order[0]||0,end:(best?best.at:reduced?0:1300)+(reduced?0:500),done:false,out:0,touched:0};
   S.phase='reveal';aim=null;letGo();
   rev.view=revealView();flyTo(rev.view,900);plates();animate(rev.end+400);
 }
 function revealView(){ // turned to face the closest player, framing the answer and every pin
-  const p=place(),t=seat(rev.best),pts=[proj(p[2],p[1]),...rev.items.map(it=>proj(it.lon,it.lat))];let v;
-  if(t.c)v=fitPts(pts,t.a,Math.min(250,Math.min(W,H)*.3),1.2);
+  const p=place(),t=seat(rev.best),pts=[proj(p[2],p[1]),...p[4].flatMap(a=>{const o=[];for(let i=0;i<a.length;i+=2)o.push(proj(a[i],a[i+1]));return o}),...rev.items.map(it=>proj(it.lon,it.lat))];let v;
+  const size=Math.hypot(...[0,1].map(k=>{const q=pts.slice(1,pts.length-rev.items.length).map(a=>a[k]);return Math.max(...q)-Math.min(...q)})),least=Math.min(SPAN(),size*4),most=homeS*ZOOM()*.45; // close enough to see the outline, when the pins are near it
+  if(t.c)v=fitPts(pts,t.a,Math.min(250,Math.min(W,H)*.3),least);
   else{ // in that player's own frame: clear of their plate, which has the leaderboard, and of anybody's opposite
     const side=Math.abs(Math.sin(t.a))>.5,fw=side?H:W,fh=side?W:H,P=Math.min(fh*.5,170+21*S.n),Q=SEATS.length>1?Math.min(150,fh*.2):0;
     const m=Math.min(110,fw*.2,(fh-P-Q)*.25),xs=pts.map(q=>q[0]),ys=pts.map(q=>q[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
-    const s=Math.min(homeS*6,(fw-2*m)/Math.max(1.2,x1-x0),(fh-P-Q-2*m)/Math.max(1.2,y1-y0));
+    const s=Math.min(most,(fw-2*m)/Math.max(least,x1-x0),(fh-P-Q-2*m)/Math.max(least,y1-y0));
     v={s,cx:(x0+x1)/2,cy:(y0+y1)/2,a:t.a};v.cy+=(P-Q)/(2*s);
   }
-  v.s=Math.min(v.s,homeS*6);return v;
+  v.s=Math.min(v.s,most);return v;
 }
 function drawReveal(now){
   const p=place(),e=now-rev.t0,[tx,ty]=llScr(p[2],p[1]);
   const fade=rev.out?Math.max(0,1-(now-rev.out)/200):1;
+  const tu=reduced?1:Math.max(0,Math.min(1,(e-700)/400));
+  if(tu>0){ctx.save();mapSpace(ctx);ctx.globalAlpha=fade*tu;ctx.fillStyle='rgba(228,80,42,.38)';ctx.fill(rev.shape);ctx.lineWidth=2/view.s;ctx.strokeStyle='#15303a';ctx.stroke(rev.shape);ctx.restore()} // as big as it is
   ctx.save();ctx.globalAlpha=fade;
   for(const it of rev.items){ // dashed line from each pin to the answer
     if(e<it.at)continue;
-    const [x,y]=llScr(it.lon,it.lat),u=reduced?1:Math.min(1,(e-it.at)/350);
+    if(!it.d)continue;
+    const [x,y]=llScr(it.lon,it.lat),[tx,ty]=llScr(...it.to),u=reduced?1:Math.min(1,(e-it.at)/350);
     ctx.setLineDash([5,5]);ctx.lineWidth=2;ctx.strokeStyle=color(it.i);
     ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+(tx-x)*u,y+(ty-y)*u);ctx.stroke();
   }
   ctx.setLineDash([]);
-  const tu=reduced?1:Math.max(0,Math.min(1,(e-700)/400));
   if(tu>0){ // the answer, labelled the right way up for the player it faces
     ctx.translate(tx,ty);ctx.rotate(view.a);ctx.globalAlpha=fade*tu;
-    ctx.beginPath();ctx.arc(0,0,5+16*(1-easeOut(tu)),0,7);ctx.fillStyle='#f6f1e1';ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle='#15303a';ctx.stroke();
+    ctx.beginPath();ctx.arc(0,0,4+16*(1-easeOut(tu)),0,7);ctx.fillStyle='#f6f1e1';ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle='#15303a';ctx.stroke();
     ctx.beginPath();ctx.arc(0,0,2,0,7);ctx.fillStyle='#15303a';ctx.fill();
     ctx.font='700 18px "Barlow Condensed", sans-serif';ctx.textBaseline='middle';ctx.textAlign='left';
     ctx.lineWidth=4;ctx.strokeStyle='#f6f1e1';ctx.lineJoin='round';const label=p[0].toUpperCase();
@@ -551,11 +621,11 @@ function frame(now){
   if(rev&&S.phase==='reveal'&&rev.touched&&!ptrs.size&&!rev.out&&now-rev.touched>REST){rev.touched=0;flyTo(rev.view)}
   if(vTo){const u=Math.min(1,(now-vT0)/vDur),k=u<.5?4*u*u*u:1-(-2*u+2)**3/2,L=q=>vFrom[q]+(vTo[q]-vFrom[q])*k;
     view={s:L('s'),cx:L('cx'),cy:L('cy'),a:L('a')};if(u>=1)vTo=null;dirty=true}
-  if(now<animEnd)dirty=true;
+  if(now<animEnd||!moving(now)&&!atRest())dirty=true;
   if(dirty){
     dirty=false;
     ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle='#9fc6cc';ctx.fillRect(0,0,W,H);
-    drawMap();wedges();
+    drawMap(now);wedges();
     if(S.phase==='aim'&&aim){const [x,y]=llScr(aim.lon,aim.lat),i=cur(),u=reduced?1:Math.min(1,(now-aimT0)/240);
       pinGlyph(x,y,color(i),pmark(i),.4+.6*back(u),Math.min(1,u*2.5))}
     if(mode==='lan'&&S.phase==='aim'&&cur()<0)for(const id in net.pins){const i=S.ids.indexOf(id),q=net.pins[id];if(!q)continue;const [x,y]=llScr(q.lon,q.lat);pinGlyph(x,y,color(i),pmark(i),1,.75)}
@@ -567,7 +637,8 @@ function frame(now){
 }
 function scaleBar(){ // a scale bar on the active plate, kept in step with the zoom
   const el=$('bar');if(!el)return;
-  const k=[500,200,100,50,20,10,5,2,1].find(k=>k/111.19*view.s<=120)||1,px=Math.round(k/111.19*view.s);
+  const c=Math.cos(view.a),n=Math.sin(view.a),h=60/view.s,a=unproj(view.cx-h*c,view.cy+h*n),b=unproj(view.cx+h*c,view.cy-h*n); // across the middle of the screen, as the plate's owner sees it
+  const per=Math.max(1e-4,km(...a,...b)/120),k=[5000,2000,1000,500,200,100,50,20,10,5,2,1].find(k=>k/per<=120)||1,px=Math.min(150,Math.round(k/per));
   if(barKey!==k+':'+px){barKey=k+':'+px;el.style.width=px+'px';$('barL').textContent=k+' km'}
 }
 
@@ -584,7 +655,7 @@ function plates(){
       else f=i in S.pins&&!S.pins[i]?'<span>Out of time</span>':S.pins[i]?'<span>Pin locked in</span>':'<span>Waiting for a go</span>';
     }else if(rev){
       const it=rev.items.find(q=>q.i===i);
-      if(it&&it.shown)f=`<span><b>${fmtKm(it.d)}</b>${rev.done?`<span class="best">${solo?it.win?'Hit ':'Miss ':it.win?'Closest ':''}+${it.pts}</span>`:''}</span>`;
+      if(it&&it.shown)f=`<span><b>${fmtKm(it.d)}</b>${rev.done?`<span class="best">${!it.d?'':solo?it.win?'Near ':'Miss ':it.win?'Closest ':''}+${it.pts}</span>`:''}</span>`;
       else if(!it&&rev.done)f='<span>No pin in time</span>';
       if(rev.done&&i===act)f+=(solo?'':leaderboard())+`<button class="btn" data-act="next" type="button">${S.r+1>=S.list.length?'Final standings':'Next place'}</button>`+scale();
     }
@@ -626,19 +697,23 @@ function lockPin(){ // or, when time runs out with no pin down, go without one
 const cards=[...document.querySelectorAll('#veil>.card')],shown=()=>(cards.find(c=>!c.hidden&&!$('veil').hidden)||{}).id;
 function show(id){for(const c of cards)c.hidden=c.id!==id;$('veil').hidden=!id}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-// The places asked on this device, by name, so that nobody gets one twice until its set runs out
+// The places asked on this device, by map and name, so that nobody gets one twice until its set runs out. The UK's have no map
+// before the name: they were there first
 let asked=new Set;
-try{const o=JSON.parse(localStorage.getItem('hit-or-miss.asked')||'[]');if(Array.isArray(o))asked=new Set(o.filter(n=>PLACES.some(p=>p[0]===n)))}catch(e){}
+const askKey=(i,map)=>(map==='uk'?'':map+'/')+PLACES[i][0];
+try{const o=JSON.parse(localStorage.getItem('hit-or-miss.asked')||'[]'),known=new Set(MAP_IDS.flatMap(m=>PLACES.map((p,i)=>p[3][m]?askKey(i,m):'')));if(Array.isArray(o))asked=new Set(o.filter(n=>n&&known.has(n)))}catch(e){}
 const setAsked=()=>{try{localStorage.setItem('hit-or-miss.asked',JSON.stringify([...asked]))}catch(e){}paintAsked()};
-const inTier=tier=>PLACES.map((p,i)=>i).filter(i=>tier===3||PLACES[i][3]===tier);
-const ask=i=>{asked.add(PLACES[i][0]);setAsked()}; // when its round starts: the rest of a game ended early is still unasked
-function paintAsked(){const all=inTier(T.tier),n=all.filter(i=>asked.has(PLACES[i][0])).length;
-  document.querySelectorAll('.asked').forEach(e=>{e.hidden=!n;e.firstElementChild.textContent=`${n} of ${all.length} asked`})}
+const inTier=(tier,map)=>PLACES.map((p,i)=>i).filter(i=>{const t=PLACES[i][3][map];return t&&(tier===3||t===tier)});
+const ask=i=>{asked.add(askKey(i,S.map));setAsked()}; // when its round starts: the rest of a game ended early is still unasked
+function paintAsked(){const all=inTier(T.tier,T.map),n=all.filter(i=>asked.has(askKey(i,T.map))).length;
+  document.querySelectorAll('.asked').forEach(e=>{e.hidden=!n;e.firstElementChild.textContent=`${n} of ${all.length} asked`});
+  for(const id of ['segT','segT2'])[...$(id).children].forEach((b,k)=>{b.textContent=(T.map==='uk'?['Cities','Mixed','Towns']:['Famous','Mixed','Obscure'])[k]});
+  document.querySelectorAll('.help').forEach(e=>{e.textContent=HELP[T.grade]})}
 // Unasked places first. When too few are left for a game they all go in it, and the rest of the set is forgotten and drawn from again
-function draw(tier,rounds){const all=inTier(tier),fresh=shuffle(all.filter(i=>!asked.has(PLACES[i][0])));if(fresh.length>=rounds)return fresh.slice(0,rounds);
-  const old=shuffle(all.filter(i=>!fresh.includes(i)));for(const i of old)asked.delete(PLACES[i][0]);setAsked();return fresh.concat(old).slice(0,rounds)}
+function draw(tier,rounds,map){const all=inTier(tier,map),fresh=shuffle(all.filter(i=>!asked.has(askKey(i,map))));if(fresh.length>=rounds)return fresh.slice(0,rounds);
+  const old=shuffle(all.filter(i=>!fresh.includes(i)));for(const i of old)asked.delete(askKey(i,map));setAsked();return fresh.concat(old).slice(0,rounds)}
 function newGame(){
-  S.list=draw(S.tier,S.rounds);S.r=0;S.played=0;for(const k of ['pts','wins','km','shots'])S[k]=Array(S.n).fill(0);
+  S.list=draw(S.tier,S.rounds,S.map);S.r=0;S.played=0;for(const k of ['pts','wins','km','shots'])S[k]=Array(S.n).fill(0);
   measure();show(null);startRound();
 }
 function startRound(){
@@ -651,17 +726,17 @@ function startTurn(){ // the map resets and turns to face the next player
 function finish(){
   S.phase='final';rev=null;aim=null;plates();
   const solo=S.n===1,R=S.played,rank=ranking();
-  const top=rank[0],tie=S.n>1&&S.pts[rank[1]]===S.pts[top];
+  const top=rank[0],b=rank[1],tie=S.n>1&&S.pts[b]===S.pts[top],level=tie&&S.wins[b]===S.wins[top]&&miss(b)===miss(top);
   const v=home(seat(top));homeS=v.s;flyTo(v);
-  $('finalHead').textContent=solo?`${S.pts[0]} out of ${R*100}`:`${pname(top)} wins`+(tie?' on a tie-break':'');
-  $('thWins').textContent=solo?`Within ${SOLO_HIT_KM} km`:'Rounds won';
+  $('finalHead').textContent=solo?`${S.pts[0]} out of ${R*100}`:level?'A draw':`${pname(top)} wins`+(tie?' on a tie-break':'');
+  $('thWins').textContent=solo?`Within ${nearOf(S.map)} km`:'Rounds won';
   $('finalRows').innerHTML=rank.map((i,k)=>`<tr class="${k?'':'first'}"><td><i style="background:${color(i)}"></i>${esc(pname(i))}</td><td class="n">${S.pts[i]}</td><td class="n">${S.wins[i]}</td><td class="n">${miss(i)===Infinity?'–':Math.round(miss(i))+' km'}</td></tr>`).join('');
   face('final',seat(top));
   const guest=mode==='lan'&&!net.G;$('again').hidden=$('change').hidden=guest;$('overWait').textContent=guest?'Waiting for the host to start another game.':'';
-  $('change').textContent=mode==='solo'?'Other ways to play':'Change players';show('final');
+  $('change').textContent=mode==='solo'?'Change the game':'Change players';show('final');
 }
 $('again').onclick=()=>mode==='lan'?hostStart():newGame();
-$('change').onclick=()=>mode==='lan'?hostLobby():toCard(mode==='solo'?'home':'setup');
+$('change').onclick=()=>mode==='lan'?hostLobby():toCard('setup');
 function face(id,t){$(id).style.rotate=t.a+'rad';$(id).classList.toggle('turned',!!t.a)}
 $('bEnd').onclick=()=>{ // ask first: it is easily pressed by mistake with several people round the device
   const guest=mode==='lan'&&!net.G;quitting=true;
@@ -672,7 +747,7 @@ $('bEnd').onclick=()=>{ // ask first: it is easily pressed by mistake with sever
 $('bKeep').onclick=()=>{quitting=false;show(null)};
 $('bStandings').onclick=()=>{quitting=false;if(mode==='lan')hostFinal();else finish()};
 $('bQuit').onclick=()=>{
-  if(mode!=='lan')return toCard(mode==='solo'?'home':'setup');
+  if(mode!=='lan')return toCard('setup');
   quitting=false;if(net.G)return hostLobby();
   net.guest.send({t:'leave'});setTimeout(()=>location.replace(location.href.split('#')[0]),200); // a fresh page drops the link
 };
@@ -682,6 +757,7 @@ function toCard(id){ // out of any game, with a card over the whole map
 }
 
 // ---------- set-up card ----------
+for(const id of ['segM','segM2'])$(id).innerHTML=MAP_IDS.map((m,i)=>`<button type="button" data-v="${i}">${MAP_NAMES[m]}</button>`).join('');
 function seg(id,get,set){
   const el=$(id);const paint=()=>{for(const b of el.children)b.setAttribute('aria-pressed',String(+b.dataset.v===get()))};
   el.onclick=e=>{const b=e.target.closest('button');if(!b)return;set(+b.dataset.v);paint();saveSetup()};paint();return paint;
@@ -692,7 +768,7 @@ function who(){
   if($('names').children.length!==T.n)$('names').innerHTML=Array.from({length:T.n},(_,i)=>`<label class="nm"><i style="background:${COLORS[i]}">${i+1}</i><input id="seat${i}" maxlength="14" autocomplete="off" enterkeyhint="${i<T.n-1?'next':'done'}" placeholder="Player ${i+1}" value="${esc(T.names[i]||'')}" aria-label="Name of player ${i+1}"></label>`).join('');
   // a little plan of the device showing where each player sits
   const w=100,h=Math.max(45,Math.min(180,100*H/W)),pad=14,st=T.swing?seats(T.n):Array.from({length:T.n},(_,i)=>({x:W*(i+.5)/T.n,y:H}));
-  $('swingField').hidden=T.n===1;
+  $('swingField').hidden=alone||T.n===1;
   $('seatmap').setAttribute('viewBox',`${-pad} ${-pad} ${w+2*pad} ${h+2*pad}`);
   $('seatmap').innerHTML=`<rect x="0" y="0" width="${w}" height="${h}" rx="6" fill="#9fc6cc" stroke="#15303a" stroke-width="2.5"/>`+
     st.map((t,i)=>{const x=t.x/W*w,y=t.y/H*h;return `<circle cx="${x}" cy="${y}" r="11" fill="${COLORS[i]}" stroke="#15303a" stroke-width="2"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="13" fill="#fff">${i+1}</text>`}).join('');
@@ -702,8 +778,14 @@ $('names').addEventListener('input',e=>{const i=+e.target.id.slice(4);T.names[i]
 $('names').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing)return;e.preventDefault(); // return goes on to the next name, as tab does
   const n=$('seat'+(+e.target.id.slice(4)+1));if(n){n.focus();n.select()}else e.target.blur()});
 seg('segN',()=>T.n,v=>{T.n=v;measure();who()});const paintT=seg('segT',()=>T.tier,v=>{T.tier=v;paintAsked()});const paintR=seg('segR',()=>T.rounds,v=>T.rounds=v);
+const pickMap=i=>{T.map=S.map=MAP_IDS[i];measure();const v=home({a:0});homeS=v.s;view=v;vTo=null;paintAsked()},pickGrade=g=>{T.grade=S.grade=g;dirty=true;paintAsked()}; // the map behind the card shows the choice
+const paintM=seg('segM',()=>MAP_IDS.indexOf(T.map),pickMap),paintG=seg('segG',()=>T.grade,pickGrade);
+const paintM2=seg('segM2',()=>MAP_IDS.indexOf(T.map),pickMap),paintG2=seg('segG2',()=>T.grade,pickGrade);
 const paintL=seg('segL',()=>T.limit,v=>T.limit=v);seg('segS',()=>T.swing,v=>{T.swing=v;measure();who()});
-$('start').onclick=()=>{S=T;mode='table';newGame()};
+let alone=false; // the set-up card is for practising alone
+$('start').onclick=()=>{if(alone){S={...T,n:1,names:[myName()]};mode='solo'}else{S=T;mode='table'}newGame()};
+function setup(solo){alone=solo;$('setupHead').textContent=solo?'Practise alone':'Round this device';$('setupWho').textContent=solo?'Pin each place':'Everyone pins the same place';$('playersField').hidden=solo;$('swingField').hidden=solo||T.n===1;
+  paintM();paintG();paintT();paintR();paintL();paintAsked();show('setup')}
 
 // ---------- a phone each: LAN play over WebRTC and QR codes (toys-src/shared/lan.js) ----------
 // The host keeps the game, net.G, and sends everybody its public state whenever it changes; each device, the host's
@@ -720,22 +802,22 @@ function note(t){$('note').textContent=t||'';$('note').hidden=!t}
 const newPlayer=(id,name)=>({id,name:String(name||'').trim().slice(0,14),pts:0,wins:0,km:0,shots:0,gone:false});
 function becomeHost(){
   LAN.keepAwake();mode='lan';net.mine=new Set(['h']);net.v=null;
-  net.G={seq:0,phase:'lobby',r:0,list:[],players:[newPlayer('h',myName())],pins:{}};paintT2();paintR2();paintL2();push();
+  net.G={seq:0,phase:'lobby',r:0,list:[],players:[newPlayer('h',myName())],pins:{}};paintM2();paintG2();paintT2();paintR2();paintL2();push();
 }
 function push(){
   const G=net.G,open=G.phase==='reveal';
-  const v={seq:G.seq,phase:G.phase,r:G.r,rounds:G.list.length,limit:G.limit,played:G.played,place:G.list[G.r],players:G.players,locked:Object.keys(G.pins),pins:open?Object.fromEntries(Object.entries(G.pins).filter(e=>e[1])):{}};
+  const v={seq:G.seq,phase:G.phase,r:G.r,rounds:G.list.length,limit:G.limit,map:G.map||T.map,grade:G.grade??T.grade,played:G.played,place:G.list[G.r],players:G.players,locked:Object.keys(G.pins),pins:open?Object.fromEntries(Object.entries(G.pins).filter(e=>e[1])):{}};
   if(net.lan)net.lan.broadcast({t:'state',v});
   apply(JSON.parse(JSON.stringify(v)));
 }
 function hostStart(){
   const G=net.G;G.players=G.players.filter(p=>!p.gone);for(const p of G.players)Object.assign(p,{pts:0,wins:0,km:0,shots:0});
-  G.list=draw(T.tier,T.rounds);G.limit=T.limit;G.played=0;G.r=0;hostRound();
+  G.map=T.map;G.grade=T.grade;G.list=draw(T.tier,T.rounds,G.map);G.limit=T.limit;G.played=0;G.r=0;hostRound();
 }
-function hostRound(){const G=net.G;ask(G.list[G.r]);G.phase='aim';G.pins={};G.seq++;hostDue(net.mine.size);push()}
+function hostRound(){const G=net.G;S.map=G.map;ask(G.list[G.r]);G.phase='aim';G.pins={};G.seq++;hostDue(net.mine.size);push()}
 function hostDue(n){const G=net.G;G.due=G.limit?Math.max(G.phase==='aim'&&G.due||0,performance.now()+n*(G.limit+1)*1000+5000):0} // when to stop waiting for n pins one after another
 function hostFinal(){const G=net.G;G.phase='final';G.seq++;push()}
-function hostLobby(){const G=net.G;G.phase='lobby';G.players=G.players.filter(p=>!p.gone);G.pins={};G.seq++;push()}
+function hostLobby(){const G=net.G;G.phase='lobby';G.map=G.grade=undefined;G.players=G.players.filter(p=>!p.gone);G.pins={};G.seq++;push()}
 function hostLock(id,m){
   const G=net.G,p=G.players.find(q=>q.id===id);
   if(!p||G.phase!=='aim'||m.q!==G.seq||id in G.pins||!m.none&&!(Math.abs(m.lat)<=90&&Math.abs(m.lon)<=180))return;
@@ -743,10 +825,9 @@ function hostLock(id,m){
 }
 function revealIfReady(){const G=net.G;if(G.phase!=='aim'||!G.players.every(p=>p.gone||p.id in G.pins)||!Object.keys(G.pins).length)return false;hostReveal();return true}
 function hostReveal(){
-  const G=net.G,p=PLACES[G.list[G.r]],d=G.players.filter(q=>G.pins[q.id]).map(q=>({q,d:km(G.pins[q.id].lon,G.pins[q.id].lat,p[2],p[1])})).sort((a,b)=>a.d-b.d);
+  const G=net.G,p=PLACES[G.list[G.r]],d=G.players.filter(q=>G.pins[q.id]).map(q=>({q,d:toPlace(G.pins[q.id].lon,G.pins[q.id].lat,p).d})).sort((a,b)=>a.d-b.d);
   const solo=G.players.length===1;G.played++;
-  d.forEach((x,k)=>{x.q.km+=x.d;x.q.shots++;x.q.pts+=score(x.d,!solo&&!k)});
-  if(d.length&&(!solo||d[0].d<=SOLO_HIT_KM))d[0].q.wins++;
+  d.forEach(x=>{const w=wins(x.d,d[0].d,solo,G.map);x.q.km+=x.d;x.q.shots++;x.q.pts+=score(x.d,!solo&&w,G.map);if(w)x.q.wins++});
   G.phase='reveal';G.seq++;push();
 }
 function hostNext(){const G=net.G;if(G.r+1<G.list.length){G.r++;hostRound()}else hostFinal()}
@@ -797,9 +878,9 @@ async function joinWith(code){
 // every device: the host's state becomes this device's S
 function apply(v){
   const old=net.v,fresh=!old||old.seq!==v.seq,ps=v.players;net.v=v;mode='lan';
-  if(fresh)S={phase:'setup'};if(v.phase==='lobby'||v.phase==='final')quitting=false;
+  if(fresh)S={phase:'setup',map:v.map,grade:v.grade};if(v.phase==='lobby'||v.phase==='final')quitting=false;
   const at=id=>ps.findIndex(p=>p.id===id),places=Array(v.rounds);places[v.r]=v.place;
-  Object.assign(S,{phase:v.phase==='lobby'?'setup':v.phase,n:ps.length,ids:ps.map(p=>p.id),names:ps.map(p=>p.name),limit:v.limit,played:v.played,pts:ps.map(p=>p.pts),wins:ps.map(p=>p.wins),km:ps.map(p=>p.km),shots:ps.map(p=>p.shots),
+  Object.assign(S,{phase:v.phase==='lobby'?'setup':v.phase,n:ps.length,ids:ps.map(p=>p.id),names:ps.map(p=>p.name),limit:v.limit,map:v.map,grade:v.grade,played:v.played,pts:ps.map(p=>p.pts),wins:ps.map(p=>p.wins),km:ps.map(p=>p.km),shots:ps.map(p=>p.shots),
     list:places,r:v.r,order:Object.keys(v.pins).map(at),pins:Object.fromEntries(Object.entries(v.pins).map(([id,q])=>[at(id),q])),scored:true,turn:0});
   if(fresh){
     aim=null;pinOut=null;clock=0;letGo();net.pins={};if(v.phase!=='reveal')rev=null;measure();
@@ -853,9 +934,9 @@ const saveName=()=>{try{localStorage.setItem('hit-or-miss.name',myName())}catch(
 $('name').onchange=saveName;
 const paintT2=seg('segT2',()=>T.tier,v=>{T.tier=v;paintAsked()}),paintR2=seg('segR2',()=>T.rounds,v=>T.rounds=v),paintL2=seg('segL2',()=>T.limit,v=>T.limit=v);
 document.querySelectorAll('.asked .btn').forEach(b=>b.onclick=()=>{asked.clear();setAsked()});paintAsked();
-$('bTable').onclick=()=>{paintT();paintR();paintL();show('setup')};
+$('bTable').onclick=()=>setup(false);
 $('bSetupBack').onclick=$('bJoinBack').onclick=$('bInvitedBack').onclick=()=>show('home');
-$('bSolo').onclick=()=>{S={...T,n:1,names:[myName()]};mode='solo';newGame()};
+$('bSolo').onclick=()=>setup(true);
 $('bHost').onclick=becomeHost;
 $('bJoin').onclick=()=>{setStatus('joinStatus','');show('join')};
 $('bInvite').onclick=$('bPhones').onclick=()=>{$('bPhones').hidden=true;openInvite()};
@@ -886,7 +967,6 @@ function relayout(){
   vTo=null;plates();dirty=true;
 }
 addEventListener('resize',relayout);
-{const d=window.HIT_OR_MISS_MAP;MAP={gb:mkPath(d.gb,true),other:mkPath(d.other,true),rivers:mkPath(d.rivers,false),lakes:mkPath(d.lakes,true)}}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{dirty=true});
 relayout();requestAnimationFrame(frame);
 </script>

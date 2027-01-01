@@ -12,7 +12,7 @@ Each toy's notes are in its `CLAUDE.md` or `HANDOVER.md`. Read them before makin
 | `arterial-britain` | **Built**: `python3 build.py` inlines the road data and fonts into `app.html` | Source, the road network and the script that made it from OS Open Roads (`prep.py`), fonts, tests |
 | `meadow-games` | **Built**: `python3 tools/build.py --site` writes `index.html` and `models.js` | Source for three apps (only Meadow Games is published), the CC0 animal models, tests |
 | `shared` | | Code that the built toys share: `lan.js` (LAN play over WebRTC and QR codes), the vendored QR libraries, `test/lan.mjs`, and `test/camera.mjs`, which checks the QR scanner's fallback and the warning about a refused camera |
-| `hit-or-miss` | **Built** by `build.mjs` | Source (`src/index.html` and `src/map-data.js`); handover notes; `tools/`, which make the map from Natural Earth; `tests/` |
+| `hit-or-miss` | **Built** by `build.mjs` | Source (`src/index.html`, and `src/map-data.js`, which `tools/build_map.py` makes from open map data); the lists of places (`tools/`); handover notes; `tests/` |
 | `bowling-bear` | **Built** by `build.mjs` | Source (`src/index.html` and `src/bear-model.js`); notes; the original table-mode handover (`handover/`); the bear model (CC BY 4.0) and `tools/build_toy_model.py`, which writes `src/bear-model.js`; the handover's tests |
 | `animals` | `static-assets/games/animals/` is **built** by `tools/build.mjs`, except `kit.js` | The alligator and honey badger (CC BY-NC 4.0) and the tiger, elephant and cat (CC BY 4.0) that the bear games offer besides the bear; notes, a viewer and the originals |
 | `bear-beat` | Edited in place | Notes; the bear model and `tools/build_toy_model.py`; tests |

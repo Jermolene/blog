@@ -35,10 +35,10 @@ try{
   assert.equal(await host.locator('#roster li').count(),4);await host.waitForTimeout(shots?500:0);await shot(host,'lobby');await shot(ann,'wait');
   await ann.waitForFunction(()=>net.guest.debug().ready>=1);
   await host.click('#bStart');
-  // the pin goes `deg` of longitude east of the answer
+  // the pin goes `deg` of longitude east of the edge of the answer
   const pin=async(pg,deg)=>{
     await pg.waitForFunction(()=>S.phase==='aim'&&cur()>=0&&!vTo);
-    await pg.evaluate(d=>{const p=place(),m=proj(p[2]+d,p[1]);view.cx=m[0];view.cy=m[1];dirty=true},deg);
+    await pg.evaluate(d=>{const east=(p,d)=>Math.max(...p[4].flatMap(a=>a.filter((v,i)=>!(i%2))))+d;const p=place(),m=proj(east(p,d),p[1]);view.cx=m[0];view.cy=m[1];dirty=true},deg);
     const {width,height}=pg.viewportSize();await pg.mouse.click(width/2,height/2);await pg.click('[data-act="lock"]');
   };
   const revealed=async pages=>{for(const pg of pages)await pg.waitForFunction(()=>rev&&rev.done&&!vTo)};

@@ -1,0 +1,309 @@
+# The places asked outside the UK, which build_map.py looks up in GeoNames (the most populous match in that country).
+# The UK's own places are in places_uk.txt.
+#   [map tier]   tier 1 is Famous, 2 is Obscure
+#   CC: Name, Name=name in GeoNames, *Name      a * puts a tier 1 place in the world's Famous set; the other tier 1
+#                                               places are the world's Obscure set
+[europe 1]
+GB: *London, *Edinburgh, Manchester, Glasgow, Cardiff, Belfast
+IE: *Dublin
+FR: *Paris, *Marseille, Lyon, Bordeaux, Nice, Toulouse
+ES: *Madrid, *Barcelona, Seville, Valencia, Bilbao
+PT: *Lisbon, Porto
+IT: *Rome, *Milan, Venice, Naples, Florence, Turin, Palermo
+DE: *Berlin, *Munich, *Hamburg, Frankfurt=Frankfurt am Main, Cologne
+NL: *Amsterdam, Rotterdam
+BE: *Brussels
+LU: Luxembourg
+CH: *Zürich, Geneva
+AT: *Vienna, Salzburg
+CZ: *Prague
+PL: *Warsaw, Kraków, Gdańsk
+HU: *Budapest
+RO: *Bucharest
+BG: Sofia
+GR: *Athens, Thessaloniki
+RS: Belgrade
+HR: Zagreb, Dubrovnik
+BA: Sarajevo
+DK: *Copenhagen
+SE: *Stockholm, Gothenburg
+NO: *Oslo, Bergen
+FI: *Helsinki
+IS: *Reykjavík
+EE: Tallinn
+LV: Riga
+LT: Vilnius
+UA: *Kyiv, Odesa
+BY: Minsk
+RU: *Moscow, *Saint Petersburg
+MT: Valletta
+MC: Monaco
+[europe 2]
+IE: Cork, Galway, Limerick
+FR: Strasbourg, Lille, Nantes, Brest, Montpellier, Dijon, Limoges, Ajaccio, Reims, Grenoble
+ES: Zaragoza, Málaga, Granada, A Coruña, Palma, Valladolid, Murcia, Badajoz
+PT: Faro, Coimbra, Braga
+IT: Bologna, Genoa, Verona, Bari, Catania, Cagliari, Trieste, Pisa
+DE: Dresden, Leipzig, Stuttgart, Nuremberg, Hanover, Bremen, Düsseldorf, Rostock, Freiburg=Freiburg
+NL: The Hague, Groningen, Maastricht
+BE: Antwerp, Bruges=Brugge, Liège
+CH: Bern, Basel, Lugano
+AT: Innsbruck, Graz
+CZ: Brno, Ostrava
+SK: Bratislava, Košice
+PL: Poznań, Wrocław, Łódź, Lublin, Szczecin
+HU: Debrecen, Szeged
+RO: Cluj-Napoca, Timișoara, Constanța, Iași
+BG: Varna, Plovdiv
+GR: Patras=Pátra, Heraklion=Irákleion
+RS: Novi Sad, Niš
+HR: Split
+SI: Ljubljana
+ME: Podgorica
+MK: Skopje
+AL: Tirana
+XK: Pristina
+MD: Chisinau
+DK: Aarhus, Odense, Aalborg
+SE: Malmö, Uppsala, Umeå, Kiruna
+NO: Trondheim, Stavanger, Tromsø
+FI: Turku, Tampere, Oulu, Rovaniemi
+IS: Akureyri
+EE: Tartu
+LT: Klaipėda
+UA: Lviv, Kharkiv, Dnipro, Zaporizhzhia
+BY: Gomel=Homyel'
+RU: Kaliningrad, Murmansk, Arkhangelsk, Nizhniy Novgorod, Volgograd, Samara, Kazan
+[africa 1]
+EG: *Cairo, Alexandria
+NG: *Lagos, Abuja
+KE: *Nairobi, Mombasa
+ZA: *Cape Town, *Johannesburg, Durban, Pretoria
+MA: *Casablanca, Marrakesh, Rabat
+ET: *Addis Ababa
+GH: *Accra
+SN: *Dakar
+CD: *Kinshasa
+AO: Luanda
+TN: *Tunis
+DZ: *Algiers
+LY: Tripoli
+SD: *Khartoum
+TZ: Dar es Salaam, Zanzibar
+UG: Kampala
+ZW: Harare
+ZM: Lusaka
+MZ: Maputo
+MG: *Antananarivo
+SO: Mogadishu
+CI: Abidjan
+ML: Bamako, Timbuktu
+NA: Windhoek
+BW: Gaborone
+RW: Kigali
+[africa 2]
+EG: Luxor, Aswan, Port Said
+MA: Fez=Fes, Tangier, Agadir
+DZ: Oran, Constantine, Tamanrasset
+TN: Sfax
+LY: Benghazi, Sabha=Sabhā
+MR: Nouakchott, Nouadhibou
+NE: Niamey, Agadez
+TD: N'Djamena
+NG: Kano, Port Harcourt, Ibadan, Maiduguri
+CM: Douala, Yaoundé
+GA: Libreville
+CG: Brazzaville, Pointe-Noire
+CD: Lubumbashi, Kisangani, Goma, Mbuji-Mayi
+GH: Kumasi, Tamale
+BF: Ouagadougou, Bobo-Dioulasso
+CI: Yamoussoukro
+TG: Lomé
+BJ: Cotonou
+SL: Freetown
+LR: Monrovia
+GN: Conakry
+GM: Banjul
+GW: Bissau
+ML: Gao
+SN: Saint-Louis, Ziguinchor
+ER: Asmara
+DJ: Djibouti
+SS: Juba
+SD: Port Sudan
+ET: Dire Dawa, Gondar
+SO: Hargeysa, Kismayo
+KE: Kisumu
+TZ: Arusha, Dodoma, Mwanza
+UG: Gulu
+BI: Bujumbura
+MW: Lilongwe, Blantyre
+ZM: Livingstone, Ndola
+ZW: Bulawayo
+MZ: Beira, Nampula
+MG: Toamasina, Toliara
+ZA: Bloemfontein, Gqeberha, Kimberley, East London
+LS: Maseru
+SZ: Mbabane
+NA: Walvis Bay
+AO: Huambo, Lobito
+CF: Bangui
+GQ: Malabo
+BW: Maun, Francistown
+[asia 1]
+CN: *Beijing, *Shanghai, Guangzhou, Shenzhen, *Chengdu, Xi'an, Wuhan
+HK: *Hong Kong
+TW: *Taipei
+MN: *Ulaanbaatar=Ulan Bator
+KR: *Seoul, Busan
+KP: Pyongyang
+JP: *Tokyo, *Osaka, Kyoto, Hiroshima, Sapporo
+PH: *Manila
+VN: *Hanoi, Ho Chi Minh City
+TH: *Bangkok
+KH: Phnom Penh
+MM: Yangon
+MY: *Kuala Lumpur
+SG: *Singapore
+ID: *Jakarta
+IN: *Mumbai, *Delhi, *Kolkata, *Chennai, Bengaluru, Hyderabad
+LK: Colombo
+BD: *Dhaka
+NP: *Kathmandu
+PK: *Karachi, Lahore, Islamabad
+AF: *Kabul
+IR: *Tehran
+IQ: *Baghdad
+SA: *Riyadh, Jeddah, Mecca
+AE: *Dubai, Abu Dhabi
+QA: Doha
+KW: Kuwait City
+OM: Muscat
+YE: Sanaa
+SY: Damascus
+LB: Beirut
+JO: Amman
+IL: *Jerusalem, Tel Aviv
+TR: *Istanbul, Ankara
+GE: Tbilisi
+AZ: Baku
+AM: Yerevan
+UZ: *Tashkent, Samarkand=Samarqand
+KZ: Almaty
+RU: Novosibirsk, *Vladivostok
+[asia 2]
+CN: Chongqing, Harbin, Ürümqi, Lhasa, Kunming, Qingdao, Nanjing, Lanzhou, Haikou, Dalian, Kashgar=Kashi, Hohhot
+TW: Kaohsiung
+JP: Nagasaki, Fukuoka, Sendai, Naha, Nagoya, Niigata
+PH: Cebu City, Davao, Zamboanga
+VN: Da Nang, Huế
+LA: Vientiane, Luang Prabang
+TH: Chiang Mai, Phuket
+KH: Siem Reap=Siem Reap
+MM: Mandalay
+MY: George Town, Kuching, Kota Kinabalu
+BN: Bandar Seri Begawan
+ID: Surabaya, Medan, Makassar, Denpasar, Balikpapan, Jayapura, Kupang
+TL: Dili
+IN: Jaipur, Ahmedabad, Varanasi, Kochi, Srinagar, Guwahati, Nagpur, Amritsar, Visakhapatnam
+LK: Kandy, Jaffna
+BD: Chittagong
+BT: Thimphu
+MV: Male
+PK: Quetta, Peshawar
+AF: Kandahar, Herat
+IR: Isfahan, Shiraz, Mashhad, Tabriz
+IQ: Basra, Mosul
+SA: Medina, Tabuk, Dammam
+BH: Manama
+OM: Salalah=Şalālah
+YE: Aden
+SY: Aleppo
+JO: Aqaba
+CY: Nicosia
+TR: Antalya, Trabzon, Izmir, Diyarbakır
+TM: Ashgabat
+TJ: Dushanbe
+KG: Bishkek, Osh
+UZ: Bukhara
+KZ: Astana, Aktau
+RU: Yekaterinburg, Irkutsk, Yakutsk, Omsk, Norilsk, Magadan, Petropavlovsk-Kamchatsky
+[northamerica 1]
+US: *New York=New York City, *Los Angeles, *Chicago, *Miami, *San Francisco, *Washington, *Seattle, Boston, *New Orleans, Las Vegas, Houston, Dallas, Atlanta, Denver, Philadelphia, Detroit, San Diego, Phoenix, Anchorage, Salt Lake City, Minneapolis, St. Louis, Nashville
+CA: *Toronto, *Vancouver, *Montreal=Montréal, Ottawa, Calgary, Quebec City=Québec, Winnipeg, Halifax
+MX: *Mexico City, Cancún, Tijuana, Acapulco=Acapulco de Juárez, Guadalajara, Monterrey
+CU: *Havana
+JM: *Kingston
+HT: Port-au-Prince
+DO: Santo Domingo
+PR: San Juan
+BS: Nassau
+GT: *Guatemala City
+CR: San José
+PA: *Panama City=Panamá
+GL: *Nuuk
+[northamerica 2]
+US: Portland (Oregon)=Portland@OR, Austin, San Antonio, El Paso, Albuquerque, Santa Fe, Tucson, Boise, Billings, Fargo, Omaha, Kansas City=Kansas City@MO, Oklahoma City, Memphis, Birmingham (Alabama)=Birmingham@AL, Charleston (South Carolina)=Charleston@SC, Savannah, Jacksonville, Tampa, Key West, Charlotte, Pittsburgh, Cleveland, Cincinnati, Indianapolis, Milwaukee, Buffalo, Portland (Maine)=Portland@ME, Fairbanks, Juneau, Spokane, Reno, Duluth
+CA: Edmonton, Regina, Saskatoon, Thunder Bay, St. John's=St. John's, Victoria, Whitehorse, Yellowknife, Fredericton, Churchill, Iqaluit
+MX: Mérida, Veracruz, Oaxaca=Oaxaca, Chihuahua, La Paz, Mazatlán, Puebla
+CU: Santiago de Cuba
+HT: Cap-Haïtien
+BB: Bridgetown
+TT: Port of Spain
+MQ: Fort-de-France
+LC: Castries
+CW: Willemstad
+BM: Hamilton (Bermuda)=Hamilton
+BZ: Belmopan, Belize City
+HN: Tegucigalpa
+SV: San Salvador
+NI: Managua
+CR: Limón
+GL: Ilulissat
+[southamerica 1]
+BR: *Rio de Janeiro, *São Paulo, *Brasília, Salvador, Manaus, Recife, Fortaleza, Porto Alegre, Belém, Belo Horizonte, Curitiba
+AR: *Buenos Aires, *Ushuaia, Córdoba, Mendoza, Rosario
+CL: *Santiago, Valparaíso, Punta Arenas
+PE: *Lima, Cusco, Arequipa
+BO: *La Paz, Sucre
+CO: *Bogotá, Medellín, Cartagena, Cali
+EC: *Quito, Guayaquil
+VE: *Caracas, Maracaibo
+UY: *Montevideo
+PY: *Asunción
+GY: Georgetown
+SR: Paramaribo
+GF: Cayenne
+FK: Stanley
+[southamerica 2]
+BR: Natal, São Luís, Cuiabá, Campo Grande, Goiânia, Florianópolis, Porto Velho, Rio Branco, Boa Vista, Santarém, Macapá, Teresina, Vitória, Maceió, Ribeirão Preto, Foz do Iguaçu
+AR: Salta, San Miguel de Tucumán, Bahía Blanca, Mar del Plata, Neuquén, San Carlos de Bariloche, Comodoro Rivadavia, Río Gallegos, Posadas, Corrientes
+CL: Antofagasta, Arica, Concepción, Puerto Montt, La Serena, Temuco, Calama
+PE: Iquitos, Trujillo, Piura, Puno, Tacna
+BO: Santa Cruz de la Sierra, Cochabamba, Potosí, Oruro
+CO: Barranquilla, Bucaramanga, Pasto, Leticia, Santa Marta
+EC: Cuenca, Manta
+VE: Valencia, Barquisimeto, Ciudad Guayana, Mérida, Maracay
+UY: Salto, Punta del Este
+PY: Ciudad del Este
+GY: Linden
+[oceania 1]
+AU: *Sydney, *Melbourne, *Brisbane, *Perth, *Adelaide, *Darwin, *Canberra, Hobart, Cairns, *Alice Springs, Gold Coast, Newcastle
+NZ: *Auckland, *Wellington, *Christchurch, Queenstown, Dunedin
+PG: *Port Moresby
+FJ: *Suva
+WS: Apia
+TO: Nuku‘alofa
+SB: Honiara
+VU: Port Vila=Port-Vila
+NC: Nouméa
+[oceania 2]
+AU: Townsville, Rockhampton, Mackay, Broome, Geraldton, Kalgoorlie=Kalgoorlie, Albany, Bunbury, Port Hedland=Port Hedland, Mount Isa, Broken Hill, Ballarat, Bendigo, Geelong, Wollongong, Toowoomba, Dubbo, Wagga Wagga, Albury, Launceston, Mount Gambier, Whyalla, Port Augusta, Mildura, Coffs Harbour, Karratha
+NZ: Hamilton, Tauranga, Rotorua, Napier, New Plymouth, Palmerston North, Nelson, Invercargill, Whangarei, Gisborne, Timaru
+PG: Lae, Madang, Rabaul=Kokopo, Wewak, Mount Hagen
+FJ: Labasa, Nadi
+[world 1]
+US: *Honolulu
+[world 2]
+MU: Port Louis
+CV: Praia

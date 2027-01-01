@@ -28,15 +28,15 @@ async function game(n,width,height){
         assert.ok(c.s>a.s*1.8,label+': a pinch did not zoom');assert.equal(c.aim,null,label+': a pinch dropped a pin');
         if(n===2){await pg.setViewportSize({width:height,height:width});await pg.setViewportSize({width,height});await pg.waitForTimeout(150)}
       }
-      // player 1 is nearest every time, then 2, and so on; the map is centred on the spot so that nothing covers it
-      await pg.evaluate(()=>{const p=place(),i=cur();window.__at=proj(p[2]+.2*(i+1),p[1]);view.cx=__at[0];view.cy=__at[1];dirty=true});
+      // beyond the place's eastern edge, where player 1 is nearest every time, then 2, and so on; the map is centred on the spot so that nothing covers it
+      await pg.evaluate(()=>{const east=(p,d)=>Math.max(...p[4].flatMap(a=>a.filter((v,i)=>!(i%2))))+d;const p=place(),i=cur();window.__at=proj(east(p,.2*(i+1)),p[1]);view.cx=__at[0];view.cy=__at[1];dirty=true});
       await pg.mouse.click(width/2,height/2);
       await pg.waitForSelector('[data-act="lock"]');if(r===0&&t===n-1)await shot('aim');
       await pg.evaluate(()=>document.querySelector('[data-act="lock"]').click());
     }
     await pg.waitForFunction(()=>rev&&rev.done&&!vTo);
     const d=await pg.evaluate(()=>S.order.map(i=>rev.items.find(q=>q.i===i)).sort((a,b)=>a.i-b.i).map(q=>q.d));
-    assert.deepEqual(d,[...d].sort((a,b)=>a-b),label);assert.ok(d[0]>8&&d[0]<16,label+': '+d[0]+' km');
+    assert.deepEqual(d,[...d].sort((a,b)=>a-b),label);assert.ok(d[0]>8&&d[0]<25,label+': '+d[0]+' km');
     if(r===0)await shot('reveal');
     await pg.evaluate(()=>document.querySelector('[data-act="next"]').click());
   }
