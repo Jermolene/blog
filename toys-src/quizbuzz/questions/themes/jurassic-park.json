@@ -1,0 +1,1470 @@
+{
+  "code": "jurassic",
+  "category": "Jurassic Park",
+  "questions": [
+    {
+      "id": "jp-01",
+      "subcategory": "People",
+      "question": "Who played Alan Grant in Jurassic Park?",
+      "answer": "Sam Neill",
+      "wrong": [
+        "Harrison Ford",
+        "Kurt Russell",
+        "William Hurt"
+      ],
+      "d": 1
+    },
+    {
+      "id": "jp-02",
+      "subcategory": "People",
+      "question": "Who played Ellie Sattler in Jurassic Park?",
+      "answer": "Laura Dern",
+      "wrong": [
+        "Helen Hunt",
+        "Juliette Binoche",
+        "Robin Wright"
+      ],
+      "d": 1
+    },
+    {
+      "id": "jp-03",
+      "subcategory": "People",
+      "question": "Who played Ian Malcolm in Jurassic Park?",
+      "answer": "Jeff Goldblum",
+      "wrong": [
+        "Kevin Pollak",
+        "Tim Curry",
+        "Judd Nelson"
+      ],
+      "d": 1
+    },
+    {
+      "id": "jp-04",
+      "subcategory": "People",
+      "question": "Which British actor and director played John Hammond, the park’s owner?",
+      "answer": "Richard Attenborough",
+      "wrong": [
+        "Anthony Hopkins",
+        "Ian Holm",
+        "Kenneth Branagh"
+      ],
+      "d": 1
+    },
+    {
+      "id": "jp-05",
+      "subcategory": "People",
+      "question": "Who played Ray Arnold, the park’s chain-smoking chief engineer?",
+      "answer": "Samuel L. Jackson",
+      "wrong": [
+        "Morgan Freeman",
+        "Denzel Washington",
+        "Laurence Fishburne"
+      ],
+      "d": 1
+    },
+    {
+      "id": "jp-06",
+      "subcategory": "People",
+      "question": "Who played Dennis Nedry, the park’s disgruntled computer programmer?",
+      "answer": "Wayne Knight",
+      "wrong": [
+        "John Goodman",
+        "Jason Alexander",
+        "John Candy"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-07",
+      "subcategory": "People",
+      "question": "Which British actor played the game warden, Robert Muldoon?",
+      "answer": "Bob Peck",
+      "wrong": [
+        "Pete Postlethwaite",
+        "Sean Bean",
+        "Bob Hoskins"
+      ],
+      "d": 3
+    },
+    {
+      "id": "jp-08",
+      "subcategory": "People",
+      "question": "Who played Lex, the girl stranded in Jurassic Park?",
+      "answer": "Ariana Richards",
+      "wrong": [
+        "Christina Ricci",
+        "Kirsten Dunst",
+        "Anna Chlumsky"
+      ],
+      "d": 3
+    },
+    {
+      "id": "jp-09",
+      "subcategory": "People",
+      "question": "Who played Tim, the boy stranded in Jurassic Park?",
+      "answer": "Joseph Mazzello",
+      "wrong": [
+        "Elijah Wood",
+        "Macaulay Culkin",
+        "Haley Joel Osment"
+      ],
+      "d": 3
+    },
+    {
+      "id": "jp-10",
+      "subcategory": "People",
+      "question": "Who played Dr Henry Wu, the park’s chief geneticist?",
+      "answer": "BD Wong",
+      "wrong": [
+        "George Takei",
+        "John Cho",
+        "Jason Scott Lee"
+      ],
+      "d": 3
+    },
+    {
+      "id": "jp-11",
+      "subcategory": "People",
+      "question": "What does Alan Grant do for a living?",
+      "answer": "He is a palaeontologist",
+      "wrong": [
+        "He is an archaeologist",
+        "He is a zookeeper",
+        "He is a geologist"
+      ],
+      "d": 1
+    },
+    {
+      "id": "jp-12",
+      "subcategory": "People",
+      "question": "Dr Ellie Sattler is an expert on prehistoric what?",
+      "answer": "Plants",
+      "wrong": [
+        "Insects",
+        "Birds",
+        "Fish"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-13",
+      "subcategory": "People",
+      "question": "Which branch of mathematics is Ian Malcolm’s speciality?",
+      "answer": "Chaos theory",
+      "wrong": [
+        "Game theory",
+        "Number theory",
+        "Set theory"
+      ],
+      "d": 1
+    },
+    {
+      "id": "jp-14",
+      "subcategory": "People",
+      "question": "What is Donald Gennaro’s profession in Jurassic Park?",
+      "answer": "Lawyer",
+      "wrong": [
+        "Accountant",
+        "Journalist",
+        "Architect"
+      ],
+      "d": 1
+    },
+    {
+      "id": "jp-15",
+      "subcategory": "People",
+      "question": "What colour are Ian Malcolm’s clothes in Jurassic Park?",
+      "answer": "Black",
+      "wrong": [
+        "White",
+        "Khaki",
+        "Blue"
+      ],
+      "d": 1
+    },
+    {
+      "id": "jp-16",
+      "subcategory": "People",
+      "question": "What colour is the outfit John Hammond wears in Jurassic Park?",
+      "answer": "White",
+      "wrong": [
+        "Green",
+        "Red",
+        "Brown"
+      ],
+      "d": 1
+    },
+    {
+      "id": "jp-17",
+      "subcategory": "People",
+      "question": "How are Lex and Tim related to John Hammond?",
+      "answer": "They are his grandchildren",
+      "wrong": [
+        "They are his children",
+        "They are his godchildren",
+        "They are his great-nephews"
+      ],
+      "d": 1
+    },
+    {
+      "id": "jp-18",
+      "subcategory": "People",
+      "question": "Which of Lex’s skills gets the park working again?",
+      "answer": "Using computers",
+      "wrong": [
+        "Picking locks",
+        "Mending radios",
+        "Climbing"
+      ],
+      "d": 1
+    },
+    {
+      "id": "jp-19",
+      "subcategory": "People",
+      "question": "What does Lex never eat?",
+      "answer": "Meat",
+      "wrong": [
+        "Chocolate",
+        "Cheese",
+        "Bread"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-20",
+      "subcategory": "People",
+      "question": "At the start of Jurassic Park, what does Alan Grant dislike?",
+      "answer": "Children",
+      "wrong": [
+        "Birds",
+        "Museums",
+        "Sunshine"
+      ],
+      "d": 1
+    },
+    {
+      "id": "jp-21",
+      "subcategory": "People",
+      "question": "Hammond says he brings scientists, but what does he say Gennaro brings?",
+      "answer": "A rock star",
+      "wrong": [
+        "A clown",
+        "A gambler",
+        "A fortune teller"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-22",
+      "subcategory": "People",
+      "question": "Which country did John Hammond come from?",
+      "answer": "Scotland",
+      "wrong": [
+        "Ireland",
+        "Australia",
+        "Canada"
+      ],
+      "d": 1
+    },
+    {
+      "id": "jp-23",
+      "subcategory": "People",
+      "question": "What was the first attraction John Hammond ever built?",
+      "answer": "A flea circus",
+      "wrong": [
+        "A ghost train",
+        "A waxworks",
+        "A puppet theatre"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-24",
+      "subcategory": "People",
+      "question": "Hammond tells Ellie about his early show on which London street?",
+      "answer": "Petticoat Lane",
+      "wrong": [
+        "Carnaby Street",
+        "Brick Lane",
+        "Portobello Road"
+      ],
+      "d": 3
+    },
+    {
+      "id": "jp-25",
+      "subcategory": "People",
+      "question": "What is the name of the man who bribes Dennis Nedry?",
+      "answer": "Dodgson",
+      "wrong": [
+        "Harding",
+        "Ludlow",
+        "Regis"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-26",
+      "subcategory": "People",
+      "question": "What is Dr Harding’s job at the park?",
+      "answer": "Vet",
+      "wrong": [
+        "Chef",
+        "Pilot",
+        "Tour guide"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-27",
+      "subcategory": "People",
+      "question": "How long had the actor playing Hammond gone without an acting role?",
+      "answer": "14 years",
+      "wrong": [
+        "2 years",
+        "5 years",
+        "30 years"
+      ],
+      "d": 3
+    },
+    {
+      "id": "jp-28",
+      "subcategory": "Story & Lines",
+      "question": "What is the name of the island in Jurassic Park?",
+      "answer": "Isla Nublar",
+      "wrong": [
+        "Isla Bonita",
+        "Isla Blanca",
+        "Isla Perdida"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-29",
+      "subcategory": "Story & Lines",
+      "question": "Off the coast of which country is Jurassic Park?",
+      "answer": "Costa Rica",
+      "wrong": [
+        "Mexico",
+        "Ecuador",
+        "Brazil"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-30",
+      "subcategory": "Story & Lines",
+      "question": "Which insects gave the park’s scientists dinosaur blood?",
+      "answer": "Mosquitoes",
+      "wrong": [
+        "Wasps",
+        "Beetles",
+        "Dragonflies"
+      ],
+      "d": 1
+    },
+    {
+      "id": "jp-31",
+      "subcategory": "Story & Lines",
+      "question": "In what had the blood-filled insects been preserved?",
+      "answer": "Amber",
+      "wrong": [
+        "Ice",
+        "Tar",
+        "Salt"
+      ],
+      "d": 1
+    },
+    {
+      "id": "jp-32",
+      "subcategory": "Story & Lines",
+      "question": "The gaps in the dinosaurs’ genetic code were filled using which animals?",
+      "answer": "Frogs",
+      "wrong": [
+        "Chickens",
+        "Lizards",
+        "Crocodiles"
+      ],
+      "d": 1
+    },
+    {
+      "id": "jp-33",
+      "subcategory": "Story & Lines",
+      "question": "How did the scientists try to stop the dinosaurs breeding?",
+      "answer": "They made them all female",
+      "wrong": [
+        "They kept them all apart",
+        "They kept them all cold",
+        "They kept them all asleep"
+      ],
+      "d": 1
+    },
+    {
+      "id": "jp-34",
+      "subcategory": "Story & Lines",
+      "question": "What does Grant find in the wild that proves the scientists wrong?",
+      "answer": "Hatched eggs",
+      "wrong": [
+        "A shed skin",
+        "Feathers",
+        "A cave painting"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-35",
+      "subcategory": "Story & Lines",
+      "question": "Which cartoon character explains how the dinosaurs were cloned?",
+      "answer": "Mr DNA",
+      "wrong": [
+        "Dr Dino",
+        "Captain Clone",
+        "Professor Gene"
+      ],
+      "d": 1
+    },
+    {
+      "id": "jp-36",
+      "subcategory": "Story & Lines",
+      "question": "In what does Dennis Nedry hide the stolen embryos?",
+      "answer": "A shaving foam can",
+      "wrong": [
+        "A lunch box",
+        "A camera",
+        "A hollow book"
+      ],
+      "d": 1
+    },
+    {
+      "id": "jp-37",
+      "subcategory": "Story & Lines",
+      "question": "How much is Nedry promised for stealing all the embryos?",
+      "answer": "$1.5 million",
+      "wrong": [
+        "$50,000",
+        "$10 million",
+        "$100 million"
+      ],
+      "d": 3
+    },
+    {
+      "id": "jp-38",
+      "subcategory": "Story & Lines",
+      "question": "What does Nedry’s computer say that Arnold has forgotten?",
+      "answer": "The magic word",
+      "wrong": [
+        "The secret number",
+        "The golden key",
+        "The special knock"
+      ],
+      "d": 1
+    },
+    {
+      "id": "jp-39",
+      "subcategory": "Story & Lines",
+      "question": "“I know this!” says Lex of the park’s computers. Which system is it?",
+      "answer": "Unix",
+      "wrong": [
+        "Windows",
+        "DOS",
+        "BASIC"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-40",
+      "subcategory": "Story & Lines",
+      "question": "What do Hammond and Ellie eat together while the power is off?",
+      "answer": "Ice cream",
+      "wrong": [
+        "Jelly",
+        "Trifle",
+        "Cheesecake"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-41",
+      "subcategory": "Story & Lines",
+      "question": "On the car’s dashboard, what trembles as the T. rex approaches?",
+      "answer": "A cup of water",
+      "wrong": [
+        "A compass",
+        "A pair of glasses",
+        "A torch"
+      ],
+      "d": 1
+    },
+    {
+      "id": "jp-42",
+      "subcategory": "Story & Lines",
+      "question": "What does Malcolm wave to distract the T. rex?",
+      "answer": "A flare",
+      "wrong": [
+        "His jacket",
+        "A flag",
+        "An umbrella"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-43",
+      "subcategory": "Story & Lines",
+      "question": "Where does Gennaro hide from the T. rex?",
+      "answer": "In a toilet",
+      "wrong": [
+        "Under a car",
+        "Up a tree",
+        "In a cave"
+      ],
+      "d": 1
+    },
+    {
+      "id": "jp-44",
+      "subcategory": "Story & Lines",
+      "question": "Which animal is put out as the T. rex’s lunch on the tour?",
+      "answer": "A goat",
+      "wrong": [
+        "A sheep",
+        "A pig",
+        "A horse"
+      ],
+      "d": 1
+    },
+    {
+      "id": "jp-45",
+      "subcategory": "Story & Lines",
+      "question": "Which animal is lowered by harness into the raptors’ pen?",
+      "answer": "A cow",
+      "wrong": [
+        "A pig",
+        "A deer",
+        "A llama"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-46",
+      "subcategory": "Story & Lines",
+      "question": "In which room do two raptors hunt Lex and Tim?",
+      "answer": "The kitchen",
+      "wrong": [
+        "The library",
+        "The cinema",
+        "The garage"
+      ],
+      "d": 1
+    },
+    {
+      "id": "jp-47",
+      "subcategory": "Story & Lines",
+      "question": "Which words are on the banner that falls in the final fight?",
+      "answer": "When Dinosaurs Ruled the Earth",
+      "wrong": [
+        "The Land That Time Forgot",
+        "One Million Years BC",
+        "The Land Before Time"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-48",
+      "subcategory": "Story & Lines",
+      "question": "How do the survivors leave the island?",
+      "answer": "By helicopter",
+      "wrong": [
+        "By submarine",
+        "By hot-air balloon",
+        "By speedboat"
+      ],
+      "d": 1
+    },
+    {
+      "id": "jp-49",
+      "subcategory": "Story & Lines",
+      "question": "Where do Grant, Lex and Tim spend the night?",
+      "answer": "Up a tree",
+      "wrong": [
+        "In a cave",
+        "In a tent",
+        "On a boat"
+      ],
+      "d": 1
+    },
+    {
+      "id": "jp-50",
+      "subcategory": "Story & Lines",
+      "question": "What does Grant pretend when he grabs the fence wires?",
+      "answer": "That he’s being electrocuted",
+      "wrong": [
+        "That he’s stuck",
+        "That he’s asleep",
+        "That he’s been bitten"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-51",
+      "subcategory": "Story & Lines",
+      "question": "Who gets a shock while climbing down the fence?",
+      "answer": "Tim",
+      "wrong": [
+        "Lex",
+        "Alan Grant",
+        "Ellie Sattler"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-52",
+      "subcategory": "Story & Lines",
+      "question": "What does Grant finally tell Hammond he has decided not to do?",
+      "answer": "Endorse the park",
+      "wrong": [
+        "Send a bill",
+        "Go home",
+        "Write a book"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-53",
+      "subcategory": "Story & Lines",
+      "question": "In which US state are Grant and Ellie digging when Hammond finds them?",
+      "answer": "Montana",
+      "wrong": [
+        "Texas",
+        "Alaska",
+        "Florida"
+      ],
+      "d": 3
+    },
+    {
+      "id": "jp-54",
+      "subcategory": "Story & Lines",
+      "question": "Which drink does Hammond open when he first meets Grant?",
+      "answer": "Champagne",
+      "wrong": [
+        "Whisky",
+        "Lemonade",
+        "Beer"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-55",
+      "subcategory": "Story & Lines",
+      "question": "For how many more years does Hammond offer to fund Grant’s dig?",
+      "answer": "Three",
+      "wrong": [
+        "One",
+        "Ten",
+        "Twenty"
+      ],
+      "d": 3
+    },
+    {
+      "id": "jp-56",
+      "subcategory": "Story & Lines",
+      "question": "What does Nedry lose in the mud after crashing his Jeep?",
+      "answer": "His glasses",
+      "wrong": [
+        "His boots",
+        "His wallet",
+        "His watch"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-57",
+      "subcategory": "Story & Lines",
+      "question": "Where is Nedry heading when he crashes his Jeep?",
+      "answer": "The docks",
+      "wrong": [
+        "The airport",
+        "The hotel",
+        "The zoo"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-58",
+      "subcategory": "Story & Lines",
+      "question": "What cuts the tour of the park short?",
+      "answer": "A tropical storm",
+      "wrong": [
+        "An earthquake",
+        "A volcano",
+        "A forest fire"
+      ],
+      "d": 1
+    },
+    {
+      "id": "jp-59",
+      "subcategory": "Story & Lines",
+      "question": "Which make of car takes visitors on the park’s tour?",
+      "answer": "Ford",
+      "wrong": [
+        "Toyota",
+        "Land Rover",
+        "Volvo"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-60",
+      "subcategory": "Story & Lines",
+      "question": "What is special about the cars on the park’s tour?",
+      "answer": "They drive themselves",
+      "wrong": [
+        "They can float",
+        "They have six wheels",
+        "They have glass floors"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-61",
+      "subcategory": "Story & Lines",
+      "question": "Which part of his body does Ian Malcolm injure?",
+      "answer": "His leg",
+      "wrong": [
+        "His arm",
+        "His nose",
+        "His shoulder"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-62",
+      "subcategory": "Story & Lines",
+      "question": "What does a plant-eating dinosaur do to Lex after her night outdoors?",
+      "answer": "Sneezes on her",
+      "wrong": [
+        "Steals her hat",
+        "Tickles her",
+        "Carries her away"
+      ],
+      "d": 1
+    },
+    {
+      "id": "jp-63",
+      "subcategory": "Story & Lines",
+      "question": "What does Ellie go to the maintenance shed to switch back on?",
+      "answer": "The electricity",
+      "wrong": [
+        "The water",
+        "The sprinklers",
+        "The music"
+      ],
+      "d": 1
+    },
+    {
+      "id": "jp-64",
+      "subcategory": "Story & Lines",
+      "question": "Without which substance should the park’s dinosaurs die?",
+      "answer": "Lysine",
+      "wrong": [
+        "Iodine",
+        "Caffeine",
+        "Calcium"
+      ],
+      "d": 3
+    },
+    {
+      "id": "jp-65",
+      "subcategory": "Story & Lines",
+      "question": "What does Grant use to scare a boy at the dig?",
+      "answer": "A fossil claw",
+      "wrong": [
+        "A rubber snake",
+        "A skull",
+        "A live spider"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-66",
+      "subcategory": "Story & Lines",
+      "question": "A boy at the dig says a raptor looks like a six-foot what?",
+      "answer": "Turkey",
+      "wrong": [
+        "Lizard",
+        "Parrot",
+        "Kangaroo"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-67",
+      "subcategory": "Story & Lines",
+      "question": "Hammond carries a prehistoric insect set into the top of what?",
+      "answer": "His walking stick",
+      "wrong": [
+        "His pipe",
+        "His umbrella",
+        "His hat"
+      ],
+      "d": 1
+    },
+    {
+      "id": "jp-68",
+      "subcategory": "Story & Lines",
+      "question": "Which birds does Grant watch from the air at the end?",
+      "answer": "Pelicans",
+      "wrong": [
+        "Flamingos",
+        "Parrots",
+        "Swans"
+      ],
+      "d": 3
+    },
+    {
+      "id": "jp-69",
+      "subcategory": "Story & Lines",
+      "question": "Complete Ian Malcolm’s famous line: “Life, uh…”",
+      "answer": "finds a way",
+      "wrong": [
+        "goes on",
+        "is a gamble",
+        "is too short"
+      ],
+      "d": 1
+    },
+    {
+      "id": "jp-70",
+      "subcategory": "Story & Lines",
+      "question": "What does John Hammond keep boasting about his park?",
+      "answer": "“Spared no expense”",
+      "wrong": [
+        "“Money well spent”",
+        "“Only the best”",
+        "“Fun for everyone”"
+      ],
+      "d": 1
+    },
+    {
+      "id": "jp-71",
+      "subcategory": "Story & Lines",
+      "question": "Ray Arnold’s catchphrase is “Hold on to your…” what?",
+      "answer": "Butts",
+      "wrong": [
+        "Hats",
+        "Horses",
+        "Seats"
+      ],
+      "d": 1
+    },
+    {
+      "id": "jp-72",
+      "subcategory": "Story & Lines",
+      "question": "What are Robert Muldoon’s last words, as a raptor outwits him?",
+      "answer": "“Clever girl”",
+      "wrong": [
+        "“Good dog”",
+        "“Not again”",
+        "“Nice try”"
+      ],
+      "d": 1
+    },
+    {
+      "id": "jp-73",
+      "subcategory": "Story & Lines",
+      "question": "With the T. rex chasing the Jeep, Malcolm mutters “Must go…” what?",
+      "answer": "Faster",
+      "wrong": [
+        "Home",
+        "Left",
+        "Sideways"
+      ],
+      "d": 1
+    },
+    {
+      "id": "jp-74",
+      "subcategory": "Story & Lines",
+      "question": "At the park’s giant gates, who does Malcolm ask if they have inside?",
+      "answer": "King Kong",
+      "wrong": [
+        "Godzilla",
+        "Dracula",
+        "Moby-Dick"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-75",
+      "subcategory": "Story & Lines",
+      "question": "Malcolm says the scientists asked if they could, but not if they what?",
+      "answer": "Should",
+      "wrong": [
+        "Would",
+        "Might",
+        "Did"
+      ],
+      "d": 1
+    },
+    {
+      "id": "jp-76",
+      "subcategory": "Story & Lines",
+      "question": "Which ride does Malcolm say wouldn’t eat the tourists if it broke down?",
+      "answer": "Pirates of the Caribbean",
+      "wrong": [
+        "Space Mountain",
+        "The Haunted Mansion",
+        "The Jungle Cruise"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-77",
+      "subcategory": "Story & Lines",
+      "question": "“Dinosaurs eat man…” How does Ellie finish the thought?",
+      "answer": "“Woman inherits the Earth”",
+      "wrong": [
+        "“Woman saves the day”",
+        "“Woman goes home”",
+        "“Woman eats dinosaur”"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-78",
+      "subcategory": "Story & Lines",
+      "question": "“We’re out of a job,” says Grant. “Don’t you mean…” what?",
+      "answer": "“Extinct”",
+      "wrong": [
+        "“Retired”",
+        "“Sacked”",
+        "“Outnumbered”"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-79",
+      "subcategory": "Story & Lines",
+      "question": "What does Ian Malcolm say he hates being all the time?",
+      "answer": "Right",
+      "wrong": [
+        "Late",
+        "Hungry",
+        "Ignored"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-80",
+      "subcategory": "Story & Lines",
+      "question": "“Our lives are in your hands, and you have…” what, asks Hammond?",
+      "answer": "Butterfingers",
+      "wrong": [
+        "Cold feet",
+        "Two left feet",
+        "Greasy palms"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-81",
+      "subcategory": "Story & Lines",
+      "question": "Grant says the T. rex doesn’t want to be fed. What does it want?",
+      "answer": "To hunt",
+      "wrong": [
+        "To sleep",
+        "To play",
+        "To be alone"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-82",
+      "subcategory": "Story & Lines",
+      "question": "Which other park does Hammond say had nothing working when it opened?",
+      "answer": "Disneyland",
+      "wrong": [
+        "Alton Towers",
+        "Legoland",
+        "SeaWorld"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-83",
+      "subcategory": "Story & Lines",
+      "question": "Finish the film’s slogan: “An adventure 65 million years in the…” what?",
+      "answer": "Making",
+      "wrong": [
+        "Waiting",
+        "Mud",
+        "Dark"
+      ],
+      "d": 1
+    },
+    {
+      "id": "jp-84",
+      "subcategory": "The Dinosaurs",
+      "question": "Which dinosaur do the visitors see first in Jurassic Park?",
+      "answer": "Brachiosaurus",
+      "wrong": [
+        "Stegosaurus",
+        "Ankylosaurus",
+        "Iguanodon"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-85",
+      "subcategory": "The Dinosaurs",
+      "question": "Which dinosaur spits venom at Dennis Nedry?",
+      "answer": "Dilophosaurus",
+      "wrong": [
+        "Compsognathus",
+        "Oviraptor",
+        "Spinosaurus"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-86",
+      "subcategory": "The Dinosaurs",
+      "question": "Which dinosaur do the visitors find lying ill?",
+      "answer": "Triceratops",
+      "wrong": [
+        "Stegosaurus",
+        "Diplodocus",
+        "Ankylosaurus"
+      ],
+      "d": 1
+    },
+    {
+      "id": "jp-87",
+      "subcategory": "The Dinosaurs",
+      "question": "Which dinosaurs stampede past Grant, Lex and Tim?",
+      "answer": "Gallimimus",
+      "wrong": [
+        "Iguanodon",
+        "Pachycephalosaurus",
+        "Stegosaurus"
+      ],
+      "d": 3
+    },
+    {
+      "id": "jp-88",
+      "subcategory": "The Dinosaurs",
+      "question": "According to Alan Grant, how do you stop a T. rex seeing you?",
+      "answer": "Keep still",
+      "wrong": [
+        "Shut your eyes",
+        "Lie down",
+        "Wear green"
+      ],
+      "d": 1
+    },
+    {
+      "id": "jp-89",
+      "subcategory": "The Dinosaurs",
+      "question": "What does the venom-spitting dinosaur open out around its neck?",
+      "answer": "A frill",
+      "wrong": [
+        "A mane",
+        "A row of spikes",
+        "A pouch"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-90",
+      "subcategory": "The Dinosaurs",
+      "question": "How many adult raptors does the park have?",
+      "answer": "Three",
+      "wrong": [
+        "One",
+        "Six",
+        "Twelve"
+      ],
+      "d": 3
+    },
+    {
+      "id": "jp-91",
+      "subcategory": "The Dinosaurs",
+      "question": "Muldoon says raptors can run as fast as which animal?",
+      "answer": "A cheetah",
+      "wrong": [
+        "A horse",
+        "A greyhound",
+        "A hare"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-92",
+      "subcategory": "The Dinosaurs",
+      "question": "How did real Velociraptors differ from the ones in Jurassic Park?",
+      "answer": "They were much smaller",
+      "wrong": [
+        "They could fly",
+        "They ate only plants",
+        "They lived underwater"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-93",
+      "subcategory": "The Dinosaurs",
+      "question": "Most of the film’s dinosaurs weren’t Jurassic at all. When did they live?",
+      "answer": "The Cretaceous",
+      "wrong": [
+        "The Triassic",
+        "The Ice Age",
+        "The Bronze Age"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-94",
+      "subcategory": "The Dinosaurs",
+      "question": "Which baby animal’s scream is part of the T. rex’s roar?",
+      "answer": "An elephant",
+      "wrong": [
+        "A camel",
+        "A panda",
+        "A giraffe"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-95",
+      "subcategory": "The Dinosaurs",
+      "question": "Which animal’s blowing was recorded for the T. rex’s breath?",
+      "answer": "A whale",
+      "wrong": [
+        "A horse",
+        "A bull",
+        "A hippo"
+      ],
+      "d": 3
+    },
+    {
+      "id": "jp-96",
+      "subcategory": "The Dinosaurs",
+      "question": "Which sound was used for the T. rex’s footsteps?",
+      "answer": "Falling trees",
+      "wrong": [
+        "Bass drums",
+        "Cannon fire",
+        "Slamming doors"
+      ],
+      "d": 3
+    },
+    {
+      "id": "jp-97",
+      "subcategory": "The Dinosaurs",
+      "question": "The film’s stampeding dinosaurs were modelled on which bird?",
+      "answer": "The ostrich",
+      "wrong": [
+        "The heron",
+        "The penguin",
+        "The swan"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-98",
+      "subcategory": "The Dinosaurs",
+      "question": "How were the raptors brought to life in some shots?",
+      "answer": "Men wore raptor suits",
+      "wrong": [
+        "Dogs wore raptor masks",
+        "Birds were filmed close up",
+        "Toys were pulled on strings"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-99",
+      "subcategory": "The Dinosaurs",
+      "question": "About how long are dinosaurs on screen in Jurassic Park?",
+      "answer": "15 minutes",
+      "wrong": [
+        "3 minutes",
+        "45 minutes",
+        "90 minutes"
+      ],
+      "d": 3
+    },
+    {
+      "id": "jp-100",
+      "subcategory": "Behind the Scenes",
+      "question": "Who wrote the novel that Jurassic Park is based on?",
+      "answer": "Michael Crichton",
+      "wrong": [
+        "Stephen King",
+        "John Grisham",
+        "Peter Benchley"
+      ],
+      "d": 1
+    },
+    {
+      "id": "jp-101",
+      "subcategory": "Behind the Scenes",
+      "question": "In which year did the film Jurassic Park come out?",
+      "answer": "1993",
+      "wrong": [
+        "1988",
+        "1996",
+        "1999"
+      ],
+      "d": 1
+    },
+    {
+      "id": "jp-102",
+      "subcategory": "Behind the Scenes",
+      "question": "Who composed the music for Jurassic Park?",
+      "answer": "John Williams",
+      "wrong": [
+        "Hans Zimmer",
+        "James Horner",
+        "Danny Elfman"
+      ],
+      "d": 1
+    },
+    {
+      "id": "jp-103",
+      "subcategory": "Behind the Scenes",
+      "question": "How many Oscars did Jurassic Park win?",
+      "answer": "Three",
+      "wrong": [
+        "None",
+        "Seven",
+        "Eleven"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-104",
+      "subcategory": "Behind the Scenes",
+      "question": "Which film was Spielberg shooting while Jurassic Park was being finished?",
+      "answer": "Schindler’s List",
+      "wrong": [
+        "Hook",
+        "Saving Private Ryan",
+        "Amistad"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-105",
+      "subcategory": "Behind the Scenes",
+      "question": "Where were most of Jurassic Park’s outdoor island scenes filmed?",
+      "answer": "Hawaii",
+      "wrong": [
+        "Fiji",
+        "Jamaica",
+        "Madagascar"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-106",
+      "subcategory": "Behind the Scenes",
+      "question": "What struck the crew while Jurassic Park was being filmed on location?",
+      "answer": "A hurricane",
+      "wrong": [
+        "An earthquake",
+        "A volcanic eruption",
+        "A plague of locusts"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-107",
+      "subcategory": "Behind the Scenes",
+      "question": "Whose team built the life-sized moving dinosaurs for Jurassic Park?",
+      "answer": "Stan Winston",
+      "wrong": [
+        "Ray Harryhausen",
+        "Jim Henson",
+        "Carlo Rambaldi"
+      ],
+      "d": 3
+    },
+    {
+      "id": "jp-108",
+      "subcategory": "Behind the Scenes",
+      "question": "Which company made Jurassic Park’s computer-generated dinosaurs?",
+      "answer": "Industrial Light & Magic",
+      "wrong": [
+        "Pixar",
+        "Aardman",
+        "DreamWorks"
+      ],
+      "d": 3
+    },
+    {
+      "id": "jp-109",
+      "subcategory": "Behind the Scenes",
+      "question": "Which film’s worldwide box office record did Jurassic Park break?",
+      "answer": "E.T.",
+      "wrong": [
+        "Star Wars",
+        "Ghostbusters",
+        "Top Gun"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-110",
+      "subcategory": "Behind the Scenes",
+      "question": "Which restaurant chain sold “Dino-Sized” meals to promote Jurassic Park?",
+      "answer": "McDonald’s",
+      "wrong": [
+        "Burger King",
+        "KFC",
+        "Pizza Hut"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-111",
+      "subcategory": "Behind the Scenes",
+      "question": "Music by which band inspired the ripples that warn of the T. rex?",
+      "answer": "Earth, Wind & Fire",
+      "wrong": [
+        "Kool & the Gang",
+        "Pink Floyd",
+        "The Rolling Stones"
+      ],
+      "d": 3
+    },
+    {
+      "id": "jp-112",
+      "subcategory": "Behind the Scenes",
+      "question": "What did the crew pluck to make the ripples that warn of the T. rex?",
+      "answer": "Guitar strings",
+      "wrong": [
+        "Rubber bands",
+        "Harp strings",
+        "Fishing line"
+      ],
+      "d": 3
+    },
+    {
+      "id": "jp-113",
+      "subcategory": "Behind the Scenes",
+      "question": "Which of these stars turned down the role of Alan Grant?",
+      "answer": "Harrison Ford",
+      "wrong": [
+        "Tom Hanks",
+        "Mel Gibson",
+        "Bruce Willis"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-114",
+      "subcategory": "Behind the Scenes",
+      "question": "Which star was wanted for John Hammond but cost too much?",
+      "answer": "Sean Connery",
+      "wrong": [
+        "Michael Caine",
+        "Peter O’Toole",
+        "Roger Moore"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-115",
+      "subcategory": "Behind the Scenes",
+      "question": "Which comic actor auditioned to play Ian Malcolm?",
+      "answer": "Jim Carrey",
+      "wrong": [
+        "Robin Williams",
+        "Steve Martin",
+        "Adam Sandler"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-116",
+      "subcategory": "Behind the Scenes",
+      "question": "What is the second Jurassic Park film called?",
+      "answer": "The Lost World",
+      "wrong": [
+        "Raptor Island",
+        "Dinosaur Kingdom",
+        "The Hatching"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-117",
+      "subcategory": "Behind the Scenes",
+      "question": "Which T. rex chase from the book was left out of Jurassic Park?",
+      "answer": "A raft trip down a river",
+      "wrong": [
+        "A ride on horseback",
+        "A flight by balloon",
+        "A race on skis"
+      ],
+      "d": 3
+    },
+    {
+      "id": "jp-118",
+      "subcategory": "Behind the Scenes",
+      "question": "What was Jurassic Park’s crew forbidden to call the dinosaurs?",
+      "answer": "Monsters",
+      "wrong": [
+        "Animals",
+        "Lizards",
+        "Actors"
+      ],
+      "d": 3
+    },
+    {
+      "id": "jp-119",
+      "subcategory": "Behind the Scenes",
+      "question": "Who dies in the book of Jurassic Park but survives the film?",
+      "answer": "John Hammond",
+      "wrong": [
+        "Ellie Sattler",
+        "Lex",
+        "Tim"
+      ],
+      "d": 3
+    },
+    {
+      "id": "jp-120",
+      "subcategory": "Behind the Scenes",
+      "question": "Spielberg saw Jurassic Park as a sequel, on land, to which of his films?",
+      "answer": "Jaws",
+      "wrong": [
+        "Duel",
+        "1941",
+        "The Color Purple"
+      ],
+      "d": 2
+    },
+    {
+      "id": "jp-121",
+      "subcategory": "Behind the Scenes",
+      "question": "In which Welsh town did Jurassic Park’s premiere help save a cinema?",
+      "answer": "Carmarthen",
+      "wrong": [
+        "Llandudno",
+        "Aberystwyth",
+        "Wrexham"
+      ],
+      "d": 3
+    },
+    {
+      "id": "jp-122",
+      "subcategory": "Behind the Scenes",
+      "question": "Which Schwarzenegger film was Jurassic Park’s main rival in the cinema?",
+      "answer": "Last Action Hero",
+      "wrong": [
+        "Total Recall",
+        "Kindergarten Cop",
+        "The Running Man"
+      ],
+      "d": 3
+    }
+  ]
+}

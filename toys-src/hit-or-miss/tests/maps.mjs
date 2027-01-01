@@ -9,7 +9,7 @@ const browser=await chromium.launch({channel:process.env.PW_CHANNEL}),errs=[];
 const open=async(width=1180,height=820)=>{const pg=await browser.newPage({viewport:{width,height}});pg.on('pageerror',e=>errs.push(String(e)));await pg.goto(U);return pg};
 async function map(id,k){
   const tall=/uk|africa|southamerica/.test(id),pg=await open(...(tall?[820,1100]:[1180,820]));
-  await pg.click('#bSolo');await pg.click(`#segM [data-v="${k}"]`);await pg.click('#segT [data-v="3"]');
+  await pg.click('#bSolo');await pg.click(`#segM [data-v="${k}"]`);if(k)await pg.click('#segM [data-v="0"]');await pg.click('#segT [data-v="3"]');
   const r=await pg.evaluate(()=>{
     const ps=PLACES.filter(p=>p[3][mapId]),far=[],c=document.createElement('canvas').getContext('2d');let worst=0;c.lineWidth=EXT*.006;
     for(const p of ps){const m=proj(p[2],p[1]),q=unproj(...m);worst=Math.max(worst,km(q[0],q[1],p[2],p[1]));
@@ -20,12 +20,12 @@ async function map(id,k){
   assert.equal(r.id,id);assert.deepEqual(r.far,[],id);assert.ok(r.worst<.01,id);assert.ok(r.n[0]>=20&&r.n[1]>=20,id+' '+r.n);
   // each grade, as a player sees it: count the colours that are not there without the next layer
   await pg.click('#start');await pg.waitForFunction(()=>S.phase==='aim'&&!vTo&&MAP.relief.complete);
-  const seen=[];
-  for(let g=0;g<4;g++){
-    seen.push(await pg.evaluate(async g=>{S.grade=g;dirty=true;await new Promise(f=>setTimeout(f,300));
-      return Array.from(ctx.getImageData(0,0,cv.width,cv.height).data)},g));
+  for(let g=0;g<4;g++){ // the pixels are compared in the page: copying them all out takes minutes
+    const n=await pg.evaluate(async g=>{S.grade=g;dirty=true;await new Promise(f=>setTimeout(f,300));
+      const a=window.lastGrade,b=window.lastGrade=ctx.getImageData(0,0,cv.width,cv.height).data;let n=0;
+      if(a)for(let i=0;i<a.length;i+=4)if(Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2])>24)n++;return n},g);
     if(shots)await pg.screenshot({path:`${shots}/map-${id}-${g}.png`});
-    if(g){let n=0;const a=seen[g-1],b=seen[g];for(let i=0;i<a.length;i+=4)if(Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2])>24)n++;assert.ok(n>500,`${id}: grade ${g} adds only ${n} pixels`);seen[g-1]=null}
+    if(g)assert.ok(n>500,`${id}: grade ${g} adds only ${n} pixels`);
   }
   assert.deepEqual(errs,[]);await pg.close();console.log('ok  '+id,r.n.join(' + '));
 }
@@ -42,7 +42,7 @@ async function outlines(){
   const d=await pg.evaluate(()=>{const p=PLACES.find(p=>p[0]==='Suva');return[toPlace(-179,-18,p).d,toPlace(-.1,51.5,p).d]});
   assert.ok(d[0]>200&&d[0]<300,'Suva '+d);assert.ok(d[1]>16000&&d[1]<16500,'Suva '+d);
   // what was chosen is remembered
-  await pg.evaluate(()=>{T.map='asia';T.grade=3;saveSetup()});await pg.reload();assert.deepEqual(await pg.evaluate(()=>[S.map,S.grade,mapId]),['asia',3,'asia']);
+  await pg.evaluate(()=>{T.maps=['asia'];T.map='asia';T.grade=3;saveSetup()});await pg.reload();assert.deepEqual(await pg.evaluate(()=>[S.map,S.grade,mapId]),['asia',3,'asia']);
   await pg.close();console.log('ok  outlines');
 }
 try{

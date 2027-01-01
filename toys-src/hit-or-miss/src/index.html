@@ -88,6 +88,7 @@ button,input{font:inherit;color:inherit}
 .help{font-size:14px;line-height:1.3;color:var(--ink-soft)}
 .credits p{font-size:13px;line-height:1.35}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg.four button[aria-pressed="true"]{box-shadow:inset 0 0 0 1.5px var(--paper)} /* several may be on: keep neighbours apart */
 #who{display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px;align-items:center}
 #seatmap{width:112px;display:block}
 #names{display:flex;flex-direction:column;gap:5px}
@@ -164,14 +165,15 @@ textarea.txt{height:64px;font:12px/1.3 ui-monospace,Menlo,monospace;resize:verti
     <ul class="roster" id="roster"></ul>
     <button class="btn ghost" id="bInvite" type="button">Invite phones</button>
     <div class="row"><input class="txt" id="localName" maxlength="14" autocomplete="off" placeholder="Name" aria-label="Name of a player sharing this device"><button class="btn ghost small" id="bAddLocal" type="button">Add on this device</button></div>
-    <div class="field"><div class="eyebrow">Map</div>
+    <div class="field"><div class="eyebrow">Maps</div>
       <div class="seg four" id="segM2"></div>
+      <div class="help mapnote"></div>
     </div>
     <div class="field"><div class="eyebrow">Difficulty</div>
       <div class="seg" id="segG2">
         <button type="button" data-v="3">Easy</button><button type="button" data-v="2">Medium</button><button type="button" data-v="1">Hard</button><button type="button" data-v="0">Expert</button>
       </div>
-      <div class="help"></div>
+      <div class="help gradenote"></div>
     </div>
     <div class="field"><div class="eyebrow">Places</div>
       <div class="seg" id="segT2">
@@ -243,14 +245,15 @@ textarea.txt{height:64px;font:12px/1.3 ui-monospace,Menlo,monospace;resize:verti
       <div id="who"><svg id="seatmap" aria-hidden="true"></svg><div id="names"></div></div>
       <div class="eyebrow" id="seatNote"></div>
     </div>
-    <div class="field"><div class="eyebrow">Map</div>
+    <div class="field"><div class="eyebrow">Maps</div>
       <div class="seg four" id="segM"></div>
+      <div class="help mapnote"></div>
     </div>
     <div class="field"><div class="eyebrow">Difficulty</div>
       <div class="seg" id="segG">
         <button type="button" data-v="3">Easy</button><button type="button" data-v="2">Medium</button><button type="button" data-v="1">Hard</button><button type="button" data-v="0">Expert</button>
       </div>
-      <div class="help"></div>
+      <div class="help gradenote"></div>
     </div>
     <div class="field"><div class="eyebrow">Places</div>
       <div class="seg" id="segT">
@@ -322,12 +325,12 @@ const wins=(d,best,solo,map)=>d===0||(solo?d<=nearOf(map):d===best);
 // ---------- state ----------
 // T is the game round this device, and its set-up is remembered. S is the game being played: T itself, a solo practice,
 // or, with a phone each, this device's picture of the host's game (see the end of the script)
-const T={phase:'setup',n:2,names:['','','',''],tier:1,rounds:10,limit:0,swing:1,map:'uk',grade:2, // map: one of MAP_IDS; grade: how much the map shows, an index into HELP; limit: seconds for each pin, or 0; swing: the map turns to face each player
-  list:[],r:0,order:[],turn:0,pins:{},pts:[],wins:[],km:[],shots:[],played:0,scored:false};
+const T={phase:'setup',n:2,names:['','','',''],tier:1,rounds:10,limit:0,swing:1,maps:['uk'],map:'uk',grade:2, // maps: the ones chosen, of MAP_IDS; map: the one on show, which changes with the round; grade: how much the map shows, an index into HELP; limit: seconds for each pin, or 0; swing: the map turns to face each player
+  list:[],on:[],r:0,order:[],turn:0,pins:{},pts:[],wins:[],km:[],shots:[],played:0,scored:false}; // on: the map for each place in list
 let S=T,mode='table'; // mode: table | solo | lan
 try{const o=JSON.parse(localStorage.getItem('hit-or-miss.setup')||'null');
-  if(o){T.n=Math.min(4,Math.max(1,o.n||2));T.names=(o.names||T.names).slice(0,4);while(T.names.length<4)T.names.push('');T.tier=o.tier||1;T.rounds=o.rounds||10;T.limit=o.limit||0;T.swing=o.swing===0?0:1;if(MAPS[o.map])T.map=o.map;if(HELP[o.grade])T.grade=o.grade}}catch(e){}
-const saveSetup=()=>{try{localStorage.setItem('hit-or-miss.setup',JSON.stringify({n:T.n,names:T.names,tier:T.tier,rounds:T.rounds,limit:T.limit,swing:T.swing,map:T.map,grade:T.grade}))}catch(e){}};
+  if(o){T.n=Math.min(4,Math.max(1,o.n||2));T.names=(o.names||T.names).slice(0,4);while(T.names.length<4)T.names.push('');T.tier=o.tier||1;T.rounds=o.rounds||10;T.limit=o.limit||0;T.swing=o.swing===0?0:1;const ms=MAP_IDS.filter(m=>(Array.isArray(o.maps)?o.maps:[o.map]).includes(m));if(ms.length){T.maps=ms;T.map=ms.includes(o.map)?o.map:ms[0]}if(HELP[o.grade])T.grade=o.grade}}catch(e){}
+const saveSetup=()=>{try{localStorage.setItem('hit-or-miss.setup',JSON.stringify({n:T.n,names:T.names,tier:T.tier,rounds:T.rounds,limit:T.limit,swing:T.swing,maps:T.maps,map:T.map,grade:T.grade}))}catch(e){}};
 const $=id=>document.getElementById(id);
 const pname=i=>(S.names[i]||'').trim()||('Player '+(i+1));
 const pmark=i=>((S.names[i]||'').trim()[0]||String(i+1)).toUpperCase(); // on the pin: an initial, or the player's number
@@ -705,31 +708,45 @@ try{const o=JSON.parse(localStorage.getItem('hit-or-miss.asked')||'[]'),known=ne
 const setAsked=()=>{try{localStorage.setItem('hit-or-miss.asked',JSON.stringify([...asked]))}catch(e){}paintAsked()};
 const inTier=(tier,map)=>PLACES.map((p,i)=>i).filter(i=>{const t=PLACES[i][3][map];return t&&(tier===3||t===tier)});
 const ask=i=>{asked.add(askKey(i,S.map));setAsked()}; // when its round starts: the rest of a game ended early is still unasked
-function paintAsked(){const all=inTier(T.tier,T.map),n=all.filter(i=>asked.has(askKey(i,T.map))).length;
+function paintAsked(){const all=T.maps.flatMap(m=>inTier(T.tier,m).map(i=>askKey(i,m))),n=all.filter(k=>asked.has(k)).length;
   document.querySelectorAll('.asked').forEach(e=>{e.hidden=!n;e.firstElementChild.textContent=`${n} of ${all.length} asked`});
-  for(const id of ['segT','segT2'])[...$(id).children].forEach((b,k)=>{b.textContent=(T.map==='uk'?['Cities','Mixed','Towns']:['Famous','Mixed','Obscure'])[k]});
-  document.querySelectorAll('.help').forEach(e=>{e.textContent=HELP[T.grade]})}
-// Unasked places first. When too few are left for a game they all go in it, and the rest of the set is forgotten and drawn from again
-function draw(tier,rounds,map){const all=inTier(tier,map),fresh=shuffle(all.filter(i=>!asked.has(askKey(i,map))));if(fresh.length>=rounds)return fresh.slice(0,rounds);
-  const old=shuffle(all.filter(i=>!fresh.includes(i)));for(const i of old)asked.delete(askKey(i,map));setAsked();return fresh.concat(old).slice(0,rounds)}
+  document.querySelectorAll('.mapnote').forEach(e=>{e.textContent=T.maps.length>1?'The rounds are shared out between these maps.':'Choose as many as you like.'});
+  for(const id of ['segT','segT2'])[...$(id).children].forEach((b,k)=>{b.textContent=(T.maps.join()==='uk'?['Cities','Mixed','Towns']:['Famous','Mixed','Obscure'])[k]});
+  document.querySelectorAll('.gradenote').forEach(e=>{e.textContent=HELP[T.grade]})}
+// The rounds are dealt out between the maps as evenly as they go, in no order, and no city comes twice in a game, even on
+// different maps. On each map unasked places come first. When too few are left for a game they all go in it, and the rest of
+// the set is forgotten and drawn from again. Returns {list, on}: the places, and the map for each
+function draw(tier,rounds,maps){
+  const on=[],got=new Set,deal={};while(on.length<rounds)on.push(...shuffle([...maps]));on.length=rounds;
+  for(const m of new Set(on)){
+    const n=on.filter(x=>x===m).length,all=inTier(tier,m),can=i=>!got.has(i),fresh=all.filter(i=>!asked.has(askKey(i,m)));let d=shuffle(fresh.filter(can));
+    if(d.length<n){const old=all.filter(i=>!fresh.includes(i));for(const i of old)asked.delete(askKey(i,m));setAsked();d=d.concat(shuffle(old.filter(can)))}
+    deal[m]=d.slice(0,n);for(const i of deal[m])got.add(i);
+  }
+  return{list:on.map(m=>deal[m].shift()),on};
+}
 function newGame(){
-  S.list=draw(S.tier,S.rounds,S.map);S.r=0;S.played=0;for(const k of ['pts','wins','km','shots'])S[k]=Array(S.n).fill(0);
-  measure();show(null);startRound();
+  Object.assign(S,draw(S.tier,S.rounds,S.maps));S.r=0;S.played=0;for(const k of ['pts','wins','km','shots'])S[k]=Array(S.n).fill(0);
+  show(null);startRound();
 }
 function startRound(){
   S.order=Array.from({length:S.n},(_,i)=>(i+S.r)%S.n);S.turn=0;S.pins={};S.scored=false;rev=null;
-  ask(S.list[S.r]);startTurn();
+  S.map=S.on[S.r];measure();ask(S.list[S.r]);startTurn();
+}
+let homeMap=''; // the map goHome last showed
+function goHome(s){ // fly to a seat's home view; a map that wasn't on show starts there, a little way off, as the last view means nothing on it
+  const v=home(s);homeS=v.s;if(homeMap!==mapId){homeMap=mapId;view={...v,s:v.s*.8}}flyTo(v);
 }
 function startTurn(){ // the map resets and turns to face the next player
-  aim=null;clock=0;letGo();S.phase='aim';const v=home(seat(cur()));homeS=v.s;flyTo(v);plates();
+  aim=null;clock=0;letGo();S.phase='aim';goHome(seat(cur()));plates();
 }
 function finish(){
   S.phase='final';rev=null;aim=null;plates();
   const solo=S.n===1,R=S.played,rank=ranking();
   const top=rank[0],b=rank[1],tie=S.n>1&&S.pts[b]===S.pts[top],level=tie&&S.wins[b]===S.wins[top]&&miss(b)===miss(top);
-  const v=home(seat(top));homeS=v.s;flyTo(v);
+  goHome(seat(top));
   $('finalHead').textContent=solo?`${S.pts[0]} out of ${R*100}`:level?'A draw':`${pname(top)} wins`+(tie?' on a tie-break':'');
-  $('thWins').textContent=solo?`Within ${nearOf(S.map)} km`:'Rounds won';
+  $('thWins').textContent=solo?S.maps.length>1?'Near':`Within ${nearOf(S.map)} km`:'Rounds won';
   $('finalRows').innerHTML=rank.map((i,k)=>`<tr class="${k?'':'first'}"><td><i style="background:${color(i)}"></i>${esc(pname(i))}</td><td class="n">${S.pts[i]}</td><td class="n">${S.wins[i]}</td><td class="n">${miss(i)===Infinity?'–':Math.round(miss(i))+' km'}</td></tr>`).join('');
   face('final',seat(top));
   const guest=mode==='lan'&&!net.G;$('again').hidden=$('change').hidden=guest;$('overWait').textContent=guest?'Waiting for the host to start another game.':'';
@@ -753,13 +770,13 @@ $('bQuit').onclick=()=>{
 };
 function toCard(id){ // out of any game, with a card over the whole map
   quitting=false;clock=0;letGo();
-  S=T;mode='table';S.phase='setup';rev=null;aim=null;measure();plates();show(id);const v=home({a:0});homeS=v.s;flyTo(v);
+  S=T;mode='table';S.phase='setup';rev=null;aim=null;measure();plates();show(id);goHome({a:0});
 }
 
 // ---------- set-up card ----------
 for(const id of ['segM','segM2'])$(id).innerHTML=MAP_IDS.map((m,i)=>`<button type="button" data-v="${i}">${MAP_NAMES[m]}</button>`).join('');
 function seg(id,get,set){
-  const el=$(id);const paint=()=>{for(const b of el.children)b.setAttribute('aria-pressed',String(+b.dataset.v===get()))};
+  const el=$(id);const paint=()=>{for(const b of el.children)b.setAttribute('aria-pressed',String([].concat(get()).includes(+b.dataset.v)))}; // one choice, or a list of them
   el.onclick=e=>{const b=e.target.closest('button');if(!b)return;set(+b.dataset.v);paint();saveSetup()};paint();return paint;
 }
 $('segN').innerHTML=[1,2,3,4].map(n=>`<button type="button" data-v="${n}">${n}</button>`).join('');
@@ -778,9 +795,13 @@ $('names').addEventListener('input',e=>{const i=+e.target.id.slice(4);T.names[i]
 $('names').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing)return;e.preventDefault(); // return goes on to the next name, as tab does
   const n=$('seat'+(+e.target.id.slice(4)+1));if(n){n.focus();n.select()}else e.target.blur()});
 seg('segN',()=>T.n,v=>{T.n=v;measure();who()});const paintT=seg('segT',()=>T.tier,v=>{T.tier=v;paintAsked()});const paintR=seg('segR',()=>T.rounds,v=>T.rounds=v);
-const pickMap=i=>{T.map=S.map=MAP_IDS[i];measure();const v=home({a:0});homeS=v.s;view=v;vTo=null;paintAsked()},pickGrade=g=>{T.grade=S.grade=g;dirty=true;paintAsked()}; // the map behind the card shows the choice
-const paintM=seg('segM',()=>MAP_IDS.indexOf(T.map),pickMap),paintG=seg('segG',()=>T.grade,pickGrade);
-const paintM2=seg('segM2',()=>MAP_IDS.indexOf(T.map),pickMap),paintG2=seg('segG2',()=>T.grade,pickGrade);
+const pickMap=i=>{ // on or off, but never none; the map behind the card shows the latest
+  const id=MAP_IDS[i],had=T.maps.includes(id);if(had&&T.maps.length===1)return;
+  T.maps=MAP_IDS.filter(m=>m===id?!had:T.maps.includes(m));T.map=S.map=!had?id:T.maps.includes(T.map)?T.map:T.maps[0];
+  measure();const v=home({a:0});homeS=v.s;view=v;vTo=null;homeMap=mapId;paintAsked()},chosen=()=>T.maps.map(m=>MAP_IDS.indexOf(m));
+const pickGrade=g=>{T.grade=S.grade=g;dirty=true;paintAsked()}; // the map behind the card shows the choice
+const paintM=seg('segM',chosen,pickMap),paintG=seg('segG',()=>T.grade,pickGrade);
+const paintM2=seg('segM2',chosen,pickMap),paintG2=seg('segG2',()=>T.grade,pickGrade);
 const paintL=seg('segL',()=>T.limit,v=>T.limit=v);seg('segS',()=>T.swing,v=>{T.swing=v;measure();who()});
 let alone=false; // the set-up card is for practising alone
 $('start').onclick=()=>{if(alone){S={...T,n:1,names:[myName()]};mode='solo'}else{S=T;mode='table'}newGame()};
@@ -806,18 +827,18 @@ function becomeHost(){
 }
 function push(){
   const G=net.G,open=G.phase==='reveal';
-  const v={seq:G.seq,phase:G.phase,r:G.r,rounds:G.list.length,limit:G.limit,map:G.map||T.map,grade:G.grade??T.grade,played:G.played,place:G.list[G.r],players:G.players,locked:Object.keys(G.pins),pins:open?Object.fromEntries(Object.entries(G.pins).filter(e=>e[1])):{}};
+  const v={seq:G.seq,phase:G.phase,r:G.r,rounds:G.list.length,limit:G.limit,maps:G.maps||T.maps,map:G.map||T.map,grade:G.grade??T.grade,played:G.played,place:G.list[G.r],players:G.players,locked:Object.keys(G.pins),pins:open?Object.fromEntries(Object.entries(G.pins).filter(e=>e[1])):{}};
   if(net.lan)net.lan.broadcast({t:'state',v});
   apply(JSON.parse(JSON.stringify(v)));
 }
 function hostStart(){
   const G=net.G;G.players=G.players.filter(p=>!p.gone);for(const p of G.players)Object.assign(p,{pts:0,wins:0,km:0,shots:0});
-  G.map=T.map;G.grade=T.grade;G.list=draw(T.tier,T.rounds,G.map);G.limit=T.limit;G.played=0;G.r=0;hostRound();
+  G.maps=T.maps;G.grade=T.grade;Object.assign(G,draw(T.tier,T.rounds,G.maps));G.limit=T.limit;G.played=0;G.r=0;hostRound();
 }
-function hostRound(){const G=net.G;S.map=G.map;ask(G.list[G.r]);G.phase='aim';G.pins={};G.seq++;hostDue(net.mine.size);push()}
+function hostRound(){const G=net.G;S.map=G.map=G.on[G.r];ask(G.list[G.r]);G.phase='aim';G.pins={};G.seq++;hostDue(net.mine.size);push()}
 function hostDue(n){const G=net.G;G.due=G.limit?Math.max(G.phase==='aim'&&G.due||0,performance.now()+n*(G.limit+1)*1000+5000):0} // when to stop waiting for n pins one after another
 function hostFinal(){const G=net.G;G.phase='final';G.seq++;push()}
-function hostLobby(){const G=net.G;G.phase='lobby';G.map=G.grade=undefined;G.players=G.players.filter(p=>!p.gone);G.pins={};G.seq++;push()}
+function hostLobby(){const G=net.G;G.phase='lobby';G.maps=G.map=G.grade=undefined;G.players=G.players.filter(p=>!p.gone);G.pins={};G.seq++;push()}
 function hostLock(id,m){
   const G=net.G,p=G.players.find(q=>q.id===id);
   if(!p||G.phase!=='aim'||m.q!==G.seq||id in G.pins||!m.none&&!(Math.abs(m.lat)<=90&&Math.abs(m.lon)<=180))return;
@@ -880,13 +901,13 @@ function apply(v){
   const old=net.v,fresh=!old||old.seq!==v.seq,ps=v.players;net.v=v;mode='lan';
   if(fresh)S={phase:'setup',map:v.map,grade:v.grade};if(v.phase==='lobby'||v.phase==='final')quitting=false;
   const at=id=>ps.findIndex(p=>p.id===id),places=Array(v.rounds);places[v.r]=v.place;
-  Object.assign(S,{phase:v.phase==='lobby'?'setup':v.phase,n:ps.length,ids:ps.map(p=>p.id),names:ps.map(p=>p.name),limit:v.limit,map:v.map,grade:v.grade,played:v.played,pts:ps.map(p=>p.pts),wins:ps.map(p=>p.wins),km:ps.map(p=>p.km),shots:ps.map(p=>p.shots),
+  Object.assign(S,{phase:v.phase==='lobby'?'setup':v.phase,n:ps.length,ids:ps.map(p=>p.id),names:ps.map(p=>p.name),limit:v.limit,maps:v.maps||[v.map],map:v.map,grade:v.grade,played:v.played,pts:ps.map(p=>p.pts),wins:ps.map(p=>p.wins),km:ps.map(p=>p.km),shots:ps.map(p=>p.shots),
     list:places,r:v.r,order:Object.keys(v.pins).map(at),pins:Object.fromEntries(Object.entries(v.pins).map(([id,q])=>[at(id),q])),scored:true,turn:0});
   if(fresh){
     aim=null;pinOut=null;clock=0;letGo();net.pins={};if(v.phase!=='reveal')rev=null;measure();
     if(v.phase==='reveal')startReveal();
     else if(v.phase==='final')finish();
-    else{const h=home(SEATS[0]);homeS=h.s;flyTo(h)}
+    else goHome(SEATS[0]);
   }else if(v.phase==='aim')for(const id in net.pins)if(!v.locked.includes(id))sendLock(id); // lost with a dropped link
   lanCard();plates();
 }

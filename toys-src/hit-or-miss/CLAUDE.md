@@ -20,6 +20,7 @@ It came as a handover from a claude.ai artifact on 2026-12-30 and is now publish
 - `tests/table.mjs` — whole games for 1 to 4 players round one device, opened from disk.
 - `tests/options.mjs` — the time limit, a map that stays put, scoring, looking round the scoring screen, ending early.
 - `tests/asked.mjs` — no place comes twice until its set runs out, across reloads, and the button that forgets them.
+- `tests/several.mjs` — several maps at once: choosing them, sharing out the rounds, and scoring each round on its own map.
 - `tests/lan.mjs` — a whole game over real WebRTC: a host sharing its device, two phones and a latecomer.
   `shared/test/lan.mjs hit-or-miss` covers joining, reconnecting and wrong codes.
 
@@ -52,7 +53,7 @@ itself, a one-player copy, or (`lan`) this device's picture of the host's game.
 - Everyone pins at once, each on an upright map with one plate. The host plays too, and can add players who share its
   device; they pin one after another.
 - The host keeps the game in `net.G` and sends its public state to everyone after every change (`push`):
-  `{seq, phase: lobby|aim|reveal|final, r, rounds, limit, map, grade, played, place, players, locked, pins}`. `pins` is empty until the reveal, so
+  `{seq, phase: lobby|aim|reveal|final, r, rounds, limit, maps, map, grade, played, place, players, locked, pins}`. `pins` is empty until the reveal, so
   no phone holds anyone else's pin before then. `seq` goes up with each new phase, and `apply(v)` starts a phase afresh
   only when it changes. Phones send `{t:'lock', q:seq, lon, lat}` (or `none:true` when time ran out with no pin down)
   and `{t:'leave'}`, after which nobody waits for them.
@@ -67,8 +68,8 @@ itself, a one-player copy, or (`lan`) this device's picture of the host's game.
 
 ## How it works (round one device)
 
-- **State** `S` is plain JSON: `phase` (`setup | aim | hold | reveal | final`), `n`, `names`, `map`, `grade`, `tier`, `rounds`,
-  `limit` (seconds a pin, or 0), `swing`, `list` (indices into `PLACES`), `r` (round), `order`, `turn`, `pins`
+- **State** `S` is plain JSON: `phase` (`setup | aim | hold | reveal | final`), `n`, `names`, `maps` (chosen), `map` (on show: the round's), `grade`, `tier`, `rounds`,
+  `limit` (seconds a pin, or 0), `swing`, `list` (indices into `PLACES`), `on` (the map for each of them), `r` (round), `order`, `turn`, `pins`
   (null: out of time), `pts`, `wins`, `km`, `shots`, `played` (rounds scored), `scored`.
   Set-up choices persist in `localStorage['hit-or-miss.setup']`.
 - **Places asked** `asked` (names, so that editing the places does no harm, with `<map>/` in front except for the UK) is kept in `localStorage['hit-or-miss.asked']`,
@@ -76,6 +77,9 @@ itself, a one-player copy, or (`lan`) this device's picture of the host's game.
   places first; when too few are left for a game it uses them all, forgets the rest of the set and deals from those.
   The set-up and host cards show how many of the chosen set have gone, with a "Forget asked places" button, which
   forgets every map's. With a phone each, only the host's device remembers.
+- **Several maps** can be chosen; at least one always is. `draw(tier, rounds, maps)` shares the rounds out evenly in a random order, and no
+  city comes twice in a game, even on different maps. Each round is asked, drawn and scored on its own map (`S.map`, set when the
+  round starts). `goHome` starts a map that wasn't on show from its home view, as the last map's view means nothing on it.
 - **Seats** `seats(n)`: 1 player upright at the bottom edge; 2 at the short ends (left/right in landscape,
   bottom/top in portrait); 3-4 at corners (BL, TL, TR, BR), facing in at 45 degrees. Each seat is `{x,y,a}`
   where `a` is the clockwise rotation that puts north away from that player.

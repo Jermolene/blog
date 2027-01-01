@@ -8,7 +8,7 @@ const browser=await chromium.launch({channel:process.env.PW_CHANNEL}),errs=[];
 const pg=await browser.newPage({viewport:{width:390,height:780}});pg.on('pageerror',e=>errs.push(String(e)));
 const kept=()=>pg.evaluate(()=>JSON.parse(localStorage.getItem('hit-or-miss.asked')||'[]'));
 // Start each round of a game without waiting for the map to fly about
-const play=rounds=>pg.evaluate(rounds=>{T.tier=1;T.map='uk';T.rounds=rounds;S=T;mode='table';newGame();const got=[];for(;;){got.push(PLACES[S.list[S.r]][0]);if(S.r+1>=S.list.length)return got;S.r++;startRound()}},rounds);
+const play=rounds=>pg.evaluate(rounds=>{T.tier=1;T.maps=['uk'];T.rounds=rounds;S=T;mode='table';newGame();const got=[];for(;;){got.push(PLACES[S.list[S.r]][0]);if(S.r+1>=S.list.length)return got;S.r++;startRound()}},rounds);
 try{
   await pg.goto(U);await pg.click('#bTable');assert.equal(await pg.locator('#setup .asked').isVisible(),false,'nothing to forget yet');
   await pg.click('#segT [data-v="1"]');await pg.click('#segR [data-v="10"]');await pg.click('#start');
@@ -25,7 +25,7 @@ try{
   await pg.click('#segT [data-v="3"]');assert.equal(await pg.innerText('#setup .asked span'),'5 of 116 asked');
   if(shots)await pg.screenshot({path:`${shots}/asked.png`});
   // other maps have their own, and a UK city asked there can still come up here
-  await pg.click('#segM [data-v="2"]');assert.equal(await pg.locator('#setup .asked').isVisible(),false,'none of Europe yet');
+  await pg.click('#segM [data-v="2"]');await pg.click('#segM [data-v="0"]');assert.equal(await pg.locator('#setup .asked').isVisible(),false,'none of Europe yet');
   await pg.evaluate(()=>{S=T;ask(PLACES.findIndex(p=>p[0]==='London'))});assert.ok((await kept()).includes('europe/London'));
   await pg.click('#segT [data-v="1"]');assert.match(await pg.innerText('#setup .asked span'),/^1 of \d+ asked$/);
   await pg.click('#setup .asked .btn');assert.deepEqual(await kept(),[]);assert.equal(await pg.locator('#setup .asked').isVisible(),false);
