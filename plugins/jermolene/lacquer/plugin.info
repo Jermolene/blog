@@ -3,7 +3,7 @@
 	"name": "Lacquer",
 	"description": "Aqua-style gel controls and theme",
 	"author": "JeremyRuston",
-	"version": "0.3.0",
+	"version": "0.3.1",
 	"core-version": ">=5.3.2",
 	"plugin-type": "plugin",
 	"list": "readme settings demo",

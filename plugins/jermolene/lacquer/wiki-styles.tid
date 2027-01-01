@@ -43,7 +43,14 @@ html body.tc-body .lq-red{--lh:3;--ls:82%;--lll:56}html body.tc-body .lq-amb{--l
 html body.tc-body .lq-lights:hover button.lq-light,html body.tc-body .lq-lights button.lq-light:focus-visible{color:rgba(0,0,0,.55)}
 
 /* sidebar as a drawer */
+<%if [[$:/state/sidebar]get[text]else[yes]!match[yes]] %>
+/* a closed sidebar is only emptied by TiddlyWiki, so put the drawer away too */
+html body.tc-body .tc-sidebar-scrollable{visibility:hidden}
+<%endif%>
 @media (min-width:960px){
+ /* the drawer stands 18px in from the edge, so the story needs its margin in the fluid story layout too, where Vanilla removes it */
+ html body.tc-body .tc-story-river{padding-right:42px}
+ html body.tc-body .tc-page-container.tc-page-view-zoomin .tc-tiddler-frame{width:calc(100% - 84px)}
  html body.tc-body .tc-sidebar-scrollable{top:18px;bottom:18px;inset-inline-end:18px;margin:0;padding:calc(var(--lqbar) + 14px) 22px 22px;border-radius:9px;box-shadow:0 .6em 1.8em rgba(0,0,0,calc(.15 + var(--sh)*.5)),0 0 0 1px rgba(0,0,0,.3);
   background:linear-gradient(rgba(255,255,255,.75),rgba(255,255,255,.2) 50%,rgba(0,0,0,.06)) 0 0/100% var(--lqbar) no-repeat,linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,.22)) 0 var(--lqbar)/100% 1px no-repeat,var(--metalbg),var(--pinbg)}
 }
